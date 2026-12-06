@@ -632,7 +632,9 @@ def talk(V, policy, log, frozen):
         second = pos(INV[k], 2, st['trig']) is not None
         want = {"A": 1, "DD": (3 if second else 2), "DA": (1 if second else 2)}[policy[k]]
         reps = [tr for tr in reps if 'SetGlobal("%s","GLOBAL",%d)' % (INV[k], want) in tr['act']] or reps
-        log.append(("inv", k, second, want == 1, V[ROM]))
+        nxt = INV.get(k + 1)
+        log.append(("inv", k, second, want == 1, V[ROM], V.get(nxt, 0) if nxt else 0,
+                    bool(nxt and pos(nxt, 1, st['trig']))))
     elif st in rom_entries:
         log.append(("talk", V[ROM]))
     elif pos(OTHER, 1, st['trig']):
@@ -703,6 +705,13 @@ def judge(name, policy, V, log, err):
         # delay after the first, which the raise checks above enforce)
         if k < 4 and len(offers) == 2 and not any(log[i][0] in ("talk", "inv") for i in range(offers[0] + 1, offers[1])):
             fail("%s: invitation %d was offered again before any other romance talk or invitation" % (name, k))
+        # A second offer that comes after the next invitation was accepted uses
+        # the reframed state (trigger IS#I2Inv(k+1) 1); otherwise the plain one.
+        for i in offers[1:]:
+            if k < 4 and log[i][6] != (log[i][5] == 1):
+                fail("%s: second offer of invitation %d %s the reframed text (IS#I2Inv%d is %d)"
+                     % (name, k, "lacks" if log[i][5] == 1 else "wrongly uses", k + 1, log[i][5]))
+            if k < 4 and log[i][6]: reframed.add(k)
         st = [i for i, e in enumerate(log) if e[0] == "talk" and STAGE.get(e[1]) == k]
         if policy[k] == "DD":
             if st: fail("%s: stage %d talks played although invitation %d was declined twice" % (name, k, k))
@@ -711,6 +720,7 @@ def judge(name, policy, V, log, err):
                 fail("%s: stage %d talks did not all play in order" % (name, k))
             elif min(st) < offers[-1]: fail("%s: stage %d talks played before invitation %d was accepted" % (name, k, k))
 
+reframed = set()
 combos = list(itertools.product(("A", "DA", "DD"), repeat=4))
 for c in combos:
     pol = dict(zip((1, 2, 3, 4), c))
@@ -718,6 +728,8 @@ for c in combos:
         V = dict(BASE, **{"IS#Faith": faith, "IS#I2Quest": quest, "Chapter": chap})
         log, err = run(V, pol)
         judge("answers %s (quest %d)" % ("/".join(c), quest), pol, V, log, err)
+if reframed != {1, 2, 3}:
+    fail("the reframed second offers were not all reached (got %s)" % sorted(reframed))
 # A freeze at any point (a talk or an invitation waiting or ready) holds the
 # romance until it is lifted, and nothing is lost.
 for c in [("A",) * 4, ("DD",) * 4, ("DA", "A", "A", "A"), ("A", "DA", "A", "A"), ("A", "A", "DA", "A"),

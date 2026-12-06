@@ -33,7 +33,10 @@
 //
 // Each invitation has a first offer (IS#I2InvN 0: two accept replies set 1, a
 // "not now" reply sets 2) and a second offer (IS#I2InvN 2: accept sets 1,
-// decline sets 3). Her lines never end the romance.
+// decline sets 3). Invitations 1-3 have a second version of the second offer
+// (is_m_iN2n) for when it comes after the next invitation and the player
+// accepted that one (IS#I2Inv(N+1) 1): she reframes the question; same
+// effects. Her lines never end the romance.
 //
 // Reactions: stage 2 talk 3 to whether she has met Aldren (IS#I2Quest < 3 or
 // >= 3); stage 3 talk 2 and stage 4 talk 4 to the outcome (IS#I2Quest 10 Rest,
@@ -110,10 +113,22 @@ IF ~OR(2)
   Global("IS#I2Rom","GLOBAL",5)
   Global("IS#I2Rom","GLOBAL",19)
 Global("IS#I2RomActive","GLOBAL",1)
-Global("IS#I2Inv1","GLOBAL",2)~ THEN BEGIN is_m_i12
+Global("IS#I2Inv1","GLOBAL",2)
+!Global("IS#I2Inv2","GLOBAL",1)~ THEN BEGIN is_m_i12
   SAY @2380
   IF ~~ THEN REPLY @2381 DO ~%is_i2_rom_next% SetGlobal("IS#I2Inv1","GLOBAL",1)~ GOTO is_m_i12a
   IF ~~ THEN REPLY @2382 DO ~%is_i2_rom_next% SetGlobal("IS#I2Inv1","GLOBAL",3)~ GOTO is_m_i12b
+END
+
+// Second offer at the junction after invitation 2, when the player accepted
+// that one: she reframes the question. Same effects as is_m_i12.
+IF ~Global("IS#I2Rom","GLOBAL",19)
+Global("IS#I2RomActive","GLOBAL",1)
+Global("IS#I2Inv1","GLOBAL",2)
+Global("IS#I2Inv2","GLOBAL",1)~ THEN BEGIN is_m_i12n
+  SAY @2385
+  IF ~~ THEN REPLY @2386 DO ~%is_i2_rom_next% SetGlobal("IS#I2Inv1","GLOBAL",1)~ GOTO is_m_i12a
+  IF ~~ THEN REPLY @2387 DO ~%is_i2_rom_next% SetGlobal("IS#I2Inv1","GLOBAL",3)~ GOTO is_m_i12b
 END
 
 IF ~~ THEN BEGIN is_m_i1a
@@ -251,10 +266,22 @@ IF ~OR(2)
   Global("IS#I2Rom","GLOBAL",17)
   Global("IS#I2Rom","GLOBAL",33)
 Global("IS#I2RomActive","GLOBAL",1)
-Global("IS#I2Inv2","GLOBAL",2)~ THEN BEGIN is_m_i22
+Global("IS#I2Inv2","GLOBAL",2)
+!Global("IS#I2Inv3","GLOBAL",1)~ THEN BEGIN is_m_i22
   SAY @2490
   IF ~~ THEN REPLY @2491 DO ~%is_i2_rom_next% SetGlobal("IS#I2Inv2","GLOBAL",1)~ GOTO is_m_i22a
   IF ~~ THEN REPLY @2492 DO ~%is_i2_rom_next% SetGlobal("IS#I2Inv2","GLOBAL",3)~ GOTO is_m_i22b
+END
+
+// Second offer at the junction after invitation 3, when the player accepted
+// that one: she reframes the question. Same effects as is_m_i22.
+IF ~Global("IS#I2Rom","GLOBAL",33)
+Global("IS#I2RomActive","GLOBAL",1)
+Global("IS#I2Inv2","GLOBAL",2)
+Global("IS#I2Inv3","GLOBAL",1)~ THEN BEGIN is_m_i22n
+  SAY @2495
+  IF ~~ THEN REPLY @2496 DO ~%is_i2_rom_next% SetGlobal("IS#I2Inv2","GLOBAL",1)~ GOTO is_m_i22a
+  IF ~~ THEN REPLY @2497 DO ~%is_i2_rom_next% SetGlobal("IS#I2Inv2","GLOBAL",3)~ GOTO is_m_i22b
 END
 
 IF ~~ THEN BEGIN is_m_i2a
@@ -408,8 +435,21 @@ IF ~OR(2)
   Global("IS#I2Rom","GLOBAL",47)
 Global("IS#I2RomActive","GLOBAL",1)
 Global("IS#I2Inv3","GLOBAL",2)
-Global("IS#I2RomNight","GLOBAL",1)~ THEN BEGIN is_m_i32
+Global("IS#I2RomNight","GLOBAL",1)
+!Global("IS#I2Inv4","GLOBAL",1)~ THEN BEGIN is_m_i32
   SAY @2590
+  IF ~~ THEN REPLY @2591 DO ~%is_i2_rom_next% SetGlobal("IS#I2Inv3","GLOBAL",1)~ GOTO is_m_i32a
+  IF ~~ THEN REPLY @2592 DO ~%is_i2_rom_next% SetGlobal("IS#I2Inv3","GLOBAL",3)~ GOTO is_m_i32b
+END
+
+// Second offer at the junction after invitation 4, when the player accepted
+// that one: she reframes the question. Same effects as is_m_i32.
+IF ~Global("IS#I2Rom","GLOBAL",47)
+Global("IS#I2RomActive","GLOBAL",1)
+Global("IS#I2Inv3","GLOBAL",2)
+Global("IS#I2RomNight","GLOBAL",1)
+Global("IS#I2Inv4","GLOBAL",1)~ THEN BEGIN is_m_i32n
+  SAY @2595
   IF ~~ THEN REPLY @2591 DO ~%is_i2_rom_next% SetGlobal("IS#I2Inv3","GLOBAL",1)~ GOTO is_m_i32a
   IF ~~ THEN REPLY @2592 DO ~%is_i2_rom_next% SetGlobal("IS#I2Inv3","GLOBAL",3)~ GOTO is_m_i32b
 END

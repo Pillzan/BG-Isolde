@@ -65,6 +65,11 @@ I will ask once more, and then I will not ask this again; I would rather be a go
 @2381 = ~Yes. I was wrong to wait. There's room.~
 @2382 = ~I'm sorry, Isolde. Friendship is what I can give.~
 @2383 = ~(She lets out a breath she seems to have been holding for a tenday.) Then I can stop pretending I do not look for you first. It was exhausting. I am a terrible pretender; ask anyone I have ever lied to.~
+@2385 = ~We have kissed, you and I, and I am not complaining about it. But before that I asked you something else, and you told me you were not ready, and I never heard you take it back.
+
+I would like that question answered properly, once, and then I will not ask it again. Is this more than friendship to you, or only a kiss we both enjoyed?~
+@2386 = ~It's more. It has been for a while. I should have said so.~
+@2387 = ~It was a kiss. I'm sorry, Isolde; friendship is what I can give.~
 @2384 = ~Then that is what we have, and it is not small. (She smiles, and most of the smile is real.) I will not ask this again. I keep my promises. You know where I write them down.~
 
 // --- Stage 1, talk 1 (IS#I2Rom 9): the page of the living ---
@@ -131,6 +136,12 @@ I will ask once more, and if the answer is still no, I will put the question awa
 @2493 = ~Good. (She does not wait for anything further. When she steps back there is colour in her cheeks, which you have never seen there before.) That was worth the wait. Do not let it go to your head; it has already gone to mine.~
 @2494 = ~Then I will put it away. (Her voice is steady. Her hands are not, quite.) Thank you for not pretending. Pretending would have been crueller, and I would have known.~
 
+@2495 = ~This is absurd, and I know it. We have shared a bedroll, and I still remember that the first time I asked to kiss you, you asked me for time. I have never been good at leaving an entry unfinished.
+
+So, for the ledger and for no one else: if I ask to kiss you now, in daylight, with nothing else attached, what is your answer?~
+@2496 = ~Yes. In daylight, with nothing attached.~
+@2497 = ~I'm sorry. My answer to that question hasn't changed.~
+
 // --- Stage 2, talk 1 (IS#I2Rom 23): after the kiss ---
 @2500 = ~I have been thinking about the kiss. Purely academically. (She says it the way she would report on the state of a crypt.) My conclusions are as follows. It was a good kiss. I would like another, at a time of my choosing. And the rest of the company has noticed, because they have eyes and no shame.~
 @2501 = ~"Your choosing"? I thought I'd get a vote.~
@@ -194,6 +205,10 @@ I would like to stay with you tonight. Not to talk. (A small, dry smile.) We can
 @2592 = ~I'm sorry. My answer is still no.~
 @2593 = ~(She lets out a breath and lies down beside you, as if setting down something she has carried a long way.) Good. I was beginning to think I would have to submit a petition.~
 @2594 = ~(A slow nod.) Then I will not ask again. (She hesitates, then rests her hand over yours for a moment.) It does not change what you are to me. It only changes what I hope for, and I have had a great deal of practice at that.~
+
+@2595 = ~(She sits down by your bedroll as the camp settles.) We have promised each other the rest of it, whatever the rest of it turns out to be. And yet once I asked to stay with you a night, and you told me "not tonight", and I have not asked since.
+
+I am asking one more time, and then I will leave the question with you for good. Would you like me to stay?~
 
 // --- Stage 3, talk 1 (IS#I2Rom 37): the morning after ---
 @2610 = ~(She is already awake and dressed, sitting on a stone with a cup of something hot, when you open your eyes. She hands you a second cup without being asked.)
