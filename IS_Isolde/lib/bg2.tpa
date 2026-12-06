@@ -6,7 +6,7 @@
 //   IS#I2.CRE    creature            IS#I2.DLG   pre-join dialogue
 //   IS#I2P.DLG   post dialogue       IS#I2J.DLG  joined dialogue (talks, quest
 //   IS#I2D.BCS   dream script (rests)            and romance are appended)
-//   IS#I2B.DLG   banters (a later task creates it; INTERDIA.2DA names it now)
+//   IS#I2B.DLG   banters (bg2/dlg/banters.d, elara.d; text bg2_banters.tra)
 //   IS#I2.BCS    override script: talk timer (bg2/baf/IS#I2.baf)
 //
 // "The Unquiet Dead" (bg2/dlg/quest.d, text bg2_quest.tra):
@@ -87,6 +87,27 @@ COPY ~IS_Isolde/bg2/baf/aldr.baf~ ~override/IS#ALDR.BCS~
   COMPILE_BAF_TO_BCS
 COPY ~IS_Isolde/bg2/baf/necr.baf~ ~override/IS#NECR.BCS~
   COMPILE_BAF_TO_BCS
+
+// Banters: creates IS#I2B and appends the openings of vanilla companions to
+// their own banter files (BKELDOR, BMINSC, BIMOEN2, BANOMEN, BVICONI, BEDWIN;
+// BJAHEIR, BAERIE and BKORGAN gain the companions' replies).
+COMPILE ~IS_Isolde/bg2/dlg/banters.d~
+
+// Banters with Elara Dawnshield, only if her mod's SoA component (ED_Elara)
+// is already installed. Elara's own lines go into her banter file ED#E2B. A
+// banter track of its own: IS#I2BElara and its real-time timer
+// IS#I2BElaraTimer (lib/config.tpa: is_banter_delay), restarted by every
+// opening line; it never touches the joined-talk tracks below.
+OUTER_SPRINT is_i2_banter_next ~IncrementGlobal("IS#I2BElara","GLOBAL",1) RealSetGlobalTimer("IS#I2BElaraTimer","GLOBAL",%is_banter_delay%)~
+ACTION_IF (FILE_EXISTS_IN_GAME ~ED#E2B.DLG~) BEGIN
+  COMPILE EVALUATE_BUFFER ~IS_Isolde/bg2/dlg/elara.d~
+END ELSE BEGIN
+  PRINT @3
+END
+
+// Interjections: one I_C_T each into BODHI, GAAL, PPIRENI2, LASSAL, BODHI2,
+// KAMIR, RIELEV and HLKANG; her lines are appended to IS#I2J.
+COMPILE ~IS_Isolde/bg2/dlg/interjections.d~
 
 // Override script: schedules the talks of every track.
 COMPILE EVALUATE_BUFFER ~IS_Isolde/bg2/baf/IS#I2.baf~
@@ -245,7 +266,7 @@ CREATE CRE ~IS#I2~
 APPEND ~PDIALOG.2DA~ ~IS#I2        IS#I2P             IS#I2J            IS#I2D~
   UNLESS ~^IS#I2[ %TAB%]~
 
-// Banter file, keyed by script name (IS#I2B.DLG, created by a later task).
+// Banter file, keyed by script name (IS#I2B.DLG, bg2/dlg/banters.d).
 APPEND ~INTERDIA.2DA~ ~IS#I2      IS#I2B~
   UNLESS ~^IS#I2[ %TAB%]~
 

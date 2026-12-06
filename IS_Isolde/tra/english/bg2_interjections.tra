@@ -1,0 +1,27 @@
+// Isolde's interjections into vanilla SoA conversations
+// (bg2/dlg/interjections.d). Range @3900-@4099: interjection N uses
+// @3900 + 10*(N-1). Text only.
+
+// --- 1. BODHI 6: Bodhi's first offer ---
+@3900 = ~(Isolde leans close to you, her voice very low.) <CHARNAME>. Watch her breath on the cold air. There isn't any. Whatever she is offering, she is not offering it as one of the living. Be very careful what you buy from the dead.~
+
+// --- 2. GAAL 6: the Pit of the Faithless ---
+@3910 = ~"Offered." You throw your own faithful into a pit, unburied and unnamed, and call it worship. I have seen paupers' trenches that were kinder. (To you, quietly.) Whatever we do here, <CHARNAME>, someone should say the words over that pit. It may as well be me.~
+
+// --- 3. PPIRENI2 33: Irenicus at Spellhold, healed by stolen souls ---
+@3920 = ~(Isolde's knuckles whiten on Final Mercy.) You tore the souls out of the living to patch your own, and you call it a cure. I have buried thieves with more honour than you, Irenicus. When Jergal opens your page, I hope I am there to read it aloud.~
+
+// --- 4. LASSAL 3: Lassal at the docks ---
+@3930 = ~<CHARNAME>, get between him and the girl. That man casts no breath on the night air, and nothing in him beats. Whatever he is, he died a long time ago and forgot to stay down.~
+
+// --- 5. BODHI2 0: Bodhi's lair under the Graveyard District ---
+@3940 = ~You made your nest beneath the Graveyard District, Bodhi, among people I buried with my own hands. They lie quiet. You do not. Today, that ends.~
+
+// --- 6. KAMIR 8: Kamir at his son's grave ---
+@3950 = ~(Isolde kneels to straighten the small stone, as if out of habit.) I left someone I loved alone for one hour, ser, and lost him. I have counted that hour every day since. It does not make him any less gone, and it does not make you any less his father. Count less. Visit more.~
+
+// --- 7. RIELEV 1: Rielev, "dying or dead" ---
+@3960 = ~(Isolde kneels beside him and takes his withered wrist.) Dying, friend. Not dead. Not yet. There is still a pulse in here, faint as a moth. Whatever was done to you, you are still on the right side of the ledger.~
+
+// --- 8. HLKANG 0: Kangaxx rises ---
+@3970 = ~A lich. Of course it's a lich. Someone scattered a skull in pieces because they could not destroy it, and we put it back together like a child's puzzle. (She raises Final Mercy.) Aldren would have had words about this. So will I.~

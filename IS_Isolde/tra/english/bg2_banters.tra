@@ -1,0 +1,210 @@
+// Isolde's banters in Shadows of Amn: with Elara Dawnshield (bg2/dlg/elara.d,
+// @3300-@3499, banter N uses @3300 + 20*(N-1)) and with the vanilla
+// companions (bg2/dlg/banters.d, @3500-@3899, banter N uses @3500 + 30*(N-1)).
+// Range @3300-@3899. Text only.
+
+// --- Elara 1 (Isolde opens): Athkatla, and something blue ---
+@3300 = ~Elara. You've been staring at the temple bells for a quarter of an hour. Athkatla isn't going anywhere, I promise. It's far too pleased with itself.~
+@3301 = ~It's so big. I thought Baldur's Gate was a city. Here even the beggars pay guild dues. (She glances at you.) Is it strange, coming home?~
+@3302 = ~Strange is a good word. I grew up four streets from the Graveyard District. Half the people I knew are on the other side of its wall now. I visit them more often than I did when they were alive.~
+@3303 = ~Then I'm glad you have someone on this side of the wall too. (She rummages in her pack.) Here. Before I lose my nerve.~
+@3304 = ~(Isolde unfolds a length of ribbon the colour of a clear morning sky.) ...You remembered.~
+@3305 = ~I promised. One day I would buy you something blue. It's only a ribbon. The tailor on the Promenade wanted a fortune for a cloak, and I had given my purse away again.~
+@3306 = ~(She turns it over in her fingers, then winds it around the haft of Final Mercy, under the grip, where no one will see it.) There. It's in the one place I never let go of. You're not to tell anyone it's there.~
+@3307 = ~(Elara beams.) I'll take it to my grave.~
+@3308 = ~See that you do. I'll check. Many, many years from now.~
+
+// --- Elara 2 (Elara opens): the order ---
+@3320 = ~Isolde, the knights at the Order's hall keep asking me about you. A priestess of the god of the dead, travelling with a squire of Torm and a child of Bhaal. They say it sounds like the start of a joke.~
+@3321 = ~It does. I've heard the end of it. It isn't very funny, and the paladin pays for the drinks.~
+@3322 = ~(She laughs, then sobers.) Some of them don't think it's a joke at all. They watch me in the yard as if they are waiting to see what I'll become.~
+@3323 = ~Then let them watch. You'll become what you already are: a woman who stands in front of people. They'll get bored long before you change.~
+@3324 = ~You make it sound simple.~
+@3325 = ~It is simple. Simple isn't the same as easy; that's the trick of it. Jergal taught me that. Or Aldren did. I sometimes mix them up.~
+@3326 = ~They have already seen what you became. You took the sigil off your chest rather than take your friend's name out of your mouth. (Quietly.) I keep records for a living, Elara. That one I wrote down.~
+@3327 = ~(Her hand goes to the place where the sigil used to hang.) I still say the Tenets every night. All nine. I don't know if I'm allowed to any more.~
+@3328 = ~Jergal never asks whether you were allowed to pray. He only notes that you did. If Torm is half the god you say he is, he's noting it too.~
+@3329 = ~...Thank you. You always sound so certain.~
+@3330 = ~I'm a priest. Sounding certain is most of the work. The rest is digging.~
+
+// --- Elara 3 (Isolde opens): the crypt ---
+// Before Aldren is found (IS#I2Quest 0-2), and after (3 and up).
+@3340 = ~Elara, do you remember what I told you on the Sword Coast? That when I came back to Athkatla, I would find out what had been done with Aldren.~
+@3341 = ~And I said I was coming with you. The plan was terrible, and you accepted.~
+@3342 = ~The plan is worse now. There are people in this city who swear they've heard his voice in the old crypts. Reading aloud. Correcting somebody's grammar. (A pause.) It sounds exactly like him, and that is what frightens me.~
+@3343 = ~Then when we go down there, I'll go first. Big shield, remember?~
+@3344 = ~You'll go beside me. Two of us for the dark to think about. That was the bargain.~
+@3345 = ~Beside you, then. Whatever we find.~
+@3346 = ~Well. I found out. Aldren, in a crypt, sitting in the dark with a book, as though he had only stepped out to fetch the tea.~
+@3347 = ~I know. I didn't know whether I should ask.~
+@3348 = ~You may ask. I don't promise to answer well. He was himself, Elara. That was the cruelty of it. The necromancer took everything from him except the part that could be hurt.~
+@3349 = ~(She takes Isolde's hand, gauntlet and all.) You kept your promise to him. You came back for him. Whatever happened after that, you came back.~
+@3350 = ~(Isolde looks down at their hands.) ...Paladins. You always find the one true thing in the room and stand on it. It's very irritating. Don't ever stop.~
+
+// --- Elara 4 (Elara opens): the paupers' field ---
+@3360 = ~I gave my purse away again this morning.~
+@3361 = ~I know. I watched you do it. A widow in the Slums, two children and a very convincing cough. The cough was real, if you were wondering. I have an ear for coughs.~
+@3362 = ~You followed me?~
+@3363 = ~I followed the cough. Professional interest. (A beat.) Do you know where the people of the Slums are buried, Elara?~
+@3364 = ~In the Graveyard District, I suppose.~
+@3365 = ~The ones who can pay are. The rest go into the paupers' field outside the eastern wall: one long trench, limed once a season. No names. Jergal knows them anyway; that is his kindness. But the living don't.~
+@3366 = ~(She is quiet for a while.) Then the next time I give my purse away, I'll keep a little back. For a stone. Even a small one.~
+@3367 = ~And I'll cut the letters. Your coin, my chisel. Between us we might make this city a little less forgetful.~
+@3368 = ~Torm and Jergal, working together. The knights would never believe it.~
+@3369 = ~The dead won't mind. The dead are very broad-minded.~
+
+// --- Elara 5 (Isolde opens): letters home ---
+@3380 = ~You were writing again last night. Then you tore it up and fed it to the fire. That's the third one this tenday.~
+@3381 = ~It's to my father, in Elturel. Every time I start, I end up explaining everything: the Order, <CHARNAME>, Bhaal, the knights... and it reads like a confession.~
+@3382 = ~Send the confession.~
+@3383 = ~You don't think it would frighten him?~
+@3384 = ~I think he'd rather be frightened than forgotten. I had a father too, Elara. Two, if you count Aldren, and I do. Do you know how many letters I wrote either of them? None. I always thought there would be time.~
+@3385 = ~(Softly.) Oh, Isolde.~
+@3386 = ~Don't "oh, Isolde" me. Write to him. Spell everything wrong. Tell him the stew died. He'll keep it in a drawer until it falls apart, and that is the whole point of a letter.~
+@3387 = ~(She laughs, a little damply.) All right. Tonight. And you'll read it first and tell me if it's terrible?~
+@3388 = ~It will be terrible. Send it anyway.~
+
+// --- Elara 6 (Elara opens): love, and each other's romances ---
+// Both romances with the player active (IS#I2RomActive 1 and ED#E2RomActive 1),
+// or not.
+@3400 = ~Isolde... may I ask you something, if you promise not to laugh?~
+@3401 = ~I rarely laugh. It frightens the horses. Ask.~
+@3402 = ~You and <CHARNAME>. And... me and <CHARNAME>. I've been trying to decide whether I ought to feel guilty, or jealous, or whether I should say something noble and step aside, and none of them fits.~
+@3403 = ~Good. They're all terrible. (She considers.) I'm a half-elf, Elara. I've watched people love more than one thing at a time my whole life. The heart isn't a ledger with a single column.~
+@3404 = ~You're not angry?~
+@3405 = ~I'm a great many things, most of them before breakfast. Angry with you isn't one of them. We're grown women, and <CHARNAME> is quite old enough to make <PRO_HISHER> own mistakes. Let's not make any for <PRO_HIMHER>.~
+@3406 = ~(Elara lets out a long breath.) Torm be thanked. I was so afraid I would lose you over this.~
+@3407 = ~Over someone who leaves boots in the doorway? Never. Over the stew, possibly.~
+@3410 = ~Have you ever been in love?~
+@3411 = ~(She takes so long to answer that Elara starts to apologize.) Once, at nineteen, with a boy who sold candles outside the Temple of Ilmater. I bought a great many candles. He married the chandler's daughter. I still have most of the candles.~
+@3412 = ~(Elara laughs.) That's terrible.~
+@3413 = ~It was formative. Why do you ask? (Her eyes narrow.) Elara Dawnshield. Is there someone?~
+@3414 = ~No! I mean... perhaps. I don't know. I don't know how anyone ever knows.~
+@3415 = ~Nobody does. You find out the way you find out a floor is rotten: by standing on it. If it holds, you build on it. If it doesn't, you have a story for your friends.~
+@3416 = ~That's the least romantic thing I have ever heard.~
+@3417 = ~I'm a priest of the dead. You came to the wrong woman for poetry. (A pause, gentler.) But if it holds, I'll be glad for you. Truly.~
+
+// --- Elara 7 (Isolde opens): faith after the quest ---
+// By IS#Faith: 1 Jergal, 2 Kelemvor, 3 doubt, 0 the quest not yet resolved.
+@3420 = ~Elara. On the Sword Coast you asked me what I pray for, and I said good records. Do you remember?~
+@3421 = ~Every word. You promised I'd come out of the ledger better than I think.~
+@3422 = ~I said the same prayer this morning, and it was harder than it used to be. I closed Aldren's ledger with my own hands, and the god I closed it for said nothing at all. He never does. I thought I would feel abandoned. Instead I felt... witnessed. As if someone had read the last page and nodded.~
+@3423 = ~That sounds like faith to me.~
+@3424 = ~It sounds like stubbornness to me. Some days I can't tell the difference.~
+@3425 = ~Torm's priests say there isn't one. Not on the days that matter.~
+@3426 = ~I've caught myself saying Kelemvor's name instead of Jergal's. Twice now, in the morning, before I'm properly awake.~
+@3427 = ~Is that... allowed?~
+@3428 = ~Jergal gave the judging of the dead to Kelemvor long ago; I'm only following the paperwork. But it feels like moving house. All my old prayers are in boxes, and I keep reaching for things that aren't where I left them.~
+@3429 = ~Then let me help you unpack. Tell me about him.~
+@3430 = ~He's fair. That's the whole of it. He judges the dead fairly, and he hates undeath almost as much as I do. And when Aldren breathed again, I found I wanted a god who could look at a second chance and call it just.~
+@3431 = ~I knelt this morning and couldn't find the words. Not one.~
+@3432 = ~Because of Aldren. Because he's still down there.~
+@3433 = ~Because I walked past the one thing I swore to put right, and Jergal wrote it down, and I can't bear to think of the page. (She is silent for a time.) I don't know what I believe, Elara. I have never not known before.~
+@3434 = ~Then I'll believe for both of us for a while. That's what friends are for. You can have it back when you're ready.~
+@3435 = ~...You'd lend me your faith? Like a cloak?~
+@3436 = ~Like a cloak. It's a little worn at the elbows. It will keep the rain off.~
+@3437 = ~Lately I've been praying for something else. Time. Time to put Aldren right before this city swallows what's left of him. It's a very poor prayer for a servant of Jergal. He doesn't deal in time; he deals in ends.~
+@3438 = ~Then pray to Torm for it. He doesn't mind borrowed prayers. I've borrowed plenty of his.~
+@3439 = ~(A dry smile.) A priest of the dead slipping into the Lord of Duty's temple by the side door. Aldren would have laughed until he coughed.~
+
+// --- Elara 8 (Elara opens): the stew, and after ---
+@3450 = ~I made stew.~
+@3451 = ~(Isolde looks into the pot, then at Elara, then back into the pot.) It's moving, Elara.~
+@3452 = ~It's simmering!~
+@3453 = ~It's moving with intent. As a priest of Jergal, I'm obliged to ask whether it has a name.~
+@3454 = ~(Laughing.) Stop it. I wanted to ask you something. When this is over, Irenicus, Bhaal, all of it... what will you do?~
+@3455 = ~Go back to the Graveyard District, I suppose. Recut the stones the rain has had at. Bury people properly. It isn't glamorous work, but somebody has to remind this city that it's mortal.~
+@3456 = ~Then I'll come and visit. I'll bring stew.~
+@3457 = ~You'll bring stew. To a graveyard. (A pause.) That is the kindest threat anyone has ever made me.~
+@3458 = ~Friends?~
+@3459 = ~The kind who tell each other the stew has died. Pass me a bowl. And a great deal of salt.~
+
+// --- 1. Keldorn (Keldorn opens): the bluntest pen ---
+// Before the quest is resolved (IS#I2Quest below 10), and after.
+@3500 = ~Priestess. Your god is Jergal, the Scribe of the Dead, I am told. I have fought the walking dead for thirty years, and I confess I know little of the god who keeps their ledger.~
+@3501 = ~Most people prefer it that way, Sir Keldorn. Jergal is the god you meet once, at the very end, and he doesn't make small talk.~
+@3502 = ~And yet his servants do, it seems. Tell me: when I put a ghoul to rest with my blade, do I do his work, or only my own?~
+@3503 = ~His. Every one you free is one more name he can finally write in the right column. My teacher, Aldren, used to say a paladin's sword is the bluntest pen in the world, but it writes legibly.~
+@3504 = ~Your teacher. The one you seek in the crypts, I think; forgive me, the others speak of it. If you find him... as he is... will you be able to do what must be done?~
+@3505 = ~I don't know, ser. I've put down a great many dead men. None of them ever called me "little lamp".~
+@3506 = ~(He is quiet for a long moment.) Then may you not have to choose alone. I will stand with you, if you will have an old man's sword.~
+@3507 = ~Your teacher. You found him, I hear, and the choice was made. I would not ask what it cost you.~
+@3508 = ~Thank you, ser. You may ask in a few years. I may have an answer by then.~
+@3509 = ~In my experience, the answer comes on the day you stop asking. Torm keep you, priestess.~
+
+// --- 2. Jaheira (Isolde opens): the words over Khalid ---
+@3530 = ~Jaheira. Forgive me if this is unwelcome. Did anyone say the words over Khalid?~
+@3531 = ~(Her jaw tightens.) I said what I could, in that cursed place, with Irenicus's creatures at the door. It was not enough. It was not anything.~
+@3532 = ~It was something. Jergal hears a rite whispered in a dungeon as well as one sung in a temple; he isn't fussy about acoustics. But the living sometimes need the louder version.~
+@3533 = ~And you are offering to perform it, I suppose. For a man you never met.~
+@3534 = ~For a man you loved. That's the only introduction I need. There's a quiet corner in the Graveyard District, under a yew. An empty grave is still an address. You would have somewhere to go and be angry at him.~
+@3535 = ~(A long silence.) ...He would have hated the fuss. He would have stammered through the whole thing. (Her voice catches, then steadies.) When this is over. Not before. I will not grieve him properly while Irenicus still breathes.~
+@3536 = ~When it's over, then. I'll keep the corner for him. The yew won't mind waiting.~
+
+// --- 3. Minsc (Minsc opens): Dynaheir's name ---
+@3560 = ~Isolde! Boo says you are a priest of the god who writes down the names of the dead. Is this true? Boo is very impressed. Boo cannot write.~
+@3561 = ~It's true, Minsc. Jergal keeps the name of everyone who has ever died. Boo's too, one day, though I suspect not for a very long time.~
+@3562 = ~Then... does he have Dynaheir's name? She was my witch. My charge. Minsc was to protect her, and Minsc... (He falls silent.)~
+@3563 = ~He has it. Spelled correctly, in good ink, on a clean page. Jergal never loses a name, Minsc. Not one.~
+@3564 = ~(He sniffs loudly.) Good. That is good. Dynaheir was very particular about spelling. She would shout if he got it wrong.~
+@3565 = ~Then she and Jergal will get along splendidly. He is very particular too.~
+@3566 = ~Boo says thank you. Minsc also says thank you, but more quietly, because his eyes are leaking and a ranger must not be seen to leak.~
+@3567 = ~I didn't see a thing. Priests of the dead are excellent at not seeing things.~
+
+// --- 4. Imoen (Imoen opens): half a soul ---
+@3590 = ~Hey, Isolde? You're a death priest, right? Like, an expert?~
+@3591 = ~I've been called worse. What is it, Imoen?~
+@3592 = ~Irenicus ripped my soul out and handed it to his vampire sister. Most of it, anyway. So I've been wonderin'... am I kinda half dead? Is that a thing? Do I go in your god's book half written?~
+@3593 = ~(Isolde looks at her for a long moment.) Give me your hand. (She holds it, quite seriously, two fingers on the wrist.) Warm. A pulse like a rabbit's. You blush when you're embarrassed, which you are now. You are entirely alive, Imoen. I would stake my vows on it.~
+@3594 = ~But the soul thing...~
+@3595 = ~A soul taken is a theft, not a death. Jergal doesn't write down thefts; he waits. And while he waits, we go and get it back. I've spent half my life hunting down things stolen from the dead. Stealing back from a vampire will make a nice change.~
+@3596 = ~(She grins.) You're kinda scary when you're bein' nice, you know that?~
+@3597 = ~So I'm told. It's the black.~
+
+// --- 5. Aerie (Isolde opens): a goodbye to her wings ---
+@3620 = ~Aerie. You flinch whenever someone mentions flying. And you touch your shoulders when you think no one is looking.~
+@3621 = ~I... I didn't think anyone noticed. It's silly. They're gone. They've been gone for years.~
+@3622 = ~It isn't silly. When I was a girl, I helped my father dig graves for people who had lost an arm or a leg years before they died. Their families always asked me the same thing: should the part that went first be remembered at the burial?~
+@3623 = ~That's... a very strange thing to tell me, Isolde.~
+@3624 = ~I'm a very strange woman. The answer, by the way, was always yes. Something that was part of you deserves a proper goodbye, even if it's only words. Did anyone ever say goodbye to your wings, Aerie?~
+@3625 = ~(Very quietly.) No. Uncle Quayle tried so hard to help me forget them. Everyone did.~
+@3626 = ~Then when you're ready, we'll say goodbye properly. Somewhere high, with a great deal of wind. You can tell me what flying was like, and I'll write it down so it's kept.~
+@3627 = ~(Her eyes are wet, but she is smiling.) I... I'd like that. I think I would really like that.~
+
+// --- 6. Anomen (Anomen opens): counting the dead ---
+@3650 = ~Priestess! I have been meaning to tell you: I have slain more undead than any squire in the Order. Skeletons, ghouls, a wight in the sewers. Helm's hammer does not suffer the restless dead!~
+@3651 = ~How many?~
+@3652 = ~I... beg your pardon?~
+@3653 = ~How many, Anomen? Did you count them? Did you look at their faces before you swung? Some of them had names once. Mothers. Bad knees.~
+@3654 = ~They were abominations! Surely a servant of the dead does not pity them?~
+@3655 = ~I pity what was done to them, and I'm glad they were stopped. But every one you put down was someone's father or someone's daughter, who never asked to get up again. Count them, Anomen. Then say a word for each. That's how you tell a hunter from a priest.~
+@3656 = ~(He hesitates, and some of the swagger drains out of him.) ...I did not count them. I suppose I could start.~
+@3657 = ~Start with the wight. Wights always feel neglected.~
+
+// --- 7. Viconia (Viconia opens): remembering and forgetting ---
+@3680 = ~Priestess of a god who is little more than a clerk. Tell me, does it not gall you, to serve a power so old and so faded that the rest of the heavens have forgotten his name?~
+@3681 = ~Not in the least. Jergal gave away his throne because he found it dull. Your Lady of Loss would give a great deal for that kind of serenity.~
+@3682 = ~Shar understands loss far better than your pale scribbler. She takes everything, and in the dark, nothing hurts any more.~
+@3683 = ~That's the difference between us. Shar wants you to forget. Jergal wants you to remember. I have buried a great many people, Viconia, and I can tell you which of the two is kinder at a graveside.~
+@3684 = ~Hmph. Kindness. A surface word, for surface people.~
+@3685 = ~Perhaps. But you came up to the surface anyway, and you keep your own losses close. I've seen you counting them, some nights. You count like someone who wants to remember every one.~
+@3686 = ~(Her eyes narrow, and for a moment she has no answer.) ...Watch your tongue, half-elf. Not every secret wishes to be written down.~
+@3687 = ~Jergal is the god of secrets kept forever. Yours are perfectly safe with me.~
+
+// --- 8. Edwin (Edwin opens): lichdom ---
+@3710 = ~You, the gloomy one in black. As a priest of death, you may find this of professional interest: when I achieve lichdom (and I shall; the method is simplicity itself for a mind of my calibre), will your dreary god keep a page open for me?~
+@3711 = ~He'll keep it open forever, Edwin. That is rather the problem with lichdom. You never get to the end of the sentence.~
+@3712 = ~Precisely the point! Eternal power, eternal study, eternal superiority. (Not that I require eternity to establish the last one.)~
+@3713 = ~Eternal bad breath, crumbling skin, and nobody left alive who remembers why you were clever. I've met men who wanted forever. They're all very lonely, and they smell of vinegar.~
+@3714 = ~Vinegar is a preservative, you ignorant... (He pauses.) Hmm. Vinegar.~
+@3715 = ~And for the record: if you ever do get up again after dying, I'll be the one who comes to put you down. Politely. With a very large mace.~
+@3716 = ~(Muttering.) Note to self: hide phylactery somewhere this woman never goes. Do they have graveyards in Thay? Of course they do. Blast.~
+
+// --- 9. Korgan (Isolde opens): the seating plan ---
+@3740 = ~Korgan. You talk a great deal about dying with an axe in your hand. Have you given any thought to what happens after?~
+@3741 = ~After? Ale, a long table, and every enemy I ever split lookin' on from the cheap seats. What's it to ye, crow?~
+@3742 = ~Professional curiosity. Most of the people I bury haven't planned the afterlife quite so carefully. You've even arranged the seating.~
+@3743 = ~Ha! A dwarf plans for the important things. And when I go, I'll go loud. None o' yer mumblin' rites over me, mind.~
+@3744 = ~Agreed. No mumbling. I'll shout them. It's the least I can do for a man who's planned the guest list.~
+@3745 = ~(He snorts, then grins despite himself.) Ye're a strange one, crow. Grim as a wet tombstone and twice as stubborn. I could almost like ye.~
+@3746 = ~Don't. I'd only have to dig you a bigger hole.~

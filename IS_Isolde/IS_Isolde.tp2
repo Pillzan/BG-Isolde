@@ -33,6 +33,11 @@
 //                 DAWNMAS.DLG (the Mortality rite) and AR0807.ARE (the crypt,
 //                 which gains a script name; AR0807.BCS is created) are
 //                 patched in place and restored on uninstall.
+//   IS#I2B.DLG    banters. Patched in place: BKELDOR, BJAHEIR, BMINSC,
+//                 BIMOEN2, BAERIE, BANOMEN, BVICONI, BEDWIN and BKORGAN.DLG
+//                 (banters); BODHI, GAAL, PPIRENI2, LASSAL, BODHI2, KAMIR,
+//                 RIELEV and HLKANG.DLG (one interjection each); with
+//                 Elara Dawnshield (ED_Elara) installed first: ED#E2B.DLG.
 //   IS#MERC3.ITM  Final Mercy +3, swapped in when the quest ends
 //   IS#MERC2.ITM  Final Mercy +1, restricted to IS#I2 (built by IS_MERCY_ITEM,
 //                 which also creates the shared IS#MERCY.EFF)
@@ -55,6 +60,8 @@ LANGUAGE ~English~ ~english~
   ~IS_Isolde/tra/english/bg2_friendship.tra~
   ~IS_Isolde/tra/english/bg2_quest.tra~
   ~IS_Isolde/tra/english/bg2_romance.tra~
+  ~IS_Isolde/tra/english/bg2_banters.tra~
+  ~IS_Isolde/tra/english/bg2_interjections.tra~
 
 // -----------------------------------------------------------------------------
 BEGIN @1

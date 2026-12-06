@@ -27,9 +27,47 @@ IS#NECR.BCS
 AR0807.ARE
 AR0807.BCS
 DAWNMAS.DLG
+IS#I2B.DLG
+# ED#E2B.DLG is Elara's SoA banter file: the BG2:EE test game has ED_Elara installed.
+ED#E2B.DLG
+BKELDOR.DLG
+BJAHEIR.DLG
+BMINSC.DLG
+BIMOEN2.DLG
+BAERIE.DLG
+BANOMEN.DLG
+BVICONI.DLG
+BEDWIN.DLG
+BKORGAN.DLG
+BODHI.DLG
+GAAL.DLG
+PPIRENI2.DLG
+LASSAL.DLG
+BODHI2.DLG
+KAMIR.DLG
+RIELEV.DLG
+HLKANG.DLG
 
 # patched: AR0800.BCS
 # patched: PDIALOG.2DA
 # patched: INTERDIA.2DA
 # patched: AR0807.ARE
 # patched: DAWNMAS.DLG
+# patched: ED#E2B.DLG
+# patched: BKELDOR.DLG
+# patched: BJAHEIR.DLG
+# patched: BMINSC.DLG
+# patched: BIMOEN2.DLG
+# patched: BAERIE.DLG
+# patched: BANOMEN.DLG
+# patched: BVICONI.DLG
+# patched: BEDWIN.DLG
+# patched: BKORGAN.DLG
+# patched: BODHI.DLG
+# patched: GAAL.DLG
+# patched: PPIRENI2.DLG
+# patched: LASSAL.DLG
+# patched: BODHI2.DLG
+# patched: KAMIR.DLG
+# patched: RIELEV.DLG
+# patched: HLKANG.DLG

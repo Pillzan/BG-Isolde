@@ -812,5 +812,96 @@ cp "$GAME_DIR/override/PDIALOG.2DA" "$GAME_DIR/override/INTERDIA.2DA" "$WORK/out
 /usr/bin/grep -E '^IS#I2[[:space:]]' "$WORK/out/INTERDIA.2DA" | tr -d '\r' | tr -s ' \t' '  ' > "$WORK/id.row"
 [ "$(cat "$WORK/id.row")" = "IS#I2 IS#I2B" ] || { echo "check: INTERDIA.2DA row is not IS#I2 IS#I2B"; FAILED=1; }
 
+# Banters (bg2/dlg/banters.d, elara.d) and interjections (interjections.d).
+# Decompile Isolde's banter file, Elara's (ED#E2B, patched only because the
+# BG2:EE test game has ED_Elara installed), the nine vanilla banter files and
+# the eight interjection targets.
+BANTER_DLGS="IS#I2B ED#E2B BKELDOR BJAHEIR BMINSC BIMOEN2 BAERIE BANOMEN BVICONI BEDWIN BKORGAN"
+IJ_DLGS="BODHI GAAL PPIRENI2 LASSAL BODHI2 KAMIR RIELEV HLKANG"
+for f in $BANTER_DLGS $IJ_DLGS; do
+  cp "$GAME_DIR/override/$f.DLG" "$WORK/out/" 2>/dev/null || { echo "check: override/$f.DLG missing"; FAILED=1; continue; }
+  (cd "$WORK" && "$WEIDU" --use-lang en_US --out out --no-exit-pause "out/$f.DLG" >/dev/null 2>&1 </dev/null)
+  [ -s "$WORK/out/$f.d" ] || { echo "check: could not decompile $f.DLG"; FAILED=1; }
+done
+python3 -I - "$WORK/out" <<'PY' || FAILED=1
+import os, re, sys
+out = sys.argv[1]
+bad = []
+def fail(m): bad.append(m)
+def states(name):
+    """Top-level (triggered) states of a decompiled DLG: [(trigger, body)]."""
+    p = os.path.join(out, name + ".d")
+    if not os.path.exists(p): return None
+    t = open(p, encoding="latin-1").read()
+    res = []
+    for m in re.finditer(r'^IF (?:WEIGHT #-?\d+ )?~(.*?)~ THEN BEGIN \d+.*?^END$', t, re.S | re.M):
+        res.append((m.group(1), m.group(0)))
+    return res
+def text(name):
+    p = os.path.join(out, name + ".d")
+    return open(p, encoding="latin-1").read() if os.path.exists(p) else ""
+
+# Vanilla banters: (global suffix, opener's file, partner's script name). Each
+# plays once: its opening state needs the partner able to talk and seen, and
+# IS#I2B<Name> 0; the opening line sets it to 1, and nothing else sets it.
+VANILLA = [("Keldorn", "BKELDOR", "IS#I2"), ("Jaheira", "IS#I2B", "Jaheira"),
+           ("Minsc", "BMINSC", "IS#I2"), ("Imoen", "BIMOEN2", "IS#I2"),
+           ("Aerie", "IS#I2B", "Aerie"), ("Anomen", "BANOMEN", "IS#I2"),
+           ("Viconia", "BVICONI", "IS#I2"), ("Edwin", "BEDWIN", "IS#I2"),
+           ("Korgan", "IS#I2B", "Korgan")]
+alltext = "".join(text(n) for n in "IS#I2B ED#E2B BKELDOR BJAHEIR BMINSC BIMOEN2 BAERIE BANOMEN BVICONI BEDWIN BKORGAN".split())
+for name, f, partner in VANILLA:
+    g = 'Global("IS#I2B%s","GLOBAL",0)' % name
+    st = [s for s in (states(f) or []) if g in s[0]]
+    if len(st) != 1:
+        fail("%s needs exactly one opening state guarded by %s (got %d)" % (f, g, len(st))); continue
+    trig, body = st[0]
+    for need in ('InParty("%s")' % partner, 'IsValidForPartyDialogue("%s")' % partner, 'See("%s")' % partner):
+        if need not in trig: fail("%s banter %s: trigger lacks %s" % (f, name, need))
+    if 'SetGlobal("IS#I2B%s","GLOBAL",1)' % name not in body:
+        fail("%s banter %s: the opening line does not set IS#I2B%s to 1" % (f, name, name))
+    n = alltext.count('SetGlobal("IS#I2B%s","GLOBAL",1)' % name)
+    if n != 1: fail("IS#I2B%s is set %d times, expected once" % (name, n))
+
+# Elara: eight banters in order, alternating who opens: Isolde (IS#I2B) at
+# IS#I2BElara 0, 2, 4, 6 and Elara (ED#E2B) at 1, 3, 5, 7. Each needs the
+# real-time timer expired and the other one able to talk, and its opening
+# line raises the counter and restarts the timer.
+for k in range(8):
+    f, partner = ("IS#I2B", "ED#E2") if k % 2 == 0 else ("ED#E2B", "IS#I2")
+    g = 'Global("IS#I2BElara","GLOBAL",%d)' % k
+    st = [s for s in (states(f) or []) if g in s[0]]
+    if len(st) != 1:
+        fail("Elara banter %d: %s needs exactly one opening state guarded by %s (got %d)" % (k + 1, f, g, len(st))); continue
+    trig, body = st[0]
+    for need in ('IsValidForPartyDialogue("%s")' % partner, 'See("%s")' % partner,
+                 'RealGlobalTimerExpired("IS#I2BElaraTimer","GLOBAL")'):
+        if need not in trig: fail("Elara banter %d: trigger lacks %s" % (k + 1, need))
+    if 'IncrementGlobal("IS#I2BElara","GLOBAL",1)' not in body or 'RealSetGlobalTimer("IS#I2BElaraTimer","GLOBAL",' not in body:
+        fail("Elara banter %d: the opening line does not raise IS#I2BElara and restart IS#I2BElaraTimer" % (k + 1))
+n = alltext.count('IncrementGlobal("IS#I2BElara","GLOBAL",1)')
+if n != 8: fail("IS#I2BElara is raised %d times, expected 8 (once per banter)" % n)
+# The Elara banters never touch a joined-talk track.
+for k in ("IS#I2Friend", "IS#I2Rom\"", "IS#I2After", "IS#I2TalkTimer"):
+    if k in text("ED#E2B") or k in text("IS#I2B"):
+        fail("a banter file touches the joined-talk global %s" % k.strip('"'))
+
+# Interjections IS#I2I1-8: each in exactly one vanilla state, firing once
+# while she can talk, into her joined dialogue IS#I2J.
+IJ = {1: "BODHI", 2: "GAAL", 3: "PPIRENI2", 4: "LASSAL", 5: "BODHI2", 6: "KAMIR", 7: "RIELEV", 8: "HLKANG"}
+ijtext = {f: text(f) for f in IJ.values()}
+for n, f in IJ.items():
+    g = "IS#I2I%d" % n
+    where = [x for x, t in ijtext.items() if 'Global("%s","GLOBAL",0)' % g in t]
+    if where != [f]: fail("%s must be checked in %s only (found in %s)" % (g, f, where or "none")); continue
+    m = re.search(r'IF ~([^~]*Global\("%s","GLOBAL",0\)[^~]*)~ THEN DO ~([^~]*)~ EXTERN ~IS#I2J~ \d+' % g, ijtext[f])
+    if not m: fail("%s: no transition from %s into IS#I2J" % (g, f)); continue
+    if 'IsValidForPartyDialogue("IS#I2")' not in m.group(1): fail("%s: transition does not check IsValidForPartyDialogue(\"IS#I2\")" % g)
+    if 'SetGlobal("%s","GLOBAL",1)' % g not in m.group(2): fail("%s: transition does not set %s to 1" % (g, g))
+
+for b in bad: print("check: " + b)
+sys.exit(1 if bad else 0)
+PY
+
 [ "$FAILED" = 0 ] && echo "bg2-checks: ok"
 exit $FAILED
