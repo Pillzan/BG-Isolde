@@ -24,7 +24,8 @@
 //
 // Component 1, BG2:EE Shadows of Amn (lib/bg2.tpa, bg2/):
 //   IS#I2.CRE     creature (Fighter 8 / Cleric 8)   IS#I2.DLG   pre-join dialogue
-//   IS#I2P.DLG    post dialogue                     IS#I2J.DLG  joined: talks, quest
+//   IS#I2P.DLG    post dialogue                     IS#I2J.DLG  joined: talks, quest,
+//                                                               romance
 //   IS#I2.BCS     override (talk timer, quest)      IS#I2D.BCS  dream script (rests)
 //   IS#ALDR.CRE/.DLG/.BCS  Father Aldren   IS#NECR.CRE/.DLG/.BCS  Hollis Venn
 //                 ("The Unquiet Dead", bg2/dlg/quest.d)
@@ -53,6 +54,7 @@ LANGUAGE ~English~ ~english~
   ~IS_Isolde/tra/english/bg2_isolde.tra~
   ~IS_Isolde/tra/english/bg2_friendship.tra~
   ~IS_Isolde/tra/english/bg2_quest.tra~
+  ~IS_Isolde/tra/english/bg2_romance.tra~
 
 // -----------------------------------------------------------------------------
 BEGIN @1

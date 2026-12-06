@@ -25,11 +25,13 @@
 // cold note, romance or not. Every branch is chosen by mutually exclusive
 // triggers.
 //
-// Talk 1 also holds the romance-start reply: open to every player character,
-// offered only while the romance has not started (IS#I2RomActive 0). It sets
-// IS#I2RomActive 1 and IS#I2Rom 0 (the first romance talk waits) and, like the
-// other replies, raises IS#I2Friend and restarts the timer. Its reaction,
-// state is_f1_rom, is a placeholder that the romance may rewrite.
+// Talk 1 also holds the romance-start reply: open to every player character
+// (no gender, race, class or other-romance check), offered only while the
+// romance has not started (IS#I2RomActive 0). It sets IS#I2RomActive 1 and
+// IS#I2Rom 0 (the first romance talk waits for the timer) and, like the other
+// replies, raises IS#I2Friend and restarts the timer. Her reaction, state
+// is_f1_rom, is the start of the romance (text in bg2_romance.tra; the romance
+// itself is bg2/dlg/romance.d).
 
 APPEND ~IS#I2J~
 
@@ -57,9 +59,20 @@ IF ~~ THEN BEGIN is_f1_other
   IF ~~ THEN EXIT
 END
 
-// Romance start: placeholder reaction (the romance may rewrite @1651).
+// Romance start: her reaction (bg2_romance.tra). The replies only lead on.
 IF ~~ THEN BEGIN is_f1_rom
-  SAY @1651 = @1307
+  SAY @2300
+  IF ~~ THEN REPLY @2301 GOTO is_f1_rom_a
+  IF ~~ THEN REPLY @2302 GOTO is_f1_rom_b
+END
+
+IF ~~ THEN BEGIN is_f1_rom_a
+  SAY @2303
+  IF ~~ THEN EXIT
+END
+
+IF ~~ THEN BEGIN is_f1_rom_b
+  SAY @2304
   IF ~~ THEN EXIT
 END
 

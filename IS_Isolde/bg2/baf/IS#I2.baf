@@ -14,8 +14,17 @@
 //   IS#I2RomOther          "other romance" talk: 1 ready, 2 said
 //   IS#I2After             quest aftermath talks: even = waiting, odd = ready,
 //                          6 = done
-//   IS#I2Rom               romance talks: even = waiting, odd = ready (only
-//                          while IS#I2RomActive 1 and IS#I2RomFreeze 0)
+//   IS#I2Rom               romance talks and invitations (bg2/dlg/romance.d):
+//                          even = waiting, odd = ready (only while
+//                          IS#I2RomActive 1 and IS#I2RomFreeze 0), 62 = the
+//                          SoA romance is over; value map below
+//   IS#I2RomActive         0 not started, 1 active, 4 dormant (every SoA
+//                          invitation declined twice); SoA never sets 2
+//   IS#I2Inv1..IS#I2Inv4   invitations: 0 not offered, 1 accepted, 2 declined
+//                          once (offered once more later), 3 declined twice
+//   IS#I2RomTurn           1 = a romance item just played, so the next turn
+//                          belongs to friendship; 0 = the romance may go next
+//   IS#I2RomNight          1 while the night invitation is being started
 //   IS#I2Friend            friendship talks (bg2/dlg/friendship.d): even =
 //                          waiting, odd = ready (1,3,...,19), 20 = done
 //
@@ -30,6 +39,33 @@
 // restart the timer; the timer keeps running while she is out of the party,
 // and the counters keep their values, so dismissing and re-recruiting her
 // resumes every track where it was.
+
+// The third invitation (a night together, IS#I2Rom 31 as first or second
+// offer, 47 as the second offer after the fourth invitation) is raised like
+// any other romance item, then waits, ready, for the next completed rest.
+// PartyRested() is an event and only the first true block of a pass runs, so
+// this is the first block. The romance start block further down leaves 31 and
+// 47 out, and their dialogue states need IS#I2RomNight 1, so clicking on her
+// does not start them either. (The rest record below cannot be needed at the
+// same time: it waits for an outcome against her wish, which freezes the
+// romance, and this block needs the romance unfrozen.)
+IF
+  PartyRested()
+  InParty(Myself)
+  Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#I2RomFreeze","GLOBAL",0)
+  OR(2)
+    Global("IS#I2Rom","GLOBAL",31)
+    Global("IS#I2Rom","GLOBAL",47)
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  CombatCounter(0)
+  !See([ENEMY])
+THEN
+  RESPONSE #100
+    SetGlobal("IS#I2RomNight","GLOBAL",1)
+    StartDialogueNoSet(Player1)
+END
 
 // Record a rest for the reconciliation (bg2/dlg/quest.d), which waits for the
 // first rest after a delay. The dream script IS#I2D records it too.
@@ -76,6 +112,22 @@ IF
     IncrementGlobal("IS#I2Rom","GLOBAL",-1)
 END
 
+// Dormant: every SoA invitation was declined twice. The romance stops here
+// (the ToB component decides whether it ends) and IS#I2Rom goes to the end
+// value, so no romance talk can be left ready and the friendship track goes
+// on. This is the only place IS#I2RomActive changes after the romance start.
+IF
+  Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#I2Inv1","GLOBAL",3)
+  Global("IS#I2Inv2","GLOBAL",3)
+  Global("IS#I2Inv3","GLOBAL",3)
+  Global("IS#I2Inv4","GLOBAL",3)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#I2RomActive","GLOBAL",4)
+    SetGlobal("IS#I2Rom","GLOBAL",62)
+END
+
 // =============================================================================
 // HIGHER-PRIORITY TRACKS go here, above the friendship timer, each as its own
 // raise block(s), in this order:
@@ -106,7 +158,31 @@ IF
     SetGlobal("IS#I2Recon","GLOBAL",1)
 END
 
-// 2. (other romance: bg2/dlg/romance.d)
+// 2. Other romance (bg2/dlg/romance.d): once, when the player has committed
+// to a vanilla romance (its RomanceActive global 2) or to Elara's
+// (ED#E2RomActive 1). Her talk only says so and sets IS#I2RomOther 2; it
+// never ends or holds anything. This is the only block that reads another
+// romance's global.
+IF
+  InParty(Myself)
+  RealGlobalTimerExpired("IS#I2TalkTimer","GLOBAL")
+  Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#I2RomFreeze","GLOBAL",0)
+  Global("IS#I2RomOther","GLOBAL",0)
+  OR(9)
+    Global("AerieRomanceActive","GLOBAL",2)
+    Global("AnomenRomanceActive","GLOBAL",2)
+    Global("JaheiraRomanceActive","GLOBAL",2)
+    Global("ViconiaRomanceActive","GLOBAL",2)
+    Global("NeeraRomanceActive","GLOBAL",2)
+    Global("DornRomanceActive","GLOBAL",2)
+    Global("RasaadRomanceActive","GLOBAL",2)
+    Global("HexxatRomanceActive","GLOBAL",2)
+    Global("ED#E2RomActive","GLOBAL",1)
+%is_i2_no_recon%%is_i2_no_after%%is_i2_no_clue%%is_i2_no_rom%%is_i2_no_friend%THEN
+  RESPONSE #100
+    SetGlobal("IS#I2RomOther","GLOBAL",1)
+END
 
 // 3. Quest aftermath: after Rest (10), Mortality done (12) or Acceptance (13);
 // if the outcome went against her wish, only after the reconciliation.
@@ -164,7 +240,595 @@ IF
     SetGlobal("IS#I2Clue","GLOBAL",3)
 END
 
-// 4. (romance: bg2/dlg/romance.d)
+// 4. ROMANCE (bg2/dlg/romance.d). Everything here needs IS#I2RomActive 1 and
+// IS#I2RomFreeze 0: a freeze holds the romance where it is (the freeze-safety
+// block above turns a ready talk or invitation back to its waiting value, which
+// raises the same item again once the freeze is lifted).
+//
+// IS#I2Rom value map (even = waiting or a junction the script routes from,
+// odd = ready):
+//    0/1, 2/3          opening talks
+//    4 -> 5            invitation 1 (a confession)
+//    6                 junction after invitation 1
+//    8/9 ... 14/15     stage 1 talks (trust)
+//   16 -> 17           invitation 2 (a first kiss)
+//   18 -> 19           junction: second offer of invitation 1 if it is at 2
+//   20                 after that second offer
+//   22/23 ... 28/29    stage 2 talks (flirting, vulnerability)
+//   30 -> 31           invitation 3 (a night together), only once the quest is
+//                      resolved (IS#I2Quest 10, 12 or 13); starts after a rest
+//   32 -> 33           junction: second offer of invitation 2 if it is at 2
+//   34                 after that second offer
+//   36/37 ... 42/43    stage 3 talks (after the quest)
+//   44 -> 45           invitation 4 (a quiet promise)
+//   46 -> 47           junction: second offer of invitation 3 if it is at 2
+//                      (starts after a rest)
+//   48                 after that second offer
+//   50/51 ... 56/57    stage 4 talks (the future)
+//   58 -> 59           second offer of invitation 4 if it is at 2, one delay
+//                      after its first offer
+//   60                 after that second offer
+//   62                 the SoA romance is over (the ToB component goes on)
+//
+// Invitations. Every reply of an invitation moves IS#I2Rom from its odd value
+// to the next even one; the routing blocks below then decide where the
+// romance goes, from IS#I2Rom and the IS#I2Inv values:
+// - Accepted (1): its stage's four talks follow.
+// - Declined once (2): its stage is skipped and the next invitation is due.
+//   After that next invitation has been answered, the declined one is offered
+//   a second time (the junctions 18, 32, 46; for the fourth, 58, one delay
+//   later). Accepting the second offer goes back to the skipped stage, whose
+//   talks then play before the stage of the invitation that was accepted in
+//   between (an invitation already accepted is not offered again; one still at
+//   2 is offered its second time at its own waiting value).
+// - Declined twice (3): never offered again. When all four are 3 the romance
+//   becomes dormant (block above).
+// No invitation is offered more than twice, and no talk plays twice.
+//
+// Turns: a romance item (talk or invitation) is raised only on the romance's
+// turn (IS#I2RomTurn 0). Its replies give the turn to friendship; a friendship
+// talk's replies give it back. If no friendship talk can come (all done, or
+// talks 6-10 waiting for the quest) the turn goes back to the romance at once.
+
+// Give the turn back when no friendship talk can be raised.
+IF
+  Global("IS#I2RomTurn","GLOBAL",1)
+  Global("IS#I2Friend","GLOBAL",20)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#I2RomTurn","GLOBAL",0)
+END
+
+IF
+  Global("IS#I2RomTurn","GLOBAL",1)
+  GlobalGT("IS#I2Friend","GLOBAL",9)
+  GlobalLT("IS#I2Quest","GLOBAL",3)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#I2RomTurn","GLOBAL",0)
+END
+
+// --- Routing (no talk, no timer): from a waiting value or a junction to the
+// next place in the map. Each block's conditions exclude every other block's
+// at the same IS#I2Rom value, and exclude the raise blocks further down.
+
+// 4: invitation 1 already answered for good.
+IF
+  InParty(Myself)
+  Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#I2RomFreeze","GLOBAL",0)
+  Global("IS#I2Rom","GLOBAL",4)
+  Global("IS#I2Inv1","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#I2Rom","GLOBAL",8)
+END
+
+IF
+  InParty(Myself)
+  Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#I2RomFreeze","GLOBAL",0)
+  Global("IS#I2Rom","GLOBAL",4)
+  Global("IS#I2Inv1","GLOBAL",3)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#I2Rom","GLOBAL",16)
+END
+
+// 6: after invitation 1. Accepted: stage 1. Declined: invitation 2.
+IF
+  InParty(Myself)
+  Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#I2RomFreeze","GLOBAL",0)
+  Global("IS#I2Rom","GLOBAL",6)
+  Global("IS#I2Inv1","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#I2Rom","GLOBAL",8)
+END
+
+IF
+  InParty(Myself)
+  Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#I2RomFreeze","GLOBAL",0)
+  Global("IS#I2Rom","GLOBAL",6)
+  !Global("IS#I2Inv1","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#I2Rom","GLOBAL",16)
+END
+
+// 16: invitation 2 already answered for good.
+IF
+  InParty(Myself)
+  Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#I2RomFreeze","GLOBAL",0)
+  Global("IS#I2Rom","GLOBAL",16)
+  Global("IS#I2Inv2","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#I2Rom","GLOBAL",22)
+END
+
+IF
+  InParty(Myself)
+  Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#I2RomFreeze","GLOBAL",0)
+  Global("IS#I2Rom","GLOBAL",16)
+  Global("IS#I2Inv2","GLOBAL",3)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#I2Rom","GLOBAL",30)
+END
+
+// 18: after invitation 2, nothing of invitation 1 pending. Accepted: stage 2.
+// Declined: invitation 3.
+IF
+  InParty(Myself)
+  Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#I2RomFreeze","GLOBAL",0)
+  Global("IS#I2Rom","GLOBAL",18)
+  !Global("IS#I2Inv1","GLOBAL",2)
+  Global("IS#I2Inv2","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#I2Rom","GLOBAL",22)
+END
+
+IF
+  InParty(Myself)
+  Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#I2RomFreeze","GLOBAL",0)
+  Global("IS#I2Rom","GLOBAL",18)
+  !Global("IS#I2Inv1","GLOBAL",2)
+  !Global("IS#I2Inv2","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#I2Rom","GLOBAL",30)
+END
+
+// 20: after the second offer of invitation 1. Accepted: back to stage 1.
+// Otherwise on as from 18.
+IF
+  InParty(Myself)
+  Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#I2RomFreeze","GLOBAL",0)
+  Global("IS#I2Rom","GLOBAL",20)
+  Global("IS#I2Inv1","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#I2Rom","GLOBAL",8)
+END
+
+IF
+  InParty(Myself)
+  Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#I2RomFreeze","GLOBAL",0)
+  Global("IS#I2Rom","GLOBAL",20)
+  !Global("IS#I2Inv1","GLOBAL",1)
+  Global("IS#I2Inv2","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#I2Rom","GLOBAL",22)
+END
+
+IF
+  InParty(Myself)
+  Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#I2RomFreeze","GLOBAL",0)
+  Global("IS#I2Rom","GLOBAL",20)
+  !Global("IS#I2Inv1","GLOBAL",1)
+  !Global("IS#I2Inv2","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#I2Rom","GLOBAL",30)
+END
+
+// 30: invitation 3 already answered for good.
+IF
+  InParty(Myself)
+  Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#I2RomFreeze","GLOBAL",0)
+  Global("IS#I2Rom","GLOBAL",30)
+  Global("IS#I2Inv3","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#I2Rom","GLOBAL",36)
+END
+
+IF
+  InParty(Myself)
+  Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#I2RomFreeze","GLOBAL",0)
+  Global("IS#I2Rom","GLOBAL",30)
+  Global("IS#I2Inv3","GLOBAL",3)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#I2Rom","GLOBAL",44)
+END
+
+// 32: after invitation 3, nothing of invitation 2 pending.
+IF
+  InParty(Myself)
+  Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#I2RomFreeze","GLOBAL",0)
+  Global("IS#I2Rom","GLOBAL",32)
+  !Global("IS#I2Inv2","GLOBAL",2)
+  Global("IS#I2Inv3","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#I2Rom","GLOBAL",36)
+END
+
+IF
+  InParty(Myself)
+  Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#I2RomFreeze","GLOBAL",0)
+  Global("IS#I2Rom","GLOBAL",32)
+  !Global("IS#I2Inv2","GLOBAL",2)
+  !Global("IS#I2Inv3","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#I2Rom","GLOBAL",44)
+END
+
+// 34: after the second offer of invitation 2.
+IF
+  InParty(Myself)
+  Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#I2RomFreeze","GLOBAL",0)
+  Global("IS#I2Rom","GLOBAL",34)
+  Global("IS#I2Inv2","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#I2Rom","GLOBAL",22)
+END
+
+IF
+  InParty(Myself)
+  Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#I2RomFreeze","GLOBAL",0)
+  Global("IS#I2Rom","GLOBAL",34)
+  !Global("IS#I2Inv2","GLOBAL",1)
+  Global("IS#I2Inv3","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#I2Rom","GLOBAL",36)
+END
+
+IF
+  InParty(Myself)
+  Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#I2RomFreeze","GLOBAL",0)
+  Global("IS#I2Rom","GLOBAL",34)
+  !Global("IS#I2Inv2","GLOBAL",1)
+  !Global("IS#I2Inv3","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#I2Rom","GLOBAL",44)
+END
+
+// 44: invitation 4 already answered for good.
+IF
+  InParty(Myself)
+  Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#I2RomFreeze","GLOBAL",0)
+  Global("IS#I2Rom","GLOBAL",44)
+  Global("IS#I2Inv4","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#I2Rom","GLOBAL",50)
+END
+
+IF
+  InParty(Myself)
+  Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#I2RomFreeze","GLOBAL",0)
+  Global("IS#I2Rom","GLOBAL",44)
+  Global("IS#I2Inv4","GLOBAL",3)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#I2Rom","GLOBAL",62)
+END
+
+// 46: after invitation 4, nothing of invitation 3 pending. Accepted: stage 4.
+// Declined once: its second offer at 58. Declined twice: the end.
+IF
+  InParty(Myself)
+  Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#I2RomFreeze","GLOBAL",0)
+  Global("IS#I2Rom","GLOBAL",46)
+  !Global("IS#I2Inv3","GLOBAL",2)
+  Global("IS#I2Inv4","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#I2Rom","GLOBAL",50)
+END
+
+IF
+  InParty(Myself)
+  Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#I2RomFreeze","GLOBAL",0)
+  Global("IS#I2Rom","GLOBAL",46)
+  !Global("IS#I2Inv3","GLOBAL",2)
+  Global("IS#I2Inv4","GLOBAL",2)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#I2Rom","GLOBAL",58)
+END
+
+IF
+  InParty(Myself)
+  Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#I2RomFreeze","GLOBAL",0)
+  Global("IS#I2Rom","GLOBAL",46)
+  !Global("IS#I2Inv3","GLOBAL",2)
+  Global("IS#I2Inv4","GLOBAL",3)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#I2Rom","GLOBAL",62)
+END
+
+// 48: after the second offer of invitation 3.
+IF
+  InParty(Myself)
+  Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#I2RomFreeze","GLOBAL",0)
+  Global("IS#I2Rom","GLOBAL",48)
+  Global("IS#I2Inv3","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#I2Rom","GLOBAL",36)
+END
+
+IF
+  InParty(Myself)
+  Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#I2RomFreeze","GLOBAL",0)
+  Global("IS#I2Rom","GLOBAL",48)
+  !Global("IS#I2Inv3","GLOBAL",1)
+  Global("IS#I2Inv4","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#I2Rom","GLOBAL",50)
+END
+
+IF
+  InParty(Myself)
+  Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#I2RomFreeze","GLOBAL",0)
+  Global("IS#I2Rom","GLOBAL",48)
+  !Global("IS#I2Inv3","GLOBAL",1)
+  Global("IS#I2Inv4","GLOBAL",2)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#I2Rom","GLOBAL",58)
+END
+
+IF
+  InParty(Myself)
+  Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#I2RomFreeze","GLOBAL",0)
+  Global("IS#I2Rom","GLOBAL",48)
+  !Global("IS#I2Inv3","GLOBAL",1)
+  Global("IS#I2Inv4","GLOBAL",3)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#I2Rom","GLOBAL",62)
+END
+
+// 58: stage 4 done (or invitation 4 declined for good): the end.
+IF
+  InParty(Myself)
+  Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#I2RomFreeze","GLOBAL",0)
+  Global("IS#I2Rom","GLOBAL",58)
+  !Global("IS#I2Inv4","GLOBAL",2)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#I2Rom","GLOBAL",62)
+END
+
+// 60: after the second offer of invitation 4. Accepted: stage 4. Otherwise
+// the end.
+IF
+  InParty(Myself)
+  Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#I2RomFreeze","GLOBAL",0)
+  Global("IS#I2Rom","GLOBAL",60)
+  Global("IS#I2Inv4","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#I2Rom","GLOBAL",50)
+END
+
+IF
+  InParty(Myself)
+  Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#I2RomFreeze","GLOBAL",0)
+  Global("IS#I2Rom","GLOBAL",60)
+  !Global("IS#I2Inv4","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#I2Rom","GLOBAL",62)
+END
+
+// --- Raise (the timer has expired, the romance's turn, no other talk ready).
+
+// Talks.
+IF
+  InParty(Myself)
+  RealGlobalTimerExpired("IS#I2TalkTimer","GLOBAL")
+  Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#I2RomFreeze","GLOBAL",0)
+  Global("IS#I2RomTurn","GLOBAL",0)
+  OR(18)
+    Global("IS#I2Rom","GLOBAL",0)
+    Global("IS#I2Rom","GLOBAL",2)
+    Global("IS#I2Rom","GLOBAL",8)
+    Global("IS#I2Rom","GLOBAL",10)
+    Global("IS#I2Rom","GLOBAL",12)
+    Global("IS#I2Rom","GLOBAL",14)
+    Global("IS#I2Rom","GLOBAL",22)
+    Global("IS#I2Rom","GLOBAL",24)
+    Global("IS#I2Rom","GLOBAL",26)
+    Global("IS#I2Rom","GLOBAL",28)
+    Global("IS#I2Rom","GLOBAL",36)
+    Global("IS#I2Rom","GLOBAL",38)
+    Global("IS#I2Rom","GLOBAL",40)
+    Global("IS#I2Rom","GLOBAL",42)
+    Global("IS#I2Rom","GLOBAL",50)
+    Global("IS#I2Rom","GLOBAL",52)
+    Global("IS#I2Rom","GLOBAL",54)
+    Global("IS#I2Rom","GLOBAL",56)
+%is_i2_no_recon%%is_i2_no_romother%%is_i2_no_after%%is_i2_no_clue%%is_i2_no_friend%THEN
+  RESPONSE #100
+    IncrementGlobal("IS#I2Rom","GLOBAL",1)
+END
+
+// Invitation 1, 2 and 4 at their waiting values (first offer, or second offer
+// after going back to an earlier stage).
+IF
+  InParty(Myself)
+  RealGlobalTimerExpired("IS#I2TalkTimer","GLOBAL")
+  Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#I2RomFreeze","GLOBAL",0)
+  Global("IS#I2RomTurn","GLOBAL",0)
+  Global("IS#I2Rom","GLOBAL",4)
+  OR(2)
+    Global("IS#I2Inv1","GLOBAL",0)
+    Global("IS#I2Inv1","GLOBAL",2)
+%is_i2_no_recon%%is_i2_no_romother%%is_i2_no_after%%is_i2_no_clue%%is_i2_no_friend%THEN
+  RESPONSE #100
+    IncrementGlobal("IS#I2Rom","GLOBAL",1)
+END
+
+IF
+  InParty(Myself)
+  RealGlobalTimerExpired("IS#I2TalkTimer","GLOBAL")
+  Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#I2RomFreeze","GLOBAL",0)
+  Global("IS#I2RomTurn","GLOBAL",0)
+  Global("IS#I2Rom","GLOBAL",16)
+  OR(2)
+    Global("IS#I2Inv2","GLOBAL",0)
+    Global("IS#I2Inv2","GLOBAL",2)
+%is_i2_no_recon%%is_i2_no_romother%%is_i2_no_after%%is_i2_no_clue%%is_i2_no_friend%THEN
+  RESPONSE #100
+    IncrementGlobal("IS#I2Rom","GLOBAL",1)
+END
+
+IF
+  InParty(Myself)
+  RealGlobalTimerExpired("IS#I2TalkTimer","GLOBAL")
+  Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#I2RomFreeze","GLOBAL",0)
+  Global("IS#I2RomTurn","GLOBAL",0)
+  Global("IS#I2Rom","GLOBAL",44)
+  OR(2)
+    Global("IS#I2Inv4","GLOBAL",0)
+    Global("IS#I2Inv4","GLOBAL",2)
+%is_i2_no_recon%%is_i2_no_romother%%is_i2_no_after%%is_i2_no_clue%%is_i2_no_friend%THEN
+  RESPONSE #100
+    IncrementGlobal("IS#I2Rom","GLOBAL",1)
+END
+
+// Invitation 3: only once the quest is resolved (Rest 10, Mortality done 12,
+// Acceptance 13; not while Mortality is pending, 11). It then waits for a rest.
+IF
+  InParty(Myself)
+  RealGlobalTimerExpired("IS#I2TalkTimer","GLOBAL")
+  Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#I2RomFreeze","GLOBAL",0)
+  Global("IS#I2RomTurn","GLOBAL",0)
+  Global("IS#I2Rom","GLOBAL",30)
+  OR(2)
+    Global("IS#I2Inv3","GLOBAL",0)
+    Global("IS#I2Inv3","GLOBAL",2)
+  OR(3)
+    Global("IS#I2Quest","GLOBAL",10)
+    Global("IS#I2Quest","GLOBAL",12)
+    Global("IS#I2Quest","GLOBAL",13)
+%is_i2_no_recon%%is_i2_no_romother%%is_i2_no_after%%is_i2_no_clue%%is_i2_no_friend%THEN
+  RESPONSE #100
+    IncrementGlobal("IS#I2Rom","GLOBAL",1)
+END
+
+// Second offers at the junctions: the invitation declined once, after the
+// next invitation has been answered.
+IF
+  InParty(Myself)
+  RealGlobalTimerExpired("IS#I2TalkTimer","GLOBAL")
+  Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#I2RomFreeze","GLOBAL",0)
+  Global("IS#I2RomTurn","GLOBAL",0)
+  Global("IS#I2Rom","GLOBAL",18)
+  Global("IS#I2Inv1","GLOBAL",2)
+%is_i2_no_recon%%is_i2_no_romother%%is_i2_no_after%%is_i2_no_clue%%is_i2_no_friend%THEN
+  RESPONSE #100
+    IncrementGlobal("IS#I2Rom","GLOBAL",1)
+END
+
+IF
+  InParty(Myself)
+  RealGlobalTimerExpired("IS#I2TalkTimer","GLOBAL")
+  Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#I2RomFreeze","GLOBAL",0)
+  Global("IS#I2RomTurn","GLOBAL",0)
+  Global("IS#I2Rom","GLOBAL",32)
+  Global("IS#I2Inv2","GLOBAL",2)
+%is_i2_no_recon%%is_i2_no_romother%%is_i2_no_after%%is_i2_no_clue%%is_i2_no_friend%THEN
+  RESPONSE #100
+    IncrementGlobal("IS#I2Rom","GLOBAL",1)
+END
+
+IF
+  InParty(Myself)
+  RealGlobalTimerExpired("IS#I2TalkTimer","GLOBAL")
+  Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#I2RomFreeze","GLOBAL",0)
+  Global("IS#I2RomTurn","GLOBAL",0)
+  Global("IS#I2Rom","GLOBAL",46)
+  Global("IS#I2Inv3","GLOBAL",2)
+%is_i2_no_recon%%is_i2_no_romother%%is_i2_no_after%%is_i2_no_clue%%is_i2_no_friend%THEN
+  RESPONSE #100
+    IncrementGlobal("IS#I2Rom","GLOBAL",1)
+END
+
+// The fourth invitation has no later invitation: its second offer comes one
+// delay after the first was declined.
+IF
+  InParty(Myself)
+  RealGlobalTimerExpired("IS#I2TalkTimer","GLOBAL")
+  Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#I2RomFreeze","GLOBAL",0)
+  Global("IS#I2RomTurn","GLOBAL",0)
+  Global("IS#I2Rom","GLOBAL",58)
+  Global("IS#I2Inv4","GLOBAL",2)
+%is_i2_no_recon%%is_i2_no_romother%%is_i2_no_after%%is_i2_no_clue%%is_i2_no_friend%THEN
+  RESPONSE #100
+    IncrementGlobal("IS#I2Rom","GLOBAL",1)
+END
 
 // =============================================================================
 // FRIENDSHIP TIMER. Runs when no higher-priority block above fired. Blocked
@@ -243,6 +907,59 @@ IF
     Global("IS#I2After","GLOBAL",1)
     Global("IS#I2After","GLOBAL",3)
     Global("IS#I2After","GLOBAL",5)
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  CombatCounter(0)
+  !See([ENEMY])
+THEN
+  RESPONSE #100
+    StartDialogueNoSet(Player1)
+END
+
+// A romance talk or invitation is ready (all but the night invitation, 31 and
+// 47, which the first block starts after a rest).
+IF
+  InParty(Myself)
+  Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#I2RomFreeze","GLOBAL",0)
+  OR(24)
+    Global("IS#I2Rom","GLOBAL",1)
+    Global("IS#I2Rom","GLOBAL",3)
+    Global("IS#I2Rom","GLOBAL",5)
+    Global("IS#I2Rom","GLOBAL",9)
+    Global("IS#I2Rom","GLOBAL",11)
+    Global("IS#I2Rom","GLOBAL",13)
+    Global("IS#I2Rom","GLOBAL",15)
+    Global("IS#I2Rom","GLOBAL",17)
+    Global("IS#I2Rom","GLOBAL",19)
+    Global("IS#I2Rom","GLOBAL",23)
+    Global("IS#I2Rom","GLOBAL",25)
+    Global("IS#I2Rom","GLOBAL",27)
+    Global("IS#I2Rom","GLOBAL",29)
+    Global("IS#I2Rom","GLOBAL",33)
+    Global("IS#I2Rom","GLOBAL",37)
+    Global("IS#I2Rom","GLOBAL",39)
+    Global("IS#I2Rom","GLOBAL",41)
+    Global("IS#I2Rom","GLOBAL",43)
+    Global("IS#I2Rom","GLOBAL",45)
+    Global("IS#I2Rom","GLOBAL",51)
+    Global("IS#I2Rom","GLOBAL",53)
+    Global("IS#I2Rom","GLOBAL",55)
+    Global("IS#I2Rom","GLOBAL",57)
+    Global("IS#I2Rom","GLOBAL",59)
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  CombatCounter(0)
+  !See([ENEMY])
+THEN
+  RESPONSE #100
+    StartDialogueNoSet(Player1)
+END
+
+// The "other romance" talk is ready.
+IF
+  InParty(Myself)
+  Global("IS#I2RomOther","GLOBAL",1)
   IsValidForPartyDialogue(Myself)
   IsValidForPartyDialogue(Player1)
   CombatCounter(0)

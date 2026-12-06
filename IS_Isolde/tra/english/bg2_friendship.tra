@@ -157,7 +157,6 @@ Do you read, <CHARNAME>?~
 @1622 = ~(She looks at you for a long moment.) I am still angry with you, you know. I counted you anyway. Remember that I counted you; it is more than I meant to admit.~
 @1623 = ~Thank you for staying, <CHARNAME>. Aldren liked you, you know. He told me so at some length, and then asked whether you could dig.~
 
-// --- Romance start (talk 1). The romance (bg2/dlg/romance.d) may rewrite
-// --- @1651, the placeholder reaction in state is_f1_rom.
+// --- Romance start (talk 1): the reply. Her reaction (state is_f1_rom) is in
+// --- bg2_romance.tra.
 @1650 = ~I find I don't much mind where we are, as long as you're in it.~
-@1651 = ~(She looks at you for a long moment, and you cannot tell whether she is amused or alarmed.) ...That is either a very good line or a very poor sense of geography. I will think about which. Slowly. I do everything slowly, you may have noticed.~

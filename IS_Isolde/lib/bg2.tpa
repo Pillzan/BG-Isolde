@@ -4,8 +4,8 @@
 // restricted to IS#I2) to run first.
 //
 //   IS#I2.CRE    creature            IS#I2.DLG   pre-join dialogue
-//   IS#I2P.DLG   post dialogue       IS#I2J.DLG  joined dialogue (later tasks
-//   IS#I2D.BCS   dream script (empty)            append talks, quest, romance)
+//   IS#I2P.DLG   post dialogue       IS#I2J.DLG  joined dialogue (talks, quest
+//   IS#I2D.BCS   dream script (rests)            and romance are appended)
 //   IS#I2B.DLG   banters (a later task creates it; INTERDIA.2DA names it now)
 //   IS#I2.BCS    override script: talk timer (bg2/baf/IS#I2.baf)
 //
@@ -32,8 +32,9 @@ COMPILE ~IS_Isolde/bg2/baf/IS#I2D.baf~
 // block that raises one track's counter must carry the lists of all the other
 // tracks (tools/tests/bg2-checks.sh checks this).
 //
-// is_i2_rom_last_ready is the highest odd IS#I2Rom value the list covers
-// (30 romance talks); raise it if the romance (bg2/dlg/romance.d) needs more.
+// is_i2_rom_last_ready is the highest odd IS#I2Rom value the list covers. The
+// SoA romance (bg2/dlg/romance.d) uses odd values up to 59 (the second offer
+// of the fourth invitation) and ends at 62; raise this if more are needed.
 // -----------------------------------------------------------------------------
 OUTER_SET is_i2_rom_last_ready = 59
 
@@ -63,8 +64,15 @@ OUTER_FOR (v = 1; v <= is_i2_rom_last_ready; v += 2) BEGIN
 END
 
 // Every reply of a friendship talk's opening state ends the talk this way:
-// IS#I2Friend becomes even again and the timer restarts.
-OUTER_SPRINT is_i2_friend_next ~IncrementGlobal("IS#I2Friend","GLOBAL",1) RealSetGlobalTimer("IS#I2TalkTimer","GLOBAL",%is_bg2_talk_delay%)~
+// IS#I2Friend becomes even again, the timer restarts, and the romance may
+// take the next turn (IS#I2RomTurn 0, see bg2/baf/IS#I2.baf).
+OUTER_SPRINT is_i2_friend_next ~IncrementGlobal("IS#I2Friend","GLOBAL",1) RealSetGlobalTimer("IS#I2TalkTimer","GLOBAL",%is_bg2_talk_delay%) SetGlobal("IS#I2RomTurn","GLOBAL",0)~
+
+// Every reply of a romance talk's or invitation's opening state ends it this
+// way (bg2/dlg/romance.d): IS#I2Rom becomes even again, the timer restarts,
+// the next turn goes to the friendship track (IS#I2RomTurn 1) and the night
+// latch of the third invitation is cleared.
+OUTER_SPRINT is_i2_rom_next ~IncrementGlobal("IS#I2Rom","GLOBAL",1) RealSetGlobalTimer("IS#I2TalkTimer","GLOBAL",%is_bg2_talk_delay%) SetGlobal("IS#I2RomTurn","GLOBAL",1) SetGlobal("IS#I2RomNight","GLOBAL",0)~
 
 // Order matters: IS#I2.d creates IS#I2J, which later files append to.
 COMPILE EVALUATE_BUFFER ~IS_Isolde/bg2/dlg/IS#I2.d~
@@ -72,6 +80,9 @@ COMPILE EVALUATE_BUFFER ~IS_Isolde/bg2/dlg/friendship.d~   // appends to IS#I2J
 // The Unquiet Dead: creates IS#ALDR and IS#NECR, appends to IS#I2J, adds one
 // reply and new states to DAWNMAS (vanilla states are left untouched).
 COMPILE EVALUATE_BUFFER ~IS_Isolde/bg2/dlg/quest.d~
+// The romance: talks, invitations and the "other romance" talk, appended to
+// IS#I2J (the romance starts from a reply in friendship talk 1).
+COMPILE EVALUATE_BUFFER ~IS_Isolde/bg2/dlg/romance.d~
 COPY ~IS_Isolde/bg2/baf/aldr.baf~ ~override/IS#ALDR.BCS~
   COMPILE_BAF_TO_BCS
 COPY ~IS_Isolde/bg2/baf/necr.baf~ ~override/IS#NECR.BCS~

@@ -434,6 +434,335 @@ for b in bad:
 sys.exit(1 if bad else 0)
 PY
 
+# The romance (bg2/dlg/romance.d, the romance blocks of bg2/baf/IS#I2.baf).
+# Static checks on the decompiled files, then a simulation: the decompiled
+# IS#I2.BCS runs block by block (first true block wins, the talk timer always
+# expired) and every dialogue it starts is played through the decompiled IS#I2J
+# with a chosen answer to each invitation. Every combination of answers (accept
+# at once, decline then accept the second offer, decline twice) for the four
+# invitations must play the right talks, offer each invitation the right number
+# of times and end at the SoA end value; a freeze injected at any point must
+# hold everything until it is lifted; the quest gate, the turn-taking with
+# friendship and the "other romance" talk are simulated too.
+python3 -I - "$WORK/out" <<'PY' || FAILED=1
+import re, sys, os, itertools
+d = sys.argv[1]
+rd = lambda f: open(os.path.join(d, f)).read()
+baf, dlg = rd("IS#I2.baf"), rd("IS#I2J.d")
+others = {f: rd(f) for f in ("IS#I2.d", "IS#I2P.d", "IS#I2D.baf")}
+bad = []
+def fail(m):
+    if m not in bad: bad.append(m)
+
+TIMER = 'RealSetGlobalTimer("IS#I2TalkTimer","GLOBAL",'
+SAFE = ['InParty(Myself)', 'IsValidForPartyDialogue(Myself)', 'IsValidForPartyDialogue(Player1)', 'CombatCounter(0)', '!See([ENEMY])']
+ROM, ACT, FRZ, TURN, OTHER = "IS#I2Rom", "IS#I2RomActive", "IS#I2RomFreeze", "IS#I2RomTurn", "IS#I2RomOther"
+INV = {k: "IS#I2Inv%d" % k for k in (1, 2, 3, 4)}
+DONE = 62                                   # SoA romance over (every path ends here)
+TALKS = [1, 3] + [9, 11, 13, 15] + [23, 25, 27, 29] + [37, 39, 41, 43] + [51, 53, 55, 57]
+STAGE = {v: k for k, vs in ((1, (9, 11, 13, 15)), (2, (23, 25, 27, 29)), (3, (37, 39, 41, 43)), (4, (51, 53, 55, 57))) for v in vs}
+OTHERS = ["AerieRomanceActive", "AnomenRomanceActive", "JaheiraRomanceActive", "ViconiaRomanceActive",
+          "NeeraRomanceActive", "DornRomanceActive", "RasaadRomanceActive", "HexxatRomanceActive"]
+
+def parse(s):
+    return [(n == '!', f, [x.strip().strip('"') for x in a.split(',')] if a.strip() else [])
+            for n, f, a in re.findall(r'(!?)(\w+)\(([^()]*)\)', s)]
+def ev1(t, V, ctx):
+    neg, f, a = t
+    g = lambda n: V.get(n, 0)
+    if f == 'Global': r = g(a[0]) == int(a[2])
+    elif f == 'GlobalGT': r = g(a[0]) > int(a[2])
+    elif f == 'GlobalLT': r = g(a[0]) < int(a[2])
+    elif f == 'GlobalsLT': r = g(a[0]) < g(a[1])
+    elif f in ('InParty', 'IsValidForPartyDialogue', 'RealGlobalTimerExpired', 'True'): r = True
+    elif f == 'CombatCounter': r = a == ['0']
+    elif f in ('See', 'AreaCheck'): r = False
+    elif f == 'PartyRested': r = ctx.get('rest', False)
+    else: r = False
+    return r != neg
+def ev(ts, V, ctx):
+    i = 0
+    while i < len(ts):
+        if ts[i][1] == 'OR':
+            n = int(ts[i][2][0])
+            if not any(ev1(t, V, ctx) for t in ts[i + 1:i + 1 + n]): return False
+            i += 1 + n
+        else:
+            if not ev1(ts[i], V, ctx): return False
+            i += 1
+    return True
+def run_actions(s, V):
+    for neg, f, a in parse(s):
+        if f == 'SetGlobal': V[a[0]] = int(a[2])
+        elif f == 'IncrementGlobal': V[a[0]] = V.get(a[0], 0) + int(a[2])
+
+blocks = [(trig, parse(trig), act) for trig, act in re.findall(r'^IF\n(.*?)^THEN\n(.*?)^END', baf, re.S | re.M)]
+dl = re.sub(r'/\*.*?\*/', '', dlg, flags=re.S)
+S = {}
+for trig, num, body in re.findall(r'^IF (?:WEIGHT #-?\d+ )?~(.*?)~ THEN BEGIN (\d+)[^\n]*\n(.*?)^END', dl, re.S | re.M):
+    trs = []
+    for tt, rest in re.findall(r'^  IF ~(.*?)~ THEN(.*?)(?=^  IF ~|\Z)', body, re.S | re.M):
+        a = re.search(r'DO ~(.*?)~', rest, re.S)
+        g = re.search(r'GOTO (\d+)', rest)
+        trs.append({'trig': tt, 't': parse(tt), 'reply': 'REPLY #' in rest, 'act': a.group(1) if a else '',
+                    'goto': int(g.group(1)) if g else None})
+    S[int(num)] = {'trig': trig, 't': parse(trig), 'tr': trs, 'n': int(num)}
+entries = [s for s in S.values() if s['trig'].strip()]
+pos = lambda name, val, t: re.search(r'(?<![!tT])Global\("%s","GLOBAL",%d\)' % (name, val), t)
+
+# --- Static checks ------------------------------------------------------------
+# Romance start (friendship talk 1): open to every player character.
+f1 = [s for s in entries if pos("IS#I2Friend", 1, s['trig'])]
+rs = [tr for s in f1 for tr in s['tr'] if 'SetGlobal("%s","GLOBAL",1)' % ACT in tr['act']]
+if len(rs) != 1:
+    fail("friendship talk 1 needs exactly one romance-start reply")
+else:
+    tr = rs[0]
+    if re.search(r'Gender|Race|Sex|RomanceActive|ED#E2|%s|IS#I2Inv|Class|Kit|Alignment' % OTHER, tr['trig']):
+        fail("the romance-start reply checks gender, race, class or another romance")
+    if 'SetGlobal("%s","GLOBAL",0)' % ROM not in tr['act'] or TIMER not in tr['act']:
+        fail("the romance-start reply does not set IS#I2Rom 0 and restart the timer")
+# Other romances are read only by the one block that readies the "other
+# romance" talk.
+readers = [(t, a) for t, p, a in blocks if 'RomanceActive' in t or 'ED#E2RomActive' in t]
+if len(readers) != 1:
+    fail("IS#I2.BCS needs exactly one block reading other romances (got %d)" % len(readers))
+else:
+    t, a = readers[0]
+    if a.strip().split('\n')[-1].strip() != 'SetGlobal("%s","GLOBAL",1)' % OTHER and 'SetGlobal("%s","GLOBAL",1)' % OTHER not in a:
+        fail("the other-romance block does not set IS#I2RomOther 1")
+    for need in ['Global("%s","GLOBAL",0)' % OTHER, 'Global("%s","GLOBAL",1)' % ACT, 'Global("%s","GLOBAL",0)' % FRZ,
+                 'RealGlobalTimerExpired("IS#I2TalkTimer","GLOBAL")', 'Global("ED#E2RomActive","GLOBAL",1)', 'OR(9)'] + \
+                ['Global("%s","GLOBAL",2)' % n for n in OTHERS]:
+        if need not in t: fail("the other-romance block does not require %s" % need)
+    if re.search(r'SetGlobal\("(?!%s")' % OTHER, a) or 'IncrementGlobal' in a:
+        fail("the other-romance block changes more than IS#I2RomOther")
+for f, text in [("IS#I2J", dlg)] + list(others.items()):
+    if 'RomanceActive' in text or 'ED#E2RomActive' in text:
+        fail("%s reads another romance's global" % f)
+# IS#I2RomActive: never 2 in SoA; 4 (dormant) only when every invitation was
+# declined twice, and then IS#I2Rom goes to the end value (never left odd).
+alltext = [baf, dlg] + list(others.values())
+if any('SetGlobal("%s","GLOBAL",2)' % ACT in x for x in alltext):
+    fail("something in SoA sets IS#I2RomActive 2")
+dorm = [(t, a) for t, p, a in blocks if 'SetGlobal("%s","GLOBAL",4)' % ACT in a]
+if not dorm or 'SetGlobal("%s","GLOBAL",4)' % ACT in dlg:
+    fail("IS#I2RomActive 4 must be set by a script block (and only there)")
+for t, a in dorm:
+    if not all(pos(INV[k], 3, t) for k in INV) or re.search(r'OR\(', t):
+        fail("the block setting IS#I2RomActive 4 does not require IS#I2Inv1-4 all 3")
+    if 'SetGlobal("%s","GLOBAL",%d)' % (ROM, DONE) not in a:
+        fail("the dormancy block does not move IS#I2Rom to the end value %d" % DONE)
+# Romance talks and invitations: every reply moves IS#I2Rom on, restarts the
+# timer and hands the turn to the friendship track.
+rom_entries = [s for s in entries if re.search(r'(?<![!tT])Global\("%s","GLOBAL",(\d+)\)' % ROM, s['trig'])]
+for s in rom_entries:
+    for tr in s['tr']:
+        if not tr['reply'] or 'IncrementGlobal("%s","GLOBAL",1)' % ROM not in tr['act'] or TIMER not in tr['act'] \
+                or 'SetGlobal("%s","GLOBAL",1)' % TURN not in tr['act']:
+            fail("a reply of a romance talk does not raise IS#I2Rom, restart the timer and set IS#I2RomTurn 1")
+for k, g in INV.items():
+    inv = [s for s in rom_entries if any(re.search(r'SetGlobal\("%s"' % g, tr['act']) for tr in s['tr'])]
+    first = [s for s in inv if pos(g, 0, s['trig'])]
+    second = [s for s in inv if pos(g, 2, s['trig'])]
+    if not first or not second or len(first) + len(second) != len(inv):
+        fail("invitation %d needs a first offer (IS#I2Inv%d 0) and a second offer (IS#I2Inv%d 2)" % (k, k, k))
+    for s in first:
+        if not any('SetGlobal("%s","GLOBAL",1)' % g in tr['act'] for tr in s['tr']) or \
+           not any('SetGlobal("%s","GLOBAL",2)' % g in tr['act'] for tr in s['tr']):
+            fail("invitation %d (first offer) needs an accept reply (1) and a decline reply (2)" % k)
+    for s in second:
+        if not any('SetGlobal("%s","GLOBAL",1)' % g in tr['act'] for tr in s['tr']) or \
+           not any('SetGlobal("%s","GLOBAL",3)' % g in tr['act'] for tr in s['tr']):
+            fail("invitation %d (second offer) needs an accept reply (1) and a decline reply (3)" % k)
+    for s in inv:
+        if any(re.search(r'SetGlobal\("%s","GLOBAL",[^123]' % g, tr['act']) for tr in s['tr']):
+            fail("invitation %d sets IS#I2Inv%d to a value other than 1, 2 or 3" % (k, k))
+# The other-romance talk changes only IS#I2RomOther (and restarts the timer).
+ot = [s for s in entries if pos(OTHER, 1, s['trig'])]
+if len(ot) != 1:
+    fail("IS#I2J needs one other-romance talk (IS#I2RomOther 1)")
+else:
+    seen, todo = set(), [ot[0]['n']]
+    while todo:
+        n = todo.pop()
+        if n in seen or n not in S: continue
+        seen.add(n)
+        for tr in S[n]['tr']:
+            acts = [x for x in re.findall(r'\w+\([^()]*\)', tr['act'])]
+            ok = {'SetGlobal("%s","GLOBAL",2)' % OTHER} if n == ot[0]['n'] else set()
+            if any(not (x in ok or x.startswith('RealSetGlobalTimer("IS#I2TalkTimer"')) for x in acts):
+                fail("the other-romance talk changes something other than IS#I2RomOther")
+            if n == ot[0]['n'] and 'SetGlobal("%s","GLOBAL",2)' % OTHER not in tr['act']:
+                fail("a reply of the other-romance talk does not set IS#I2RomOther 2")
+            if tr['goto'] is not None: todo.append(tr['goto'])
+# Every block that starts a romance talk is safe; a ready third invitation
+# (the night together) starts only after a rest, and only that block sets
+# IS#I2RomNight, which its dialogue states need.
+for t, p, a in blocks:
+    if re.search(r'StartDialog(ue)?NoSet', a) and (ROM in t or OTHER in t):
+        if any(x not in t for x in SAFE): fail("a block starting a romance talk lacks the party-dialogue conditions")
+night = [t for t, p, a in blocks if 'SetGlobal("IS#I2RomNight","GLOBAL",1)' in a]
+if len(night) != 1 or 'PartyRested()' not in night[0]:
+    fail("exactly one PartyRested() block must start the night invitation (IS#I2RomNight 1)")
+if not any(ev(s['t'], {ROM: 31, ACT: 1, INV[3]: 0, "IS#I2RomNight": 1}, {}) for s in rom_entries) or \
+        any(ev(s['t'], {ROM: v, ACT: 1, INV[3]: i, "IS#I2RomNight": 0}, {}) for s in rom_entries for v in (31, 47) for i in (0, 2)):
+    fail("the night invitation (IS#I2Rom 31/47) must need IS#I2RomNight 1")
+
+# --- Simulation ---------------------------------------------------------------
+BASE = {ACT: 1, ROM: 0, "IS#I2Friend": 20, "IS#I2Quest": 10, "IS#I2After": 6, "IS#I2Clue": 4, "IS#I2Recon": 0,
+        "IS#I2Against": 0, "IS#I2TalkTimerStarted": 1, "IS#Faith": 1, "Chapter": 2}
+def inv_of(st):
+    for k, g in INV.items():
+        if any(re.search(r'SetGlobal\("%s"' % g, tr['act']) for tr in st['tr']): return k
+def talk(V, policy, log, frozen):
+    ctx = {}
+    es = [s for s in entries if ev(s['t'], V, ctx)]
+    if len(es) != 1:
+        return "a talk was started with %d matching IS#I2J states (%s)" % (len(es), {k: V.get(k) for k in (ROM, "IS#I2Friend", OTHER)})
+    st = es[0]
+    is_rom = st in rom_entries or pos(OTHER, 1, st['trig'])
+    if is_rom and frozen and not pos(OTHER, 1, st['trig']):
+        return "a romance talk started during a freeze"
+    k = inv_of(st)
+    reps = [tr for tr in st['tr'] if tr['reply'] and ev(tr['t'], V, ctx)]
+    if not reps: return "IS#I2J state %d has no reply" % st['n']
+    before = dict(V)
+    if k:
+        second = pos(INV[k], 2, st['trig']) is not None
+        want = {"A": 1, "DD": (3 if second else 2), "DA": (1 if second else 2)}[policy[k]]
+        reps = [tr for tr in reps if 'SetGlobal("%s","GLOBAL",%d)' % (INV[k], want) in tr['act']] or reps
+        log.append(("inv", k, second, want == 1, V[ROM]))
+    elif st in rom_entries:
+        log.append(("talk", V[ROM]))
+    elif pos(OTHER, 1, st['trig']):
+        log.append(("other",))
+    elif pos("IS#I2Friend", V.get("IS#I2Friend", 0), st['trig']):
+        log.append(("friend", V["IS#I2Friend"]))
+    else:
+        log.append(("misc",))
+    tr, depth = reps[0], 0
+    while True:
+        run_actions(tr['act'], V)
+        if tr['goto'] is None or depth > 20: break
+        depth += 1
+        nxt = S[tr['goto']]
+        rr = [x for x in nxt['tr'] if x['reply'] and ev(x['t'], V, ctx)]
+        if rr: tr = rr[0]; continue
+        tt = [x for x in nxt['tr'] if ev(x['t'], V, ctx)]
+        if is_rom and len(tt) != 1:
+            return "IS#I2J state %d has %d true transitions" % (nxt['n'], len(tt))
+        if not tt: return "IS#I2J state %d is a dead end" % nxt['n']
+        tr = tt[0]
+    if log[-1][0] == "other":
+        diff = {x for x in set(V) | set(before) if V.get(x, 0) != before.get(x, 0)}
+        if diff != {OTHER} or V[OTHER] != 2:
+            return "the other-romance talk changed %s" % sorted(diff)
+    return None
+def run(V, policy, freeze_at=None, hook=None, limit=4000):
+    log, rest, frozen, rests = [], False, False, 0
+    for n in range(limit):
+        if freeze_at is not None and n == freeze_at:
+            V[FRZ], frozen = 1, True
+        if hook: hook(V, n, log)
+        ctx = {'rest': rest}
+        fired = next(((t, a) for t, p, a in blocks if ev(p, V, ctx)), None)
+        rest = False
+        if not fired:
+            if frozen:
+                if V[ROM] % 2: return log, "IS#I2Rom %d left ready during a freeze" % V[ROM]
+                V[FRZ], frozen = 0, False
+                continue
+            if V[ROM] in (31, 47) and rests < 1:
+                rest, rests = True, rests + 1
+                continue
+            return log, None
+        before = dict(V)
+        rests = 0
+        run_actions(fired[1], V)
+        if re.search(r'StartDialog(ue)?NoSet', fired[1]):
+            err = talk(V, policy, log, frozen)
+            if err: return log, err
+        elif V == before:
+            return log, "a block fired without changing anything (IS#I2Rom %d)" % V[ROM]
+    return log, "the script never settled"
+
+def judge(name, policy, V, log, err):
+    if err: fail("%s: %s" % (name, err)); return
+    if V[ROM] != DONE: fail("%s: ends at IS#I2Rom %d, not %d" % (name, V[ROM], DONE)); return
+    dormant = all(policy[k] == "DD" for k in INV)
+    if V[ACT] != (4 if dormant else 1): fail("%s: IS#I2RomActive is %d" % (name, V[ACT]))
+    talks = [e[1] for e in log if e[0] == "talk"]
+    if len(talks) != len(set(talks)): fail("%s: a romance talk played twice" % name)
+    if talks[:2] != [1, 3]: fail("%s: the two opening talks did not play first" % name)
+    for k in INV:
+        offers = [i for i, e in enumerate(log) if e[0] == "inv" and e[1] == k]
+        if len(offers) != (1 if policy[k] == "A" else 2): fail("%s: invitation %d offered %d times" % (name, k, len(offers))); continue
+        if V[INV[k]] != (3 if policy[k] == "DD" else 1): fail("%s: IS#I2Inv%d ends at %d" % (name, k, V[INV[k]]))
+        # (the fourth has no later invitation: its second offer comes one talk
+        # delay after the first, which the raise checks above enforce)
+        if k < 4 and len(offers) == 2 and not any(log[i][0] in ("talk", "inv") for i in range(offers[0] + 1, offers[1])):
+            fail("%s: invitation %d was offered again before any other romance talk or invitation" % (name, k))
+        st = [i for i, e in enumerate(log) if e[0] == "talk" and STAGE.get(e[1]) == k]
+        if policy[k] == "DD":
+            if st: fail("%s: stage %d talks played although invitation %d was declined twice" % (name, k, k))
+        else:
+            if [log[i][1] for i in st] != sorted(v for v in STAGE if STAGE[v] == k):
+                fail("%s: stage %d talks did not all play in order" % (name, k))
+            elif min(st) < offers[-1]: fail("%s: stage %d talks played before invitation %d was accepted" % (name, k, k))
+
+combos = list(itertools.product(("A", "DA", "DD"), repeat=4))
+for c in combos:
+    pol = dict(zip((1, 2, 3, 4), c))
+    for faith, quest, chap in ((1, 10, 2), (2, 12, 5), (3, 13, 6)):
+        V = dict(BASE, **{"IS#Faith": faith, "IS#I2Quest": quest, "Chapter": chap})
+        log, err = run(V, pol)
+        judge("answers %s (quest %d)" % ("/".join(c), quest), pol, V, log, err)
+# A freeze at any point (a talk or an invitation waiting or ready) holds the
+# romance until it is lifted, and nothing is lost.
+for c in [("A",) * 4, ("DD",) * 4, ("DA", "A", "A", "A"), ("A", "DA", "A", "A"), ("A", "A", "DA", "A"),
+          ("A", "A", "A", "DA"), ("DA", "DA", "DA", "DA"), ("DD", "DA", "DD", "DA")]:
+    pol = dict(zip((1, 2, 3, 4), c))
+    for at in range(0, 140):
+        V = dict(BASE)
+        log, err = run(V, pol, freeze_at=at)
+        judge("answers %s, frozen at step %d" % ("/".join(c), at), pol, V, log, err)
+# Stage 3 needs the quest resolved (IS#I2Quest 10, 12 or 13).
+for q in (0, 3, 11):
+    V = dict(BASE, **{"IS#I2Quest": q})
+    log, err = run(V, dict.fromkeys(INV, "A"))
+    if err or V[ROM] != 30 or V.get(INV[3], 0) != 0 or any(e[0] == "inv" and e[1] == 3 for e in log):
+        fail("with IS#I2Quest %d the romance must wait before the third invitation (IS#I2Rom 30), got %d %s" % (q, V[ROM], err or ""))
+# Turn-taking: while friendship talks can play, no two romance items in a row;
+# a dormant romance (every invitation declined twice) leaves friendship going.
+for c in (("A",) * 4, ("DD",) * 4):
+    V = dict(BASE, **{"IS#I2Friend": 2, "IS#I2Quest": 10})
+    log, err = run(V, dict(zip((1, 2, 3, 4), c)))
+    seq = [e for e in log if e[0] in ("talk", "inv", "friend")]
+    if err or V["IS#I2Friend"] != 20 or V[ROM] != DONE:
+        fail("turn-taking (%s): friendship %d, romance %d %s" % (c[0], V["IS#I2Friend"], V[ROM], err or ""))
+    for i in range(len(seq) - 1):
+        if seq[i][0] != "friend" and seq[i + 1][0] != "friend" and any(e[0] == "friend" for e in seq[i + 2:]):
+            fail("turn-taking (%s): two romance items in a row while friendship talks were left" % c[0]); break
+# Another romance: one talk, once, changing only IS#I2RomOther; nothing ends.
+for name, val in [(n, 2) for n in OTHERS] + [("ED#E2RomActive", 1)]:
+    def hook(V, n, log, name=name, val=val):
+        if n == 30: V[name] = val
+    V = dict(BASE)
+    log, err = run(V, dict.fromkeys(INV, "A"), hook=hook)
+    judge("with %s %d" % (name, val), dict.fromkeys(INV, "A"), V, log, err)
+    if sum(e[0] == "other" for e in log) != 1:
+        fail("with %s %d the other-romance talk played %d times" % (name, val, sum(e[0] == "other" for e in log)))
+V = dict(BASE, **{ACT: 4, ROM: DONE, "AerieRomanceActive": 2})
+log, err = run(V, dict.fromkeys(INV, "A"))
+if any(e[0] == "other" for e in log): fail("the other-romance talk plays for a dormant romance")
+
+for b in bad[:40]:
+    print("check: " + b)
+if len(bad) > 40: print("check: ... and %d more" % (len(bad) - 40))
+sys.exit(1 if bad else 0)
+PY
+
 # AR0807.ARE now names its script; IS#ALDR is a neutral undead with his own
 # script and dialogue; IS#MERC3 is a +3 mace usable only by IS#I2.
 [ "$(dd if="$GAME_DIR/override/AR0807.ARE" bs=1 skip=$((0x94)) count=6 2>/dev/null)" = AR0807 ] || { echo "check: AR0807.ARE does not name the script AR0807"; FAILED=1; }

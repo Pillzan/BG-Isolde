@@ -1,0 +1,328 @@
+// Isolde's romance in Shadows of Amn (bg2/dlg/romance.d, and her reaction to
+// the romance-start reply in friendship talk 1, bg2/dlg/friendship.d).
+// Range @2300-@3299.
+
+// --- Romance start (friendship talk 1, state is_f1_rom) ---
+@2300 = ~(She stops walking. For a moment you cannot tell whether she is amused or alarmed, and you suspect she cannot tell either.)
+
+...That is either a very good line or a very poor sense of geography. I will need to think about which.~
+@2301 = ~Take all the time you need.~
+@2302 = ~It was a line. I meant it anyway.~
+@2303 = ~Careful. I am a half-elf and a priest of the patient god; "all the time I need" is a dangerous thing to offer me. (A small smile.) But thank you. I do everything slowly. If this turns out to be a "this", I would like to do it slowly too.~
+@2304 = ~(A short, surprised laugh.) Honest and shameless. Aldren would have liked you, and then warned me about you. ...I am not saying no. I am saying I keep a ledger, and I would like to write this down properly before I decide what it is.~
+
+// --- The "other romance" talk (IS#I2RomOther 1) ---
+@2310 = ~I am going to say something, and I would like to say it once and then never need to again.
+
+I have seen how things are between you and someone else in this company. (She raises a hand before you can answer.) I am not asking you to choose. I am a half-elf; I have watched people love more than one thing at a time all my life, and I am not so proud that I need to be the only name on a page. But I am not a fool either, and I would rather know where I stand than guess.~
+@2311 = ~You're not a footnote, Isolde. What we have is real, and it isn't going anywhere.~
+@2312 = ~I care about you both. I won't pretend otherwise.~
+@2313 = ~It's complicated. I'm still working it out.~
+@2314 = ~(She studies you for a moment, then nods once.) Good. Then that is all I needed. I do not keep score, <CHARNAME>. Only the ledger, and you are in it either way.~
+@2315 = ~(A dry smile.) Honest. I can live with honest; it is pretending I cannot stand. I am not going anywhere. Neither, it seems, are they. We shall manage it like grown people.~
+@2316 = ~Most things worth having are. Work it out, then. I am patient; it is my profession. I only wanted you to know that I had noticed, and that I am still here.~
+@2317 = ~That is all. We need not speak of it again unless you want to. I said I would say it once.~
+
+// --- Opening talk 1 (IS#I2Rom 1): why a priest of the dead ---
+@2330 = ~I have been thinking about what you said, in the city. About not minding where we are. (She keeps her eyes on the road.) I have decided it was a line. I have also decided I do not mind that it was.
+
+Let me ask you something in return, since we are being forward. Why a priest of the dead? Most people who look at me see a shovel and a funeral.~
+@2331 = ~Because you're honest about endings. It's restful.~
+@2332 = ~Because you're the most alive person in this company, and you don't seem to know it.~
+@2333 = ~I see a woman with a very large mace. The funeral is implied.~
+@2334 = ~Restful. (She weighs the word like a coin.) Yes. People think a priest of Jergal must be gloomy. We are only the ones who are not afraid of the last page, so we can read the rest of the book in peace. I like that you noticed.~
+@2335 = ~(She actually stops walking.) That is... not a thing anyone has said to me. Aldren used to tell me I tended the dead so carefully because I was saving something up for the living. I told him he was being sentimental. I may owe him an apology.~
+@2336 = ~(She laughs, a short, startled sound.) It is a very good mace. It has ended more arguments than I have. ...You are deflecting, <CHARNAME>. I recognise it. I invented it.~
+@2337 = ~I will tell you a secret, since you have earned one. I do not trust people quickly. I watch them for a long time first, the way you watch a wall before you lean on it. I have been watching you since the day we met. (A pause.) The wall is holding.~
+
+// --- Opening talk 2 (IS#I2Rom 3): remembered or let go ---
+@2350 = ~I bought a book at a stall on the Promenade. It argues that the dead are better off forgotten, because memory chains them to the world. (She turns a page with visible disapproval.) It is very badly argued. I have filled the margins.
+
+You were raised among books, <CHARNAME>. Settle it for me. Is it better to be remembered, or to be let go?~
+@2351 = ~Let go. The dead have earned their rest; memory is for the living.~
+@2352 = ~Remembered. As long as someone remembers, something of them stays.~
+@2353 = ~I think you bought that book just so you could argue with it.~
+@2354 = ~(She taps the margin.) That is the author's position, and I have written "lazy" beside it. ...But you put it better than he did. Memory for the living, rest for the dead. Jergal would sign that. I suppose I must as well, though I reserve the right to grumble.~
+@2355 = ~Something stays. Yes. I believe that more than a priest of Jergal is supposed to. (She closes the book on one finger.) Do not tell the temple. They would set me to recopying the litanies as penance, and my handwriting has suffered enough.~
+@2356 = ~(Caught, she has the grace to look sheepish.) It cost three coppers, and I was lonely for a good argument. Aldren used to give me one every evening. You are the first person since who argues back properly.~
+@2357 = ~We should do this again. Not the book; the book is hopeless. The arguing. I find I look forward to it more than is strictly dignified.~
+
+// --- Invitation 1: a confession (IS#I2Inv1) ---
+@2370 = ~<CHARNAME>, I need to say something, and I would like you to let me finish before you answer, because I have rehearsed it and I will lose my place.
+
+I like your company more than I should. I look for you when we make camp. I notice where you are in a fight before I notice the enemy, which is tactically indefensible. I buried a father, lost a mentor and was left by a mother, and I had decided, very sensibly, that I was done with letting anyone matter that much.
+
+Apparently no one told the rest of me. (She lets out a breath.) There. That is the whole confession. I am not asking for anything, except to know whether I should stop.~
+@2371 = ~Don't stop. I feel the same way about you.~
+@2372 = ~I'd like to see where this goes. Slowly, the way you do things.~
+@2373 = ~I care about you, Isolde, but I'm not ready for this. Not now.~
+@2374 = ~(For a moment she says nothing at all. Then she smiles, which on her is a slow event, like dawn coming up over a graveyard.) Good. I am glad. I am also terrified, so if I go very quiet for a day, that is what it is. It is not a change of mind.~
+@2375 = ~Slowly. (She very nearly laughs.) You have been paying attention. Yes. Let us go slowly, and let us go. I think that is the first time I have put those two words side by side.~
+@2376 = ~(She nods, once, the way she nods at a grave that has been properly closed.) Thank you for saying it plainly. It is the kindest way. ...I am not going anywhere, <CHARNAME>. Nothing about how I see you has changed. Only what I will ask of you, for now.~
+@2380 = ~Some time ago I told you that I liked your company more than I should, and you told me you were not ready. I have tried to respect that. I have mostly succeeded, which is more than I can say for my sleep.
+
+I will ask once more, and then I will not ask this again; I would rather be a good friend than a tiresome one. Is there room between us for more than friendship?~
+@2381 = ~Yes. I was wrong to wait. There's room.~
+@2382 = ~I'm sorry, Isolde. Friendship is what I can give.~
+@2383 = ~(She lets out a breath she seems to have been holding for a tenday.) Then I can stop pretending I do not look for you first. It was exhausting. I am a terrible pretender; ask anyone I have ever lied to.~
+@2384 = ~Then that is what we have, and it is not small. (She smiles, and most of the smile is real.) I will not ask this again. I keep my promises. You know where I write them down.~
+
+// --- Stage 1, talk 1 (IS#I2Rom 9): the page of the living ---
+@2400 = ~I want to show you something. (She takes a small book from her pack, its corners soft with use.) My ledger. Every name of every body I have tended since I was fifteen. Priests of Jergal keep one; most of us never let anyone read it.
+
+(She opens it near the back, at a page with only a few lines on it.) This page is different. These are the living. It is a short list. Your name is on it, and I would like you to know that before I lose my nerve.~
+@2401 = ~Who else is on the list?~
+@2402 = ~I'm honoured. Truly.~
+@2403 = ~Why keep the living in a book of the dead?~
+@2404 = ~Aldren. My father's old neighbour, who still sends me pears. A girl in Nashkel I once pulled out of a well. (She runs a finger down the page.) And you. It is not a long list. I am very selective; it is my only vanity.~
+@2405 = ~Do not be honoured. Be careful. (She says it lightly, but she does not look up.) Everyone on this page, I would fight for. Everyone on the other pages, I was too late for. I would like to keep you on this one.~
+@2406 = ~Because I wanted the book to have one page that was not about endings. Every other page closes with a date. This one is still open. (A dry smile.) It is the most hopeful thing I own, and it looks like an accounting error.~
+@2407 = ~(She closes the book and puts it away, carefully.) Thank you for reading it. You are the second person ever to see that page. The first was Aldren, and he wept, the old fool.~
+
+// --- Stage 1, talk 2 (IS#I2Rom 11): sparring ---
+@2420 = ~You fight like someone who expects to win, <CHARNAME>. It is very attractive and almost entirely unearned. (She tosses you a practice stick.) Come here. Aldren taught me to fight with mourners on every side, which means I learned to win without stepping on anyone's feet. Let us see what you do with yours.~
+@2421 = ~(Spar in earnest.) Don't hold back.~
+@2422 = ~(Let her win.) I think you've already won.~
+@2423 = ~"Almost entirely unearned"? I'll have you know I earned all of it.~
+@2424 = ~(It is a short contest. She fights the way she talks: patiently, then all at once. You land one good blow; she lands three.) Better. You leave your left side open when you are pleased with yourself, which is often. I shall be watching it. For tactical reasons.~
+@2425 = ~(She lowers the stick and looks at you over it, one eyebrow raised.) That was either a compliment or a surrender, and I am not sure I can accept either from someone who has not even tried. ...I will accept both. Do not tell anyone.~
+@2426 = ~All of it? (She circles you, slowly, considering.) The swagger, the scars, the way you stand when you think someone is looking. Very well. Some of it is earned. I have not yet decided which parts; I am taking my time over the inspection.~
+@2427 = ~(She bundles the practice sticks away.) Same time tomorrow. I shall pretend it is about your footwork.~
+
+// --- Stage 1, talk 3 (IS#I2Rom 13): the dream of digging ---
+@2440 = ~I dreamed of digging last night. Not a grave for a stranger; I knew whose it was. I woke before I could read the stone, and lay there until dawn listening to everyone breathe, to be sure.
+
+(She says it plainly, the way she says everything that frightens her.) Everyone I have loved, I have ended up tending. My father. Aldren, in his way. My mother, who is only a grave I cannot visit. I know that is how it goes. I have simply never had to want something while knowing it.~
+@2441 = ~I can't promise I won't die. But I can promise I won't make it easy.~
+@2442 = ~Then let's not spend the time we have worrying about the ending.~
+@2443 = ~Whose name was on the stone?~
+@2444 = ~(A small, crooked smile.) That is the most honest promise anyone has ever made me. Most people say "I will never leave you". The dead all said that too. "I won't make it easy" I can believe.~
+@2445 = ~Says the person half the Realm is trying to kill. (But her shoulders ease.) You are right, though. Jergal's priests are taught to plan for the ending. Nobody teaches us what to do with the middle. I may need lessons.~
+@2446 = ~(She looks at you for a long moment.) I think you know. I did not read it, and I will not. If I never read it, it cannot be true. That is very bad theology, and I am keeping it anyway.~
+@2447 = ~Thank you for listening. Most fears are smaller out loud. It is the one thing I learned from sitting with the grieving that also works on me.~
+
+// --- Stage 1, talk 4 (IS#I2Rom 15): why she chose Jergal ---
+@2460 = ~May I tell you why I became a priest of Jergal? Not the version I give at temples. The true one.
+
+I was eleven, my father had just died, and I noticed that the dead do not leave. They stay exactly where you put them. You can visit them every day and they will always be there. (She grimaces.) It took me twenty years and Aldren's disappearance to see that I had chosen a whole faith because it promised me nobody would ever walk out on me again.~
+@2461 = ~That doesn't make your faith false. Plenty of true things begin in grief.~
+@2462 = ~And now? Is that still why you serve?~
+@2463 = ~I'm not going to walk out on you, Isolde.~
+@2464 = ~(She considers that seriously.) Aldren said something like it once: that Jergal does not care why we come to the ledger, only that we keep it honestly. I have always been honest with the ledger. I am trying to be honest with myself as well. It is harder; the ink is worse.~
+@2465 = ~No. I stayed because the work is good. The dead deserve care, and the grieving deserve someone who is not afraid of them. That part was never about me. (A pause.) But I notice I am walking with the living now, and I have not run back to the graves. That is new.~
+@2466 = ~(She does not answer at once.) People say that. I am a priest; I have heard it at a great many bedsides. (Quietly.) You are the first one I have wanted to believe. Be careful with that. It is the most fragile thing I own.~
+@2467 = ~There. Now you know the worst of me: a coward who chose a brave-sounding god. Jergal has never minded. I hope you do not.~
+
+// --- Invitation 2: a first kiss (IS#I2Inv2) ---
+@2480 = ~(She finds you alone at the edge of camp, and for once she does not have a reason ready.) I have been trying to think of a dignified way to ask this. I drafted three. They were all terrible, and one of them used the word "liturgically".
+
+So, plainly: I would like to kiss you. I am told it is customary to wait for the other person to do it, but I am a priest of Jergal; we do not wait for things to arrive, we go out and meet them. You may say no. I know how to file a refusal.~
+@2481 = ~(Kiss her.)~
+@2482 = ~"Liturgically"? ...Come here.~
+@2483 = ~Not yet, Isolde. I need more time.~
+@2484 = ~(She kisses the way she fights: carefully at first, then with complete conviction. When she draws back, her composure has gone somewhere and she is visibly looking for it.) ...Well. That was not in any of the drafts.~
+@2485 = ~It was the third draft. It made sense at the time. (She steps close, and the rest of the sentence is lost. When she draws back she is smiling the slow, rare smile.) I am keeping that one. It does not go in the ledger. Some things are not for the record.~
+@2486 = ~(She nods, and if it stings, she keeps it behind her teeth.) More time. Of course. I have plenty; it is practically my inheritance. (She touches your arm, briefly.) I will not pretend I did not ask. I am also not going anywhere.~
+@2490 = ~Some time ago I asked you for a kiss, and you asked me for time. I have given it. I have also counted it, which is unromantic but true.
+
+I will ask once more, and if the answer is still no, I will put the question away for good. May I?~
+@2491 = ~Yes. I've been hoping you'd ask again.~
+@2492 = ~I'm sorry. My answer hasn't changed.~
+@2493 = ~Good. (She does not wait for anything further. When she steps back there is colour in her cheeks, which you have never seen there before.) That was worth the wait. Do not let it go to your head; it has already gone to mine.~
+@2494 = ~Then I will put it away. (Her voice is steady. Her hands are not, quite.) Thank you for not pretending. Pretending would have been crueller, and I would have known.~
+
+// --- Stage 2, talk 1 (IS#I2Rom 23): after the kiss ---
+@2500 = ~I have been thinking about the kiss. Purely academically. (She says it the way she would report on the state of a crypt.) My conclusions are as follows. It was a good kiss. I would like another, at a time of my choosing. And the rest of the company has noticed, because they have eyes and no shame.~
+@2501 = ~"Your choosing"? I thought I'd get a vote.~
+@2502 = ~How about now?~
+@2503 = ~Do you mind them knowing?~
+@2504 = ~You get a vote. I get a veto. It is an old temple tradition. (A pause.) I invented it just now, but it will be old by morning.~
+@2505 = ~(She glances at the others, then back at you, and one corner of her mouth tilts.) Now is not of my choosing. Now is in full view of an audience. ...Tonight, perhaps. I said "perhaps". Stop smiling like that.~
+@2506 = ~(She considers it honestly.) A year ago I would have minded. I liked being a closed book; it is restful. Now I find I would rather be read by you than shelved by everyone else. They can look. They will only see half of it.~
+@2507 = ~I am out of practice at this, <CHARNAME>. I was never much in practice to begin with. Be patient with me, and I will be patient with your footwork. It is a fair trade.~
+
+// --- Stage 2, talk 2 (IS#I2Rom 25): the arithmetic of a half-elf ---
+@2520 = ~I did some arithmetic last night. I should not have. (She does not smile.) I am a half-elf. If nothing kills either of us, I will very likely live a century past you. I have watched my mother's choice from the other side my whole life, and I always swore I would never be her. Now I understand her better than I want to.~
+@2521 = ~Would you rather leave before the ending, the way she did?~
+@2522 = ~Then we make the time we have count. All of it.~
+@2523 = ~I'm a Bhaalspawn. I doubt "if nothing kills us" applies to me.~
+@2524 = ~(A long silence.) No. That is the answer I came to at about three in the morning. She left before the middle to spare herself the ending, and all it bought her was a smaller life. I would rather have the middle. Even knowing what the end looks like. Especially knowing.~
+@2525 = ~"Count". (She laughs despite herself.) You know exactly which words to use on me. ...Yes. All of it. I will keep the ledger; you keep the hours. Between us we may get it right.~
+@2526 = ~(Dryly.) That is the least comforting comfort I have ever been offered. (Then, after a moment, more softly.) But you are right. Neither of us is promised the long road. Perhaps that makes us even.~
+@2527 = ~Elves say a human life is a candle. I have always thought that unkind. A candle is the only light most of us ever have, and nobody sneers at it for burning.~
+
+// --- Stage 2, talk 3 (IS#I2Rom 27): the buckles ---
+@2540 = ~(She is wrestling with the straps of her plate, which have tangled at her back in a way that defeats one person and most theology.) Do not laugh. Help. The left buckle. No, the other left.
+
+(When the armour comes free she sits back, her hair slipping out of its severe knot, and for once she looks like somebody's guest instead of somebody's priest.) Thank you. When it does that I usually sleep in it. Aldren said I was the only acolyte he had ever met who would rather be uncomfortable than ask.~
+@2541 = ~You should let your hair down more often.~
+@2542 = ~You can always ask me. For buckles or anything else.~
+@2543 = ~You sleep in plate? That explains a great deal.~
+@2544 = ~(She touches it, self-conscious, then stops herself.) It gets in the way during rites. And in a fight, people grab it. (A beat.) You are not people. I suppose it can come down sometimes. When it is only you.~
+@2545 = ~"Anything else". (She repeats it as though testing its weight.) That is a dangerously open offer to make to a woman with a long memory. I may hold you to it at an inconvenient hour.~
+@2546 = ~(Her eyes narrow.) It explains my excellent posture and my tolerance for discomfort, yes. ...And perhaps a certain stiffness of manner, which I am told some people find forbidding. You do not seem to.~
+@2547 = ~Somewhere in this city Aldren is waiting for me, one way or another, and I am sitting here with my hair down, happy. I cannot decide whether that is a betrayal, or exactly what he would want.~
+@2548 = ~Aldren used to tease me about my plate. "One day someone will help you out of that, child, and you will be insufferable about it." (She shakes her head.) He was right, the old fool. I shall tell him so, one way or another.~
+
+// --- Stage 2, talk 4 (IS#I2Rom 29): Jergal gave murder away ---
+@2560 = ~Did you know that Jergal once held the whole of death? Before your father had a temple, before Bane or Myrkul. When the three of them came to his throne, he gave it away and let them divide it among themselves. Murder went to Bhaal.
+
+So in a sense, <CHARNAME>, my god handed your father the very thing that made you. I have been turning that over for days. I cannot tell whether it should make me afraid of you, or responsible for you.~
+@2561 = ~Are you afraid of me?~
+@2562 = ~I'd rather you didn't feel responsible. I'm not Jergal's debt.~
+@2563 = ~Maybe it only means we were always going to meet.~
+@2564 = ~(She answers at once.) No. I have seen death, real death, a thousand times. It is quiet and it is tidy and it does not look at me the way you do. Whatever Bhaal left in you, it is not Bhaal who kisses me goodnight.~
+@2565 = ~No, you are not. (She smiles a little.) You are your own entry, in your own hand. I only like knowing that my god once held the pen over yours. It makes me feel I have a right to argue with what is written there.~
+@2566 = ~(She snorts.) That is shamelessly romantic and terrible theology. ...I like it. Do not repeat it in a temple; they would throw us both out.~
+@2567 = ~When your blood stirs, in the dreams or in a fight, I want you to remember this: there is a priest of the god who gave murder away walking beside you, and she is not giving you away. Not to Bhaal. Not to anyone.~
+
+// --- Invitation 3: a night together, after a rest (IS#I2Inv3) ---
+@2580 = ~(The camp is asleep. She sits down beside your bedroll, in shirt and breeches, her hair loose, and for a while she only watches the embers.)
+
+Since the tomb I have been thinking about what I want, instead of only what I owe. It is an unfamiliar exercise and I am bad at it. But I have arrived at one answer, and I would rather say it than lie awake beside it.
+
+I would like to stay with you tonight. Not to talk. (A small, dry smile.) We can talk tomorrow. I suspect we shall.~
+@2581 = ~(Lift the blanket.) Stay.~
+@2582 = ~I've wanted this for a long time, Isolde.~
+@2583 = ~I care for you, but not tonight. I'm not ready for this.~
+@2584 = ~(She lies down beside you without another word. Her hands are cold, and then they are not. Much later she laughs once, very softly, against your shoulder, as if at a private joke that has finally come out right.)~
+@2585 = ~So have I. (She leans down.) I am told I am very thorough. I should hate to disappoint.~
+@2586 = ~(The embers burn down. What follows belongs to the two of you, and the night keeps it.)~
+@2587 = ~(She nods slowly, and you see her decide not to be hurt, which is not the same thing as not being hurt.) Then not tonight. Thank you for being honest; I would rather have that than anything you could have pretended. (She touches your hair, once, and goes back to her own blanket.) Sleep well, <CHARNAME>.~
+@2590 = ~(She sits down by your bedroll as the camp settles, and does not pretend she has come to check your bandages.) Once before you told me "not tonight". I listened. I am asking one more time, and then I will leave the question with you and never raise it again. Would you like me to stay?~
+@2591 = ~Yes. Stay with me.~
+@2592 = ~I'm sorry. My answer is still no.~
+@2593 = ~(She lets out a breath and lies down beside you, as if setting down something she has carried a long way.) Good. I was beginning to think I would have to submit a petition.~
+@2594 = ~(A slow nod.) Then I will not ask again. (She hesitates, then rests her hand over yours for a moment.) It does not change what you are to me. It only changes what I hope for, and I have had a great deal of practice at that.~
+
+// --- Stage 3, talk 1 (IS#I2Rom 37): the morning after ---
+@2610 = ~(She is already awake and dressed, sitting on a stone with a cup of something hot, when you open your eyes. She hands you a second cup without being asked.)
+
+I have decided I am not going to be awkward about the other night. (She sips.) I have already failed. I was awake before dawn composing things to say to you, and every one of them came out sounding like a funeral oration.~
+@2611 = ~Let's hear one of the funeral orations.~
+@2612 = ~You don't need to say anything. I'm happy.~
+@2613 = ~No regrets?~
+@2614 = ~(Solemnly.) "Here lies Isolde's dignity. It served faithfully for some thirty years and passed away peacefully in the night, in company it had no business keeping." (She cannot hold the straight face.) It needs work.~
+@2615 = ~(She looks at you over the cup.) So am I. It is an odd feeling. I keep checking it, like a wound, waiting for it to hurt. It does not. I may have to get used to that.~
+@2616 = ~(She thinks about it, which is a little alarming, and then shakes her head.) Not one. I have buried enough people who died with a list of things they meant to do. I do not intend to keep one.~
+@2617 = ~Drink your tea. It is terrible, I made it, and you are going to tell me it is wonderful. That is how this works now, I believe.~
+
+// --- Stage 3, talk 2 (IS#I2Rom 39): Aldren, and room for happiness (reacts to the quest) ---
+@2630 = ~I visited his grave this morning. I told him about you. (A faint smile.) I think he would have said "about time", and then asked whether you can dig.
+
+It is strange. For years I carried him like an unpaid debt. Now the account is closed, properly, and I find there is room in me I did not know about. I keep filling it with you.~
+@2631 = ~I had a letter from Aldren. He has taken up gardening, badly. He asks after you by name, at some length, and then asks after my "intentions", which is mortifying from a man I watched come back from the dead.
+
+He is alive, and one day he will die properly, an old man in a chair. And I am here, with you, and happy. I did not know a life could hold both of those at once.~
+@2632 = ~I think of him in that alcove every night. Praying. Keeping his promise. I have not made my peace with it, and I may never.
+
+And then I look at you, and I am happy, and the two things sit side by side in me without touching. I do not know whether that makes me strong or only tired. I would like you to tell me it is allowed.~
+@2633 = ~You're allowed to be happy, Isolde. Grief doesn't get to keep you.~
+@2634 = ~He'd want this for you. I'm sure of it.~
+@2635 = ~I'm glad I'm part of it. Whatever comes next.~
+@2636 = ~"Grief does not get to keep me." (She repeats it slowly, like a line of liturgy she means to learn.) Aldren would have liked you for that. He always said the dead are owed our care, not our lives.~
+@2637 = ~(She smiles, crookedly.) He would. He would also want a full account, which he will not be getting. Some things are not for the ledger.~
+@2638 = ~Whatever comes next. (She takes your hand, and not briefly this time.) Yes. I am learning to say that without bracing for it.~
+@2639 = ~(After a moment.) I was angry with you about how it ended. I am not, now. I wanted you to hear that the two are not the same: I can disagree with what you chose and still choose you.~
+@2640 = ~Thank you for being there, in the tomb. I could not have faced him without someone beside me who would not flinch. You did not. I noticed.~
+
+// --- Stage 3, talk 3 (IS#I2Rom 41): a happy priest (reacts to her faith) ---
+@2660 = ~I prayed last night, and for the first time in years I did not know what to say to Jergal. Not because my faith is shaken; it held in the tomb, when I needed it. Only because I have never prayed as a happy woman before, and the litanies have no verse for it.
+
+Jergal keeps the ledger of endings. I have no idea what he makes of a priest who has started to want a long middle.~
+@2661 = ~I have been praying to Kelemvor more than to Jergal lately. You have noticed; you notice everything. Jergal keeps the record. Kelemvor reads it and judges it fairly, and I find I need a god who judges fairly, now that I have something I am afraid to lose.
+
+It is not apostasy. It is... a second opinion. (She glances at you.) He is also, I am told, rather more forgiving of priests who fall in love.~
+@2662 = ~I tried to pray last night, and I could not find the words, or the god to give them to. Since the tomb I do not know which ledger is being kept, or by whom.
+
+(She is quiet for a while.) And yet. I wake and you are there, and I am happy, and that is the one thing I am sure of. I do not know whether it is faith. It is what I have.~
+@2663 = ~Maybe happiness is a kind of prayer too.~
+@2664 = ~Whatever your god thinks, I know what I think of you.~
+@2665 = ~Does it frighten you?~
+@2666 = ~(She considers it with professional seriousness.) That is heresy in three temples and a hymn in a fourth. I shall allow it. Privately.~
+@2667 = ~(A slow smile.) That is a terribly confident thing to say to a priest. Say it again some time. I want to see whether it is still true when I am being difficult.~
+@2668 = ~Yes. (She does not hesitate.) Happiness is the one thing I have never had to bury, and I do not know how to hold it. But I would rather be frightened and have it than be safe among the graves again.~
+@2669 = ~Whatever the ledger says, I have started keeping notes in its margins. Jergal may read them if he likes. They are mostly about you.~
+
+// --- Stage 3, talk 4 (IS#I2Rom 43): Irenicus and the protagonist's death (reacts to the chapter) ---
+@2690 = ~You were dreaming again last night. You said a name I did not know, and then one I did: Irenicus. (She keeps her voice even.) I am a priest of death. I have sat with dying men and with murderers and with the restless dead, and I am not afraid of much. But I am afraid of whatever he wants from you, because I think he wants the part of you I would one day be the one to tend.~
+@2691 = ~He took your soul. I keep saying it to myself, as though it will start to make sense. I have spent my life tending what is left when a soul goes, and you are walking beside me with yours somewhere else.
+
+(Her jaw tightens.) Do you know what it is like, for a priest of Jergal, to lie beside someone and not know where their account is kept? We are going to get it back. I would like that to be very clear.~
+@2692 = ~Whatever happens to me, I want you there.~
+@2693 = ~Death has been chasing me since I was born. I've stopped running from it.~
+@2694 = ~You're not afraid of me?~
+@2695 = ~(Quietly.) I will be there. At the end, whenever it comes. I would rather it were me than anyone else. That is not a morbid thing to say, for a priest of Jergal. It is the most loving thing I know how to say.~
+@2696 = ~Good. Do not run. But do not go looking for it either. (She takes your face in her hands, briefly.) Death is an old acquaintance of mine. I shall tell him myself that you are spoken for.~
+@2697 = ~Of you? No. Of losing you, all the time. They are different fears. The first would be an insult. The second is only love, being practical.~
+@2698 = ~Sleep, if you can. I will keep watch. Sitting up with people in the dark is my whole profession.~
+
+// --- Invitation 4: a quiet promise (IS#I2Inv4) ---
+@2720 = ~I want to ask you for something, and I want you to understand what it is before you answer.
+
+I will not ask you for forever. I have seen too many forevers carved on stones. Bhaal's blood, Irenicus, whatever waits at the end of all this: none of us knows how long we have. So I will ask for something small enough to keep.
+
+Promise me that whatever happens, you will let me be the one who stays. Through all of it. And I will promise you the same. (She holds out her hand.) That is all. That is everything.~
+@2721 = ~(Take her hand.) I promise.~
+@2722 = ~I promise, Isolde. Whatever happens, you stay, and so do I.~
+@2723 = ~I can't promise that. Not yet. I don't know what I'm walking into.~
+@2724 = ~(Her fingers close around yours, warm and certain.) Then it is written. Not in the ledger. Somewhere better. (She does not let go for a long time.)~
+@2725 = ~(She smiles the slow smile, and this time it does not stop.) Then that is the whole of it. I had a speech ready for the other answer. I am very glad to waste it.~
+@2726 = ~(She lowers her hand slowly.) That is honest. It is one of the reasons I love you, and you will notice I said that without meaning to, so do not make me take it back. (A pause.) I am still here. I will still be here.~
+@2730 = ~Once I asked you for a promise, and you told me you could not make it yet. I am asking one last time. Not forever. Only this: that whatever comes, I am the one who stays. Can you promise me that now?~
+@2731 = ~Yes. I promise.~
+@2732 = ~I'm sorry, Isolde. I still can't.~
+@2733 = ~(She takes both your hands.) Then I promise too. That is the last thing I shall ever need to ask you for. Everything after this is only living.~
+@2734 = ~(She nods.) Then I will not ask again. (Quietly.) I will still walk beside you. That part was never a condition.~
+
+// --- Stage 4, talk 1 (IS#I2Rom 51): after ---
+@2740 = ~Aldren asked me once what I wanted afterwards. After the temple, after the work. I did not understand the question. Priests of Jergal have no "afterwards"; we are the ones who stand at everyone else's.
+
+I have been thinking about it now. A house with a small garden, near a graveyard, because I am not going to change that much. Someone to argue with in the evenings. (She looks at you sideways.) I may have someone in mind.~
+@2741 = ~A house next to a graveyard. How romantic.~
+@2742 = ~I'd like that. Very much.~
+@2743 = ~I don't know if I'll have an "afterwards", Isolde.~
+@2744 = ~Extremely. The neighbours are quiet, there is always work, and nobody complains about the garden. (Drily.) I have thought it through. You can grow tomatoes. I will tend the stones.~
+@2745 = ~(She lets out a breath, and something in her face goes soft.) Then I shall start a list of what we will need. Shelves. A good kettle. A second chair. I have never needed a second chair.~
+@2746 = ~I know. (She does not look away.) Neither do I, really. But I have spent my life planning for endings. I would like to try planning for something else, even if it is only a sketch. Let me have the sketch.~
+@2747 = ~Aldren would laugh at me: thirty years of telling everyone to travel light, and here I am pricing kettles. Let him laugh. I have earned it.~
+
+// --- Stage 4, talk 2 (IS#I2Rom 53): stubbornly alive (reacts to her faith) ---
+@2760 = ~I have seen how people look at you when they learn what you are. As if you were a grave someone forgot to fill. Even the ones who like you keep a hand near their sword.
+
+I want you to know I have stopped doing that. I am not sure I ever did. Death has been my whole life, and you are the only person I have met who carries it inside them and is still so... stubbornly alive.~
+@2761 = ~Sometimes I'm afraid of what's inside me.~
+@2762 = ~Stubbornly alive. I'll take that.~
+@2763 = ~What will you do if the blood wins?~
+@2764 = ~So am I, sometimes. (She takes your hand.) Fear is not a sentence. It is information. When it comes, tell me, and we will read it together, the way I would read any hard page.~
+@2765 = ~You should. It is the highest compliment I know. Most people are alive by default. You choose it, over and over, against your own blood. I notice that every day.~
+@2766 = ~It will not. (Flatly.) But if I am wrong, I will be there, and I will do what has to be done, and then I will sit beside you for a very long time. You know that already. I would rather we never spoke of it again.~
+@2767 = ~Jergal has written your ending already, somewhere. I have decided I do not need to read it. I would rather find it out with you.~
+@2768 = ~Kelemvor judges the dead by their own deeds, not their fathers'. When your account is read, it will be read fairly. I have that on good authority; I have been nagging him about it.~
+@2769 = ~I do not know who keeps the ledger any more. So I shall keep yours myself. My handwriting is terrible, but I am thorough.~
+
+// --- Stage 4, talk 3 (IS#I2Rom 55): the dance ---
+@2780 = ~(She sets down her mace and stands with the air of someone about to perform an unpleasant rite.) Teach me to dance.
+
+Do not look at me like that. I have been to two hundred funerals and not one wedding. I know every hymn for the dead and not a single tune anyone dances to. I would like to correct that before I am old, which for me is a very long way off, but I would rather not wait.~
+@2781 = ~(Take her hands and start slowly.) Follow me.~
+@2782 = ~You want me to teach you? I was raised in a library.~
+@2783 = ~Only if you promise not to lead it like a funeral procession.~
+@2784 = ~(She is terrible at it for about a minute, and then, all at once, she is not. Plate-mail patience, it turns out, translates into rhythm.) Oh. Oh, I see. It is like a rite, only nobody has to be dead. Why did nobody tell me?~
+@2785 = ~(She folds her arms.) Then we shall be terrible together. That seems fair. (She takes your hands anyway.) Count it out. I am good at counting.~
+@2786 = ~(Her eyebrow goes up.) I make no promises. Funeral processions are very well organised. (But when you take her hands she laughs, really laughs, and lets you lead.)~
+@2787 = ~(Afterwards she is flushed, her hair has come down again, and she does not fix it.) If anyone asks, I was rehearsing a new liturgical procession. ...We will do this again. Somewhere with music, next time.~
+
+// --- Stage 4, talk 4 (IS#I2Rom 57): the page of the living (reacts to the quest) ---
+@2800 = ~(She has her ledger open on her knee, at a page near the back.) This is the page I keep for the living. It used to be the shortest page in the book: a few names and a great deal of white. It has grown. I keep adding people. Friends from this city, the ones who walk with us, a baker in the Temple District who deserves canonisation.
+
+And at the top, your name. I have traced it so often that the ink has gone through to the other side.~
+@2801 = ~What's on the other side?~
+@2802 = ~You've changed, Isolde. In the best way.~
+@2803 = ~Is there room on that page for one more line? Yours?~
+@2804 = ~(She turns the page. On the back, faint and reversed, your name shows through the paper, over the first entry among the dead.) My father's name. Yours shows through on top of it. (Quietly.) I decided last night that this is the right way round.~
+@2805 = ~Have I? (She considers it.) I think I have only stopped holding my breath. Thirty years of waiting for the next grave. I did not notice I could breathe out until you were there to notice for me.~
+@2806 = ~(She looks down at the page, and then, slowly, writes her own name beneath yours. She has never put it there before.) There. I suppose I am among the living now. It took you long enough to convince me.~
+@2807 = ~Aldren is at peace. So am I, I think, or near enough to see it from here. Whatever comes next, Irenicus, your blood, the gods, I am not afraid of being happy any more. That is new. I am keeping it.~
+@2808 = ~Aldren is alive, grumbling at his garden, waiting to die properly. And I am alive, here, with you, and not waiting for anything. Whatever comes next, I am not afraid of being happy any more. That is new. I am keeping it.~
+@2809 = ~Aldren is still in his alcove, and I still do not know what I shall do about it. But I have learned I can carry that and be happy at the same time. Whatever comes next, I am not afraid of it any more. That is new. I am keeping it.~
