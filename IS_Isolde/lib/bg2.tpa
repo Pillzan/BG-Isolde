@@ -106,7 +106,7 @@ END ELSE BEGIN
 END
 
 // Interjections: one I_C_T each into BODHI, GAAL, PPIRENI2, LASSAL, BODHI2,
-// KAMIR, RIELEV and HLKANG; her lines are appended to IS#I2J.
+// KAMIR, BHCRYPT and HLKANG; her lines are appended to IS#I2J.
 COMPILE ~IS_Isolde/bg2/dlg/interjections.d~
 
 // Override script: schedules the talks of every track.

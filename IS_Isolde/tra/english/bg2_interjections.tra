@@ -20,8 +20,8 @@
 // --- 6. KAMIR 8: Kamir at his son's grave ---
 @3950 = ~(Isolde kneels to straighten the small stone, as if out of habit.) I left someone I loved alone for one hour, ser, and lost him. I have counted that hour every day since. It does not make him any less gone, and it does not make you any less his father. Count less. Visit more.~
 
-// --- 7. RIELEV 1: Rielev, "dying or dead" ---
-@3960 = ~(Isolde kneels beside him and takes his withered wrist.) Dying, friend. Not dead. Not yet. There is still a pulse in here, faint as a moth. Whatever was done to you, you are still on the right side of the ledger.~
+// --- 7. BHCRYPT 0: the Crypt King, "disturbing my rest" ---
+@3960 = ~Your rest? You haven't rested in a century. A crown on a corpse is still a corpse, and that throne is only a very grand way of refusing to lie down. (She hefts Final Mercy.) Let me help you with that.~
 
 // --- 8. HLKANG 0: Kangaxx rises ---
 @3970 = ~A lich. Of course it's a lich. Someone scattered a skull in pieces because they could not destroy it, and we put it back together like a child's puzzle. (She raises Final Mercy.) Aldren would have had words about this. So will I.~

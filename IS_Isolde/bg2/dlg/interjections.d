@@ -52,9 +52,11 @@ I_C_T ~KAMIR~ 8 IS#I2I6
   == ~IS#I2J~ IF ~IsValidForPartyDialogue("IS#I2")~ THEN @3950
 END
 
-// 7. RIELEV 1: Rielev, drained in Lavok's sphere: "I am... dying... or
-//    dead... I remember not which."
-I_C_T ~RIELEV~ 1 IS#I2I7
+// 7. BHCRYPT 0: the Crypt King in his tomb in the Graveyard District
+//    (AR0806, behind Door0806 in AR0800; his class script SHOUTDL2 starts
+//    the talk when he sees the party): "You too will die for disturbing my
+//    rest." He turns hostile at once (Enemy() EXIT, copied).
+I_C_T ~BHCRYPT~ 0 IS#I2I7
   == ~IS#I2J~ IF ~IsValidForPartyDialogue("IS#I2")~ THEN @3960
 END
 

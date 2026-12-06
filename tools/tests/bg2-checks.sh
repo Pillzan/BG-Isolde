@@ -817,7 +817,7 @@ cp "$GAME_DIR/override/PDIALOG.2DA" "$GAME_DIR/override/INTERDIA.2DA" "$WORK/out
 # BG2:EE test game has ED_Elara installed), the nine vanilla banter files and
 # the eight interjection targets.
 BANTER_DLGS="IS#I2B ED#E2B BKELDOR BJAHEIR BMINSC BIMOEN2 BAERIE BANOMEN BVICONI BEDWIN BKORGAN"
-IJ_DLGS="BODHI GAAL PPIRENI2 LASSAL BODHI2 KAMIR RIELEV HLKANG"
+IJ_DLGS="BODHI GAAL PPIRENI2 LASSAL BODHI2 KAMIR BHCRYPT HLKANG"
 for f in $BANTER_DLGS $IJ_DLGS; do
   cp "$GAME_DIR/override/$f.DLG" "$WORK/out/" 2>/dev/null || { echo "check: override/$f.DLG missing"; FAILED=1; continue; }
   (cd "$WORK" && "$WEIDU" --use-lang en_US --out out --no-exit-pause "out/$f.DLG" >/dev/null 2>&1 </dev/null)
@@ -888,7 +888,7 @@ for k in ("IS#I2Friend", "IS#I2Rom\"", "IS#I2After", "IS#I2TalkTimer"):
 
 # Interjections IS#I2I1-8: each in exactly one vanilla state, firing once
 # while she can talk, into her joined dialogue IS#I2J.
-IJ = {1: "BODHI", 2: "GAAL", 3: "PPIRENI2", 4: "LASSAL", 5: "BODHI2", 6: "KAMIR", 7: "RIELEV", 8: "HLKANG"}
+IJ = {1: "BODHI", 2: "GAAL", 3: "PPIRENI2", 4: "LASSAL", 5: "BODHI2", 6: "KAMIR", 7: "BHCRYPT", 8: "HLKANG"}
 ijtext = {f: text(f) for f in IJ.values()}
 for n, f in IJ.items():
     g = "IS#I2I%d" % n
