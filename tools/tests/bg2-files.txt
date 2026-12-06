@@ -1,0 +1,10 @@
+# Files IS_Isolde component 1 (BG2:EE, Shadows of Amn) puts into override/. One name per line.
+# 'patched:' lines name vanilla resources that are modified in place: their SHA-1
+# (or absence) must be identical before install and after uninstall.
+# Later tasks extend this list.
+
+IS#MERC2.ITM
+IS#MERCY.EFF
+IS#ISOLL.BMP
+IS#ISOLM.BMP
+IS#ISOLS.BMP

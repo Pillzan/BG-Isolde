@@ -1,0 +1,6 @@
+// Isolde Ashveil - BG2:EE (Shadows of Amn) component. Needs lib/config.tpa,
+// lib/shared.tpa, IS_PORTRAITS and IS_MERCY_ITEM (which created IS#MERC2.ITM,
+// restricted to IS#I2) to run first.
+//
+// This is the skeleton: later tasks add the creature, dialogue, scripts and
+// spawn below, using the files in bg2/.

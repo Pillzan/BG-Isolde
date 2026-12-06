@@ -22,7 +22,10 @@
 //   interjection each.
 // All added text is text only: no sounds are added.
 //
-// Shadows of Amn (BG2:EE) is planned but not part of this version.
+// Component 1, BG2:EE Shadows of Amn (lib/bg2.tpa, bg2/): skeleton so far.
+//   IS#MERC2.ITM  Final Mercy +1, restricted to IS#I2 (built by IS_MERCY_ITEM,
+//                 which also creates the shared IS#MERCY.EFF)
+//   Both components share IS#ISOLL/M/S.BMP (portraits, lib/shared.tpa).
 // =============================================================================
 
 BACKUP ~weidu_external/backup/IS_Isolde~
@@ -37,6 +40,7 @@ LANGUAGE ~English~ ~english~
   ~IS_Isolde/tra/english/bg1_talks.tra~
   ~IS_Isolde/tra/english/bg1_banters.tra~
   ~IS_Isolde/tra/english/bg1_interjections.tra~
+  ~IS_Isolde/tra/english/bg2_isolde.tra~
 
 // -----------------------------------------------------------------------------
 BEGIN @1
@@ -51,3 +55,17 @@ LAF IS_PORTRAITS END
 LAF IS_MERCY_ITEM END
 
 INCLUDE ~IS_Isolde/lib/bg1.tpa~
+
+// -----------------------------------------------------------------------------
+BEGIN @30
+DESIGNATED 1
+LABEL ~IS_Isolde_SoA~
+REQUIRE_PREDICATE GAME_IS ~bg2ee~ @31
+
+INCLUDE ~IS_Isolde/lib/config.tpa~
+INCLUDE ~IS_Isolde/lib/shared.tpa~
+
+LAF IS_PORTRAITS END
+LAF IS_MERCY_ITEM STR_VAR itm = ~IS#MERC2~ owner = ~IS#I2~ END
+
+INCLUDE ~IS_Isolde/lib/bg2.tpa~
