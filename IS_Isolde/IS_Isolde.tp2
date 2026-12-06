@@ -1,0 +1,51 @@
+// =============================================================================
+// Isolde Ashveil - a joinable Fighter/Cleric NPC for Baldur's Gate:
+// Enhanced Edition.
+//
+// Resource prefix: IS#   (every new resource and global uses it)
+//
+// Component 0, BG:EE (Fighter 1 / Cleric 1; lib/bg1.tpa, bg1/):
+//   IS#ISOL.CRE   creature          IS#ISOL.DLG   pre-join dialogue
+//   IS#ISOLP.DLG  post dialogue     IS#ISOLJ.DLG  joined: talks, interjections
+//   IS#ISOLB.DLG  banters
+//   IS#ISOL.BCS   override (talks, Candlekeep clean-up)
+//   IS#ISOLD.BCS  dream script (empty)
+//   IS#MERCY.ITM  Final Mercy +1   IS#MERCY.EFF  +1d4 crushing vs. undead
+//   IS#ISOLL/M/S.BMP  portraits (210x330, 169x266, 54x84), from Isolde.png
+//
+// Patched vanilla resources, all in place and restored on uninstall:
+//   PDIALOG.2DA, INTERDIA.2DA, the spawn area's script (AR2600.BCS) and,
+//   when she starts in Candlekeep, the waiting area's script (AR4800.BCS).
+//   With Elara Dawnshield (ED_Elara) installed first: ED#ELARB.DLG.
+//   BASSIL.DLG and BRAGE.DLG: one interjection each.
+// All added text is text only: no sounds are added.
+//
+// Shadows of Amn (BG2:EE) is planned but not part of this version.
+// =============================================================================
+
+BACKUP ~weidu_external/backup/IS_Isolde~
+SUPPORT ~See README.md~
+VERSION ~v0.1.0~
+
+AUTO_TRA ~IS_Isolde/tra/%s~
+
+LANGUAGE ~English~ ~english~
+  ~IS_Isolde/tra/english/setup.tra~
+  ~IS_Isolde/tra/english/bg1_isolde.tra~
+  ~IS_Isolde/tra/english/bg1_talks.tra~
+  ~IS_Isolde/tra/english/bg1_banters.tra~
+  ~IS_Isolde/tra/english/bg1_interjections.tra~
+
+// -----------------------------------------------------------------------------
+BEGIN @1
+DESIGNATED 0
+LABEL ~IS_Isolde_Core~
+REQUIRE_PREDICATE GAME_IS ~bgee~ @2
+
+INCLUDE ~IS_Isolde/lib/config.tpa~
+INCLUDE ~IS_Isolde/lib/shared.tpa~
+
+LAF IS_PORTRAITS END
+LAF IS_MERCY_ITEM END
+
+INCLUDE ~IS_Isolde/lib/bg1.tpa~

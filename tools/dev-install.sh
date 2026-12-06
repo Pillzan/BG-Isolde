@@ -1,0 +1,62 @@
+#!/bin/sh
+# Copy the mod into a BG:EE installation and (re)install it with WeiDU.
+#
+# Usage:
+#   tools/dev-install.sh "/path/to/game folder" [install|uninstall|reinstall]
+#
+# The game path can also be given through the BGEE_DIR environment variable.
+# The folder must contain chitin.key. A BG:EE folder that has Siege of
+# Dragonspear as dlc/sod-dlc.zip must be merged first with DLC Merger (see
+# README.md).
+set -eu
+
+REPO_DIR=$(cd "$(dirname "$0")/.." && pwd)
+GAME_DIR=${1:-${BGEE_DIR:-}}
+ACTION=${2:-reinstall}
+
+if [ -z "$GAME_DIR" ] || [ ! -f "$GAME_DIR/chitin.key" ]; then
+  echo "Give the game folder (the one with chitin.key) as the first argument or in BGEE_DIR." >&2
+  exit 1
+fi
+
+case "$(uname -s)-$(uname -m)" in
+  Darwin-*) WEIDU="$REPO_DIR/tools/weidu/weidu" ;;
+  *) WEIDU=$(command -v weidu || true) ;;
+esac
+if [ -z "$WEIDU" ] || [ ! -x "$WEIDU" ]; then
+  echo "WeiDU not found. Put the WeiDU binary in tools/weidu/ or on PATH." >&2
+  exit 1
+fi
+
+cd "$GAME_DIR"
+# Only BG:EE is supported for now. WeiDU exits 0 even after a fatal error, so
+# if it fails or does not list Candlekeep (AR2600), stop rather than guess.
+GAME_FILES=$("$WEIDU" --game . --list-files 2>&1) || GAME_FILES=
+if ! printf '%s\n' "$GAME_FILES" | grep -qi '^AR2600\.ARE'; then
+  echo "weidu --list-files failed in $GAME_DIR, or it is not BG:EE:" >&2
+  printf '%s\n' "$GAME_FILES" | grep -i 'error' | head -3 >&2
+  exit 1
+fi
+if printf '%s\n' "$GAME_FILES" | grep -qi '^AR0903\.ARE'; then
+  echo "This is BG2:EE. Isolde supports only BG:EE for now." >&2
+  exit 1
+fi
+COMPONENT=0
+if [ -f dlc/sod-dlc.zip ]; then
+  echo "dlc/sod-dlc.zip is still active: merge it with DLC Merger before installing mods." >&2
+  exit 1
+fi
+WEIDU_ARGS="--language 0 --use-lang en_US --no-exit-pause --noautoupdate --skip-at-view --log setup-IS_Isolde.debug"
+
+if [ "$ACTION" = uninstall ] || [ "$ACTION" = reinstall ]; then
+  if [ -f setup-IS_Isolde ] && grep -qi "IS_ISOLDE" WeiDU.log 2>/dev/null; then
+    ./setup-IS_Isolde $WEIDU_ARGS --force-uninstall $COMPONENT </dev/null
+  fi
+fi
+
+if [ "$ACTION" = install ] || [ "$ACTION" = reinstall ]; then
+  rm -rf IS_Isolde
+  cp -R "$REPO_DIR/IS_Isolde" IS_Isolde
+  cp "$WEIDU" setup-IS_Isolde
+  ./setup-IS_Isolde $WEIDU_ARGS --force-install $COMPONENT </dev/null
+fi

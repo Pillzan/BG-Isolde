@@ -1,0 +1,216 @@
+// Isolde Ashveil - BG:EE component: Candlekeep areas, scripts, dialogue,
+// creature, NPC registration, spawn and the move out of Candlekeep. Needs
+// lib/config.tpa and lib/shared.tpa to be included first.
+
+// Candlekeep areas (AR26xx). Dismissing Isolde in any of them sends her to
+// the waiting place in lib/config.tpa, because Candlekeep closes after the
+// prologue.
+OUTER_SET is_ck_count = 0
+OUTER_SPRINT is_ck_list ~~
+ACTION_FOR_EACH is_area IN
+  AR2600 AR2602 AR2605 AR2606 AR2607 AR2608 AR2609 AR2610 AR2611 AR2612
+  AR2613 AR2614 AR2615 AR2616 AR2617 AR2618 AR2619 AR2622 AR2623 AR2624
+  AR2626 AR2627 AR2628 AR2629 AR2630 AR2631 AR2632 AR2633 AR2634 AR2635
+  AR2636 AR2637 AR2638 AR2639 AR2640 AR2641 AR2642 AR2643
+BEGIN
+  OUTER_SET is_ck_count += 1
+  OUTER_SPRINT is_ck_list ~%is_ck_list% AreaCheck("%is_area%")~
+END
+OUTER_SPRINT is_candlekeep_check ~OR(%is_ck_count%)%is_ck_list%~
+
+// Does she start inside Candlekeep? Then she must leave it with the party or
+// move to the waiting place once the party gets there.
+OUTER_SET is_starts_in_ck = 0
+ACTION_IF (~%is_spawn_area%~ STRING_MATCHES_REGEXP ~^[Aa][Rr]26[0-9][0-9]$~ = 0) BEGIN
+  OUTER_SET is_starts_in_ck = 1
+END
+ACTION_IF (~%is_wait_area%~ STRING_MATCHES_REGEXP ~^[Aa][Rr]26[0-9][0-9]$~ = 0) BEGIN
+  FAIL ~is_wait_area must lie outside Candlekeep (see lib/config.tpa).~
+END
+
+// -----------------------------------------------------------------------------
+// Scripts and dialogue
+// -----------------------------------------------------------------------------
+// Every opening reply of a talk advances the counter and restarts the timer;
+// every opening line of an Elara banter restarts the banter timer.
+OUTER_SPRINT is_talk_next ~IncrementGlobal("IS#Talk","GLOBAL",1) RealSetGlobalTimer("IS#TalkTimer","GLOBAL",%is_talk_delay%)~
+OUTER_SPRINT is_banter_next ~IncrementGlobal("IS#BElara","GLOBAL",1) RealSetGlobalTimer("IS#BElaraTimer","GLOBAL",%is_banter_delay%)~
+
+COMPILE EVALUATE_BUFFER ~IS_Isolde/bg1/baf/IS#ISOL.baf~
+COMPILE ~IS_Isolde/bg1/baf/IS#ISOLD.baf~
+
+// Order matters: IS#ISOL.d creates IS#ISOLJ, which the others append to, and
+// banters.d creates IS#ISOLB.
+COMPILE EVALUATE_BUFFER ~IS_Isolde/bg1/dlg/IS#ISOL.d~
+                        ~IS_Isolde/bg1/dlg/talks.d~
+                        ~IS_Isolde/bg1/dlg/banters.d~
+                        ~IS_Isolde/bg1/dlg/interjections.d~
+
+// Banters with Elara Dawnshield, only if her mod (ED_Elara) is already
+// installed. Elara's own lines go into her banter file ED#ELARB.
+ACTION_IF (FILE_EXISTS_IN_GAME ~ED#ELARB.DLG~) BEGIN
+  COMPILE EVALUATE_BUFFER ~IS_Isolde/bg1/dlg/elara.d~
+END ELSE BEGIN
+  PRINT @3
+END
+
+// -----------------------------------------------------------------------------
+// Voice: look up the column of %is_voice% in CHARSND.2DA, which maps each
+// player voice to its vanilla strrefs by soundset slot (row label = slot).
+// Row 0 of the array is the column header row.
+// -----------------------------------------------------------------------------
+COPY_EXISTING ~CHARSND.2DA~ ~override~
+  READ_2DA_ENTRIES_NOW is_charsnd 30
+  SET is_voice_col = 0 - 1
+  FOR (c = 0; c < 30; ++c) BEGIN
+    READ_2DA_ENTRY_FORMER is_charsnd 0 c is_hdr
+    PATCH_IF (~%is_hdr%~ STRING_EQUAL_CASE ~%is_voice%~) BEGIN
+      SET is_voice_col = c
+    END
+  END
+  PATCH_IF (is_voice_col < 0) BEGIN
+    PATCH_FAIL ~Voice %is_voice% not found in CHARSND.2DA (see lib/config.tpa).~
+  END
+  BUT_ONLY
+
+// -----------------------------------------------------------------------------
+// Creature. Built from an empty CRE so nothing is inherited from another NPC.
+// Half-elf Fighter 1 / Cleric 1: THAC0 20 (fighter); each save is the better
+// of SAVEWAR.2DA and SAVEPRS.2DA at level 1 (14/16/15/17/17 and
+// 10/14/13/16/15), so 10/14/13/16/15. CLABFI01 and CLABPR01 give no level-1
+// innates; Turn Undead is a class button, not a spell.
+// -----------------------------------------------------------------------------
+CREATE CRE ~IS#ISOL~
+  SAY NAME1 @100
+  SAY NAME2 @100
+  // Soundset: clear every sound strref, then fill in the vanilla player
+  // voice chosen in lib/config.tpa (read from CHARSND.2DA above).
+  FOR (i = 0xa4; i < 0x234; i += 4) BEGIN
+    WRITE_LONG i (0 - 1)
+  END
+  FOR (r = 1; r < is_charsnd; ++r) BEGIN
+    READ_2DA_ENTRY_FORMER is_charsnd r 0 is_snd_slot
+    READ_2DA_ENTRY_FORMER is_charsnd r (is_voice_col + 1) is_snd_ref
+    PATCH_IF (IS_AN_INT is_snd_slot AND is_snd_slot >= 0 AND is_snd_slot < 100) BEGIN
+      WRITE_LONG (0xa4 + is_snd_slot * 4) is_snd_ref
+    END
+  END
+  SAY BIO @101
+
+  WRITE_LONG  0x10 0x1          // flags: show long name
+  WRITE_LONG  0x14 0            // XP value when killed
+  WRITE_LONG  0x18 0            // current XP
+  WRITE_LONG  0x1c 0            // gold
+  WRITE_SHORT 0x24 11           // current HP
+  WRITE_SHORT 0x26 11           // maximum HP
+  WRITE_LONG  0x28 0x6011       // animation: CLERIC_FEMALE_ELF (half-elves use the elf body)
+  // Colours (MPALETTE.BMP rows): black, charcoal and silver.
+  WRITE_BYTE  0x2c 79           // metal: silver
+  WRITE_BYTE  0x2d 63           // minor: light grey, silver trim
+  WRITE_BYTE  0x2e 136          // major: black
+  WRITE_BYTE  0x2f 1            // skin: pale
+  WRITE_BYTE  0x30 66           // leather: charcoal
+  WRITE_BYTE  0x31 21           // armor: dark grey
+  WRITE_BYTE  0x32 136          // hair: black
+  WRITE_ASCII 0x34 ~IS#ISOLS~ #8   // small portrait
+  WRITE_ASCII 0x3c ~IS#ISOLL~ #8   // large portrait
+  WRITE_SHORT 0x46 10           // natural AC
+  WRITE_SHORT 0x48 10           // effective AC
+  WRITE_BYTE  0x52 20           // THAC0
+  WRITE_BYTE  0x53 1            // attacks per round
+  WRITE_BYTE  0x54 10           // save vs. death
+  WRITE_BYTE  0x55 14           // save vs. wands
+  WRITE_BYTE  0x56 13           // save vs. polymorph
+  WRITE_BYTE  0x57 16           // save vs. breath
+  WRITE_BYTE  0x58 15           // save vs. spells
+  WRITE_BYTE  0x234 1           // level, first class (Fighter)
+  WRITE_BYTE  0x235 1           // level, second class (Cleric)
+  WRITE_BYTE  0x236 0
+  WRITE_BYTE  0x237 2           // SEX stat: female
+  WRITE_BYTE  0x238 17          // STR
+  WRITE_BYTE  0x239 0           // STR bonus %
+  WRITE_BYTE  0x23a 13          // INT
+  WRITE_BYTE  0x23b 17          // WIS
+  WRITE_BYTE  0x23c 15          // DEX
+  WRITE_BYTE  0x23d 16          // CON
+  WRITE_BYTE  0x23e 12          // CHA
+  WRITE_BYTE  0x23f 10          // morale
+  WRITE_BYTE  0x240 2           // morale break
+  WRITE_BYTE  0x241 255         // racial enemy: none
+  WRITE_SHORT 0x242 60          // morale recovery time
+  WRITE_LONG  0x244 0           // kit: none
+  WRITE_ASCII 0x248 ~IS#ISOL~ #8   // override script
+  WRITE_ASCII 0x268 ~DPLAYER~ #8   // default script (BG1 party AI; never DPLAYER2)
+  WRITE_BYTE  0x270 128         // EA: NEUTRAL
+  WRITE_BYTE  0x271 1           // GENERAL: HUMANOID
+  WRITE_BYTE  0x272 3           // RACE: HALF_ELF
+  WRITE_BYTE  0x273 8           // CLASS: FIGHTER_CLERIC
+  WRITE_BYTE  0x275 2           // GENDER: FEMALE
+  WRITE_BYTE  0x27b 0x21        // ALIGNMENT: LAWFUL_NEUTRAL
+  WRITE_ASCII 0x280 ~IS#ISOL~ #32  // script name / death variable
+  WRITE_ASCII 0x2cc ~IS#ISOL~ #8   // dialogue
+
+  // Weapon proficiencies (opcode 233; parameter 2 = WEAPPROF.2DA id)
+  LPF ADD_CRE_EFFECT INT_VAR opcode = 233 target = 1 timing = 9 parameter1 = 2 parameter2 = 101 END // Mace
+  LPF ADD_CRE_EFFECT INT_VAR opcode = 233 target = 1 timing = 9 parameter1 = 1 parameter2 = 97  END // War Hammer
+  LPF ADD_CRE_EFFECT INT_VAR opcode = 233 target = 1 timing = 9 parameter1 = 1 parameter2 = 112 END // Sword and Shield Style
+
+  // Level 1 priest spells: one slot for Cleric 1 plus two for WIS 17
+  // (MXSPLPRS.2DA, MXSPLWIS.2DA).
+  ADD_MEMORIZED_SPELL ~SPPR101~ #0 ~priest~     // Bless
+  ADD_MEMORIZED_SPELL ~SPPR103~ #0 ~priest~     // Cure Light Wounds
+  ADD_MEMORIZED_SPELL ~SPPR107~ #0 ~priest~     // Protection from Evil
+
+  // Starting equipment (vanilla items except Final Mercy)
+  ADD_CRE_ITEM ~IS#MERCY~ #0 #0 #0 ~IDENTIFIED~ ~WEAPON1~ EQUIP
+  ADD_CRE_ITEM ~HAMM01~   #0 #0 #0 ~IDENTIFIED~ ~WEAPON2~          // War Hammer
+  ADD_CRE_ITEM ~SLNG01~   #0 #0 #0 ~IDENTIFIED~ ~INV1~             // Sling (a Fighter/Cleric has
+                                                                   // only two weapon slots, so a
+                                                                   // WEAPON3 item would be hidden)
+  ADD_CRE_ITEM ~BULL01~   #40 #0 #0 ~IDENTIFIED~ ~QUIVER1~         // 40 Bullets
+  ADD_CRE_ITEM ~CHAN01~   #0 #0 #0 ~IDENTIFIED~ ~ARMOR~            // Chain Mail
+  ADD_CRE_ITEM ~SHLD03~   #0 #0 #0 ~IDENTIFIED~ ~SHIELD~           // Medium Shield
+  ADD_CRE_ITEM ~POTN08~   #2 #0 #0 ~IDENTIFIED~ ~QITEM1~           // 2 x Potion of Healing
+  ADD_CRE_ITEM ~POTN20~   #1 #0 #0 ~IDENTIFIED~ ~QITEM2~           // Antidote
+
+// -----------------------------------------------------------------------------
+// NPC registration: post, join and dream files, keyed by script name.
+// The engine reads missing trailing columns as empty, as with vanilla rows
+// such as TTXAN.
+// -----------------------------------------------------------------------------
+APPEND ~PDIALOG.2DA~ ~IS#ISOL          IS#ISOLP          IS#ISOLJ          IS#ISOLD~
+  UNLESS ~^IS#ISOL[ %TAB%]~
+
+// Banter file, keyed by script name.
+APPEND ~INTERDIA.2DA~ ~IS#ISOL        IS#ISOLB~
+  UNLESS ~^IS#ISOL[ %TAB%]~
+
+// -----------------------------------------------------------------------------
+// Spawn (once per game, guarded by IS#Spawned) and, when she starts in
+// Candlekeep, the move to the waiting place (once, guarded by IS#Relocated).
+// -----------------------------------------------------------------------------
+// Each block goes into the area's own script, as named in the ARE header. If
+// that script does not exist, the installer creates it from the block alone.
+DEFINE_ACTION_FUNCTION IS_AREA_BLOCK
+  STR_VAR area = ~~
+          baf  = ~~
+BEGIN
+  COPY_EXISTING ~%area%.ARE~ ~override~
+    READ_ASCII 0x94 is_area_script (8) NULL
+    BUT_ONLY
+  ACTION_IF (~%is_area_script%~ STRING_EQUAL ~~) BEGIN
+    FAIL ~%area%.ARE has no area script name; choose another area in lib/config.tpa.~
+  END
+  ACTION_IF (FILE_EXISTS_IN_GAME ~%is_area_script%.BCS~) BEGIN
+    EXTEND_TOP ~%is_area_script%.BCS~ ~%baf%~ EVALUATE_BUFFER
+  END ELSE BEGIN
+    COPY ~%baf%~ ~override/%is_area_script%.BCS~
+      EVALUATE_BUFFER
+      COMPILE_BAF_TO_BCS
+  END
+END
+
+LAF IS_AREA_BLOCK STR_VAR area = EVAL ~%is_spawn_area%~ baf = ~IS_Isolde/bg1/baf/spawn.baf~ END
+ACTION_IF is_starts_in_ck BEGIN
+  LAF IS_AREA_BLOCK STR_VAR area = EVAL ~%is_wait_area%~ baf = ~IS_Isolde/bg1/baf/relocate.baf~ END
+END

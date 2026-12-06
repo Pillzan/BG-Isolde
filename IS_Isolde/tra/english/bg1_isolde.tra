@@ -1,0 +1,50 @@
+// Creature, first meeting, dismissal. Range @100-@199.
+
+// Creature
+@100  = ~Isolde~
+
+@101  = ~ISOLDE ASHVEIL, called "the Keeper of Graves" by those who mean it kindly and by some who do not, was born in Athkatla to a human gravedigger and an elven mother who left when Isolde was still small. Nobody ever told her where her mother went. She grew up among headstones, and says the dead were always easier to talk to than the neighbors.
+
+At seventeen she was taken in by Father Aldren, an elderly priest of Jergal, the Scribe of the Dead. He taught her the rites, the patience the grieving need, and the use of a mace for the rare nights when the graves had to be defended from the living. In time he became a second father to her.
+
+When bodies began to vanish from Athkatla's cemeteries, Isolde and Aldren followed the trail to a crypt beneath the city, where a necromancer was working on the dead. Aldren fell in the fight. Isolde survived, but when she returned for his body it was gone.
+
+She left Athkatla soon after, carrying his mace, Final Mercy. She travels the Sword Coast in search of whoever took him, and of what was done with him. Calm, dry-humored and slow to share what she feels, she believes that death is a natural end owed to every living thing, and that no one has the right to take it from them.~
+
+// First meeting
+@110  = ~Mind your step; that one is older than it looks, and so is its occupant. You aren't here to pay your respects, I take it. Few people are. I am Isolde Ashveil, a priest of Jergal. Nashkel's graves have been restless since the mine went bad, or so the town says. I came to see whether the town is right.~
+@111  = ~(A half-elven woman in charcoal and silver stands on the path below the shrine, a heavy book of burial rites open in one hand. She marks her page with a black ribbon before she looks up.)
+
+You have the look of someone who grew up inside these walls. Most visitors walk past this shrine without slowing down; you stopped. I am Isolde Ashveil, a priest of Jergal. I came to Candlekeep to read about burial customs, and about some less wholesome uses people have found for the dead. The monks let me read out here, as long as I don't bleed on anything.~
+@112  = ~Less wholesome uses? You study necromancy?~
+@113  = ~A priest of Jergal? I don't know much about him.~
+@114  = ~I don't have time for strangers.~
+@115  = ~I study it the way a physician studies plague. You don't have to love a sickness to learn its habits.~
+@116  = ~Bodies have been stolen from the graves of Athkatla. I followed the thieves once, and I lost someone who mattered to me in the doing. I mean to find out how it was done, so that I can find out who did it.~
+@117  = ~Few do. He is the Scribe of the Dead, the Pitiless One. Don't look so alarmed; "pitiless" only means that he cannot be bribed. He keeps the records of every life that ends, and he does not lose any.~
+@118  = ~His priests see that the dead get what they are owed: a proper burial, a name spoken, and to be left alone afterward. That last one is harder than it sounds.~
+@119  = ~Then I won't keep you. Time is the one thing nobody gets back. I would know.~
+@120  = ~I have done what I came here to do. If you are traveling, I could use company on the road, and you could use someone who fights well, heals adequately, and knows not to talk during funerals.~
+@121  = ~Then come with us.~
+@122  = ~What do you want out of it?~
+@123  = ~Not now.~
+@124  = ~Answers, mostly. The roads are full of people who have seen strange things and never thought to mention them to a priest. And bandits who would happily put me in a grave of my own if I traveled alone.~
+@125  = ~I won't pretend to be good company. But I am steady, and I do not leave people behind.~
+@126  = ~Good. I'll try to be useful, and only a little morbid.~
+@127  = ~As you like. I am not going anywhere in a hurry. Neither is anyone else I spend my time with.~
+@130  = ~So you made it out of Candlekeep after all. The monks closed the gates behind you, and then they very politely showed me the road as well. I have been keeping Nashkel's dead company since. They are better listeners than its living. Do you still need a priest?~
+@131  = ~You again. Changed your mind, or only passing through? The offer stands, if you want it.~
+
+// Dismissal and re-recruitment
+@139  = ~So this is where we part ways? Say so plainly. I would rather hear it than guess.~
+@140  = ~You're sending me away here? Candlekeep will close its gates behind you, and I would rather not spend the rest of my life reading in the rain. Send me somewhere I can be found.~
+@141  = ~No, I spoke too soon. Stay with us.~
+@142  = ~Wait here for me.~
+@143  = ~Go to the graveyard in Nashkel, by the Temple of Helm. We'll find you there.~
+@144  = ~Good. I would have hated to find a new excuse for walking in the rain.~
+@145  = ~I'll be here. Not much has ever made me leave a place in a hurry.~
+@146  = ~Nashkel, then. The graves there could use someone who remembers their names. Don't make me wait so long that I start talking to them.~
+@150  = ~You came back. I'm not surprised; only pleased, which is worse. Do you need me again?~
+@151  = ~Yes. Join us again.~
+@152  = ~Not yet.~
+@153  = ~Then I'll wait. I'm good at it. It is half of my profession.~

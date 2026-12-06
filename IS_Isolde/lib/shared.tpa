@@ -1,0 +1,114 @@
+// Isolde Ashveil - code shared by every component.
+
+// Copies the portraits (large 210x330, medium 169x266, small 54x84; 24-bit
+// BMP), built by tools/make_portraits.py from Isolde.png. A missing
+// portrait is skipped, so the mod installs before the artwork exists.
+DEFINE_ACTION_FUNCTION IS_PORTRAITS BEGIN
+  ACTION_FOR_EACH is_size IN L M S BEGIN
+    ACTION_IF FILE_EXISTS ~IS_Isolde/portraits/IS#ISOL%is_size%.bmp~ BEGIN
+      COPY ~IS_Isolde/portraits/IS#ISOL%is_size%.bmp~
+           ~override/IS#ISOL%is_size%.BMP~
+    END
+  END
+END
+
+// Final Mercy +1, a copy of the vanilla Mace +1 (BLUN05): 1d6+2 crushing,
+// THAC0 +1, speed factor 6, weight 8, enchantment +1, same icons, animation
+// and sounds. Changes: name, description, +1d4 crushing damage against
+// undead, Remove Fear once per day, and a Isolde-only restriction.
+// "itm" and "owner" are parameters so a later BG2 copy can reuse the code.
+DEFINE_ACTION_FUNCTION IS_MERCY_ITEM
+  STR_VAR itm   = ~IS#MERCY~
+          owner = ~IS#ISOL~
+          base  = ~BLUN05~
+BEGIN
+  // The bonus damage lives in an EFF so that opcode 177 can filter on
+  // GENERAL.IDS = UNDEAD (4).
+  ACTION_IF (NOT FILE_EXISTS_IN_GAME ~IS#MERCY.EFF~) BEGIN
+    CREATE EFF ~IS#MERCY~
+      WRITE_LONG 0x10 12           // opcode: HP: Damage
+      WRITE_LONG 0x14 2            // target: preset target
+      WRITE_LONG 0x1c 0            // parameter 1: no fixed amount
+      WRITE_LONG 0x20 0            // parameter 2: crushing, normal mode
+      WRITE_LONG 0x24 1            // timing: instant / permanent
+      WRITE_SHORT 0x2c 100         // probability 1
+      WRITE_SHORT 0x2e 0           // probability 2
+      WRITE_LONG 0x38 1            // dice thrown: 1
+      WRITE_LONG 0x3c 4            // dice size: d4
+  END
+
+  COPY_EXISTING ~%base%.ITM~ ~override/%itm%.ITM~
+    SAY NAME2 @20
+    SAY IDENTIFIED_DESC @21
+    WRITE_LONG 0x4c 8            // weight
+    WRITE_SHORT 0x42 0           // lore to identify: none needed
+    // Melee header: apply IS#MERCY.EFF to undead targets on hit.
+    LPF ADD_ITEM_EFFECT INT_VAR
+      type = 1                   // melee header
+      opcode = 177               // Use EFF file
+      target = 2                 // preset target
+      timing = 1
+      parameter1 = 4             // UNDEAD
+      parameter2 = 3             // GENERAL.IDS
+      probability1 = 100
+    STR_VAR resource = ~IS#MERCY~
+    END
+    // Remove Fear once per day: a new ability header (0x38 bytes) appended
+    // to the header table. WeiDU v251 has no ADD_ITEM_HEADER, so it is
+    // written by hand. Fields as in vanilla once-a-day items (Gloves of
+    // Healing, BRAC20): used from the item slot, identified to use, 1 charge
+    // that recharges after resting (drained 3, flag 0x800).
+    READ_LONG  0x64 is_hdr_off
+    READ_SHORT 0x68 is_hdr_cnt
+    READ_LONG  0x6a is_fx_off
+    READ_SHORT 0x70 is_fx_total              // equipped effects
+    FOR (h = 0; h < is_hdr_cnt; ++h) BEGIN
+      READ_SHORT (is_hdr_off + h * 0x38 + 0x1e) is_h_fx
+      SET is_fx_total += is_h_fx
+    END
+    SET is_new = is_hdr_off + is_hdr_cnt * 0x38
+    INSERT_BYTES is_new 0x38
+    WRITE_SHORT 0x68 (is_hdr_cnt + 1)
+    PATCH_IF (is_fx_off >= is_new) BEGIN
+      WRITE_LONG 0x6a (is_fx_off + 0x38)
+    END
+    WRITE_BYTE  (is_new + 0x00) 3            // type: magical
+    WRITE_BYTE  (is_new + 0x01) 1            // must be identified
+    WRITE_BYTE  (is_new + 0x02) 3            // location: item slot
+    WRITE_ASCII (is_new + 0x04) ~SPPR108B~ #8 // icon: Remove Fear
+    WRITE_BYTE  (is_new + 0x0c) 5            // target: caster
+    WRITE_SHORT (is_new + 0x0e) 1            // range
+    WRITE_SHORT (is_new + 0x12) 1            // speed
+    WRITE_SHORT (is_new + 0x1e) 0            // effect count (added below)
+    WRITE_SHORT (is_new + 0x20) is_fx_total  // first effect index
+    WRITE_SHORT (is_new + 0x22) 1            // charges
+    WRITE_SHORT (is_new + 0x24) 3            // when drained: recharges
+    WRITE_LONG  (is_new + 0x26) 0x800        // recharge after resting
+    WRITE_SHORT (is_new + 0x2a) 1            // projectile: none
+    // The new header is the only magical one (BLUN05 has one melee header):
+    // cast Remove Fear (SPPR108) instantly at caster level 1. Its own area
+    // effect spreads from Isolde.
+    LPF ADD_ITEM_EFFECT INT_VAR
+      type = 3                   // magical header
+      opcode = 146              // Cast spell
+      target = 1                 // self
+      timing = 1
+      parameter1 = 1             // caster level
+      parameter2 = 1             // cast instantly
+      probability1 = 100
+    STR_VAR resource = ~SPPR108~
+    END
+    // Usable only by the creature whose script name is "owner".
+    // Opcode 319 must sit on the item itself (not in an EFF); power = 1 means
+    // "restrict to the match"; special holds the message shown to others.
+    LPF ADD_ITEM_EQEFFECT INT_VAR
+      opcode = 319
+      target = 1
+      timing = 2
+      parameter1 = 0
+      parameter2 = 11            // actor's script name, held in resource
+      power = 1
+      special = RESOLVE_STR_REF(@22)
+    STR_VAR resource = EVAL ~%owner%~
+    END
+END

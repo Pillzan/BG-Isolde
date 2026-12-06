@@ -1,0 +1,40 @@
+# Files IS_Isolde component 0 (BG:EE) puts into override/. One name per line.
+# 'patched:' lines name vanilla (or Elara) resources that are modified in place:
+# their SHA-1 (or absence) must be identical before install and after uninstall.
+# Assumes Elara Dawnshield is installed first (ED#ELARB.DLG).
+
+AR2600.BCS
+AR4800.BCS
+BASSIL.DLG
+BIMOEN.DLG
+BJAHEI.DLG
+BRAGE.DLG
+BVICON.DLG
+BXZAR.DLG
+ED#ELARB.DLG
+INTERDIA.2DA
+IS#MERCY.EFF
+IS#MERCY.ITM
+IS#ISOL.BCS
+IS#ISOL.CRE
+IS#ISOL.DLG
+IS#ISOLB.DLG
+IS#ISOLD.BCS
+IS#ISOLL.BMP
+IS#ISOLM.BMP
+IS#ISOLS.BMP
+IS#ISOLJ.DLG
+IS#ISOLP.DLG
+PDIALOG.2DA
+
+# patched: AR2600.BCS
+# patched: AR4800.BCS
+# patched: PDIALOG.2DA
+# patched: INTERDIA.2DA
+# patched: BIMOEN.DLG
+# patched: BJAHEI.DLG
+# patched: BVICON.DLG
+# patched: BXZAR.DLG
+# patched: BASSIL.DLG
+# patched: BRAGE.DLG
+# patched: ED#ELARB.DLG

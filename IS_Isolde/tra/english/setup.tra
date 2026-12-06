@@ -1,0 +1,38 @@
+// Installer and item strings for Isolde Ashveil. Range @1-@99.
+
+@1    = ~Isolde Ashveil NPC for BG:EE~
+@2    = ~This mod requires Baldur's Gate: Enhanced Edition.~
+@3    = ~Elara Dawnshield (ED_Elara) is not installed, so the banters between Isolde and Elara are skipped. To get them, install Elara first and then reinstall Isolde.~
+
+// Item: Final Mercy +1
+@20   = ~Final Mercy +1~
+
+@21   = ~This mace of blackened steel once belonged to Father Aldren, a priest of Jergal in Athkatla, who carried it for forty years in defense of the city's graves. Silver prayers to the Scribe of the Dead run in thin lines around the flanges, worn smooth where a hand has rested on them through many long vigils. Aldren called it "Final Mercy", and claimed it had never struck anyone who did not deserve a rest. His apprentice, Isolde Ashveil, has carried it since the night he died.
+
+Around the haft, in Aldren's own hand, is engraved:
+
+"Death is not a punishment. Undeath is."
+
+STATISTICS:
+
+Combat abilities:
+– +1d4 crushing damage against undead
+
+Charge abilities:
+– Remove Fear once per day
+
+THAC0: +1
+Damage: 1d6 +2
+Damage type: Crushing
+Speed Factor: 6
+Proficiency Type: Mace
+Type: One-handed
+Requires:
+ 12 Strength
+
+Weight: 8
+
+Usable only by:
+ Isolde~
+
+@22   = ~Only Isolde may wield Final Mercy.~

@@ -1,0 +1,18 @@
+// Only installed when Isolde starts in Candlekeep (lib/bg1.tpa). Added to
+// the top of the waiting area's script with EVALUATE_BUFFER.
+//
+// Candlekeep closes behind the party after the prologue. If she never joined
+// and is alive, the party finds her here instead, once: the copy left in
+// Candlekeep removes itself when the party comes back (IS#ISOL.baf).
+// IS#Joined is set by every JoinParty() in her dialogue.
+IF
+  Global("IS#Spawned","GLOBAL",1)
+  Global("IS#Joined","GLOBAL",0)
+  Global("IS#Relocated","GLOBAL",0)
+  !Dead("IS#ISOL")
+THEN
+  RESPONSE #100
+    SetGlobal("IS#Relocated","GLOBAL",1)
+    CreateCreature("IS#ISOL",[%is_wait_x%.%is_wait_y%],%is_wait_face%)
+    Continue()
+END

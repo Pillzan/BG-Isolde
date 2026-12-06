@@ -1,0 +1,7 @@
+// Isolde's interjections (bg1/dlg/interjections.d). Range @600-@699.
+
+// Bassilus and his undead "family"
+@600  = ~Those are not your family, Bassilus. Those are people who were promised rest, and you broke the promise. Jergal has their names. He will have yours as well.~
+
+// Brage
+@610  = ~(Isolde speaks quietly.) Whatever was done to him, he did not choose it. His wife and children are owed their rites, and so is he, when the time comes. Let's not add to the dead tonight if we can help it.~

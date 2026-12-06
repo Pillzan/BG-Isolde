@@ -1,0 +1,94 @@
+// Isolde's talks with the player (bg1/dlg/talks.d). Range @200-@399.
+
+// --- Talk 1: fear of dying ---
+@200  = ~Can I ask you something odd? You needn't answer. Do you fear dying?~
+@201  = ~Doesn't everyone?~
+@202  = ~I fear what comes before it more. The pain. The waiting.~
+@203  = ~Not now, Isolde.~
+@204  = ~No, not everyone. Some people fear being forgotten, and death is only the door they think it comes through. Others fear the reckoning: what Jergal writes in his book about them.~
+@205  = ~I asked because people who have looked death in the face treat it either as a monster or as a joke. I don't think you do either. I find that... restful.~
+@206  = ~That is the honest answer, and the rarest one. Most people pretend the fear is about what comes after, because what comes before is harder to say out loud.~
+@207  = ~Of course. Morbid questions keep. That is rather their nature.~
+@208  = ~For the record, I don't fear it either. I only object to being early.~
+
+// --- Talk 2: the gravedigger's daughter ---
+@210  = ~Did you know the thing people say most often at a graveside is "I should have visited more"? My father counted. He was a gravedigger, and he kept a tally on the wall of his shed for thirty years.~
+@211  = ~That's grim.~
+@212  = ~Tell me about him.~
+@213  = ~And your mother?~
+@214  = ~It's honest. He thought the living should hear it while they still had time to visit. He told the tally to anyone who lingered. Not many lingered.~
+@215  = ~He was a quiet man with enormous hands. He could dig a grave in frozen ground in two hours and still have the patience to teach me my letters from the headstones. That is how I learned to read: names, dates, and "beloved".~
+@216  = ~An elf. She left when I was six. Nobody would tell me where she went, and my father never put her on his tally wall, so I suppose he never believed her dead. I learned not to wonder about her too loudly.~
+@217  = ~He died when I was sixteen. I dug his grave myself. It seemed right; he would have complained about anyone else's corners.~
+
+// --- Talk 3: rain ---
+@220  = ~Listen. Rain on the canvas. I know it is only weather, but there is no sound in the world I like better. It makes everyone stay where they are for a while.~
+@221  = ~You like it because nobody can leave.~
+@222  = ~I'd rather listen to you than to the rain.~
+@223  = ~I'd rather it stopped. My boots are full of water.~
+@224  = ~...That is more perceptive than I would have liked. Yes, perhaps. When it rains, everyone I care for is within reach. It is a small comfort, but I collect small comforts.~
+@225  = ~(She is quiet for a moment, and you catch the beginning of a smile before she turns it into something drier.) That is either a compliment or a very poor opinion of the rain. I'll take it as the first. Don't let it go to your head.~
+@226  = ~Then take them off and let me tell you about the book I'm reading: burial customs of the Chultan coast. It's a great deal cheerier than it sounds. Mostly.~
+@227  = ~Thank you for sitting with me. I don't say that often.~
+
+// --- Talk 4 (Chapter 3+): Father Aldren ---
+@230  = ~You've seen me polish this mace more often than I sharpen anything else. It isn't vanity. It belonged to Father Aldren.~
+@231  = ~Who was he?~
+@232  = ~You speak of him as if he were family.~
+@233  = ~Another time.~
+@234  = ~A priest of Jergal in Athkatla. Old even when I met him, with a voice like a door that needed oiling. He found me at seventeen, sitting on my father's grave in the middle of the night. Instead of sending me home, he handed me a lantern and asked if I would help him with the night's burials.~
+@235  = ~He taught me the rites. More than that, he taught me how to sit with the grieving without trying to fix them. "They don't need you to make it better," he would say. "They need you not to leave."~
+@236  = ~He was. A second father, after the first was gone. I never told him so; I assumed there would be time. I am a priest of the god of the dead, and I still made that mistake.~
+@237  = ~Another time, then. He would say that everything keeps, eventually.~
+
+// --- Talk 5 (Chapter 3+): Gorion's rite ---
+@240  = ~May I ask about Gorion? You never said whether anyone saw to his body, after the ambush.~
+@241  = ~There wasn't time. We ran.~
+@242  = ~I buried him as well as I could.~
+@243  = ~I don't want to talk about him.~
+@244  = ~Then he was left to the road. I'm sorry. That isn't a judgment; it is the oldest story there is. The living run, and the dead wait for them.~
+@245  = ~Then you did more than most manage. A shallow grave and a few honest words outweigh a marble tomb that nobody visits.~
+@246  = ~If you wish, I could speak Jergal's rite for him. It doesn't need the body. It needs only his name, and someone who remembers it. That would be you.~
+@247  = ~Yes. I'd like that.~
+@248  = ~Maybe another time.~
+@249  = ~(Isolde bows her head and speaks quietly, in a cadence older than the words.) "Gorion of Candlekeep. Your account is closed. Your name is written. Nothing is owed and nothing is taken. Rest."
+
+It is done. Whatever else he was owed, he has that now.~
+@250  = ~The offer doesn't expire. Neither does he, in the only sense that matters.~
+@251  = ~Then I won't press. Grief is not a door to be kicked in.~
+
+// --- Talk 6 (Chapter 3+): the crypt ---
+@260  = ~I dreamed about the crypt again last night. Don't look at me like that; I don't have nightmares often. Only that one.~
+@261  = ~Tell me what happened.~
+@262  = ~(Sit beside her without asking.)~
+@263  = ~Everyone has bad dreams. Get some rest.~
+@264  = ~Bodies had been going missing for months. Aldren and I followed the cart tracks to a crypt under the oldest cemetery in Athkatla. There was a man down there, if I can call him that, stitching the dead together by lamplight. Very neat stitches, I remember.~
+@265  = ~We fought him. Aldren held him off long enough for me to break his circle, and paid for it. I carried Aldren out and left him by the cemetery gate for one hour, one hour, to fetch the watch. When I came back his body was gone, and so was the man.~
+@266  = ~Nobody steals an old priest's body to bury it. Someone took him to use him. That is what I see when I close my eyes.~
+@267  = ~(For a long while she says nothing. Then her shoulder comes to rest against yours, very slightly, as if by accident.) ...Thank you. That was the right answer. I don't know how you knew.~
+@268  = ~Wise. I'll try. The trick is not to look for him in the dark. I'm not very good at that trick yet.~
+@269  = ~I will find him. Whatever has been done to him, I will find him and give him back to Jergal. That is all I want. That, and for whoever did it to explain themselves to me at some length.~
+
+// --- Talk 7 (Chapter 5+): counting ---
+@270  = ~I have a confession, and you are not allowed to laugh. Every night before I sleep, I count all of you. Every name. If I can't see someone, I get up and look for them.~
+@271  = ~That isn't funny. It's sweet.~
+@272  = ~Because of Aldren.~
+@273  = ~You count me too?~
+@274  = ~It is neither sweet nor funny; it's a habit, like biting one's nails. But I'm glad you don't think it foolish.~
+@275  = ~Because of Aldren. Because I left him alone for one hour. I know it isn't a rational fear. Knowing doesn't help.~
+@276  = ~(She looks at you a moment longer than she needs to.) Twice, usually. Once with the others, and once more to be sure. Don't read anything into that. I'm a careful woman.~
+@277  = ~I taught myself not to grow attached to people. It doesn't seem to have worked this time. I haven't yet decided whether I'm sorry.~
+
+// --- Talk 8 (Chapter 5+): what follows you ---
+@280  = ~You talk in your sleep. Not in words, exactly. And I have seen how death gathers wherever you walk: assassins, bounty hunters, men who meet you once and are buried by evening.~
+@281  = ~Are you afraid of me?~
+@282  = ~If it's too dangerous, you can leave.~
+@283  = ~I have no idea what it means. Do you?~
+@284  = ~No. I know death's habits; I have lived with them all my life. Whatever is following you, it is not you. And if it is part of you, I would rather be close enough to see it coming.~
+@285  = ~That's the most foolish thing you've ever said to me, and I have heard you argue with a merchant over three coppers. I'm not leaving. That's the end of it.~
+@286  = ~Not yet. Jergal's priests keep records; perhaps somewhere there is an entry about what you are. If there is, I would like to read it before anyone else does.~
+@287  = ~When all this is over, I will have to go back to Athkatla. I've been putting it off. I would... not mind company, when I do. You needn't answer now. Only remember that I asked.~
+@288  = ~I'll come with you.~
+@289  = ~We'll see when the time comes.~
+@290  = ~(For once she doesn't hide her smile.) Then that's settled. I'll hold you to it, you know. Priests of Jergal keep very good records.~
+@291  = ~That's fair. The future is a poor place to make promises. I'll ask again when we get there.~

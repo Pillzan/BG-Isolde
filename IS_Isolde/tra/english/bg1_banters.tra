@@ -1,0 +1,110 @@
+// Banters: Isolde and Elara Dawnshield (bg1/dlg/elara.d) and vanilla
+// companions (bg1/dlg/banters.d). Range @400-@599. Text only.
+
+// --- Elara 1 (Isolde opens): what Elara prays for ---
+@400  = ~You pray every morning before the rest of us are awake, Elara. Forgive me, I'm a light sleeper. What does a paladin of Torm ask for?~
+@401  = ~Strength to keep my oaths. And forgiveness for the days I don't. Does that sound foolish to you?~
+@402  = ~Not at all. It sounds like hard work. My prayers are shorter: I ask Jergal to keep good records, and I promise to do the same.~
+@403  = ~That's all? No strength, no guidance?~
+@404  = ~Jergal is not that sort of god. He doesn't help; he witnesses. There's a comfort in it. Nothing you do is ever lost, even when it is never praised.~
+@405  = ~I think I would find that frightening. Every mistake written down forever.~
+@406  = ~Every kindness too. He's very thorough. You'd come out of his ledger better than you think.~
+
+// --- Elara 2 (Elara opens): the black wardrobe ---
+@410  = ~Isolde, may I ask you something personal? Do you own a single garment that isn't black?~
+@411  = ~I own one in charcoal. And the silver trim, if you're counting.~
+@412  = ~I am counting. Is it a vow? A rule of your temple?~
+@413  = ~It's practical. Black hides grave dirt, ash, blood, and the fact that I haven't had time to wash in a week. You wear white and silver, Elara. I've seen you scrub your tabard by moonlight.~
+@414  = ~...It does show every speck.~
+@415  = ~I know. It's the most heroic thing about you. I mean that kindly.~
+@416  = ~(Elara laughs.) I'll take it kindly, then. But one day I am buying you something blue.~
+@417  = ~And on that day I will wear it to your funeral. Many, many years from now.~
+
+// --- Elara 3 (Isolde opens): courage ---
+@420  = ~You stepped in front of that blade today without even looking. You do it every time someone is in danger.~
+@421  = ~Someone has to. My shield is bigger than most.~
+@422  = ~It isn't the size of the shield I'm worried about. A brave woman who dies in her first season does very little good in her second.~
+@423  = ~You think I'm reckless.~
+@424  = ~I think you're brave and young, and I have buried a great many people who were both. Courage is only useful if you live to use it twice.~
+@425  = ~...And if I hold back, and someone behind me dies? I've lived that already. I won't again.~
+@426  = ~Then don't hold back. Only let me stand beside you, so the blade has two of us to think about. That's all I'm asking.~
+@427  = ~That I can agree to.~
+
+// --- Elara 4 (Elara opens): prayers for enemies ---
+@430  = ~I saw you kneel by those bandits after the fight. You prayed over them as if they were pilgrims. They would have killed us, Isolde.~
+@431  = ~Yes. And now they're dead, and they won't kill anyone. What's left is the part that belongs to Jergal.~
+@432  = ~But they don't deserve the same rites as their victims.~
+@433  = ~Death isn't a reward or a punishment, Elara. It's an end. Jergal writes the bandit's name in the same book as the saint's. He judges neither. That isn't his work.~
+@434  = ~Then whose is it?~
+@435  = ~Yours, I suppose. Kelemvor's. Torm's, if he has the time. Mine is only to see that nobody is left in a ditch to be used by something worse. I've seen what happens to the dead nobody claims.~
+@436  = ~...I hadn't thought of it that way. Next time, I'll help you dig.~
+@437  = ~You'll regret offering. I'm very particular about corners.~
+
+// --- Elara 5 (Isolde opens, Chapter 3+): fathers ---
+@440  = ~Your father was a blacksmith in Elturel, you said. Mine was a gravedigger in Athkatla. I've been thinking that between them they kept each other in business.~
+@441  = ~Isolde!~
+@442  = ~What? It's true. Yours made the swords; mine made room for the people the swords found. Two honest trades.~
+@443  = ~(Elara shakes her head, but she's smiling.) He'd have liked you, I think. He liked people who said what they meant. He used to say a blade tells you the truth about its maker.~
+@444  = ~Then Dawn's Promise must say a great deal about him. It's a good, plain, honest sword.~
+@445  = ~And Final Mercy? What does it say about Father Aldren?~
+@446  = ~That he was heavy, stubborn and blunt, and that nothing ever got past him twice. (A pause.) I miss him, Elara.~
+@447  = ~I know. I miss my father too. It doesn't seem to get smaller. Only easier to carry.~
+
+// --- Elara 6 (Elara opens, Chapter 3+): fear ---
+@450  = ~Can I tell you something I've never told anyone? Not even the priests in Elturel.~
+@451  = ~I'm a priest of the god of secrets kept forever. You've come to the right woman.~
+@452  = ~Every time we fight, I'm afraid I'll fail again. Like the caravan. That I'll look back and someone will be lying in the road because I was slow.~
+@453  = ~...I left Father Aldren alone for one hour. He was already dead; there was nothing more to do for him. But when I came back, he was gone, and someone had him. One hour. I think about that hour every day.~
+@454  = ~Oh, Isolde. I didn't know.~
+@455  = ~Now you do. So we are both afraid of the same thing, and we both get up in the morning anyway. I think that might be the definition of courage you've been looking for.~
+@456  = ~Then we keep each other honest. If I'm slow, you'll tell me. If you start counting hours, I'll stop you.~
+@457  = ~Deal. Though I count very quietly.~
+
+// --- Elara 7 (Isolde opens, Chapter 3+): Athkatla ---
+@460  = ~Elara. When I go back to Athkatla, to find out what was done with Aldren, it may be ugly. Necromancers don't keep tidy houses.~
+@461  = ~Then I'm coming with you.~
+@462  = ~You don't know what's there. Neither do I. You'd walk into a crypt for a man you never met?~
+@463  = ~For my friend's father. Yes. Without question.~
+@464  = ~(Isolde is silent a moment.) ...I haven't been called anyone's friend in a long time. I'm not certain I remember what to say.~
+@465  = ~"Thank you" works. So does "the plan is terrible, but I accept."~
+@466  = ~Thank you. And the plan is terrible. But I accept.~
+
+// --- Elara 8 (Elara opens, Chapter 3+): the stew ---
+@470  = ~I made stew. Before you say anything, I know it doesn't look like stew.~
+@471  = ~(Isolde peers into the pot for a long while.) Elara. I'm a priest of Jergal. I know death when I see it. This stew has died.~
+@472  = ~It has not!~
+@473  = ~It has, and it went bravely. I'll speak the rites. "Stew of the Sword Coast. Your account is closed. Nothing is owed. Many things were burned."~
+@474  = ~(Elara bursts out laughing.) You're terrible. Truly terrible.~
+@475  = ~I'm a good friend, which is different. Good friends tell you the stew has died. Then they eat it anyway.~
+@476  = ~...You're eating it.~
+@477  = ~Of course. It deserves to be remembered by someone. Pass the salt, please. A great deal of salt.~
+
+// --- Imoen (Isolde opens) ---
+@500  = ~Imoen, if you go on staring at my mace, it will start to feel self-conscious.~
+@501  = ~Sorry! It's just... it's so spooky. Black steel, silver writing. Does it glow at night? Tell me it glows at night.~
+@502  = ~It doesn't glow. It does make a very satisfying sound on a skeleton.~
+@503  = ~That's almost as good. Can I hold it?~
+@504  = ~No. But I'll teach you the prayer on the haft, if you like. Father Aldren would have liked you. He was fond of people who asked too many questions.~
+@505  = ~Ooh, a secret spooky prayer. Deal!~
+
+// --- Xzar (Xzar opens) ---
+@510  = ~Priestess! Priestess of the Dead Scribe! Do you know how many bones are in a human foot? I do. Twenty-six. I counted them. Personally.~
+@511  = ~I know exactly how many bones are in a human foot, Xzar, and exactly whose feet they came from. Whose did you count?~
+@512  = ~Oh, nobody you'd know. Nobody anyone would know, anymore! Ha!~
+@513  = ~Then hear this once, so there's no confusion later. If I ever find you raising the dead, I'll put you in the ground myself, and I'll say every rite properly. You'll be the best-buried necromancer on the Sword Coast.~
+@514  = ~...She's serious. Montaron, she's serious! I like her. I don't like her. I like her!~
+
+// --- Jaheira (Jaheira opens) ---
+@520  = ~Your god keeps the dead, priestess. Mine keeps the balance. I have wondered where those two meet.~
+@521  = ~In the soil, mostly. Everything you bury feeds something. I suspect Silvanus and Jergal would get on very well. Neither of them talks much.~
+@522  = ~Hmph. You make a jest of it, but there is truth there. Death in its season is no enemy to the land.~
+@523  = ~Death out of season is. And undeath is no season at all. On that, I think we agree, Jaheira.~
+@524  = ~On that, we do.~
+
+// --- Viconia (Isolde opens) ---
+@530  = ~You keep your distance from me, Viconia. Is it the holy symbol, or the company?~
+@531  = ~A priestess of the Pitiless One, walking about in daylight with the surfacers, tending their graves like a servant. I simply cannot decide whether you are pitiful or admirable.~
+@532  = ~Most people settle on "a bit odd". You're welcome to join them.~
+@533  = ~Hmph. In the Underdark the dead are left where they fall, and the living step over them. You would starve for lack of work.~
+@534  = ~I'd manage. The Underdark has plenty of dead, and nobody bothering to count them. I find that sad, Viconia. Even for those who'd never admit to wanting it.~
+@535  = ~...You are a strange creature. Leave me be.~

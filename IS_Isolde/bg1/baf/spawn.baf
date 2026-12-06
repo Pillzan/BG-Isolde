@@ -1,0 +1,13 @@
+// Spawns Isolde once per game. Added to the top of the spawn area's script
+// with EXTEND_TOP (or compiled as that script if the area has none), with
+// EVALUATE_BUFFER.
+// The global guard prevents duplicates after save/load, area re-entry,
+// recruitment or death.
+IF
+  Global("IS#Spawned","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#Spawned","GLOBAL",1)
+    CreateCreature("IS#ISOL",[%is_spawn_x%.%is_spawn_y%],%is_spawn_face%)
+    Continue()
+END
