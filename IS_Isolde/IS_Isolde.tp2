@@ -14,8 +14,9 @@
 //   IS#ISOLL/M/S.BMP  portraits (210x330, 169x266, 54x84), from Isolde.png
 //
 // Patched vanilla resources, all in place and restored on uninstall:
-//   PDIALOG.2DA, INTERDIA.2DA, the spawn area's script (AR2600.BCS) and,
-//   when she starts in Candlekeep, the waiting area's script (AR4800.BCS).
+//   PDIALOG.2DA, INTERDIA.2DA and the spawn area's script (AR4800.BCS, the
+//   Nashkel graveyard). If the spawn point is moved into Candlekeep, that
+//   area's script is patched too (see lib/config.tpa).
 //   With Elara Dawnshield (ED_Elara) installed first: ED#ELARB.DLG.
 //   BASSIL.DLG and BRAGE.DLG: one interjection each.
 // All added text is text only: no sounds are added.

@@ -3,7 +3,6 @@
 # their SHA-1 (or absence) must be identical before install and after uninstall.
 # Assumes Elara Dawnshield is installed first (ED#ELARB.DLG).
 
-AR2600.BCS
 AR4800.BCS
 BASSIL.DLG
 BIMOEN.DLG
@@ -27,7 +26,6 @@ IS#ISOLJ.DLG
 IS#ISOLP.DLG
 PDIALOG.2DA
 
-# patched: AR2600.BCS
 # patched: AR4800.BCS
 # patched: PDIALOG.2DA
 # patched: INTERDIA.2DA

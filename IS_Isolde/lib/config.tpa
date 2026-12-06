@@ -3,24 +3,24 @@
 // Coordinates were checked against the search maps (walkable tiles), actor
 // lists, doors and travel regions of the vanilla BG:EE areas.
 
-// Where the player meets her. For testing she starts in Candlekeep (AR2600),
-// on the path below the open-air shrine of Oghma, where the Priest of Oghma
-// stands at [4050.544]. Every search-map tile within 48 px is grass or sand;
-// the nearest actor (a Watcher) is 181 px away and the nearest info point
-// (Inf2601b, the shrine plaque) 92 px; no door or travel region is near.
-// When she starts in Candlekeep and the party leaves without her, she moves to
-// the waiting place below once the party reaches it (lib/bg1.tpa).
-OUTER_SPRINT is_spawn_area   ~AR2600~
-OUTER_SET    is_spawn_x      = 3760
-OUTER_SET    is_spawn_y      = 860
-OUTER_SET    is_spawn_face   = 10     // 10 = NE (DIR.IDS), facing the shrine
+// Where the player meets her: Nashkel (AR4800), on the path between the two
+// grave plots beside the Temple of Helm (door AR4802 at [2772.843], entrance
+// Exit4802 at [2725.949], 177 px away). The plots themselves are fenced and
+// not walkable; the point is 58 px from the nearest impassable tile and
+// 127 px from the nearest tombstone info point.
+OUTER_SPRINT is_spawn_area   ~AR4800~
+OUTER_SET    is_spawn_x      = 2600
+OUTER_SET    is_spawn_y      = 1074
+OUTER_SET    is_spawn_face   = 10     // 10 = NE (DIR.IDS), towards the temple
 
-// Where she waits: Nashkel (AR4800), on the path between the two grave plots
-// beside the Temple of Helm (door AR4802 at [2772.843], entrance Exit4802 at
-// [2725.949], 177 px away). The plots themselves are fenced and not walkable;
-// the point is 58 px from the nearest impassable tile and 127 px from the
-// nearest tombstone info point. This is also her intended permanent meeting
-// place: set is_spawn_area to AR4800 and the spawn point to this one to use it.
+// Where she waits when dismissed and sent away. Must lie outside Candlekeep.
+// Same place as the spawn point.
+//
+// The spawn point may also be set inside Candlekeep, for example AR2600
+// [3760.860] facing 10, on the path below the open-air shrine of Oghma (checked
+// against the search map, actors and info points). She then moves to the
+// waiting place once the party reaches it without her (lib/bg1.tpa), and her
+// Candlekeep-only dismissal offers just the waiting place.
 OUTER_SPRINT is_wait_area    ~AR4800~
 OUTER_SET    is_wait_x       = 2600
 OUTER_SET    is_wait_y       = 1074

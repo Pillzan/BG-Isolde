@@ -25,11 +25,11 @@ When bodies began to vanish from Athkatla's graves, she and her mentor, Father A
 
 ## Meeting Isolde
 
-You meet Isolde in **Candlekeep**, right at the start of a new game. She stands on the path below the open-air shrine of Oghma, with a book of burial rites in her hand. She came to Candlekeep to read about the dead, and about the less wholesome uses some people have found for them.
+You find Isolde in the **Nashkel graveyard**, on the path between the graves beside the Temple of Helm. The town says its graves have been restless since the mine went bad, and she has come to see whether the town is right.
 
 - Talk to her and she will offer to travel with you.
-- If you leave Candlekeep without her, you will find her later in the **Nashkel graveyard**, beside the Temple of Helm. If you spoke to her before, she remembers you.
-- If you part ways later, you can tell her to wait where she is or send her to the Nashkel graveyard, and recruit her again whenever you like. Candlekeep closes behind you, so there she will only offer to wait in Nashkel.
+- If you turn her down, you can come back and ask her again.
+- If you part ways later, you can tell her to wait where she is or send her back to the Nashkel graveyard, and recruit her again whenever you like.
 
 ## In the party
 
@@ -78,7 +78,7 @@ You need Baldur's Gate: Enhanced Edition. If you own Siege of Dragonspear on Ste
      ```
    - On Windows or Linux, get [WeiDU](https://github.com/WeiDUorg/weidu/releases) and rename it to `setup-IS_Isolde.exe` (Windows) or `setup-IS_Isolde` (Linux). Then run it.
 4. Choose English and install.
-5. Start a new game.
+5. Start a new game, or load a save from before your first visit to Nashkel.
 
 **With Elara Dawnshield:** install Elara first, then Isolde. If Isolde is installed first, their banters are left out. To add them, reinstall Isolde.
 
