@@ -41,19 +41,20 @@ COPY_EXISTING ~CHARSND.2DA~ ~override~
 // Creature. Built from an empty CRE so nothing is inherited from another NPC.
 // Half-elf Fighter/Cleric with 300000 XP, a fixed build like the vanilla
 // joinable NPCs. A multiclass character splits its XP evenly (XPLEVEL.2DA):
-// 150000 each, which is Fighter 8 (125000-249999) and Cleric 7
+// 150000 each, which is Fighter 8 (125000-249999) and Cleric 8
 // (110000-224999). THAC0 13: the better of THAC0.2DA, Fighter 8 = 13 and
-// Cleric 7 = 16. Each save is the better of SAVEWAR.2DA at level 8 and
-// SAVEPRS.2DA at level 7:
+// Cleric 8 = 16. Each save is the better of SAVEWAR.2DA and SAVEPRS.2DA at
+// level 8 (the priest table is the same at levels 7 and 8 here):
 //   death   min(10, 7)  = 7     wands  min(12, 11) = 11
 //   polymorph min(11, 10) = 10  breath min(12, 13) = 12
 //   spells  min(13, 12) = 12
-// HP: 11 at level 1 as in BG:EE (the average of d10 and d8 = 9, plus Constitution 16's
-// +2), then each further level adds half of its own die's average and half
-// of the +2 (Fighter d10: 5.5, Cleric d8: 4.5): 7 x 3.75 + 6 x 3.25 = 45.75;
-// 11 + 45.75 = 56.75, rounded up to 57.
+// HP: 11 at level 1 as in BG:EE (the average of d10 and d8 = 9, plus
+// Constitution 16's +2; HPCONBON.2DA gives +2 to both the warrior and the
+// other column), then each further level adds half of its own die's average
+// and half of the +2 (Fighter d10: 5.5, Cleric d8: 4.5):
+// 7 x 3.75 + 7 x 3.25 = 49; 11 + 49 = 60.
 // Abilities, colours and portraits are the BG1 ones. CLABFI01 and CLABPR01
-// give no innates up to level 8/7; Turn Undead is a class button.
+// give no innates up to level 8; Turn Undead is a class button.
 // -----------------------------------------------------------------------------
 CREATE CRE ~IS#I2~
   SAY NAME1 @1000
@@ -74,10 +75,10 @@ CREATE CRE ~IS#I2~
 
   WRITE_LONG  0x10 0x1          // flags: show long name
   WRITE_LONG  0x14 0            // XP value when killed
-  WRITE_LONG  0x18 300000       // current XP (Fighter 8 / Cleric 7)
+  WRITE_LONG  0x18 300000       // current XP (Fighter 8 / Cleric 8)
   WRITE_LONG  0x1c 0            // gold
-  WRITE_SHORT 0x24 57           // current HP
-  WRITE_SHORT 0x26 57           // maximum HP
+  WRITE_SHORT 0x24 60           // current HP
+  WRITE_SHORT 0x26 60           // maximum HP
   WRITE_LONG  0x28 0x6011       // animation: CLERIC_FEMALE_ELF (half-elves use the elf body)
   // Colours (MPALETTE.BMP rows): black, charcoal and silver.
   WRITE_BYTE  0x2c 79           // metal: silver
@@ -99,7 +100,7 @@ CREATE CRE ~IS#I2~
   WRITE_BYTE  0x57 12           // save vs. breath
   WRITE_BYTE  0x58 12           // save vs. spells
   WRITE_BYTE  0x234 8           // level, first class (Fighter)
-  WRITE_BYTE  0x235 7           // level, second class (Cleric)
+  WRITE_BYTE  0x235 8           // level, second class (Cleric)
   WRITE_BYTE  0x236 0
   WRITE_BYTE  0x237 2           // SEX stat: female
   WRITE_BYTE  0x238 17          // STR
@@ -133,9 +134,9 @@ CREATE CRE ~IS#I2~
   LPF ADD_CRE_EFFECT INT_VAR opcode = 233 target = 1 timing = 9 parameter1 = 1 parameter2 = 97  END // War Hammer
   LPF ADD_CRE_EFFECT INT_VAR opcode = 233 target = 1 timing = 9 parameter1 = 2 parameter2 = 112 END // Sword and Shield Style
 
-  // Priest spells for Cleric 7 with WIS 17: MXSPLPRS.2DA gives 3/3/2/1 slots
-  // and MXSPLWIS.2DA adds 2/2/1/0, so 5 level 1, 5 level 2, 3 level 3 and
-  // 1 level 4 spell. Leaning to healing and to the undead (the level argument
+  // Priest spells for Cleric 8 with WIS 17: MXSPLPRS.2DA gives 3/3/3/2 slots
+  // and MXSPLWIS.2DA adds 2/2/1/0, so 5 level 1, 5 level 2, 4 level 3 and
+  // 2 level 4 spells. Leaning to healing and to the undead (the level argument
   // counts from 0).
   ADD_MEMORIZED_SPELL ~SPPR101~ #0 ~priest~     // Bless
   ADD_MEMORIZED_SPELL ~SPPR103~ #0 ~priest~ (2) // Cure Light Wounds
@@ -148,7 +149,9 @@ CREATE CRE ~IS#I2~
   ADD_MEMORIZED_SPELL ~SPPR214~ #1 ~priest~     // Draw Upon Holy Might
   ADD_MEMORIZED_SPELL ~SPPR315~ #2 ~priest~ (2) // Cure Medium Wounds
   ADD_MEMORIZED_SPELL ~SPPR313~ #2 ~priest~     // Holy Smite
+  ADD_MEMORIZED_SPELL ~SPPR303~ #2 ~priest~     // Dispel Magic
   ADD_MEMORIZED_SPELL ~SPPR413~ #3 ~priest~     // Negative Plane Protection
+  ADD_MEMORIZED_SPELL ~SPPR401~ #3 ~priest~     // Cure Serious Wounds
 
   // Equipment (vanilla items except Final Mercy)
   ADD_CRE_ITEM ~IS#MERC2~ #0 #0 #0 ~IDENTIFIED~ ~WEAPON1~ EQUIP

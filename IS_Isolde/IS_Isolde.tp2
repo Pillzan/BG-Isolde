@@ -23,7 +23,7 @@
 // All added text is text only: no sounds are added.
 //
 // Component 1, BG2:EE Shadows of Amn (lib/bg2.tpa, bg2/):
-//   IS#I2.CRE     creature (Fighter 8 / Cleric 7)   IS#I2.DLG   pre-join dialogue
+//   IS#I2.CRE     creature (Fighter 8 / Cleric 8)   IS#I2.DLG   pre-join dialogue
 //   IS#I2P.DLG    post dialogue                     IS#I2J.DLG  joined (empty)
 //   IS#I2D.BCS    dream script (empty)
 //   PDIALOG.2DA, INTERDIA.2DA and AR0800.BCS (the Graveyard District spawn)

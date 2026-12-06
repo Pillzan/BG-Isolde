@@ -57,11 +57,13 @@ cp "$GAME_DIR/override/IS#MERC2.ITM" "$WORK/out/" || { echo "check: override/IS#
 item_effects "$WORK/out/IS#MERC2.ITM" > "$WORK/merc2.fx"
 /usr/bin/grep -qx "319 11 IS#I2" "$WORK/merc2.fx" || { echo "check: IS#MERC2.ITM has no opcode 319 effect naming exactly IS#I2"; FAILED=1; }
 
-# Creature: Fighter 8 / Cleric 7 at 300000 XP, THAC0 13, saves 7/11/10/12/12 (see
+# Creature: Fighter 8 / Cleric 8 at 300000 XP, THAC0 13, saves 7/11/10/12/12 (see
 # lib/bg2.tpa), no default script (never DPLAYER2).
 python3 -I "$REPO_DIR/tools/tests/cre.py" "$GAME_DIR/override/IS#I2.CRE" xp=300000 class=8 alignment=0x21 \
-  level=8 thac0=13 saves=7/11/10/12/12 hp_max=57 script_name=IS#I2 dialog=IS#I2 override_script=IS#I2 \
+  level=8 thac0=13 saves=7/11/10/12/12 hp_max=60 script_name=IS#I2 dialog=IS#I2 override_script=IS#I2 \
   default_script= || { echo "check: IS#I2.CRE fields wrong"; FAILED=1; }
+# Second class level (Cleric) at 0x235, which cre.py does not read.
+[ "$(od -An -tu1 -j $((0x235)) -N1 "$GAME_DIR/override/IS#I2.CRE" | tr -d ' ')" = 8 ] || { echo "check: IS#I2.CRE Cleric level is not 8"; FAILED=1; }
 
 # Dialogues and scripts: decompile the mod's files and the patched area script
 # from the game's override folder (WeiDU writes .d and .baf next to them).
