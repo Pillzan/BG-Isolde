@@ -41,19 +41,22 @@ OUTER_SET    is_banter_delay = 1800
 // -----------------------------------------------------------------------------
 // BG2:EE (Shadows of Amn)
 // -----------------------------------------------------------------------------
-// Where the player meets her: the Graveyard District (AR0800), on the road
-// just south of the open grave that Kamir stands beside. Checked against
-// AR0800SR.BMP (one pixel = 16x16 area pixels; indices 0, 8, 10, 12 and 13 are
-// impassable): the tile is walkable and 64 px from the nearest impassable one.
-// It is 210 px from the nearest vanilla actor (Kamir at [919.821]), 317 px
-// from the nearest entrance (Exit0806 at [795.916]), 319 px from the nearest
-// door (Door0812, box [1326.1140-1372.1238]), 316 px from the nearest
-// travel region (Tran0812), and 18 px south of the "Open Grave" info region
-// (bounding box [814.614-1312.886]). The area has no containers.
+// Where the player meets her: the Graveyard District (AR0800), on the path
+// just east of the grave (info region "The grave", box [926.635-1026.709]).
+// Checked against AR0800SR.BMP, where one cell is 16 px wide and 12 px high
+// (the map is 180x182 cells for the 2880x2176 px area; walkable cells are
+// index 7, impassable are 0, 8 and 10, 14 marks an exit). The point lies in
+// cell (66,53); that cell and its eight neighbours are all index 7, and no
+// impassable cell is within 3 cells (48 px horizontally, 36 px vertically).
+// It is 38 px from the grave's info region, 230 px from the nearest vanilla
+// actor (Kamir at [919.821]), 292 px from the nearest entrance (ExitN at
+// [1000.357]), 340 px from the nearest door (Door0806, box
+// [720.794-760.882]) and 330 px from the nearest travel region (Tran0806).
+// The area has no containers.
 OUTER_SPRINT is_bg2_area     ~AR0800~
-OUTER_SET    is_bg2_x        = 1112
-OUTER_SET    is_bg2_y        = 904
-OUTER_SET    is_bg2_face     = 7      // 7 = NNW (DIR.IDS), towards the grave
+OUTER_SET    is_bg2_x        = 1064
+OUTER_SET    is_bg2_y        = 642
+OUTER_SET    is_bg2_face     = 4      // 4 = W (DIR.IDS), towards the grave
 
 // Voice in BG2:EE: the same column as in BG:EE (CHARSND.2DA).
 OUTER_SPRINT is_bg2_voice    ~FEMALE7~
