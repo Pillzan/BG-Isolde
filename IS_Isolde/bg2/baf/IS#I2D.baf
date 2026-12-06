@@ -1,1 +1,12 @@
-// Isolde's SoA dream script (PDIALOG.2DA DREAM_SCRIPT_FILE). Intentionally empty.
+// Isolde's SoA dream script (PDIALOG.2DA DREAM_SCRIPT_FILE), run when the
+// party rests. It only records the rest that the reconciliation talk waits for
+// (bg2/dlg/quest.d); IS#I2.BCS records it too (PartyRested()), whichever the
+// engine runs first.
+IF
+  Global("IS#I2Against","GLOBAL",1)
+  GlobalLT("IS#I2Recon","GLOBAL",3)
+  Global("IS#I2Rested","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#I2Rested","GLOBAL",1)
+END

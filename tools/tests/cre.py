@@ -6,7 +6,7 @@ Usage: cre.py PATH key=value ...
 Keys: xp (0x18), hp_max (0x26), thac0 (0x52), level (0x234), class (0x273),
 alignment (0x27b, hex ok), saves (0x54-0x58 as a/b/c/d/e), script_name (0x280),
 dialog (0x2cc), override_script (0x248), default_script (0x268, empty = none),
-flags (0x10, hex ok).
+flags (0x10, hex ok), ea (0x270), general (0x271).
 Exit 0 when every field matches; exit 1 and print a diff otherwise.
 """
 import struct
@@ -34,6 +34,8 @@ FIELDS = {
     "override_script": (lambda d: cstr(d, 0x248, 8), str),
     "default_script": (lambda d: cstr(d, 0x268, 8), str),
     "flags": (lambda d: struct.unpack_from("<I", d, 0x10)[0], num),
+    "ea": (lambda d: d[0x270], num),
+    "general": (lambda d: d[0x271], num),
 }
 
 

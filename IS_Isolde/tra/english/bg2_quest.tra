@@ -1,0 +1,281 @@
+// Isolde's personal quest in Shadows of Amn, "The Unquiet Dead"
+// (bg2/dlg/quest.d, lib/bg2.tpa). Range @1700-@2299.
+
+// --- Names ---
+@1700 = ~Father Aldren~
+@1701 = ~Hollis Venn~
+
+// --- Final Mercy +3 (IS#MERC3) ---
+@1702 = ~Final Mercy +3~
+@1703 = ~This mace of blackened steel belonged to Father Aldren, a priest of Jergal in Athkatla, who carried it for forty years in defense of the city's graves, and then to his apprentice, Isolde Ashveil, who carried it down the Sword Coast and back in search of him. She found him at last in a tomb in the Graveyard District, raised by a necromancer and still himself, and there the matter between them was settled.
+
+Since that night the mace has not been the same. The silver prayers around its flanges have darkened to the colour of old ink, as if someone had written them over again, and a faint chill clings to the head that no fire takes away. Priests who handle it say that it feels like a door that has been closed gently. Isolde says only that it remembers what it was for.
+
+Around the haft, in Aldren's own hand, is engraved:
+
+"Death is not a punishment. Undeath is."
+
+STATISTICS:
+
+Combat abilities:
+– +1d4 crushing damage against undead
+
+Charge abilities:
+– Negative Plane Protection once per day (touch)
+
+THAC0: +3
+Damage: 1d6 +4
+Damage type: Crushing
+Speed Factor: 4
+Proficiency Type: Mace
+Type: One-handed
+Requires:
+ 10 Strength
+
+Weight: 8
+
+Usable only by:
+ Isolde~
+@1704 = ~Final Mercy answers to Isolde's hand alone.~
+
+// --- Journal ---
+@1705 = ~The Unquiet Dead
+
+Isolde has heard that something walks the old tombs of the Graveyard District after dark and speaks with an old man's voice. On the eastern path she found a small tomb whose door had been opened recently, with Jergal's sign scratched into the lintel the way her mentor, Father Aldren, used to draw it. She believes the answer to what became of his body lies inside.~
+@1706 = ~The Unquiet Dead
+
+Father Aldren still exists, raised as an undead by the necromancer Hollis Venn, with his mind and his soul intact. We have decided to seek a way to make him mortal again, so that he can live out his years and die as a man when his time comes. Isolde says the Dawnmaster of Lathander, in the Temple District, may be able to perform the rite.~
+@1707 = ~The Unquiet Dead
+
+Father Aldren still existed, raised as an undead by the necromancer Hollis Venn, with his mind and his soul intact. We chose to let Isolde lay him to rest with Jergal's rite. He spoke the words with her until the end. Final Mercy has changed since that night.~
+@1708 = ~The Unquiet Dead
+
+The priests of Lathander kept their vigil in Father Aldren's tomb, and by morning he was a living man again: cold, hungry and complaining. He will live out his years among the Morninglord's people and die as a mortal when his time comes. Final Mercy has changed since the rite.~
+@1709 = ~The Unquiet Dead
+
+Father Aldren still exists, raised as an undead by the necromancer Hollis Venn, with his mind and his soul intact. We chose to let him remain as he is, hidden in his tomb in the Graveyard District, on his promise never to harm the living. Isolde did not wish for this. Final Mercy has changed since that night.~
+
+// --- Clue 1: a rumour in Athkatla ---
+@1720 = ~<CHARNAME>, a moment. That chandler back there, the one selling grave candles by the dozen. He says the mourners have stopped going near the old tombs after dark. Something walks there, he says, and it talks.
+
+(She swallows.) He says it talks in an old man's voice, and quotes Jergal's ledger. Badly. And then corrects itself.~
+@1721 = ~It could be anything. Rumours grow in graveyards like moss.~
+@1722 = ~Then we'll go and see. Together.~
+@1723 = ~You think it's Aldren.~
+@1724 = ~It could. Moss is mostly harmless too. But I have never once heard a rumour correct its own scripture, and Aldren never let a misquotation stand in his life. I would like to know whether he lets one stand now.~
+@1725 = ~Together. Yes. (She lets out a breath.) Thank you. I have imagined this moment for years, and in none of those imaginings was I afraid to walk across a cemetery.~
+@1726 = ~I have been waiting for it to be him for so long that I no longer trust my own hope. Hope makes a poor witness. It always says what you want to hear.~
+@1727 = ~If it is anything at all, it will be in the Graveyard District, in the old tombs on the eastern paths. When we next pass that way, I want to look.~
+
+// --- Clue 2: the tomb on the eastern path (AR0800) ---
+@1730 = ~(Isolde stops beside a small tomb on the eastern path. Its door has been opened recently; the dust on the step is scuffed, and someone has scratched a sign into the lintel: a quill crossed over a closed eye.)
+
+That is Jergal's sign. Badly drawn, the way Aldren drew it in winter, when his hands shook. And these marks... someone has been carrying things in and out. Bones, from the drag-lines. (She lays her palm flat against the door.) It's cold. Colder than stone has any right to be in this weather.~
+@1731 = ~We can go in now, or prepare first. It's your call.~
+@1732 = ~Whatever is in there, you won't face it alone.~
+@1733 = ~Are you sure you want to know what's behind that door?~
+@1734 = ~Prepare. I have waited ten years; I can wait long enough to say my prayers and check my buckles. Necromancers keep their servants close and their doors trapped, and I would rather not die on the threshold of the answer.~
+@1735 = ~I know. That is the only reason my hand isn't shaking. Well. Not much.~
+@1736 = ~No. But I am sure I cannot live with not knowing. Those are two different things, and I have only ever been good at the second.~
+@1737 = ~When we go in, let me go first. Not because I'm brave. Because if it is him, I want him to see a face he knows.~
+
+// --- The necromancer, Hollis Venn (IS#NECR) ---
+@1740 = ~Visitors! Living ones, how novel. Mind the ghouls; they are house-trained only in the loosest sense. (He squints past you.) Wait. That face. The little temple mouse with the mace. You broke my circle, girl. I still have the scar.~
+@1741 = ~Hollis Venn. I prayed for you to be dead. I see Jergal does not take requests.~
+@1742 = ~Jergal is a clerk. I've been doing his filing for him. Your old priest, for instance: the best work I ever did, and the ungrateful thing won't fetch, won't fight, won't do anything but sit in that alcove and pray at me. I came back to see whether he had come round. He hasn't.~
+@1743 = ~(Her voice drops very low.) <CHARNAME>. He has Aldren. He has had him all this time.~
+@1744 = ~You're done raising the dead, Venn. Draw.~
+@1745 = ~Leave this city and never come back, and you can keep your life.~
+@1746 = ~Isolde, this one is yours. Do as you will.~
+@1747 = ~Oh, very well. I shall add you to the collection. The temple mouse can make a matching set.~
+@1748 = ~Generous. Stupid, but generous. Keep him, then; he was always a terrible servant.~
+@1749 = ~I would have struck him down. I want you to know that I let him walk because you asked it, and that I will be counting the graves between here and wherever he goes.~
+@1750 = ~Then he answers for every body he stole. Jergal keeps the ledger. I only deliver it.~
+@1751 = ~More meat for the cellar. Up, my darlings. Up!~
+
+// --- Aldren: the meeting ---
+@1760 = ~(In the alcove at the head of the tomb sits an old man in a priest's grey robe, very straight-backed and very still. His skin has the colour of old candle wax, and his eyes catch the light the way a cat's do. He has been reading. He closes the book on one finger, to keep his place.)
+
+There is only one person in all of Faerûn who comes into a tomb as if she were checking it for damp. Hello, little lamp.~
+@1761 = ~...Father.~
+@1762 = ~No, stay there a moment. Let me look at you first. I have had nothing to look at for years but Venn, and he does not improve with study. You've cut your hair. It suits you. And you have brought friends! You never brought friends anywhere. I used to worry.~
+@1763 = ~You died. I carried you out of that crypt myself. I read the rites over an empty patch of ground because there was nothing left to read them over.~
+@1764 = ~I did die. I was there; it was very memorable. And then a man with dreadful manners and very neat stitches woke me up again, and I have been trying to decide ever since whether to be cross about it.~
+@1765 = ~What exactly are you now?~
+@1766 = ~Isolde? Talk to me. Are you all right?~
+@1767 = ~Undead is undead. Stay behind me, Isolde.~
+@1768 = ~No. Yes. I don't know. I have imagined this a thousand ways, <CHARNAME>, and in every one of them I knew what to do.~
+@1769 = ~Very sensible. I would say the same in your boots; I taught her to say it, as it happens, though she always said it more politely. I shan't move from this chair. I'll keep my hands where you can see them, and you can keep that very fine weapon where I can see it.~
+@1770 = ~What I am. Yes. Venn meant me to be a servant: a dead priest who still knew his letters, to read the old books for him. Only he did his work too well. I woke up with all of me still in here. My name, my god, my bad knee. You would think he could have left out the knee.~
+@1771 = ~And you refused him.~
+@1772 = ~I sat down in this alcove and prayed at him until he went away. It took a month. He comes back now and then to see whether I've mellowed. I have not. I have read every book he left down here, though. Twice. Some of them are quite filthy.~
+@1773 = ~Father, you know what you are. You taught me what you are. Undeath is the one thing a servant of Jergal does not forgive. You had it engraved on the haft of this mace, and you made me copy it out forty times until my letters were straight.~
+@1774 = ~Forty-two. You smudged two. (He smiles, and it is the same smile, which is the worst of it.) I know what I taught you, little lamp, and I meant every word. But I have had a long time in the dark to think, and I find, to my great embarrassment, that I do not want to die. Not again. Not yet. Is that a sin, do you think? Or only a confession?~
+@1775 = ~(For a long moment she cannot answer him. When she does, it is to you.) <CHARNAME>. I need you to hear what I want. And then I need you not to let me decide this alone.~
+@1776 = ~I want to give him rest. The real kind: Jergal's rite said properly, the ledger closed, his name written in the right column at last. Not because I don't love him. Because I do, and because this (she gestures at the alcove, the waxen hands, the patient eyes) is not the end he taught me to want for anyone.~
+@1777 = ~She was always the better theologian. I only had the better handwriting.~
+@1778 = ~That is what I hope for. But it is not only my choice. You walked in here with me, and he deserves to be judged by someone whose hands are not shaking.~
+@1779 = ~I want him alive. Not this. Alive. There are temples in this city that can give a body back its heartbeat if the soul is still in it, and his is. Gods, <CHARNAME>, listen to him; it is all still in there. Let him be mortal again. Let him grow old and complain about the stairs and die when his time comes, properly, with me there to say the words.~
+@1780 = ~With my knees? You want to give me back my knees? That isn't mercy, little lamp, that's a sentence.~
+@1781 = ~(He folds his hands over the book in his lap.) Well. It seems your friend has the deciding vote. I always did like a quorum. Whatever you choose, I shall hear it sitting down. I have had a great deal of practice.~
+@1782 = ~Isolde should lay you to rest. It is what her faith asks.~
+@1783 = ~We'll find a temple to make you mortal again.~
+@1784 = ~Stay as you are. Keep your promise: harm no one, and no one will harm you.~
+@1785 = ~We need time to think about this.~
+@1786 = ~Back again. Have you decided, or did you only come for the conversation? I don't mind either way. The conversation down here has been very poor.~
+@1787 = ~Take all the time you need. I have, as it turns out, nothing but. (To Isolde, gently.) Go on. Go and be alive for a while. I'll be here.~
+
+// --- Aldren: Rest ---
+@1788 = ~Rest. (He is quiet a moment.) I'll be honest with you, because I was always honest with her: I hoped for something else. But I raised a priestess of Jergal, and it would be very poor teaching to complain about her homework now.~
+@1789 = ~Thank you. (She says it to you, but she does not look away from him.) It is the right thing. It is the right thing, and it is the worst thing I will ever do.~
+@1790 = ~(She turns to you, and her face is very white.) I asked you for his life. I told you what I wanted, and you... (She stops herself.) No. Not here. Not in front of him. I will do this properly, because he taught me how.~
+@1791 = ~There's my girl. Third verse, little lamp. You always rush the third verse.~
+@1792 = ~(Isolde kneels in front of the alcove with Final Mercy across her knees and begins the Rite of the Closed Ledger. Her voice is steady. She does not rush the third verse.)~
+@1793 = ~(Halfway through, Aldren's lips begin to move with hers. Near the end he stops, and looks at her, and says quite clearly:)
+
+Proud of you. Always. Mind the stairs.
+
+(Then the old man in the chair is only an old man, very still, with his hands folded over his book.)~
+
+// --- Aldren: Mortality ---
+@1794 = ~Alive. (He looks down at his waxen hands as though they belonged to somebody else.) Knees and all. Cold feet. Indigestion. Dying of something tedious in my bed in twenty years' time. (A slow, astonished smile.) Yes. Oh, yes. I think I should like that very much.~
+@1795 = ~(She laughs, a raw, wet sound, and presses the back of her hand to her mouth.) Thank you. Oh, thank you, <CHARNAME>.~
+@1796 = ~(She is silent for a long moment.) That is not what I asked for. You know it isn't. I wanted him at rest, and you want him... back. (Her jaw tightens.) I will not argue with you in front of him. But we will speak of this.~
+@1797 = ~The Dawnmaster of Lathander, in the Temple District. The Morninglord's people bring the dead back to the day when the soul is still whole, and his is. If anyone can undo what Venn did, they can.~
+@1798 = ~Lathander. Well. I've always found his priests insufferably cheerful; I suppose I shall have to get used to it. Go on, then. I'll be here. I am very good at waiting.~
+
+// --- Aldren: Acceptance ---
+@1799 = ~(He looks at you for a long while.) You would let me stay. As I am. (He turns the book over in his hands.) Then I promise you this, on whatever my word is still worth: I will harm no one. I will not leave this tomb except to sit in the doorway on warm nights. And if Venn ever comes back, I shall pray at him until he leaves again.~
+@1800 = ~(Isolde has gone very still.) You are asking me to walk past the one thing I swore to put right. Every night for the rest of my life I will know that he is down here, and that I left him like this. (She looks at you, and for once you cannot read her face at all.) I did not ask for this. I never once asked for this.~
+@1801 = ~I know, little lamp. I'm sorry. I find I am selfish now, in a way I never was when I was alive. Perhaps that's what Venn's work does to a man. Perhaps it's only what being afraid does. (Softly.) Come and visit. Bring your friend. I'll keep the damp out.~
+
+// --- Aldren: other times ---
+@1802 = ~You're not her. You are with her, though; you have the look of it. She isn't here? (A pause.) Then I'll wait. Bring her when she's ready. Or when you are.~
+@1803 = ~Waiting for the dawn. Literally, I'm told. Go and see the Dawnmaster; I'm not going anywhere. That is rather the problem.~
+@1804 = ~(The old man in the alcove is standing. There is colour in his face, ordinary, blotchy, human colour, and he is wrapped in a temple blanket the shade of an egg yolk.)
+
+Look at me. I'm cold. Cold! I had entirely forgotten how much I dislike it. And I'm hungry, and my knee hurts. (He beams.) Isn't it marvellous?~
+@1805 = ~You look terrible. You look wonderful. (She takes both his hands.) Where will you go?~
+@1806 = ~The Morninglord's people keep a house for old priests who have outlived their temples. They will feed me, and I shall correct their scripture, and everyone will be miserable. (To you.) Look after her. She'll tell you she doesn't need looking after. She has been lying about that since she was seventeen.~
+@1807 = ~I'm keeping my promise. It is quiet down here; I've started on Venn's books a third time. (He looks up.) Is she well? Tell her I asked. Tell her I'm sorry, if she will hear it.~
+
+// --- The Dawnmaster of Lathander (DAWNMAS) ---
+@1810 = ~We've come about a dead priest of Jergal who wants to live again.~
+@1811 = ~A priest of Jergal, asking the Morninglord for a sunrise? (He folds his hands.) Tell me.~
+@1812 = ~His name is Aldren. A necromancer raised him, and he woke with his mind and his soul still his own, and refused to serve. He sits in a tomb in the Graveyard District and prays. He wants to be mortal again, and to die when his time comes.~
+@1813 = ~Then he asks for the dawn honestly, and Lathander refuses that to no one. But a body that has walked in the dark is not easily brought back into the light. The rite takes three of my priests and a night's vigil, and the temple asks a gift of five thousand gold for it, or a service of equal weight.~
+@1814 = ~I have no gold to speak of. I have a priest's training and two hands. If the Morninglord's house has dead who will not lie quiet, I will lay them down for you, whenever you call me, for as long as I live. That is the only coin a priestess of Jergal carries.~
+@1815 = ~Take this gold for the temple. (Give 5000 gold.)~
+@1816 = ~Accept Isolde's vow, then.~
+@1817 = ~We'll come back later.~
+@1818 = ~Generously given. The Morninglord thanks you.~
+@1819 = ~A vow from a servant of the Lord of the Dead, to the Lord of the Morning. (He smiles slowly.) I think Lathander will find that a better gift than gold. Accepted, sister.~
+@1820 = ~At dusk my priests will go to the tomb and keep the vigil. By morning your Aldren will be cold and hungry and complaining, if I know old priests.~
+@1821 = ~(Isolde bows to the Dawnmaster, low, the full bow of one temple to another.) Thank you. (To you, very quietly.) Let's go and see him when it's done. I want to hear him complain.~
+@1822 = ~Go in the Morninglord's light, sister. And take him a coat. He will need one.~
+@1823 = ~The dawn will keep. Return when you are ready.~
+
+// --- Reconciliation (IS#I2Recon 1) ---
+@1830 = ~<CHARNAME>. Sit with me a moment. (She does not look at you.) I have been angry with you since the tomb. I asked you for his life, and you gave him the rite. I said the words myself, because they were the right words, and I have hated you a little every day since for making me say them.
+
+I would like to stop. I don't know how.~
+@1831 = ~<CHARNAME>. Sit with me a moment. (She does not look at you.) I asked you for rest for him, and you chose to give him back a heartbeat instead. He is happy; I saw his face. And I am a priestess of Jergal who agreed to take a soul back out of the ledger. I have been angry with you for it, and with myself for being glad.
+
+I would like to stop. I don't know how.~
+@1832 = ~<CHARNAME>. Sit with me a moment. (She does not look at you.) Every night I think of him sitting in that alcove. I asked you for rest or for life, anything but that, and you left him there. I know why. I know it was kind, in its way. I have still been angry with you ever since, and I am tired of it.
+
+I would like to stop. I don't know how.~
+@1833 = ~I made the choice I thought was right, but I never wanted it to cost me you. I'm sorry it hurt you, Isolde.~
+@1834 = ~You don't have to stop being angry today. I'll still be here when you do.~
+@1835 = ~It was my decision to make. I won't apologise for it.~
+@1836 = ~You'll get over it. We have more important things to worry about.~
+@1837 = ~(She lets out a long breath.) Sorry for the hurt, not for the choice. That is... honest. Aldren would have liked it. He always said an apology that takes back the deed is only a bargain.~
+@1838 = ~(Something in her shoulders loosens.) That is a very patient thing to say to a woman who has been glaring at the back of your head for a tenday. All right. I'll stop counting it against you. I may still count it, a little. Habit.~
+@1839 = ~No. I suppose you won't. (She stands.) Then I shall go on being angry a while longer, since that is apparently also my decision to make.~
+@1840 = ~More important. (A short, humourless laugh.) Yes, I'm sure there are. Excuse me. I'll be over here, being unimportant.~
+@1841 = ~(She hesitates, then takes your hand, briefly, the way she would test whether a step will bear her weight.) Whatever we were becoming before the tomb, I would like to go on becoming it. Slowly. You know how I do things.~
+@1842 = ~Thank you, <CHARNAME>. Truly. I am glad it is still you walking beside me.~
+
+// --- Aftermath, Rest (IS#I2Quest 10) ---
+// Talk 1: the burial
+@1850 = ~I buried him properly this morning, while you were all asleep. There is a plot in the Graveyard District that was meant for him ten years ago. It had been waiting, the way plots do. I put the book he was reading in with him. It was one of Venn's filthy ones. He would have laughed.~
+@1851 = ~How are you holding up?~
+@1852 = ~He seemed at peace at the end.~
+@1853 = ~You should have woken me. I'd have come.~
+@1854 = ~Better than I expected and worse than I'd like. I keep turning round to tell him things. That will stop. Grief is mostly a matter of habits wearing out, and habits always do, eventually. That is the unkind part.~
+@1855 = ~He did. "Proud of you. Mind the stairs." Forty years of sermons, and he finished on a note about stairs. (She smiles crookedly.) I think he meant it as a joke. I think he also meant it.~
+@1856 = ~I know. That is why I didn't. Some graves you fill alone; not because anyone would be unwelcome, but because the earth is the last conversation you get to have.~
+
+// Talk 2: Final Mercy
+@1860 = ~Have you noticed the mace? The prayers on the haft have gone dark, like ink written over twice. It's colder, too. I keep expecting it to feel heavier, after what it was used for. It doesn't. It feels finished.~
+@1861 = ~Maybe that's Jergal's answer.~
+@1862 = ~Does it trouble you?~
+@1863 = ~It's still a fine weapon. That's what matters.~
+@1864 = ~Jergal is not a god of answers. He writes things down. But if he were inclined to leave a note in the margin, I think it might look like this: small, cold, and exactly right.~
+@1865 = ~No. That surprises me. I thought I would hate the thing. Instead I find I trust it more. It has done the one thing it was made for, properly, and now it can simply be a mace, and I can simply be a priest.~
+@1866 = ~(She gives you a long, level look.) It is a fine weapon. It is also the last thing he put into my hands. Both of those can matter at once. Most things worth carrying are like that.~
+
+// Talk 3: the ledger
+@1870 = ~I wrote his name in the ledger last night. My own copy; every priest of Jergal keeps one. "Aldren of Athkatla. Priest. Teacher. Twice dead, once properly." (She closes the little book.) The faith held, <CHARNAME>. I was afraid it wouldn't. It held.~
+@1871 = ~I'm glad you still have it.~
+@1872 = ~And you? Did you hold?~
+@1873 = ~Twice dead, once properly. He'd have liked that line.~
+@1874 = ~So am I. It is a strange, quiet god to keep faith with. But he was there in that tomb, I think. Not doing anything. Simply writing it down, so that it would count.~
+@1875 = ~Mostly. There is a crack. I suspect there always will be. Aldren used to say that a bell with a crack still rings, it just rings in a voice you recognise. I didn't understand that until now.~
+@1876 = ~He would have corrected the punctuation first. Then he would have liked it.~
+
+// --- Aftermath, Mortality (IS#I2Quest 12) ---
+// Talk 1: a living man
+@1880 = ~I had a letter from Aldren. The Morninglord's people delivered it with great ceremony and a basket of bread I did not ask for. He says the food is too sweet, the hymns are too loud, and that he has caught a cold, and has never been so happy in his life.~
+@1881 = ~That sounds like the best possible outcome.~
+@1882 = ~And you? Are you happy?~
+@1883 = ~A cold. He really is alive, then.~
+@1884 = ~It does, doesn't it. One day he'll die of something dull, in a bed, with clean sheets, and I will be there to say the words. That's all I wanted for him. Everyone should be allowed to die of something dull.~
+@1885 = ~(She thinks about it honestly, which is the only way she thinks about anything.) Yes. Under all the theology, yes. I keep waiting for the guilt to arrive. It is late. I suspect it has got lost somewhere in the Temple District.~
+@1886 = ~Very much alive. He listed his symptoms in order of seriousness. Twice. He has missed being able to complain about his body more than he will ever admit.~
+
+// Talk 2: Final Mercy
+@1890 = ~Look at the mace. The prayers on the haft have gone dark, like ink written over twice, and the head is cold to the touch. Aldren held it the morning after the rite and said, "Keep it. I shall be needing a walking stick, not a mace." I think it agreed with him.~
+@1891 = ~Did you find him a walking stick?~
+@1892 = ~What do you think changed in it?~
+@1893 = ~It suits you better now anyway.~
+@1894 = ~Ash, with a brass ferrule. He says it doesn't smite anything and is therefore useless. He has not put it down once.~
+@1895 = ~I think it remembers what it was for and has decided it is no longer for him. A mace made to put the dead to rest, carried by someone who chose otherwise for once. It seems content with the compromise. Mostly.~
+@1896 = ~(She turns it over in her hand.) It does, doesn't it? I used to carry it like a debt. Now it feels like a gift. That is a very different weight.~
+
+// Talk 3: faith, Kelemvor
+@1900 = ~I prayed to Kelemvor last night. Not instead of Jergal; beside him. Jergal keeps the ledger, but Kelemvor judges what's written in it, and judges fairly. A soul returned to life by honest asking... I think that is a judgment, not a theft. I needed a god who could see the difference.~
+@1901 = ~Does that change who you are?~
+@1902 = ~Would Aldren approve?~
+@1903 = ~Faith that can bend without breaking sounds stronger to me.~
+@1904 = ~A little. I am still a priestess of the dead, still a keeper of graves. I simply find I want the graves to be fair as well as tidy. Perhaps that is less a change than an addition.~
+@1905 = ~He would argue about it for three days, enjoy every minute, and then tell me I was right in a tone that implied I wasn't. That is how he approved of things.~
+@1906 = ~(She smiles, small and surprised.) You may be right. Aldren used to say a faith that has never been tested is only a habit. Mine has been tested. I'm still here. So, it seems, is he.~
+
+// --- Aftermath, Acceptance (IS#I2Quest 13) ---
+// Talk 1: the visits
+@1910 = ~I went back to the tomb last night, while you slept. He was sitting in the doorway, the way he promised, watching the stars as if they might misbehave. We talked about nothing for an hour. It was the best and the worst hour I have had in years.~
+@1911 = ~Why the worst?~
+@1912 = ~I'm glad you still have him.~
+@1913 = ~You shouldn't go there alone.~
+@1914 = ~Because it was so ordinary. He told me a joke about a Lathanderite and a mule. And the whole time I could see his hands in the moonlight, the colour of wax, and I thought: this is the thing I have spent my life putting right, and I am laughing at its jokes.~
+@1915 = ~So am I. That is the problem. (She rubs her eyes.) I am glad, and I am ashamed of being glad, and I do not know which of the two is my faith speaking.~
+@1916 = ~He would never harm me. (She hears herself and grimaces.) Which is exactly what every grieving widow in every ghost story says. All right. Next time, come with me.~
+
+// Talk 2: Final Mercy
+@1920 = ~The mace has changed. The prayers on the haft have gone dark, like ink written over twice, and the head is cold. Sometimes, when we pass a crypt, it turns in my hand as if it remembers what it was for. I tell it that he promised. I am not sure which of us I am reassuring.~
+@1921 = ~Maybe it's reminding you of a choice you can still make.~
+@1922 = ~Perhaps it's just a mace, Isolde.~
+@1923 = ~He's kept his promise so far.~
+@1924 = ~(She is quiet for a while.) Perhaps. That is what frightens me: not that I might use it one day, but that I already know exactly where to stand when I do.~
+@1925 = ~Perhaps. And perhaps I am just a priestess. Neither of us has ever been very good at being "just" anything.~
+@1926 = ~He has. Every night. He sits in that doorway and never once sets foot outside it. I think it is the most faithful thing I have ever seen anyone do, and he does it for me.~
+
+// Talk 3: doubt
+@1930 = ~I tried to pray to Jergal this morning. I said the words. They were the right words. And for the first time in my life, it felt like writing a letter to someone who has moved house without telling me. (She turns her hands palm up.) I don't know whether he stopped listening, or whether I stopped believing he should.~
+@1931 = ~Maybe faith is allowed to have doubt in it.~
+@1932 = ~Do you blame me?~
+@1933 = ~You'll find your way back. I'll help, if I can.~
+@1934 = ~Aldren would say that a faith without doubt is just a habit with good posture. He used to say that to annoy the other priests. I think he also meant it. I think, now, he was describing himself.~
+@1935 = ~(She looks at you for a long time.) Some days. Less than I did. You gave him what he asked for; I can hardly hate you for being kinder than my god. I simply wish kindness and right had agreed with each other, this once.~
+@1936 = ~I think you might. You have a way of standing next to things until they make sense. It's very irritating. Please don't stop.~

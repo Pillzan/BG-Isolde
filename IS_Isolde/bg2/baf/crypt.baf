@@ -1,0 +1,20 @@
+// The crypt of "The Unquiet Dead": added to the top of the crypt's area script
+// (%is_bg2_crypt%, see lib/config.tpa) with EVALUATE_BUFFER. When the party
+// enters with Isolde once the crypt has been located (IS#I2Quest 2), Father
+// Aldren, the necromancer Hollis Venn and three of Venn's undead servants
+// appear. IS#I2Crypt guards against duplicates after save/load or re-entry.
+// Points checked against the area's search map (lib/config.tpa).
+IF
+  Global("IS#I2Quest","GLOBAL",2)
+  Global("IS#I2Crypt","GLOBAL",0)
+  InParty("IS#I2")
+THEN
+  RESPONSE #100
+    SetGlobal("IS#I2Crypt","GLOBAL",1)
+    CreateCreature("IS#ALDR",[%is_bg2_aldr_x%.%is_bg2_aldr_y%],%is_bg2_aldr_face%)
+    CreateCreature("IS#NECR",[%is_bg2_necr_x%.%is_bg2_necr_y%],%is_bg2_necr_face%)
+    CreateCreature("SKELWA01",[312.302],14)   // Skeleton Warrior, SE
+    CreateCreature("GHOGR01",[504.326],0)     // Greater Ghoul, S
+    CreateCreature("GHOGR01",[392.409],12)    // Greater Ghoul, E
+    Continue()
+END

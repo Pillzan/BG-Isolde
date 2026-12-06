@@ -1,0 +1,50 @@
+// Father Aldren (IS#ALDR.CRE), compiled to IS#ALDR.BCS. Created in the crypt
+// (AR0807) by bg2/baf/crypt.baf. Neutral; he never fights and cannot be killed
+// (lib/bg2.tpa). His talks are in bg2/dlg/quest.d.
+//
+// Rest (IS#I2Quest 10): the rite is over; the screen fades and he is gone.
+// Mortality done (12): he says goodbye as a living man and leaves (his talk
+// ends in DestroySelf()). Acceptance (13) and Mortality pending (11): he stays
+// and talks only when clicked.
+
+IF
+  Global("IS#I2Quest","GLOBAL",10)
+  Global("IS#AldrGone","LOCALS",0)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#AldrGone","LOCALS",1)
+    ClearAllActions()
+    FadeToColor([20.0],0)
+    Wait(2)
+    FadeFromColor([20.0],0)
+    DestroySelf()
+END
+
+// The meeting: once the party is in sight, nothing hostile is, and Isolde can
+// talk. Until then he waits; the talk sets IS#I2Quest 3, so it plays once.
+IF
+  Global("IS#I2Quest","GLOBAL",2)
+  See(Player1)
+  InParty("IS#I2")
+  IsValidForPartyDialogue("IS#I2")
+  IsValidForPartyDialogue(Player1)
+  CombatCounter(0)
+  !See([ENEMY])
+THEN
+  RESPONSE #100
+    StartDialogueNoSet(Player1)
+END
+
+// Alive again: his goodbye, once, when the party next sees him.
+IF
+  Global("IS#I2Quest","GLOBAL",12)
+  Global("IS#AldrBye","LOCALS",0)
+  See(Player1)
+  IsValidForPartyDialogue(Player1)
+  CombatCounter(0)
+  !See([ENEMY])
+THEN
+  RESPONSE #100
+    SetGlobal("IS#AldrBye","LOCALS",1)
+    StartDialogueNoSet(Player1)
+END

@@ -10,6 +10,7 @@
 //   IS#I2TalkTimer         real-time delay between talks (%is_bg2_talk_delay% s)
 //   IS#I2TalkTimerStarted  1 once the first timer has been started
 //   IS#I2Recon             reconciliation talk: 1 ready, 2 waiting, 3 reconciled
+//   IS#I2Clue              the quest's clue talks: 1 and 3 ready, 2 and 4 heard
 //   IS#I2RomOther          "other romance" talk: 1 ready, 2 said
 //   IS#I2After             quest aftermath talks: even = waiting, odd = ready,
 //                          6 = done
@@ -19,8 +20,9 @@
 //                          waiting, odd = ready (1,3,...,19), 20 = done
 //
 // When the timer expires, exactly one counter is raised to "ready", in this
-// order of priority: reconciliation, other romance, aftermath, romance,
-// friendship. Blocks run top to bottom and the first true one wins, so the
+// order of priority: reconciliation, other romance, aftermath, the quest's
+// clues, romance, friendship (the second clue talk waits only for the
+// Graveyard District, not for the timer). Blocks run top to bottom and the first true one wins, so the
 // higher-priority tracks' blocks sit above the friendship blocks. A counter is
 // raised only while no other track has a talk ready (every raise block carries
 // the %is_i2_no_*% lists of all the other tracks), so at most one talk is ever
@@ -28,6 +30,18 @@
 // restart the timer; the timer keeps running while she is out of the party,
 // and the counters keep their values, so dismissing and re-recruiting her
 // resumes every track where it was.
+
+// Record a rest for the reconciliation (bg2/dlg/quest.d), which waits for the
+// first rest after a delay. The dream script IS#I2D records it too.
+IF
+  PartyRested()
+  Global("IS#I2Against","GLOBAL",1)
+  GlobalLT("IS#I2Recon","GLOBAL",3)
+  Global("IS#I2Rested","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#I2Rested","GLOBAL",1)
+END
 
 // Start the first timer when she first joins.
 IF
@@ -39,6 +53,29 @@ THEN
     RealSetGlobalTimer("IS#I2TalkTimer","GLOBAL",%is_bg2_talk_delay%)
 END
 
+// The quest's outcome went against her wish: the romance, if active, freezes
+// until the reconciliation (warm answers clear IS#I2RomFreeze and set
+// IS#I2Recon 3, so this never fires again after it).
+IF
+  Global("IS#I2Against","GLOBAL",1)
+  Global("IS#I2RomActive","GLOBAL",1)
+  GlobalLT("IS#I2Recon","GLOBAL",3)
+  Global("IS#I2RomFreeze","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#I2RomFreeze","GLOBAL",1)
+END
+
+// Freeze safety: a romance talk that was ready (odd IS#I2Rom) when the freeze
+// came goes back to waiting (odd - 1), so neither the romance nor the
+// friendship track (which waits for no romance talk being ready) can stall.
+IF
+  Global("IS#I2RomFreeze","GLOBAL",1)
+%is_i2_rom_ready_or%THEN
+  RESPONSE #100
+    IncrementGlobal("IS#I2Rom","GLOBAL",-1)
+END
+
 // =============================================================================
 // HIGHER-PRIORITY TRACKS go here, above the friendship timer, each as its own
 // raise block(s), in this order:
@@ -48,9 +85,86 @@ END
 //   4. romance         (IS#I2Rom even -> odd, only while IS#I2RomActive 1
 //                       and IS#I2RomFreeze 0)       romance
 // Every one of them needs InParty(Myself) and
-// RealGlobalTimerExpired("IS#I2TalkTimer","GLOBAL"), and the %is_i2_no_*%
+// RealGlobalTimerExpired("IS#I2TalkTimer","GLOBAL"), and the "no talk ready"
 // lists of all the other tracks, the friendship list included.
+// The quest's clue talks (bg2/dlg/quest.d) sit between aftermath and romance.
 // =============================================================================
+
+// 1. Reconciliation: the outcome went against her wish (IS#I2Against 1). Ready
+// once the timer has expired and the party has rested since the outcome (or
+// since a cold answer, IS#I2Recon 2). Only this block makes IS#I2Recon 1.
+IF
+  InParty(Myself)
+  RealGlobalTimerExpired("IS#I2TalkTimer","GLOBAL")
+  Global("IS#I2Against","GLOBAL",1)
+  OR(2)
+    Global("IS#I2Recon","GLOBAL",0)
+    Global("IS#I2Recon","GLOBAL",2)
+  Global("IS#I2Rested","GLOBAL",1)
+%is_i2_no_romother%%is_i2_no_after%%is_i2_no_clue%%is_i2_no_rom%%is_i2_no_friend%THEN
+  RESPONSE #100
+    SetGlobal("IS#I2Recon","GLOBAL",1)
+END
+
+// 2. (other romance: bg2/dlg/romance.d)
+
+// 3. Quest aftermath: after Rest (10), Mortality done (12) or Acceptance (13);
+// if the outcome went against her wish, only after the reconciliation.
+IF
+  InParty(Myself)
+  RealGlobalTimerExpired("IS#I2TalkTimer","GLOBAL")
+  OR(3)
+    Global("IS#I2Quest","GLOBAL",10)
+    Global("IS#I2Quest","GLOBAL",12)
+    Global("IS#I2Quest","GLOBAL",13)
+  OR(2)
+    !Global("IS#I2Against","GLOBAL",1)
+    Global("IS#I2Recon","GLOBAL",3)
+  OR(3)
+    Global("IS#I2After","GLOBAL",0)
+    Global("IS#I2After","GLOBAL",2)
+    Global("IS#I2After","GLOBAL",4)
+%is_i2_no_recon%%is_i2_no_romother%%is_i2_no_clue%%is_i2_no_rom%%is_i2_no_friend%THEN
+  RESPONSE #100
+    IncrementGlobal("IS#I2After","GLOBAL",1)
+END
+
+// Quest clue 1: in an Athkatla exterior, Chapter 2 or later, after friendship
+// talk 3 (IS#I2Friend >= 6).
+IF
+  InParty(Myself)
+  RealGlobalTimerExpired("IS#I2TalkTimer","GLOBAL")
+  Global("IS#I2Quest","GLOBAL",0)
+  Global("IS#I2Clue","GLOBAL",0)
+  GlobalGT("IS#I2Friend","GLOBAL",5)
+  GlobalGT("Chapter","GLOBAL",1)
+  OR(8)
+    AreaCheck("AR0020")
+    AreaCheck("AR0300")
+    AreaCheck("AR0400")
+    AreaCheck("AR0500")
+    AreaCheck("AR0700")
+    AreaCheck("AR0800")
+    AreaCheck("AR0900")
+    AreaCheck("AR1000")
+%is_i2_no_recon%%is_i2_no_romother%%is_i2_no_after%%is_i2_no_rom%%is_i2_no_friend%THEN
+  RESPONSE #100
+    SetGlobal("IS#I2Clue","GLOBAL",1)
+END
+
+// Quest clue 2: the tomb on the eastern path, as soon as she is back in the
+// Graveyard District (no timer).
+IF
+  InParty(Myself)
+  Global("IS#I2Quest","GLOBAL",1)
+  Global("IS#I2Clue","GLOBAL",2)
+  AreaCheck("AR0800")
+%is_i2_no_recon%%is_i2_no_romother%%is_i2_no_after%%is_i2_no_rom%%is_i2_no_friend%THEN
+  RESPONSE #100
+    SetGlobal("IS#I2Clue","GLOBAL",3)
+END
+
+// 4. (romance: bg2/dlg/romance.d)
 
 // =============================================================================
 // FRIENDSHIP TIMER. Runs when no higher-priority block above fired. Blocked
@@ -67,7 +181,7 @@ IF
     Global("IS#I2Friend","GLOBAL",4)
     Global("IS#I2Friend","GLOBAL",6)
     Global("IS#I2Friend","GLOBAL",8)
-%is_i2_no_recon%%is_i2_no_romother%%is_i2_no_after%%is_i2_no_rom%THEN
+%is_i2_no_recon%%is_i2_no_romother%%is_i2_no_after%%is_i2_no_clue%%is_i2_no_rom%THEN
   RESPONSE #100
     IncrementGlobal("IS#I2Friend","GLOBAL",1)
 END
@@ -83,7 +197,7 @@ IF
     Global("IS#I2Friend","GLOBAL",14)
     Global("IS#I2Friend","GLOBAL",16)
     Global("IS#I2Friend","GLOBAL",18)
-%is_i2_no_recon%%is_i2_no_romother%%is_i2_no_after%%is_i2_no_rom%THEN
+%is_i2_no_recon%%is_i2_no_romother%%is_i2_no_after%%is_i2_no_clue%%is_i2_no_rom%THEN
   RESPONSE #100
     IncrementGlobal("IS#I2Friend","GLOBAL",1)
 END
@@ -93,6 +207,50 @@ END
 // enemy in sight. The talks are states of IS#I2J, her joined dialogue. Later
 // tracks add their own start blocks here.
 // =============================================================================
+
+// A quest clue talk is ready.
+IF
+  InParty(Myself)
+  OR(2)
+    Global("IS#I2Clue","GLOBAL",1)
+    Global("IS#I2Clue","GLOBAL",3)
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  CombatCounter(0)
+  !See([ENEMY])
+THEN
+  RESPONSE #100
+    StartDialogueNoSet(Player1)
+END
+
+// The reconciliation talk is ready.
+IF
+  InParty(Myself)
+  Global("IS#I2Recon","GLOBAL",1)
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  CombatCounter(0)
+  !See([ENEMY])
+THEN
+  RESPONSE #100
+    StartDialogueNoSet(Player1)
+END
+
+// A quest aftermath talk is ready.
+IF
+  InParty(Myself)
+  OR(3)
+    Global("IS#I2After","GLOBAL",1)
+    Global("IS#I2After","GLOBAL",3)
+    Global("IS#I2After","GLOBAL",5)
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  CombatCounter(0)
+  !See([ENEMY])
+THEN
+  RESPONSE #100
+    StartDialogueNoSet(Player1)
+END
 
 // A friendship talk is ready.
 IF

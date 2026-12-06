@@ -19,13 +19,22 @@ END
 // "itm" and "owner" are parameters so a later BG2 copy can reuse the code.
 // "name_ref", "desc_ref" and "msg_ref" are the string references of the name,
 // the description and the restriction message (-1 = the BG:EE texts @20-@22).
+// "base" is the vanilla mace copied (its enchantment, THAC0 and damage are
+// kept). The once-a-day ability casts "spell" with icon "icon", on the
+// wielder (ab_target 5, ab_range 1) or on a creature (ab_target 1, ab_range
+// 2 = touch), at caster level ab_level.
 DEFINE_ACTION_FUNCTION IS_MERCY_ITEM
   INT_VAR name_ref = 0 - 1
           desc_ref = 0 - 1
           msg_ref  = 0 - 1
+          ab_target = 5
+          ab_range  = 1
+          ab_level  = 1
   STR_VAR itm   = ~IS#MERCY~
           owner = ~IS#ISOL~
           base  = ~BLUN05~
+          spell = ~SPPR108~        // Remove Fear
+          icon  = ~SPPR108B~
 BEGIN
   // The bonus damage lives in an EFF so that opcode 177 can filter on
   // GENERAL.IDS = UNDEAD (4).
@@ -71,7 +80,7 @@ BEGIN
       probability1 = 100
     STR_VAR resource = ~IS#MERCY~
     END
-    // Remove Fear once per day: a new ability header (0x38 bytes) appended
+    // The ability once per day: a new ability header (0x38 bytes) appended
     // to the header table. WeiDU v251 has no ADD_ITEM_HEADER, so it is
     // written by hand. Fields as in vanilla once-a-day items (Gloves of
     // Healing, BRAC20): used from the item slot, identified to use, 1 charge
@@ -93,9 +102,9 @@ BEGIN
     WRITE_BYTE  (is_new + 0x00) 3            // type: magical
     WRITE_BYTE  (is_new + 0x01) 1            // must be identified
     WRITE_BYTE  (is_new + 0x02) 3            // location: item slot
-    WRITE_ASCII (is_new + 0x04) ~SPPR108B~ #8 // icon: Remove Fear
-    WRITE_BYTE  (is_new + 0x0c) 5            // target: caster
-    WRITE_SHORT (is_new + 0x0e) 1            // range
+    WRITE_ASCIIE (is_new + 0x04) ~%icon%~ #8 // icon
+    WRITE_BYTE  (is_new + 0x0c) ab_target    // target: 5 caster, 1 creature
+    WRITE_SHORT (is_new + 0x0e) ab_range     // range
     WRITE_SHORT (is_new + 0x12) 1            // speed
     WRITE_SHORT (is_new + 0x1e) 0            // effect count (added below)
     WRITE_SHORT (is_new + 0x20) is_fx_total  // first effect index
@@ -103,18 +112,19 @@ BEGIN
     WRITE_SHORT (is_new + 0x24) 3            // when drained: recharges
     WRITE_LONG  (is_new + 0x26) 0x800        // recharge after resting
     WRITE_SHORT (is_new + 0x2a) 1            // projectile: none
-    // The new header is the only magical one (BLUN05 has one melee header):
-    // cast Remove Fear (SPPR108) instantly at caster level 1. Its own area
-    // effect spreads from Isolde.
+    // The new header is the only magical one (the base has one melee
+    // header): cast the spell instantly at caster level ab_level, on Isolde
+    // (Remove Fear's own area effect spreads from her) or, for a creature
+    // target, on the preset target.
     LPF ADD_ITEM_EFFECT INT_VAR
       type = 3                   // magical header
       opcode = 146              // Cast spell
-      target = 1                 // self
+      target = ((ab_target = 5) ? 1 : 2)  // self, or the preset target
       timing = 1
-      parameter1 = 1             // caster level
+      parameter1 = ab_level      // caster level
       parameter2 = 1             // cast instantly
       probability1 = 100
-    STR_VAR resource = ~SPPR108~
+    STR_VAR resource = EVAL ~%spell%~
     END
     // Usable only by the creature whose script name is "owner".
     // Opcode 319 must sit on the item itself (not in an EFF); power = 1 means
@@ -132,7 +142,9 @@ BEGIN
 END
 
 // Adds a BAF block to the top of an area's own script, as named in the ARE header. If
-// that script does not exist, the installer creates it from the block alone.
+// that script does not exist, the installer creates it from the block alone. If
+// the header names no script, the ARE is patched in place to name one after
+// the area (e.g. AR0807), and that script is created.
 DEFINE_ACTION_FUNCTION IS_AREA_BLOCK
   STR_VAR area = ~~
           baf  = ~~
@@ -141,7 +153,9 @@ BEGIN
     READ_ASCII 0x94 is_area_script (8) NULL
     BUT_ONLY
   ACTION_IF (~%is_area_script%~ STRING_EQUAL ~~) BEGIN
-    FAIL ~%area%.ARE has no area script name; choose another area in lib/config.tpa.~
+    COPY_EXISTING ~%area%.ARE~ ~override~
+      WRITE_ASCIIE 0x94 ~%area%~ #8
+    OUTER_SPRINT is_area_script ~%area%~
   END
   ACTION_IF (FILE_EXISTS_IN_GAME ~%is_area_script%.BCS~) BEGIN
     EXTEND_TOP ~%is_area_script%.BCS~ ~%baf%~ EVALUATE_BUFFER

@@ -24,10 +24,15 @@
 //
 // Component 1, BG2:EE Shadows of Amn (lib/bg2.tpa, bg2/):
 //   IS#I2.CRE     creature (Fighter 8 / Cleric 8)   IS#I2.DLG   pre-join dialogue
-//   IS#I2P.DLG    post dialogue                     IS#I2J.DLG  joined: talks
-//   IS#I2.BCS     override (talk timer)             IS#I2D.BCS  dream script (empty)
-//   PDIALOG.2DA, INTERDIA.2DA and AR0800.BCS (the Graveyard District spawn)
-//                 are patched in place and restored on uninstall.
+//   IS#I2P.DLG    post dialogue                     IS#I2J.DLG  joined: talks, quest
+//   IS#I2.BCS     override (talk timer, quest)      IS#I2D.BCS  dream script (rests)
+//   IS#ALDR.CRE/.DLG/.BCS  Father Aldren   IS#NECR.CRE/.DLG/.BCS  Hollis Venn
+//                 ("The Unquiet Dead", bg2/dlg/quest.d)
+//   PDIALOG.2DA, INTERDIA.2DA, AR0800.BCS (the Graveyard District spawn),
+//                 DAWNMAS.DLG (the Mortality rite) and AR0807.ARE (the crypt,
+//                 which gains a script name; AR0807.BCS is created) are
+//                 patched in place and restored on uninstall.
+//   IS#MERC3.ITM  Final Mercy +3, swapped in when the quest ends
 //   IS#MERC2.ITM  Final Mercy +1, restricted to IS#I2 (built by IS_MERCY_ITEM,
 //                 which also creates the shared IS#MERCY.EFF)
 //   Both components share IS#ISOLL/M/S.BMP (portraits, lib/shared.tpa).
@@ -47,6 +52,7 @@ LANGUAGE ~English~ ~english~
   ~IS_Isolde/tra/english/bg1_interjections.tra~
   ~IS_Isolde/tra/english/bg2_isolde.tra~
   ~IS_Isolde/tra/english/bg2_friendship.tra~
+  ~IS_Isolde/tra/english/bg2_quest.tra~
 
 // -----------------------------------------------------------------------------
 BEGIN @1

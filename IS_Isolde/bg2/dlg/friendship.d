@@ -20,8 +20,10 @@
 // Talks 6, 8 and 10 react to the quest (IS#I2Quest: below 10 undecided, 10
 // Rest, 11 Mortality pending, 12 Mortality done, 13 Acceptance); talks 7 and 9
 // react to her faith (IS#Faith: 0 or 1 Jergal, 2 Kelemvor, 3 doubt). While
-// the quest's outcome has frozen the romance (IS#I2RomFreeze 1) talks 6-10
-// end with a cold note. Every branch is chosen by mutually exclusive triggers.
+// the quest's outcome went against her wish and she has not been reconciled
+// (IS#I2Against 1 and IS#I2Recon < 3, bg2/dlg/quest.d) talks 6-10 end with a
+// cold note, romance or not. Every branch is chosen by mutually exclusive
+// triggers.
 //
 // Talk 1 also holds the romance-start reply: open to every player character,
 // offered only while the romance has not started (IS#I2RomActive 0). It sets
@@ -215,32 +217,32 @@ END
 
 IF ~~ THEN BEGIN is_f6_q3
   SAY @1457
-  IF ~Global("IS#I2RomFreeze","GLOBAL",1)~ THEN GOTO is_f6_cold
-  IF ~!Global("IS#I2RomFreeze","GLOBAL",1)~ THEN EXIT
+  IF ~Global("IS#I2Against","GLOBAL",1) GlobalLT("IS#I2Recon","GLOBAL",3)~ THEN GOTO is_f6_cold
+  IF ~OR(2) !Global("IS#I2Against","GLOBAL",1) GlobalGT("IS#I2Recon","GLOBAL",2)~ THEN EXIT
 END
 
 IF ~~ THEN BEGIN is_f6_q10
   SAY @1458
-  IF ~Global("IS#I2RomFreeze","GLOBAL",1)~ THEN GOTO is_f6_cold
-  IF ~!Global("IS#I2RomFreeze","GLOBAL",1)~ THEN EXIT
+  IF ~Global("IS#I2Against","GLOBAL",1) GlobalLT("IS#I2Recon","GLOBAL",3)~ THEN GOTO is_f6_cold
+  IF ~OR(2) !Global("IS#I2Against","GLOBAL",1) GlobalGT("IS#I2Recon","GLOBAL",2)~ THEN EXIT
 END
 
 IF ~~ THEN BEGIN is_f6_q11
   SAY @1459
-  IF ~Global("IS#I2RomFreeze","GLOBAL",1)~ THEN GOTO is_f6_cold
-  IF ~!Global("IS#I2RomFreeze","GLOBAL",1)~ THEN EXIT
+  IF ~Global("IS#I2Against","GLOBAL",1) GlobalLT("IS#I2Recon","GLOBAL",3)~ THEN GOTO is_f6_cold
+  IF ~OR(2) !Global("IS#I2Against","GLOBAL",1) GlobalGT("IS#I2Recon","GLOBAL",2)~ THEN EXIT
 END
 
 IF ~~ THEN BEGIN is_f6_q12
   SAY @1460
-  IF ~Global("IS#I2RomFreeze","GLOBAL",1)~ THEN GOTO is_f6_cold
-  IF ~!Global("IS#I2RomFreeze","GLOBAL",1)~ THEN EXIT
+  IF ~Global("IS#I2Against","GLOBAL",1) GlobalLT("IS#I2Recon","GLOBAL",3)~ THEN GOTO is_f6_cold
+  IF ~OR(2) !Global("IS#I2Against","GLOBAL",1) GlobalGT("IS#I2Recon","GLOBAL",2)~ THEN EXIT
 END
 
 IF ~~ THEN BEGIN is_f6_q13
   SAY @1461
-  IF ~Global("IS#I2RomFreeze","GLOBAL",1)~ THEN GOTO is_f6_cold
-  IF ~!Global("IS#I2RomFreeze","GLOBAL",1)~ THEN EXIT
+  IF ~Global("IS#I2Against","GLOBAL",1) GlobalLT("IS#I2Recon","GLOBAL",3)~ THEN GOTO is_f6_cold
+  IF ~OR(2) !Global("IS#I2Against","GLOBAL",1) GlobalGT("IS#I2Recon","GLOBAL",2)~ THEN EXIT
 END
 
 IF ~~ THEN BEGIN is_f6_cold
@@ -279,20 +281,20 @@ END
 
 IF ~~ THEN BEGIN is_f7_jergal
   SAY @1497
-  IF ~Global("IS#I2RomFreeze","GLOBAL",1)~ THEN GOTO is_f7_cold
-  IF ~!Global("IS#I2RomFreeze","GLOBAL",1)~ THEN EXIT
+  IF ~Global("IS#I2Against","GLOBAL",1) GlobalLT("IS#I2Recon","GLOBAL",3)~ THEN GOTO is_f7_cold
+  IF ~OR(2) !Global("IS#I2Against","GLOBAL",1) GlobalGT("IS#I2Recon","GLOBAL",2)~ THEN EXIT
 END
 
 IF ~~ THEN BEGIN is_f7_kelemvor
   SAY @1498
-  IF ~Global("IS#I2RomFreeze","GLOBAL",1)~ THEN GOTO is_f7_cold
-  IF ~!Global("IS#I2RomFreeze","GLOBAL",1)~ THEN EXIT
+  IF ~Global("IS#I2Against","GLOBAL",1) GlobalLT("IS#I2Recon","GLOBAL",3)~ THEN GOTO is_f7_cold
+  IF ~OR(2) !Global("IS#I2Against","GLOBAL",1) GlobalGT("IS#I2Recon","GLOBAL",2)~ THEN EXIT
 END
 
 IF ~~ THEN BEGIN is_f7_doubt
   SAY @1499
-  IF ~Global("IS#I2RomFreeze","GLOBAL",1)~ THEN GOTO is_f7_cold
-  IF ~!Global("IS#I2RomFreeze","GLOBAL",1)~ THEN EXIT
+  IF ~Global("IS#I2Against","GLOBAL",1) GlobalLT("IS#I2Recon","GLOBAL",3)~ THEN GOTO is_f7_cold
+  IF ~OR(2) !Global("IS#I2Against","GLOBAL",1) GlobalGT("IS#I2Recon","GLOBAL",2)~ THEN EXIT
 END
 
 IF ~~ THEN BEGIN is_f7_cold
@@ -337,32 +339,32 @@ END
 
 IF ~~ THEN BEGIN is_f8_q3
   SAY @1537
-  IF ~Global("IS#I2RomFreeze","GLOBAL",1)~ THEN GOTO is_f8_cold
-  IF ~!Global("IS#I2RomFreeze","GLOBAL",1)~ THEN EXIT
+  IF ~Global("IS#I2Against","GLOBAL",1) GlobalLT("IS#I2Recon","GLOBAL",3)~ THEN GOTO is_f8_cold
+  IF ~OR(2) !Global("IS#I2Against","GLOBAL",1) GlobalGT("IS#I2Recon","GLOBAL",2)~ THEN EXIT
 END
 
 IF ~~ THEN BEGIN is_f8_q10
   SAY @1538
-  IF ~Global("IS#I2RomFreeze","GLOBAL",1)~ THEN GOTO is_f8_cold
-  IF ~!Global("IS#I2RomFreeze","GLOBAL",1)~ THEN EXIT
+  IF ~Global("IS#I2Against","GLOBAL",1) GlobalLT("IS#I2Recon","GLOBAL",3)~ THEN GOTO is_f8_cold
+  IF ~OR(2) !Global("IS#I2Against","GLOBAL",1) GlobalGT("IS#I2Recon","GLOBAL",2)~ THEN EXIT
 END
 
 IF ~~ THEN BEGIN is_f8_q11
   SAY @1539
-  IF ~Global("IS#I2RomFreeze","GLOBAL",1)~ THEN GOTO is_f8_cold
-  IF ~!Global("IS#I2RomFreeze","GLOBAL",1)~ THEN EXIT
+  IF ~Global("IS#I2Against","GLOBAL",1) GlobalLT("IS#I2Recon","GLOBAL",3)~ THEN GOTO is_f8_cold
+  IF ~OR(2) !Global("IS#I2Against","GLOBAL",1) GlobalGT("IS#I2Recon","GLOBAL",2)~ THEN EXIT
 END
 
 IF ~~ THEN BEGIN is_f8_q12
   SAY @1540
-  IF ~Global("IS#I2RomFreeze","GLOBAL",1)~ THEN GOTO is_f8_cold
-  IF ~!Global("IS#I2RomFreeze","GLOBAL",1)~ THEN EXIT
+  IF ~Global("IS#I2Against","GLOBAL",1) GlobalLT("IS#I2Recon","GLOBAL",3)~ THEN GOTO is_f8_cold
+  IF ~OR(2) !Global("IS#I2Against","GLOBAL",1) GlobalGT("IS#I2Recon","GLOBAL",2)~ THEN EXIT
 END
 
 IF ~~ THEN BEGIN is_f8_q13
   SAY @1541
-  IF ~Global("IS#I2RomFreeze","GLOBAL",1)~ THEN GOTO is_f8_cold
-  IF ~!Global("IS#I2RomFreeze","GLOBAL",1)~ THEN EXIT
+  IF ~Global("IS#I2Against","GLOBAL",1) GlobalLT("IS#I2Recon","GLOBAL",3)~ THEN GOTO is_f8_cold
+  IF ~OR(2) !Global("IS#I2Against","GLOBAL",1) GlobalGT("IS#I2Recon","GLOBAL",2)~ THEN EXIT
 END
 
 IF ~~ THEN BEGIN is_f8_cold
@@ -401,20 +403,20 @@ END
 
 IF ~~ THEN BEGIN is_f9_jergal
   SAY @1577
-  IF ~Global("IS#I2RomFreeze","GLOBAL",1)~ THEN GOTO is_f9_cold
-  IF ~!Global("IS#I2RomFreeze","GLOBAL",1)~ THEN EXIT
+  IF ~Global("IS#I2Against","GLOBAL",1) GlobalLT("IS#I2Recon","GLOBAL",3)~ THEN GOTO is_f9_cold
+  IF ~OR(2) !Global("IS#I2Against","GLOBAL",1) GlobalGT("IS#I2Recon","GLOBAL",2)~ THEN EXIT
 END
 
 IF ~~ THEN BEGIN is_f9_kelemvor
   SAY @1578
-  IF ~Global("IS#I2RomFreeze","GLOBAL",1)~ THEN GOTO is_f9_cold
-  IF ~!Global("IS#I2RomFreeze","GLOBAL",1)~ THEN EXIT
+  IF ~Global("IS#I2Against","GLOBAL",1) GlobalLT("IS#I2Recon","GLOBAL",3)~ THEN GOTO is_f9_cold
+  IF ~OR(2) !Global("IS#I2Against","GLOBAL",1) GlobalGT("IS#I2Recon","GLOBAL",2)~ THEN EXIT
 END
 
 IF ~~ THEN BEGIN is_f9_doubt
   SAY @1579
-  IF ~Global("IS#I2RomFreeze","GLOBAL",1)~ THEN GOTO is_f9_cold
-  IF ~!Global("IS#I2RomFreeze","GLOBAL",1)~ THEN EXIT
+  IF ~Global("IS#I2Against","GLOBAL",1) GlobalLT("IS#I2Recon","GLOBAL",3)~ THEN GOTO is_f9_cold
+  IF ~OR(2) !Global("IS#I2Against","GLOBAL",1) GlobalGT("IS#I2Recon","GLOBAL",2)~ THEN EXIT
 END
 
 IF ~~ THEN BEGIN is_f9_cold
@@ -459,32 +461,32 @@ END
 
 IF ~~ THEN BEGIN is_f10_q3
   SAY @1617
-  IF ~Global("IS#I2RomFreeze","GLOBAL",1)~ THEN GOTO is_f10_cold
-  IF ~!Global("IS#I2RomFreeze","GLOBAL",1)~ THEN GOTO is_f10_warm
+  IF ~Global("IS#I2Against","GLOBAL",1) GlobalLT("IS#I2Recon","GLOBAL",3)~ THEN GOTO is_f10_cold
+  IF ~OR(2) !Global("IS#I2Against","GLOBAL",1) GlobalGT("IS#I2Recon","GLOBAL",2)~ THEN GOTO is_f10_warm
 END
 
 IF ~~ THEN BEGIN is_f10_q10
   SAY @1618
-  IF ~Global("IS#I2RomFreeze","GLOBAL",1)~ THEN GOTO is_f10_cold
-  IF ~!Global("IS#I2RomFreeze","GLOBAL",1)~ THEN GOTO is_f10_warm
+  IF ~Global("IS#I2Against","GLOBAL",1) GlobalLT("IS#I2Recon","GLOBAL",3)~ THEN GOTO is_f10_cold
+  IF ~OR(2) !Global("IS#I2Against","GLOBAL",1) GlobalGT("IS#I2Recon","GLOBAL",2)~ THEN GOTO is_f10_warm
 END
 
 IF ~~ THEN BEGIN is_f10_q11
   SAY @1619
-  IF ~Global("IS#I2RomFreeze","GLOBAL",1)~ THEN GOTO is_f10_cold
-  IF ~!Global("IS#I2RomFreeze","GLOBAL",1)~ THEN GOTO is_f10_warm
+  IF ~Global("IS#I2Against","GLOBAL",1) GlobalLT("IS#I2Recon","GLOBAL",3)~ THEN GOTO is_f10_cold
+  IF ~OR(2) !Global("IS#I2Against","GLOBAL",1) GlobalGT("IS#I2Recon","GLOBAL",2)~ THEN GOTO is_f10_warm
 END
 
 IF ~~ THEN BEGIN is_f10_q12
   SAY @1620
-  IF ~Global("IS#I2RomFreeze","GLOBAL",1)~ THEN GOTO is_f10_cold
-  IF ~!Global("IS#I2RomFreeze","GLOBAL",1)~ THEN GOTO is_f10_warm
+  IF ~Global("IS#I2Against","GLOBAL",1) GlobalLT("IS#I2Recon","GLOBAL",3)~ THEN GOTO is_f10_cold
+  IF ~OR(2) !Global("IS#I2Against","GLOBAL",1) GlobalGT("IS#I2Recon","GLOBAL",2)~ THEN GOTO is_f10_warm
 END
 
 IF ~~ THEN BEGIN is_f10_q13
   SAY @1621
-  IF ~Global("IS#I2RomFreeze","GLOBAL",1)~ THEN GOTO is_f10_cold
-  IF ~!Global("IS#I2RomFreeze","GLOBAL",1)~ THEN GOTO is_f10_warm
+  IF ~Global("IS#I2Against","GLOBAL",1) GlobalLT("IS#I2Recon","GLOBAL",3)~ THEN GOTO is_f10_cold
+  IF ~OR(2) !Global("IS#I2Against","GLOBAL",1) GlobalGT("IS#I2Recon","GLOBAL",2)~ THEN GOTO is_f10_warm
 END
 
 IF ~~ THEN BEGIN is_f10_cold

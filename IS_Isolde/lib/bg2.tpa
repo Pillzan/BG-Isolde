@@ -8,6 +8,14 @@
 //   IS#I2D.BCS   dream script (empty)            append talks, quest, romance)
 //   IS#I2B.DLG   banters (a later task creates it; INTERDIA.2DA names it now)
 //   IS#I2.BCS    override script: talk timer (bg2/baf/IS#I2.baf)
+//
+// "The Unquiet Dead" (bg2/dlg/quest.d, text bg2_quest.tra):
+//   IS#ALDR.CRE/.DLG/.BCS  Father Aldren, intelligent undead (bg2/baf/aldr.baf)
+//   IS#NECR.CRE/.DLG/.BCS  Hollis Venn, the necromancer (bg2/baf/necr.baf)
+//   IS#MERC3.ITM           Final Mercy +3, given when the quest ends
+//   AR0807.ARE/.BCS        the crypt: the ARE is patched to name its script,
+//                          the script is created (bg2/baf/crypt.baf)
+//   DAWNMAS.DLG            one reply and new states (the Mortality rite)
 
 // -----------------------------------------------------------------------------
 // Scripts and dialogue
@@ -43,6 +51,16 @@ OUTER_FOR (v = 1; v <= 5; v += 2) BEGIN
 END
 OUTER_SPRINT is_i2_no_recon    ~  !Global("IS#I2Recon","GLOBAL",1)%LNL%~
 OUTER_SPRINT is_i2_no_romother ~  !Global("IS#I2RomOther","GLOBAL",1)%LNL%~
+// The quest's two clue talks (IS#I2Clue 1 and 3 are ready) count as a track.
+OUTER_SPRINT is_i2_no_clue     ~  !Global("IS#I2Clue","GLOBAL",1)%LNL%  !Global("IS#I2Clue","GLOBAL",3)%LNL%~
+
+// "Some romance talk is ready": OR over every odd IS#I2Rom value, for the
+// freeze-safety block (a frozen romance's ready talk goes back to waiting).
+OUTER_SET is_i2_rom_ready_n = (is_i2_rom_last_ready + 1) / 2
+OUTER_SPRINT is_i2_rom_ready_or ~  OR(%is_i2_rom_ready_n%)%LNL%~
+OUTER_FOR (v = 1; v <= is_i2_rom_last_ready; v += 2) BEGIN
+  OUTER_SPRINT is_i2_rom_ready_or ~%is_i2_rom_ready_or%    Global("IS#I2Rom","GLOBAL",%v%)%LNL%~
+END
 
 // Every reply of a friendship talk's opening state ends the talk this way:
 // IS#I2Friend becomes even again and the timer restarts.
@@ -51,6 +69,13 @@ OUTER_SPRINT is_i2_friend_next ~IncrementGlobal("IS#I2Friend","GLOBAL",1) RealSe
 // Order matters: IS#I2.d creates IS#I2J, which later files append to.
 COMPILE EVALUATE_BUFFER ~IS_Isolde/bg2/dlg/IS#I2.d~
 COMPILE EVALUATE_BUFFER ~IS_Isolde/bg2/dlg/friendship.d~   // appends to IS#I2J
+// The Unquiet Dead: creates IS#ALDR and IS#NECR, appends to IS#I2J, adds one
+// reply and new states to DAWNMAS (vanilla states are left untouched).
+COMPILE EVALUATE_BUFFER ~IS_Isolde/bg2/dlg/quest.d~
+COPY ~IS_Isolde/bg2/baf/aldr.baf~ ~override/IS#ALDR.BCS~
+  COMPILE_BAF_TO_BCS
+COPY ~IS_Isolde/bg2/baf/necr.baf~ ~override/IS#NECR.BCS~
+  COMPILE_BAF_TO_BCS
 
 // Override script: schedules the talks of every track.
 COMPILE EVALUATE_BUFFER ~IS_Isolde/bg2/baf/IS#I2.baf~
@@ -217,3 +242,146 @@ APPEND ~INTERDIA.2DA~ ~IS#I2      IS#I2B~
 // Spawn (once per game, guarded by IS#I2Spawned)
 // -----------------------------------------------------------------------------
 LAF IS_AREA_BLOCK STR_VAR area = EVAL ~%is_bg2_area%~ baf = ~IS_Isolde/bg2/baf/spawn.baf~ END
+
+// -----------------------------------------------------------------------------
+// The Unquiet Dead: Father Aldren, Hollis Venn, Final Mercy +3 and the crypt.
+// -----------------------------------------------------------------------------
+// Father Aldren: an intelligent undead in a priest's body (CLERIC_MALE_HUMAN,
+// grey robes, waxen skin), neutral, never hostile. GENERAL = UNDEAD. He must
+// survive until the player decides: minimum HP 1 (opcode 208) and immunity to
+// instant death (opcode 101 on opcode 13), and level 18 so a party cleric
+// cannot turn him to dust. No default script (he never fights).
+CREATE CRE ~IS#ALDR~
+  SAY NAME1 @1700
+  SAY NAME2 @1700
+  FOR (i = 0xa4; i < 0x234; i += 4) BEGIN    // no sounds
+    WRITE_LONG i (0 - 1)
+  END
+  WRITE_LONG  0x10 0x1          // flags: show long name
+  WRITE_LONG  0x14 0            // XP value
+  WRITE_SHORT 0x24 70           // current HP
+  WRITE_SHORT 0x26 70           // maximum HP
+  WRITE_LONG  0x28 0x6000       // animation: CLERIC_MALE_HUMAN
+  WRITE_BYTE  0x2c 30           // metal: grey
+  WRITE_BYTE  0x2d 30           // minor: grey
+  WRITE_BYTE  0x2e 28           // major: grey
+  WRITE_BYTE  0x2f 33           // skin: grey-white
+  WRITE_BYTE  0x30 30           // leather: grey
+  WRITE_BYTE  0x31 30           // armor: grey
+  WRITE_BYTE  0x32 1            // hair: white
+  WRITE_SHORT 0x46 5            // natural AC
+  WRITE_SHORT 0x48 5            // effective AC
+  WRITE_BYTE  0x52 12           // THAC0
+  WRITE_BYTE  0x53 1            // attacks per round
+  WRITE_BYTE  0x54 2            // saves: death, wands, polymorph, breath, spells
+  WRITE_BYTE  0x55 7
+  WRITE_BYTE  0x56 5
+  WRITE_BYTE  0x57 8
+  WRITE_BYTE  0x58 6
+  WRITE_BYTE  0x234 18          // level
+  WRITE_BYTE  0x237 1           // SEX stat: male
+  WRITE_BYTE  0x238 10          // STR
+  WRITE_BYTE  0x23a 15          // INT
+  WRITE_BYTE  0x23b 18          // WIS
+  WRITE_BYTE  0x23c 9           // DEX
+  WRITE_BYTE  0x23d 10          // CON
+  WRITE_BYTE  0x23e 14          // CHA
+  WRITE_BYTE  0x23f 10          // morale
+  WRITE_BYTE  0x240 0           // morale break: never flees
+  WRITE_BYTE  0x241 255         // racial enemy: none
+  WRITE_ASCII 0x248 ~IS#ALDR~ #8   // override script (bg2/baf/aldr.baf)
+  WRITE_ASCII 0x268 ~~ #8          // default script: none
+  WRITE_BYTE  0x270 128         // EA: NEUTRAL
+  WRITE_BYTE  0x271 4           // GENERAL: UNDEAD
+  WRITE_BYTE  0x272 1           // RACE: HUMAN
+  WRITE_BYTE  0x273 3           // CLASS: CLERIC
+  WRITE_BYTE  0x275 1           // GENDER: MALE
+  WRITE_BYTE  0x27b 0x21        // ALIGNMENT: LAWFUL_NEUTRAL
+  WRITE_ASCII 0x280 ~IS#ALDR~ #32  // script name / death variable
+  WRITE_ASCII 0x2cc ~IS#ALDR~ #8   // dialogue
+  LPF ADD_CRE_EFFECT INT_VAR opcode = 208 target = 1 timing = 9 parameter1 = 1 END             // minimum HP 1
+  LPF ADD_CRE_EFFECT INT_VAR opcode = 101 target = 1 timing = 9 parameter2 = 13 END            // immune to instant death
+
+// Hollis Venn: a level 10 necromancer with the spells of the vanilla MAGE10A
+// and its class script (MAGE10A casts by spell name), default script WTASIGHT.
+// Neutral until his talk turns him hostile. Saves: SAVEWIZ.2DA level 10.
+CREATE CRE ~IS#NECR~
+  SAY NAME1 @1701
+  SAY NAME2 @1701
+  FOR (i = 0xa4; i < 0x234; i += 4) BEGIN    // no sounds
+    WRITE_LONG i (0 - 1)
+  END
+  WRITE_LONG  0x10 0x1          // flags: show long name
+  WRITE_LONG  0x14 3000         // XP value
+  WRITE_SHORT 0x24 42           // current HP
+  WRITE_SHORT 0x26 42           // maximum HP
+  WRITE_LONG  0x28 0x6200       // animation: MAGE_MALE_HUMAN
+  WRITE_BYTE  0x2c 30           // metal: grey
+  WRITE_BYTE  0x2d 112          // minor: dark green
+  WRITE_BYTE  0x2e 136          // major: black
+  WRITE_BYTE  0x2f 33           // skin: pale
+  WRITE_BYTE  0x30 66           // leather: charcoal
+  WRITE_BYTE  0x31 136          // armor: black
+  WRITE_BYTE  0x32 136          // hair: black
+  WRITE_SHORT 0x46 10           // natural AC
+  WRITE_SHORT 0x48 10           // effective AC
+  WRITE_BYTE  0x52 17           // THAC0 (mage 10)
+  WRITE_BYTE  0x53 1            // attacks per round
+  WRITE_BYTE  0x54 13           // save vs. death
+  WRITE_BYTE  0x55 9            // save vs. wands
+  WRITE_BYTE  0x56 11           // save vs. polymorph
+  WRITE_BYTE  0x57 13           // save vs. breath
+  WRITE_BYTE  0x58 10           // save vs. spells
+  WRITE_BYTE  0x234 10          // level
+  WRITE_BYTE  0x237 1           // SEX stat: male
+  WRITE_BYTE  0x238 9           // STR
+  WRITE_BYTE  0x23a 17          // INT
+  WRITE_BYTE  0x23b 11          // WIS
+  WRITE_BYTE  0x23c 14          // DEX
+  WRITE_BYTE  0x23d 12          // CON
+  WRITE_BYTE  0x23e 8           // CHA
+  WRITE_BYTE  0x23f 10          // morale
+  WRITE_BYTE  0x240 3           // morale break
+  WRITE_BYTE  0x241 255         // racial enemy: none
+  WRITE_ASCII 0x248 ~IS#NECR~ #8   // override script (bg2/baf/necr.baf)
+  WRITE_ASCII 0x250 ~MAGE10A~ #8   // class script: vanilla mage AI
+  WRITE_ASCII 0x268 ~WTASIGHT~ #8  // default script: attack on sight
+  WRITE_BYTE  0x270 128         // EA: NEUTRAL (Enemy() in his talk)
+  WRITE_BYTE  0x271 1           // GENERAL: HUMANOID
+  WRITE_BYTE  0x272 1           // RACE: HUMAN
+  WRITE_BYTE  0x273 1           // CLASS: MAGE
+  WRITE_BYTE  0x275 1           // GENDER: MALE
+  WRITE_BYTE  0x27b 0x33        // ALIGNMENT: NEUTRAL_EVIL
+  WRITE_ASCII 0x280 ~IS#NECR~ #32  // script name / death variable
+  WRITE_ASCII 0x2cc ~IS#NECR~ #8   // dialogue
+  ADD_MEMORIZED_SPELL ~SPWI112~ #0 ~wizard~ (3) // Magic Missile
+  ADD_MEMORIZED_SPELL ~SPWI217~ #1 ~wizard~     // Agannazar's Scorcher
+  ADD_MEMORIZED_SPELL ~SPWI213~ #1 ~wizard~     // Stinking Cloud
+  ADD_MEMORIZED_SPELL ~SPWI212~ #1 ~wizard~     // Mirror Image
+  ADD_MEMORIZED_SPELL ~SPWI308~ #2 ~wizard~     // Lightning Bolt
+  ADD_MEMORIZED_SPELL ~SPWI304~ #2 ~wizard~     // Fireball
+  ADD_MEMORIZED_SPELL ~SPWI302~ #2 ~wizard~     // Remove Magic
+  ADD_MEMORIZED_SPELL ~SPWI505~ #4 ~wizard~     // Shadow Door
+  ADD_MEMORIZED_SPELL ~SPWI503~ #4 ~wizard~     // Cone of Cold
+  ADD_CRE_ITEM ~STAF01~ #0 #0 #0 ~IDENTIFIED~ ~WEAPON1~ EQUIP   // Quarterstaff
+
+// Final Mercy +3: a copy of the vanilla Mace +3 (BLUN33) built like the +1,
+// with Negative Plane Protection (SPPR413) once per day on a touched creature
+// at caster level 10. Swapped in by every outcome (bg2/dlg/quest.d).
+LAF IS_MERCY_ITEM
+  INT_VAR name_ref  = RESOLVE_STR_REF(@1702)
+          desc_ref  = RESOLVE_STR_REF(@1703)
+          msg_ref   = RESOLVE_STR_REF(@1704)
+          ab_target = 1
+          ab_range  = 2
+          ab_level  = 10
+  STR_VAR itm   = ~IS#MERC3~
+          owner = ~IS#I2~
+          base  = ~BLUN33~
+          spell = ~SPPR413~
+          icon  = ~SPPR413B~
+END
+
+// The crypt (lib/config.tpa): Aldren, Venn and the undead appear when the
+// party enters with Isolde once the crypt is located.
+LAF IS_AREA_BLOCK STR_VAR area = EVAL ~%is_bg2_crypt%~ baf = ~IS_Isolde/bg2/baf/crypt.baf~ END

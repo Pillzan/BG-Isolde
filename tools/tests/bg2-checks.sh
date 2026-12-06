@@ -51,11 +51,25 @@ for i in range(total):
 PY
 }
 
+# Icons of an item's magical (once-a-day) ability headers, one per line.
+item_ability_icons() { # FILE
+  python3 -I - "$1" <<'PY'
+import struct, sys
+d = open(sys.argv[1], "rb").read()
+off, cnt = struct.unpack_from("<I", d, 0x64)[0], struct.unpack_from("<H", d, 0x68)[0]
+for h in range(cnt):
+    o = off + h * 0x38
+    if d[o] == 3:
+        print(d[o + 4:o + 12].split(b"\0", 1)[0].decode("ascii"))
+PY
+}
+
 # Final Mercy +1 (SoA): usable only by IS#I2 (opcode 319, parameter 2 = 11 for
 # the script name).
 cp "$GAME_DIR/override/IS#MERC2.ITM" "$WORK/out/" || { echo "check: override/IS#MERC2.ITM missing"; exit 1; }
 item_effects "$WORK/out/IS#MERC2.ITM" > "$WORK/merc2.fx"
 /usr/bin/grep -qx "319 11 IS#I2" "$WORK/merc2.fx" || { echo "check: IS#MERC2.ITM has no opcode 319 effect naming exactly IS#I2"; FAILED=1; }
+[ "$(item_ability_icons "$WORK/out/IS#MERC2.ITM")" = SPPR108B ] || { echo "check: IS#MERC2.ITM's Remove Fear ability has the wrong icon"; FAILED=1; }
 
 # Creature: Fighter 8 / Cleric 8 at 300000 XP, THAC0 13, saves 7/11/10/12/12 (see
 # lib/bg2.tpa), no default script (never DPLAYER2).
@@ -67,11 +81,13 @@ python3 -I "$REPO_DIR/tools/tests/cre.py" "$GAME_DIR/override/IS#I2.CRE" xp=3000
 
 # Dialogues and scripts: decompile the mod's files and the patched area script
 # from the game's override folder (WeiDU writes .d and .baf next to them).
-for f in IS#I2.DLG IS#I2P.DLG IS#I2J.DLG IS#I2.BCS AR0800.BCS; do
+for f in IS#I2.DLG IS#I2P.DLG IS#I2J.DLG IS#I2.BCS IS#I2D.BCS AR0800.BCS \
+         IS#ALDR.DLG IS#NECR.DLG DAWNMAS.DLG IS#ALDR.BCS IS#NECR.BCS AR0807.BCS; do
   cp "$GAME_DIR/override/$f" "$WORK/out/" || { echo "check: override/$f missing"; exit 1; }
   (cd "$WORK" && "$WEIDU" --use-lang en_US --out out --no-exit-pause "out/$f" >/dev/null 2>&1 </dev/null)
 done
-for f in IS#I2.d IS#I2P.d IS#I2J.d IS#I2.baf AR0800.baf; do
+for f in IS#I2.d IS#I2P.d IS#I2J.d IS#I2.baf IS#I2D.baf AR0800.baf \
+         IS#ALDR.d IS#NECR.d DAWNMAS.d IS#ALDR.baf IS#NECR.baf AR0807.baf; do
   [ -s "$WORK/out/$f" ] || { echo "check: could not decompile $f"; exit 1; }
 done
 
@@ -112,6 +128,7 @@ ready = {
     "IS#I2After": [1, 3, 5],
     "IS#I2Recon": [1],
     "IS#I2RomOther": [1],
+    "IS#I2Clue": [1, 3],
 }
 if rom_last < 39:
     fail("is_i2_rom_last_ready in lib/bg2.tpa is missing or below 39 (20 romance talks)")
@@ -131,7 +148,7 @@ for trig, act in blocks:
         continue
     raisers += 1
     name = "/".join(sorted(raised))
-    if "RealGlobalTimerExpired(\"IS#I2TalkTimer\",\"GLOBAL\")" not in trig and raised & {"IS#I2Friend", "IS#I2Rom", "IS#I2After"}:
+    if "RealGlobalTimerExpired(\"IS#I2TalkTimer\",\"GLOBAL\")" not in trig and raised & {"IS#I2Friend", "IS#I2Rom", "IS#I2After", "IS#I2Recon"}:
         fail("a block raising %s does not wait for IS#I2TalkTimer" % name)
     if "InParty(Myself)" not in trig:
         fail("a block raising %s does not require InParty(Myself)" % name)
@@ -189,18 +206,214 @@ for i, v in enumerate(ready["IS#I2Friend"], 1):
             fail("talk 1 needs one romance-start reply, offered only while IS#I2RomActive is 0")
         elif re.search(r'Gender|Race\(|Sex', rom[0]):
             fail("the romance-start reply is gated on gender or race")
-# Talks 6-10 react to the quest (IS#I2Quest 10/11/12/13), to IS#Faith and to
-# a frozen romance (IS#I2RomFreeze 1).
+# Talks 6-10 react to the quest (IS#I2Quest 10/11/12/13), to IS#Faith and,
+# with a cold note, to an outcome against her wish that is not yet reconciled
+# (IS#I2Against 1 and IS#I2Recon < 3), never to IS#I2RomFreeze.
 for g in ('Global("IS#I2Quest","GLOBAL",10)', 'Global("IS#I2Quest","GLOBAL",11)', 'Global("IS#I2Quest","GLOBAL",12)',
-          'GlobalGT("IS#I2Quest","GLOBAL",12)', 'Global("IS#Faith","GLOBAL",2)', 'GlobalGT("IS#Faith","GLOBAL",2)',
-          'Global("IS#I2RomFreeze","GLOBAL",1)'):
+          'GlobalGT("IS#I2Quest","GLOBAL",12)', 'Global("IS#Faith","GLOBAL",2)', 'GlobalGT("IS#Faith","GLOBAL",2)'):
     if g not in dlg:
         fail("IS#I2J never branches on %s" % g)
+gotos = re.findall(r'^  IF ~([^~]*)~ THEN (?:GOTO|EXIT)', dlg, re.M)
+cold = [t for t in gotos if re.search(r'(?<!!)Global\("IS#I2Against","GLOBAL",1\)', t)]
+warm = [t for t in gotos if '!Global("IS#I2Against","GLOBAL",1)' in t]
+if len(cold) < 21 or len(warm) < 21:
+    fail("IS#I2J needs 21 cold-note and 21 matching no-cold transitions in talks 6-10 (got %d/%d)" % (len(cold), len(warm)))
+if any('GlobalLT("IS#I2Recon","GLOBAL",3)' not in t for t in cold):
+    fail("a cold-note transition is not gated on IS#I2Recon < 3")
+if any('GlobalGT("IS#I2Recon","GLOBAL",2)' not in t or 'OR(2)' not in t for t in warm):
+    fail("a no-cold transition is not OR(2) !IS#I2Against 1 / IS#I2Recon > 2")
+if 'Global("IS#I2RomFreeze","GLOBAL",1)' in dlg:
+    fail("IS#I2J still branches on IS#I2RomFreeze 1 (cold notes use IS#I2Against / IS#I2Recon)")
 
 for b in bad:
     print("check: " + b)
 sys.exit(1 if bad else 0)
 PY
+
+# The Unquiet Dead (bg2/dlg/quest.d, bg2/baf/*.baf). Scheduler blocks in
+# IS#I2.BCS, the clue, reconciliation and aftermath talks in IS#I2J, the
+# outcomes in IS#ALDR and DAWNMAS, the crypt spawn in AR0807.
+python3 -I - "$WORK/out" "${ROM_LAST:-0}" <<'PY' || FAILED=1
+import re, sys, os
+d = sys.argv[1]
+rd = lambda f: open(os.path.join(d, f)).read()
+baf, dlg, ald, dawn = rd("IS#I2.baf"), rd("IS#I2J.d"), rd("IS#ALDR.d"), rd("DAWNMAS.d")
+crypt, aldb, necb, dream, necd = rd("AR0807.baf"), rd("IS#ALDR.baf"), rd("IS#NECR.baf"), rd("IS#I2D.baf"), rd("IS#NECR.d")
+bad = []
+def fail(msg): bad.append(msg)
+pos = lambda name, val, t: re.search(r'(?<![!t])Global\("%s","GLOBAL",%d\)' % (name, val), t)
+blocks = re.findall(r'^IF\n(.*?)^THEN\n(.*?)^END', baf, re.S | re.M)
+def states(text):
+    out = []
+    for trig, num, body in re.findall(r'^IF (?:WEIGHT #-?\d+ )?~(.*?)~ THEN BEGIN (\d+).*?\n(.*?)^END', text, re.S | re.M):
+        out.append((trig, num, body, re.findall(r'^  IF ~.*?(?=^  IF ~|\Z)', body, re.S | re.M)))
+    return out
+safe = ['IsValidForPartyDialogue(Myself)', 'IsValidForPartyDialogue(Player1)', 'CombatCounter(0)', '!See([ENEMY])', 'InParty(Myself)']
+timer = 'RealSetGlobalTimer("IS#I2TalkTimer","GLOBAL",'
+
+# --- Scheduler -------------------------------------------------------------
+def raising(name, val=None):
+    out = []
+    for t, a in blocks:
+        if val is None and re.search(r'IncrementGlobal\("%s","GLOBAL",1\)' % name, a): out.append(t)
+        if val is not None and re.search(r'SetGlobal\("%s","GLOBAL",%d\)' % (name, val), a): out.append(t)
+    return out
+rec = raising("IS#I2Recon", 1)
+if len(rec) != 1:
+    fail("IS#I2.BCS needs exactly one block readying the reconciliation (IS#I2Recon 1)")
+else:
+    t = rec[0]
+    for need in ('Global("IS#I2Against","GLOBAL",1)', 'Global("IS#I2Rested","GLOBAL",1)',
+                 'Global("IS#I2Recon","GLOBAL",0)', 'Global("IS#I2Recon","GLOBAL",2)'):
+        if need not in t: fail("the reconciliation block does not require %s" % need)
+aft = raising("IS#I2After")
+if len(aft) != 1:
+    fail("IS#I2.BCS needs exactly one aftermath raise block (IncrementGlobal IS#I2After)")
+else:
+    t = aft[0]
+    if not all(pos("IS#I2Quest", q, t) for q in (10, 12, 13)) or pos("IS#I2Quest", 11, t):
+        fail("the aftermath block must wait for IS#I2Quest 10, 12 or 13 (never 11)")
+    if not all(pos("IS#I2After", v, t) for v in (0, 2, 4)):
+        fail("the aftermath block does not raise IS#I2After from 0, 2 and 4")
+    if '!Global("IS#I2Against","GLOBAL",1)' not in t or 'Global("IS#I2Recon","GLOBAL",3)' not in t:
+        fail("the aftermath block does not wait for the reconciliation (IS#I2Against 0 or IS#I2Recon 3)")
+c1, c3 = raising("IS#I2Clue", 1), raising("IS#I2Clue", 3)
+areas = ["AR0020", "AR0300", "AR0400", "AR0500", "AR0700", "AR0800", "AR0900", "AR1000"]
+if len(c1) != 1 or not all(x in c1[0] for x in ['Global("IS#I2Quest","GLOBAL",0)', 'Global("IS#I2Clue","GLOBAL",0)',
+        'GlobalGT("IS#I2Friend","GLOBAL",5)', 'GlobalGT("Chapter","GLOBAL",1)', 'RealGlobalTimerExpired("IS#I2TalkTimer","GLOBAL")']
+        + ['AreaCheck("%s")' % a for a in areas]) or 'OR(8)' not in c1[0]:
+    fail("no single clue-1 block (IS#I2Quest 0, IS#I2Friend >= 6, Chapter >= 2, timer, one of the 8 Athkatla exteriors)")
+if len(c3) != 1 or not all(x in c3[0] for x in ['Global("IS#I2Quest","GLOBAL",1)', 'Global("IS#I2Clue","GLOBAL",2)', 'AreaCheck("AR0800")']):
+    fail("no single clue-2 block (IS#I2Quest 1, IS#I2Clue 2, in AR0800)")
+fr = raising("IS#I2RomFreeze", 1)
+if len(fr) != 1 or not all(x in fr[0] for x in ['Global("IS#I2Against","GLOBAL",1)', 'Global("IS#I2RomActive","GLOBAL",1)',
+        'GlobalLT("IS#I2Recon","GLOBAL",3)', 'Global("IS#I2RomFreeze","GLOBAL",0)']):
+    fail("no single freeze block (IS#I2Against 1, IS#I2RomActive 1, IS#I2Recon < 3)")
+rom_last = int(sys.argv[2]) if len(sys.argv) > 2 else 59
+drop = [t for t, a in blocks if 'IncrementGlobal("IS#I2Rom","GLOBAL",-1)' in a]
+odd = range(1, rom_last + 1, 2)
+if len(drop) != 1 or 'Global("IS#I2RomFreeze","GLOBAL",1)' not in drop[0] or \
+        not all(pos("IS#I2Rom", v, drop[0]) for v in odd) or 'OR(%d)' % len(odd) not in drop[0]:
+    fail("no freeze-safety block turning every ready (odd) IS#I2Rom back to waiting while IS#I2RomFreeze 1")
+if not any('PartyRested()' in t and 'SetGlobal("IS#I2Rested","GLOBAL",1)' in a for t, a in blocks):
+    fail("IS#I2.BCS never records a rest (PartyRested -> IS#I2Rested 1)")
+if 'SetGlobal("IS#I2Rested","GLOBAL",1)' not in dream:
+    fail("the dream script IS#I2D does not record a rest (IS#I2Rested 1)")
+for name, vals in (("IS#I2Clue", (1, 3)), ("IS#I2Recon", (1,)), ("IS#I2After", (1, 3, 5))):
+    if not any(re.search(r'StartDialog(ue)?NoSet\(Player1\)', a) and all(pos(name, v, t) for v in vals)
+               and all(x in t for x in safe) for t, a in blocks):
+        fail("no block starts a ready %s talk under the party-dialogue conditions" % name)
+
+# --- IS#I2J: clue, reconciliation and aftermath talks -----------------------
+S = states(dlg)
+def entries(*conds):
+    return [st for st in S if all(re.search(c, st[0]) for c in conds)]
+for v, sets, extra in ((1, ('SetGlobal("IS#I2Clue","GLOBAL",2)', 'SetGlobal("IS#I2Quest","GLOBAL",1)'), None),
+                       (3, ('SetGlobal("IS#I2Clue","GLOBAL",4)', 'SetGlobal("IS#I2Quest","GLOBAL",2)'), 'UNSOLVED_JOURNAL')):
+    e = entries(r'(?<!!)Global\("IS#I2Clue","GLOBAL",%d\)' % v)
+    if not e: fail("IS#I2J has no clue talk on IS#I2Clue %d" % v)
+    for st in e:
+        for tr in st[3]:
+            if not all(x in tr for x in sets + (timer,)) or (extra and extra not in tr):
+                fail("a reply of clue talk %d does not set %s, restart the timer%s" % (v, "/".join(sets), " and add the journal entry" if extra else ""))
+e = entries(r'(?<!!)Global\("IS#I2Recon","GLOBAL",1\)')
+if not e: fail("IS#I2J has no reconciliation talk on IS#I2Recon 1")
+kinds = set()
+for st in e:
+    for tr in st[3]:
+        warm = 'SetGlobal("IS#I2Recon","GLOBAL",3)' in tr and 'SetGlobal("IS#I2RomFreeze","GLOBAL",0)' in tr
+        cold = 'SetGlobal("IS#I2Recon","GLOBAL",2)' in tr and 'SetGlobal("IS#I2Rested","GLOBAL",0)' in tr
+        if warm == cold or timer not in tr:
+            fail("a reconciliation reply is neither warm (Recon 3, RomFreeze 0) nor cold (Recon 2, Rested 0), or keeps the timer")
+        kinds.add("warm" if warm else "cold")
+if kinds != {"warm", "cold"}:
+    fail("the reconciliation needs both warm and cold replies")
+for v in (1, 3, 5):
+    for q, qc in ((10, r'(?<![!t])Global\("IS#I2Quest","GLOBAL",10\)'), (12, r'(?<![!t])Global\("IS#I2Quest","GLOBAL",12\)'),
+                  (13, r'GlobalGT\("IS#I2Quest","GLOBAL",12\)')):
+        e = entries(r'(?<!!)Global\("IS#I2After","GLOBAL",%d\)' % v, qc)
+        if len(e) != 1:
+            fail("IS#I2J needs one aftermath talk for IS#I2After %d and outcome %d" % (v, q))
+            continue
+        if not e[0][3] or any('IncrementGlobal("IS#I2After","GLOBAL",1)' not in tr or timer not in tr for tr in e[0][3]):
+            fail("a reply of aftermath talk %d (outcome %d) does not raise IS#I2After and restart the timer" % (v, q))
+
+# --- Aldren and the Dawnmaster: outcomes -------------------------------------
+def trans(text):
+    return [tr for st in states(text) for tr in st[3]]
+TA, TD = trans(ald), trans(dawn)
+def sets_q(tr, q): return 'SetGlobal("IS#I2Quest","GLOBAL",%d)' % q in tr
+against = 'SetGlobal("IS#I2Against","GLOBAL",1)'
+swap = ('TakePartyItem("IS#MERC2")', 'DestroyItem("IS#MERC2")', 'GiveItemCreate("IS#MERC3","IS#I2",0,0,0)')
+for q, where, src, faith in ((10, "IS#ALDR", TA, 1), (11, "IS#ALDR", TA, None), (12, "DAWNMAS", TD, 2), (13, "IS#ALDR", TA, 3)):
+    ts = [tr for tr in src if sets_q(tr, q)]
+    if not ts:
+        fail("%s never sets IS#I2Quest %d" % (where, q)); continue
+    for tr in ts:
+        if timer not in tr: fail("a transition setting IS#I2Quest %d does not restart IS#I2TalkTimer" % q)
+        if faith and 'SetGlobal("IS#Faith","GLOBAL",%d)' % faith not in tr: fail("IS#I2Quest %d does not set IS#Faith %d" % (q, faith))
+        if q != 11 and not all(x in tr for x in swap): fail("IS#I2Quest %d does not swap IS#MERC2 for IS#MERC3" % q)
+        if q == 11 and 'IS#MERC3' in tr: fail("Mortality pending (11) already gives IS#MERC3")
+        if against in tr and 'SetGlobal("IS#I2Rested","GLOBAL",0)' not in tr:
+            fail("IS#I2Quest %d sets IS#I2Against without resetting IS#I2Rested" % q)
+        if 'IS#I2RomFreeze' in tr: fail("an outcome sets IS#I2RomFreeze directly (the scheduler does)")
+    if q in (10, 11):
+        bad_wish = 2 if q == 10 else 1
+        hit = [tr for tr in ts if pos("IS#I2Wish", bad_wish, tr.split('~ THEN')[0])]
+        miss = [tr for tr in ts if '!Global("IS#I2Wish","GLOBAL",%d)' % bad_wish in tr.split('~ THEN')[0]]
+        if not hit or not miss or len(hit) + len(miss) != len(ts):
+            fail("IS#I2Quest %d transitions must split on IS#I2Wish %d" % (q, bad_wish))
+        if any(against not in tr for tr in hit): fail("IS#I2Quest %d against the wish does not set IS#I2Against 1" % q)
+        if any(against in tr for tr in miss): fail("IS#I2Quest %d with the wish sets IS#I2Against" % q)
+    if q == 13 and any(against not in tr for tr in ts): fail("Acceptance (13) does not always set IS#I2Against 1")
+    if q == 12 and any(against in tr for tr in ts): fail("the temple step (12) changes IS#I2Against")
+# (the meeting's last line before the wish is Isolde's, so these transitions
+# may sit in IS#I2J)
+w = [tr for tr in TA + trans(dlg) if 'SetGlobal("IS#I2Wish","GLOBAL",' in tr]
+w1 = [tr for tr in w if 'SetGlobal("IS#I2Wish","GLOBAL",1)' in tr and '!GlobalsLT("IS#WishRest","IS#WishLife")' in tr]
+w2 = [tr for tr in w if 'SetGlobal("IS#I2Wish","GLOBAL",2)' in tr and re.search(r'(?<!!)GlobalsLT\("IS#WishRest","IS#WishLife"\)', tr)]
+if not w1 or not w2 or len(w1) + len(w2) != len(w) or any(not sets_q(tr, 3) or timer not in tr for tr in w):
+    fail("the meeting must fix IS#I2Wish (1 if WishRest >= WishLife, else 2) while setting IS#I2Quest 3 and restarting the timer")
+if any('LeaveParty' in x or 'ChangeAIScript' in x for x in (ald, dawn, dlg, crypt, aldb, necd)):
+    fail("the quest makes Isolde leave the party")
+if not re.search(r'Global\("IS#I2Quest","GLOBAL",11\)', dawn) or 'IsValidForPartyDialogue("IS#I2")' not in dawn or 'StartStore("Temlath"' not in dawn:
+    fail("DAWNMAS: the temple step must be offered only on IS#I2Quest 11 with Isolde able to talk, beside the vanilla store reply")
+
+# --- Crypt and creatures -----------------------------------------------------
+for x, why in (('Global("IS#I2Quest","GLOBAL",2)', "waits for IS#I2Quest 2"), ('InParty("IS#I2")', "needs Isolde in the party"),
+               ('Global("IS#I2Crypt","GLOBAL",0)', "is guarded by IS#I2Crypt"), ('SetGlobal("IS#I2Crypt","GLOBAL",1)', "sets IS#I2Crypt"),
+               ('CreateCreature("IS#ALDR",[408.267]', "creates Aldren at [408.267]"), ('CreateCreature("IS#NECR",[440.314]', "creates the necromancer at [440.314]")):
+    if x not in crypt: fail("AR0807.BCS spawn block: %s" % why)
+if len(re.findall(r'CreateCreature\("(SKELWA01|GHOGR01)"', crypt)) not in (2, 3):
+    fail("AR0807.BCS must create two or three vanilla undead")
+if not re.search(r'Global\("IS#I2Quest","GLOBAL",2\).*?IsValidForPartyDialogue\("IS#I2"\).*?StartDialog(ue)?NoSet', aldb, re.S):
+    fail("IS#ALDR.BCS does not start the meeting on IS#I2Quest 2 with Isolde able to talk")
+if not re.search(r'Global\("IS#I2Quest","GLOBAL",10\).*?DestroySelf\(\)', aldb, re.S):
+    fail("IS#ALDR.BCS does not remove Aldren after Rest (IS#I2Quest 10)")
+if 'Enemy()' not in necd or not re.search(r'StartDialog(ue)?NoSet', necb):
+    fail("IS#NECR must open its own talk and can turn hostile (Enemy())")
+
+for b in bad:
+    print("check: " + b)
+sys.exit(1 if bad else 0)
+PY
+
+# AR0807.ARE now names its script; IS#ALDR is a neutral undead with his own
+# script and dialogue; IS#MERC3 is a +3 mace usable only by IS#I2.
+[ "$(dd if="$GAME_DIR/override/AR0807.ARE" bs=1 skip=$((0x94)) count=6 2>/dev/null)" = AR0807 ] || { echo "check: AR0807.ARE does not name the script AR0807"; FAILED=1; }
+python3 -I "$REPO_DIR/tools/tests/cre.py" "$GAME_DIR/override/IS#ALDR.CRE" ea=128 general=4 script_name=IS#ALDR dialog=IS#ALDR \
+  override_script=IS#ALDR >/dev/null || { echo "check: IS#ALDR.CRE fields wrong (neutral undead, script/dialogue IS#ALDR)"; FAILED=1; }
+python3 -I "$REPO_DIR/tools/tests/cre.py" "$GAME_DIR/override/IS#NECR.CRE" script_name=IS#NECR dialog=IS#NECR \
+  override_script=IS#NECR >/dev/null || { echo "check: IS#NECR.CRE fields wrong"; FAILED=1; }
+cp "$GAME_DIR/override/IS#MERC3.ITM" "$WORK/out/" 2>/dev/null || { echo "check: override/IS#MERC3.ITM missing"; FAILED=1; }
+if [ -f "$WORK/out/IS#MERC3.ITM" ]; then
+  item_effects "$WORK/out/IS#MERC3.ITM" > "$WORK/merc3.fx"
+  /usr/bin/grep -qx "319 11 IS#I2" "$WORK/merc3.fx" || { echo "check: IS#MERC3.ITM is not restricted to IS#I2"; FAILED=1; }
+  /usr/bin/grep -qx "146 1 SPPR413" "$WORK/merc3.fx" || { echo "check: IS#MERC3.ITM has no once-a-day Negative Plane Protection (146 SPPR413)"; FAILED=1; }
+  [ "$(item_ability_icons "$WORK/out/IS#MERC3.ITM")" = SPPR413B ] || { echo "check: IS#MERC3.ITM's ability has the wrong icon"; FAILED=1; }
+  /usr/bin/grep -qx "177 3 IS#MERCY" "$WORK/merc3.fx" || { echo "check: IS#MERC3.ITM lost its bonus against undead"; FAILED=1; }
+  [ "$(od -An -tu4 -j $((0x60)) -N4 "$WORK/out/IS#MERC3.ITM" | tr -d ' ')" = 3 ] || { echo "check: IS#MERC3.ITM is not enchanted +3"; FAILED=1; }
+fi
 
 # Registration: PDIALOG.2DA and INTERDIA.2DA have exactly one IS#I2 row each.
 cp "$GAME_DIR/override/PDIALOG.2DA" "$GAME_DIR/override/INTERDIA.2DA" "$WORK/out/"
