@@ -1,6 +1,178 @@
-// Isolde Ashveil - BG2:EE (Shadows of Amn) component. Needs lib/config.tpa,
+// Isolde Ashveil - BG2:EE (Shadows of Amn) component: creature, dialogue,
+// NPC registration and spawn in the Graveyard District. Needs lib/config.tpa,
 // lib/shared.tpa, IS_PORTRAITS and IS_MERCY_ITEM (which created IS#MERC2.ITM,
 // restricted to IS#I2) to run first.
 //
-// This is the skeleton: later tasks add the creature, dialogue, scripts and
-// spawn below, using the files in bg2/.
+//   IS#I2.CRE    creature            IS#I2.DLG   pre-join dialogue
+//   IS#I2P.DLG   post dialogue       IS#I2J.DLG  joined dialogue (later tasks
+//   IS#I2D.BCS   dream script (empty)            append talks, quest, romance)
+//   IS#I2B.DLG   banters (a later task creates it; INTERDIA.2DA names it now)
+//   IS#I2.BCS    override script (a later task creates it: talk timer)
+
+// -----------------------------------------------------------------------------
+// Scripts and dialogue
+// -----------------------------------------------------------------------------
+COMPILE ~IS_Isolde/bg2/baf/IS#I2D.baf~
+
+// Order matters: IS#I2.d creates IS#I2J, which later files append to.
+COMPILE EVALUATE_BUFFER ~IS_Isolde/bg2/dlg/IS#I2.d~
+
+// -----------------------------------------------------------------------------
+// Voice: look up the column of %is_bg2_voice% in CHARSND.2DA, which maps each
+// player voice to its vanilla strrefs by soundset slot (row label = slot).
+// Row 0 of the array is the column header row. BG2:EE's CHARSND.2DA has 18
+// voice columns, so the header row has 18 entries and data rows 19.
+// -----------------------------------------------------------------------------
+COPY_EXISTING ~CHARSND.2DA~ ~override~
+  READ_2DA_ENTRIES_NOW is_charsnd2 18
+  SET is_voice_col = 0 - 1
+  FOR (c = 0; c < 18; ++c) BEGIN
+    READ_2DA_ENTRY_FORMER is_charsnd2 0 c is_hdr
+    PATCH_IF (~%is_hdr%~ STRING_EQUAL_CASE ~%is_bg2_voice%~) BEGIN
+      SET is_voice_col = c
+    END
+  END
+  PATCH_IF (is_voice_col < 0) BEGIN
+    PATCH_FAIL ~Voice %is_bg2_voice% not found in CHARSND.2DA (see lib/config.tpa).~
+  END
+  BUT_ONLY
+
+// -----------------------------------------------------------------------------
+// Creature. Built from an empty CRE so nothing is inherited from another NPC.
+// Half-elf Fighter/Cleric with 300000 XP, a fixed build like the vanilla
+// joinable NPCs. A multiclass character splits its XP evenly (XPLEVEL.2DA):
+// 150000 each, which is Fighter 8 (125000-249999) and Cleric 7
+// (110000-224999). THAC0 13: the better of THAC0.2DA, Fighter 8 = 13 and
+// Cleric 7 = 16. Each save is the better of SAVEWAR.2DA at level 8 and
+// SAVEPRS.2DA at level 7:
+//   death   min(10, 7)  = 7     wands  min(12, 11) = 11
+//   polymorph min(11, 10) = 10  breath min(12, 13) = 12
+//   spells  min(13, 12) = 12
+// HP: 11 at level 1 as in BG:EE (the average of d10 and d8 = 9, plus Constitution 16's
+// +2), then each further level adds half of its own die's average and half
+// of the +2 (Fighter d10: 5.5, Cleric d8: 4.5): 7 x 3.75 + 6 x 3.25 = 45.75;
+// 11 + 45.75 = 56.75, rounded up to 57.
+// Abilities, colours and portraits are the BG1 ones. CLABFI01 and CLABPR01
+// give no innates up to level 8/7; Turn Undead is a class button.
+// -----------------------------------------------------------------------------
+CREATE CRE ~IS#I2~
+  SAY NAME1 @1000
+  SAY NAME2 @1000
+  // Soundset: clear every sound strref, then fill in the vanilla player
+  // voice chosen in lib/config.tpa (read from CHARSND.2DA above).
+  FOR (i = 0xa4; i < 0x234; i += 4) BEGIN
+    WRITE_LONG i (0 - 1)
+  END
+  FOR (r = 1; r < is_charsnd2; ++r) BEGIN
+    READ_2DA_ENTRY_FORMER is_charsnd2 r 0 is_snd_slot
+    READ_2DA_ENTRY_FORMER is_charsnd2 r (is_voice_col + 1) is_snd_ref
+    PATCH_IF (IS_AN_INT is_snd_slot AND is_snd_slot >= 0 AND is_snd_slot < 100) BEGIN
+      WRITE_LONG (0xa4 + is_snd_slot * 4) is_snd_ref
+    END
+  END
+  SAY BIO @1001
+
+  WRITE_LONG  0x10 0x1          // flags: show long name
+  WRITE_LONG  0x14 0            // XP value when killed
+  WRITE_LONG  0x18 300000       // current XP (Fighter 8 / Cleric 7)
+  WRITE_LONG  0x1c 0            // gold
+  WRITE_SHORT 0x24 57           // current HP
+  WRITE_SHORT 0x26 57           // maximum HP
+  WRITE_LONG  0x28 0x6011       // animation: CLERIC_FEMALE_ELF (half-elves use the elf body)
+  // Colours (MPALETTE.BMP rows): black, charcoal and silver.
+  WRITE_BYTE  0x2c 79           // metal: silver
+  WRITE_BYTE  0x2d 63           // minor: light grey, silver trim
+  WRITE_BYTE  0x2e 136          // major: black
+  WRITE_BYTE  0x2f 1            // skin: pale
+  WRITE_BYTE  0x30 66           // leather: charcoal
+  WRITE_BYTE  0x31 21           // armor: dark grey
+  WRITE_BYTE  0x32 136          // hair: black
+  WRITE_ASCII 0x34 ~IS#ISOLS~ #8   // small portrait
+  WRITE_ASCII 0x3c ~IS#ISOLL~ #8   // large portrait
+  WRITE_SHORT 0x46 10           // natural AC
+  WRITE_SHORT 0x48 10           // effective AC
+  WRITE_BYTE  0x52 13           // THAC0
+  WRITE_BYTE  0x53 1            // attacks per round (the engine adds level and specialization)
+  WRITE_BYTE  0x54 7            // save vs. death
+  WRITE_BYTE  0x55 11           // save vs. wands
+  WRITE_BYTE  0x56 10           // save vs. polymorph
+  WRITE_BYTE  0x57 12           // save vs. breath
+  WRITE_BYTE  0x58 12           // save vs. spells
+  WRITE_BYTE  0x234 8           // level, first class (Fighter)
+  WRITE_BYTE  0x235 7           // level, second class (Cleric)
+  WRITE_BYTE  0x236 0
+  WRITE_BYTE  0x237 2           // SEX stat: female
+  WRITE_BYTE  0x238 17          // STR
+  WRITE_BYTE  0x239 0           // STR bonus %
+  WRITE_BYTE  0x23a 13          // INT
+  WRITE_BYTE  0x23b 17          // WIS
+  WRITE_BYTE  0x23c 15          // DEX
+  WRITE_BYTE  0x23d 16          // CON
+  WRITE_BYTE  0x23e 12          // CHA
+  WRITE_BYTE  0x23f 10          // morale
+  WRITE_BYTE  0x240 2           // morale break
+  WRITE_BYTE  0x241 255         // racial enemy: none
+  WRITE_SHORT 0x242 60          // morale recovery time
+  WRITE_LONG  0x244 0           // kit: none
+  WRITE_ASCII 0x248 ~IS#I2~ #8     // override script (created by a later task)
+  // Default script: none. DPLAYER2 must not be set here: its first block runs
+  // on any creature out of the party and starts the leave-party dialogue
+  // (IS#I2P). The engine gives her DPLAYER2 itself when she joins.
+  WRITE_ASCII 0x268 ~~ #8          // default script: none
+  WRITE_BYTE  0x270 128         // EA: NEUTRAL
+  WRITE_BYTE  0x271 1           // GENERAL: HUMANOID
+  WRITE_BYTE  0x272 3           // RACE: HALF_ELF
+  WRITE_BYTE  0x273 8           // CLASS: FIGHTER_CLERIC
+  WRITE_BYTE  0x275 2           // GENDER: FEMALE
+  WRITE_BYTE  0x27b 0x21        // ALIGNMENT: LAWFUL_NEUTRAL
+  WRITE_ASCII 0x280 ~IS#I2~ #32    // script name / death variable
+  WRITE_ASCII 0x2cc ~IS#I2~ #8     // dialogue
+
+  // Weapon proficiencies (opcode 233; parameter 2 = WEAPPROF.2DA id)
+  LPF ADD_CRE_EFFECT INT_VAR opcode = 233 target = 1 timing = 9 parameter1 = 3 parameter2 = 101 END // Mace
+  LPF ADD_CRE_EFFECT INT_VAR opcode = 233 target = 1 timing = 9 parameter1 = 1 parameter2 = 97  END // War Hammer
+  LPF ADD_CRE_EFFECT INT_VAR opcode = 233 target = 1 timing = 9 parameter1 = 2 parameter2 = 112 END // Sword and Shield Style
+
+  // Priest spells for Cleric 7 with WIS 17: MXSPLPRS.2DA gives 3/3/2/1 slots
+  // and MXSPLWIS.2DA adds 2/2/1/0, so 5 level 1, 5 level 2, 3 level 3 and
+  // 1 level 4 spell. Leaning to healing and to the undead (the level argument
+  // counts from 0).
+  ADD_MEMORIZED_SPELL ~SPPR101~ #0 ~priest~     // Bless
+  ADD_MEMORIZED_SPELL ~SPPR103~ #0 ~priest~ (2) // Cure Light Wounds
+  ADD_MEMORIZED_SPELL ~SPPR107~ #0 ~priest~     // Protection From Evil
+  ADD_MEMORIZED_SPELL ~SPPR108~ #0 ~priest~     // Remove Fear
+  ADD_MEMORIZED_SPELL ~SPPR201~ #1 ~priest~     // Aid
+  ADD_MEMORIZED_SPELL ~SPPR203~ #1 ~priest~     // Chant
+  ADD_MEMORIZED_SPELL ~SPPR208~ #1 ~priest~     // Hold Person
+  ADD_MEMORIZED_SPELL ~SPPR213~ #1 ~priest~     // Spiritual Hammer
+  ADD_MEMORIZED_SPELL ~SPPR214~ #1 ~priest~     // Draw Upon Holy Might
+  ADD_MEMORIZED_SPELL ~SPPR315~ #2 ~priest~ (2) // Cure Medium Wounds
+  ADD_MEMORIZED_SPELL ~SPPR313~ #2 ~priest~     // Holy Smite
+  ADD_MEMORIZED_SPELL ~SPPR413~ #3 ~priest~     // Negative Plane Protection
+
+  // Equipment (vanilla items except Final Mercy)
+  ADD_CRE_ITEM ~IS#MERC2~ #0 #0 #0 ~IDENTIFIED~ ~WEAPON1~ EQUIP
+  ADD_CRE_ITEM ~PLAT01~   #0 #0 #0 ~IDENTIFIED~ ~ARMOR~            // Plate Mail
+  ADD_CRE_ITEM ~SHLD05~   #0 #0 #0 ~IDENTIFIED~ ~SHIELD~           // Large Shield
+  ADD_CRE_ITEM ~SLNG01~   #0 #0 #0 ~IDENTIFIED~ ~INV1~             // Sling (a Fighter/Cleric has
+                                                                   // only two weapon slots, so a
+                                                                   // WEAPON2 item would be hidden)
+  ADD_CRE_ITEM ~BULL01~   #40 #0 #0 ~IDENTIFIED~ ~QUIVER1~         // 40 Bullets
+  ADD_CRE_ITEM ~POTN52~   #3 #0 #0 ~IDENTIFIED~ ~QITEM1~           // 3 x Potion of Extra Healing
+
+// -----------------------------------------------------------------------------
+// NPC registration: post, join and dream files, keyed by script name. The
+// Throne of Bhaal (25*) columns are left empty for now; the engine reads
+// missing trailing columns as empty.
+// -----------------------------------------------------------------------------
+APPEND ~PDIALOG.2DA~ ~IS#I2        IS#I2P             IS#I2J            IS#I2D~
+  UNLESS ~^IS#I2[ %TAB%]~
+
+// Banter file, keyed by script name (IS#I2B.DLG, created by a later task).
+APPEND ~INTERDIA.2DA~ ~IS#I2      IS#I2B~
+  UNLESS ~^IS#I2[ %TAB%]~
+
+// -----------------------------------------------------------------------------
+// Spawn (once per game, guarded by IS#I2Spawned)
+// -----------------------------------------------------------------------------
+LAF IS_AREA_BLOCK STR_VAR area = EVAL ~%is_bg2_area%~ baf = ~IS_Isolde/bg2/baf/spawn.baf~ END

@@ -189,27 +189,7 @@ APPEND ~INTERDIA.2DA~ ~IS#ISOL        IS#ISOLB~
 // Spawn (once per game, guarded by IS#Spawned) and, when she starts in
 // Candlekeep, the move to the waiting place (once, guarded by IS#Relocated).
 // -----------------------------------------------------------------------------
-// Each block goes into the area's own script, as named in the ARE header. If
-// that script does not exist, the installer creates it from the block alone.
-DEFINE_ACTION_FUNCTION IS_AREA_BLOCK
-  STR_VAR area = ~~
-          baf  = ~~
-BEGIN
-  COPY_EXISTING ~%area%.ARE~ ~override~
-    READ_ASCII 0x94 is_area_script (8) NULL
-    BUT_ONLY
-  ACTION_IF (~%is_area_script%~ STRING_EQUAL ~~) BEGIN
-    FAIL ~%area%.ARE has no area script name; choose another area in lib/config.tpa.~
-  END
-  ACTION_IF (FILE_EXISTS_IN_GAME ~%is_area_script%.BCS~) BEGIN
-    EXTEND_TOP ~%is_area_script%.BCS~ ~%baf%~ EVALUATE_BUFFER
-  END ELSE BEGIN
-    COPY ~%baf%~ ~override/%is_area_script%.BCS~
-      EVALUATE_BUFFER
-      COMPILE_BAF_TO_BCS
-  END
-END
-
+// Each block goes into the area's own script (IS_AREA_BLOCK, lib/shared.tpa).
 LAF IS_AREA_BLOCK STR_VAR area = EVAL ~%is_spawn_area%~ baf = ~IS_Isolde/bg1/baf/spawn.baf~ END
 ACTION_IF is_starts_in_ck BEGIN
   LAF IS_AREA_BLOCK STR_VAR area = EVAL ~%is_wait_area%~ baf = ~IS_Isolde/bg1/baf/relocate.baf~ END

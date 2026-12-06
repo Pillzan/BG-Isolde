@@ -1,0 +1,13 @@
+// Spawns Isolde (SoA) once per game in the Graveyard District, by the grave.
+// Added to the top of the area's script with EXTEND_TOP, with EVALUATE_BUFFER
+// (%is_bg2_*% come from lib/config.tpa).
+// The global guard prevents duplicates after save/load, area re-entry,
+// recruitment or death.
+IF
+  Global("IS#I2Spawned","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#I2Spawned","GLOBAL",1)
+    CreateCreature("IS#I2",[%is_bg2_x%.%is_bg2_y%],%is_bg2_face%)
+    Continue()
+END

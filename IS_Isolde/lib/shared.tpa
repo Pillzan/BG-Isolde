@@ -17,7 +17,12 @@ END
 // and sounds. Changes: name, description, +1d4 crushing damage against
 // undead, Remove Fear once per day, and a Isolde-only restriction.
 // "itm" and "owner" are parameters so a later BG2 copy can reuse the code.
+// "name_ref", "desc_ref" and "msg_ref" are the string references of the name,
+// the description and the restriction message (-1 = the BG:EE texts @20-@22).
 DEFINE_ACTION_FUNCTION IS_MERCY_ITEM
+  INT_VAR name_ref = 0 - 1
+          desc_ref = 0 - 1
+          msg_ref  = 0 - 1
   STR_VAR itm   = ~IS#MERCY~
           owner = ~IS#ISOL~
           base  = ~BLUN05~
@@ -38,8 +43,21 @@ BEGIN
   END
 
   COPY_EXISTING ~%base%.ITM~ ~override/%itm%.ITM~
-    SAY NAME2 @20
-    SAY IDENTIFIED_DESC @21
+    PATCH_IF (name_ref < 0) BEGIN
+      SAY NAME2 @20
+    END ELSE BEGIN
+      WRITE_LONG 0x0c name_ref        // identified name
+    END
+    PATCH_IF (desc_ref < 0) BEGIN
+      SAY IDENTIFIED_DESC @21
+    END ELSE BEGIN
+      WRITE_LONG 0x54 desc_ref        // identified description
+    END
+    PATCH_IF (msg_ref < 0) BEGIN
+      SET is_msg = RESOLVE_STR_REF(@22)
+    END ELSE BEGIN
+      SET is_msg = msg_ref
+    END
     WRITE_LONG 0x4c 8            // weight
     WRITE_SHORT 0x42 0           // lore to identify: none needed
     // Melee header: apply IS#MERCY.EFF to undead targets on hit.
@@ -108,7 +126,28 @@ BEGIN
       parameter1 = 0
       parameter2 = 11            // actor's script name, held in resource
       power = 1
-      special = RESOLVE_STR_REF(@22)
+      special = is_msg
     STR_VAR resource = EVAL ~%owner%~
     END
+END
+
+// Adds a BAF block to the top of an area's own script, as named in the ARE header. If
+// that script does not exist, the installer creates it from the block alone.
+DEFINE_ACTION_FUNCTION IS_AREA_BLOCK
+  STR_VAR area = ~~
+          baf  = ~~
+BEGIN
+  COPY_EXISTING ~%area%.ARE~ ~override~
+    READ_ASCII 0x94 is_area_script (8) NULL
+    BUT_ONLY
+  ACTION_IF (~%is_area_script%~ STRING_EQUAL ~~) BEGIN
+    FAIL ~%area%.ARE has no area script name; choose another area in lib/config.tpa.~
+  END
+  ACTION_IF (FILE_EXISTS_IN_GAME ~%is_area_script%.BCS~) BEGIN
+    EXTEND_TOP ~%is_area_script%.BCS~ ~%baf%~ EVALUATE_BUFFER
+  END ELSE BEGIN
+    COPY ~%baf%~ ~override/%is_area_script%.BCS~
+      EVALUATE_BUFFER
+      COMPILE_BAF_TO_BCS
+  END
 END

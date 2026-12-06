@@ -22,7 +22,12 @@
 //   interjection each.
 // All added text is text only: no sounds are added.
 //
-// Component 1, BG2:EE Shadows of Amn (lib/bg2.tpa, bg2/): skeleton so far.
+// Component 1, BG2:EE Shadows of Amn (lib/bg2.tpa, bg2/):
+//   IS#I2.CRE     creature (Fighter 8 / Cleric 7)   IS#I2.DLG   pre-join dialogue
+//   IS#I2P.DLG    post dialogue                     IS#I2J.DLG  joined (empty)
+//   IS#I2D.BCS    dream script (empty)
+//   PDIALOG.2DA, INTERDIA.2DA and AR0800.BCS (the Graveyard District spawn)
+//                 are patched in place and restored on uninstall.
 //   IS#MERC2.ITM  Final Mercy +1, restricted to IS#I2 (built by IS_MERCY_ITEM,
 //                 which also creates the shared IS#MERCY.EFF)
 //   Both components share IS#ISOLL/M/S.BMP (portraits, lib/shared.tpa).
@@ -66,6 +71,11 @@ INCLUDE ~IS_Isolde/lib/config.tpa~
 INCLUDE ~IS_Isolde/lib/shared.tpa~
 
 LAF IS_PORTRAITS END
-LAF IS_MERCY_ITEM STR_VAR itm = ~IS#MERC2~ owner = ~IS#I2~ END
+LAF IS_MERCY_ITEM
+  INT_VAR name_ref = RESOLVE_STR_REF(@1002)
+          desc_ref = RESOLVE_STR_REF(@1003)
+          msg_ref  = RESOLVE_STR_REF(@1004)
+  STR_VAR itm = ~IS#MERC2~ owner = ~IS#I2~
+END
 
 INCLUDE ~IS_Isolde/lib/bg2.tpa~

@@ -58,8 +58,11 @@ OUTER_SET    is_bg2_x        = 1064
 OUTER_SET    is_bg2_y        = 642
 OUTER_SET    is_bg2_face     = 4      // 4 = W (DIR.IDS), towards the grave
 
-// Voice in BG2:EE: the same column as in BG:EE (CHARSND.2DA).
-OUTER_SPRINT is_bg2_voice    ~FEMALE7~
+// Voice in BG2:EE: a column of BG2:EE's CHARSND.2DA, which has no FEMALE5-
+// FEMALE8 (so BG1's FEMALE7 cannot be used). Female voices: FEMALE,
+// FEMALE1-FEMALE4. Listen to the columns in character creation and pick the
+// one that fits.
+OUTER_SPRINT is_bg2_voice    ~FEMALE1~
 
 // Real-time seconds between her talks with the player in BG2:EE, for every
 // track (friendship, quest, romance). 2700 = 45 minutes of play.

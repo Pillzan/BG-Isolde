@@ -8,7 +8,7 @@
 # temporary folder (the game folder is only read) and asserts that the pieces
 # the in-game checklist relies on are there. Exit 0 = pass; otherwise prints
 # "check: <reason>" lines and exits 1. Later tasks add assertions as they add
-# files; for now it checks the item.
+# files.
 set -u
 
 REPO_DIR=$(cd "$(dirname "$0")/../.." && pwd)
@@ -55,7 +55,51 @@ PY
 # the script name).
 cp "$GAME_DIR/override/IS#MERC2.ITM" "$WORK/out/" || { echo "check: override/IS#MERC2.ITM missing"; exit 1; }
 item_effects "$WORK/out/IS#MERC2.ITM" > "$WORK/merc2.fx"
-has "$WORK/merc2.fx" "319 11 IS#I2" "IS#MERC2.ITM has no opcode 319 effect naming IS#I2"
+/usr/bin/grep -qx "319 11 IS#I2" "$WORK/merc2.fx" || { echo "check: IS#MERC2.ITM has no opcode 319 effect naming exactly IS#I2"; FAILED=1; }
+
+# Creature: Fighter 8 / Cleric 7 at 300000 XP, THAC0 13, saves 7/11/10/12/12 (see
+# lib/bg2.tpa), no default script (never DPLAYER2).
+python3 -I "$REPO_DIR/tools/tests/cre.py" "$GAME_DIR/override/IS#I2.CRE" xp=300000 class=8 alignment=0x21 \
+  level=8 thac0=13 saves=7/11/10/12/12 hp_max=57 script_name=IS#I2 dialog=IS#I2 override_script=IS#I2 \
+  default_script= || { echo "check: IS#I2.CRE fields wrong"; FAILED=1; }
+
+# Dialogues and scripts: decompile the mod's files and the patched area script
+# from the game's override folder (WeiDU writes .d and .baf next to them).
+for f in IS#I2.DLG IS#I2P.DLG IS#I2J.DLG AR0800.BCS; do
+  cp "$GAME_DIR/override/$f" "$WORK/out/" || { echo "check: override/$f missing"; exit 1; }
+  (cd "$WORK" && "$WEIDU" --use-lang en_US --out out --no-exit-pause "out/$f" >/dev/null 2>&1 </dev/null)
+done
+for f in IS#I2.d IS#I2P.d IS#I2J.d AR0800.baf; do
+  [ -s "$WORK/out/$f" ] || { echo "check: could not decompile $f"; exit 1; }
+done
+
+# Spawn: once per game, guarded by IS#I2Spawned, at the configured point.
+has "$WORK/out/AR0800.baf" 'Global("IS#I2Spawned","GLOBAL",0)' "AR0800 has no IS#I2Spawned guard"
+has "$WORK/out/AR0800.baf" 'SetGlobal("IS#I2Spawned","GLOBAL",1)' "AR0800 spawn does not set IS#I2Spawned"
+has "$WORK/out/AR0800.baf" 'CreateCreature("IS#I2",[1064.642],W)' "AR0800 does not create IS#I2 at [1064.642] facing W (4)"
+hasnot "$WORK/out/AR0800.baf" 'IS#ISOL' "AR0800 mentions the BG:EE Isolde"
+
+# Meeting: the reunion reply sets IS#I2Reunion; both branches end in JoinParty().
+has "$WORK/out/IS#I2.d" 'SetGlobal("IS#I2Reunion","GLOBAL",1)' "IS#I2 has no reunion reply"
+has "$WORK/out/IS#I2.d" 'SetGlobal("IS#I2Met","GLOBAL",1)' "IS#I2 never sets IS#I2Met"
+[ "$(/usr/bin/grep -c 'JoinParty()' "$WORK/out/IS#I2.d")" -ge 2 ] || { echo "check: IS#I2 has fewer than two JoinParty() exits"; FAILED=1; }
+
+# Dismissal: only IS#I2KickedOut changes; going back uses the spawn point.
+has "$WORK/out/IS#I2P.d" 'MoveGlobal("AR0800",Myself,[1064.642])' "IS#I2P go-back does not move her to the spawn point"
+has "$WORK/out/IS#I2P.d" 'SetGlobal("IS#I2KickedOut","GLOBAL",1)' "IS#I2P never sets IS#I2KickedOut to 1"
+hasnot "$WORK/out/IS#I2P.d" 'IS#I2Rom' "IS#I2P touches the romance"
+hasnot "$WORK/out/IS#I2P.d" 'IS#I2Quest' "IS#I2P touches the quest"
+hasnot "$WORK/out/IS#I2P.d" 'IS#Faith' "IS#I2P touches faith"
+hasnot "$WORK/out/IS#I2P.d" 'DPLAYER2' "IS#I2P names DPLAYER2"
+
+# Registration: PDIALOG.2DA and INTERDIA.2DA have exactly one IS#I2 row each.
+cp "$GAME_DIR/override/PDIALOG.2DA" "$GAME_DIR/override/INTERDIA.2DA" "$WORK/out/"
+[ "$(/usr/bin/grep -cE '^IS#I2[[:space:]]' "$WORK/out/PDIALOG.2DA")" = 1 ] || { echo "check: PDIALOG.2DA needs exactly one IS#I2 row"; FAILED=1; }
+[ "$(/usr/bin/grep -cE '^IS#I2[[:space:]]' "$WORK/out/INTERDIA.2DA")" = 1 ] || { echo "check: INTERDIA.2DA needs exactly one IS#I2 row"; FAILED=1; }
+/usr/bin/grep -E '^IS#I2[[:space:]]' "$WORK/out/PDIALOG.2DA" | tr -d '\r' | tr -s ' \t' '  ' > "$WORK/pd.row"
+[ "$(cat "$WORK/pd.row")" = "IS#I2 IS#I2P IS#I2J IS#I2D" ] || { echo "check: PDIALOG.2DA row is not IS#I2 IS#I2P IS#I2J IS#I2D"; FAILED=1; }
+/usr/bin/grep -E '^IS#I2[[:space:]]' "$WORK/out/INTERDIA.2DA" | tr -d '\r' | tr -s ' \t' '  ' > "$WORK/id.row"
+[ "$(cat "$WORK/id.row")" = "IS#I2 IS#I2B" ] || { echo "check: INTERDIA.2DA row is not IS#I2 IS#I2B"; FAILED=1; }
 
 [ "$FAILED" = 0 ] && echo "bg2-checks: ok"
 exit $FAILED
