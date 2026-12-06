@@ -1,0 +1,163 @@
+// Isolde's friendship talks in Shadows of Amn (bg2/dlg/friendship.d).
+// Range @1300-@1699.
+
+// --- Talk 1: Athkatla, home ---
+@1300 = ~Athkatla smells exactly as I left it: fish, coin, and somebody else's incense. I used to think I would be glad to come home. Instead I catch myself listening to the temple bells to see whether any of them have changed their minds.
+
+Do you have a place you call home, <CHARNAME>? I'm told it is a common complaint.~
+@1301 = ~Home is wherever the work is. Yours is here, among the graves.~
+@1302 = ~Home is people, not streets. Perhaps you'll find some of yours here again.~
+@1303 = ~Candlekeep, once. I try not to dwell on it.~
+@1304 = ~Spoken like a priest. Aldren would have agreed with you. He used to say the dead have no hometown, only a last address, and that the living would be wise to travel as light. I try. Athkatla makes it difficult. Every second street has a memory waiting on it like a beggar with his hand out.~
+@1305 = ~People. Yes. Most of mine are under stones in the Graveyard District, and one is somewhere I cannot find. But I suppose the list is not closed. You are on it, for what that is worth. Don't let it go to your head; it is not a long list.~
+@1306 = ~Then I won't ask. There are places we only get to leave once. I left this one for the Sword Coast, and I am not certain the woman who came back is the one who went.~
+@1307 = ~If we pass through the Temple District, remind me to show you the bakery that taught me the meaning of sin. It is still there. Some things in this city are still honest.~
+
+// --- Talk 2: her father's grave ---
+@1330 = ~When we met, you found me pressing the earth flat over a grave. I let you think it was a stranger's. It was my father's.
+
+I recut the letters on his stone last week. The rain had nearly taken his name, and he would have minded that more than dying.~
+@1331 = ~Names fade. Maybe that is part of the natural order, too.~
+@1332 = ~You keep something of him alive by tending it. That counts.~
+@1333 = ~Why didn't you tell me?~
+@1334 = ~It is. Jergal keeps the true record; a stone is only a courtesy to the living. My head knows that. My hands went and fetched a chisel anyway.
+
+(A small, dry smile.) I suppose letting go is a rite like any other. You have to perform it more than once before it takes.~
+@1335 = ~Alive is a strong word for a man who has been under the ground for half my life. But... I think he lives a little whenever someone digs a straight corner and thinks of him. That much I can give him. That much I don't mind believing.~
+@1336 = ~Because I didn't know you well enough then, and because a priest kneeling at her father's grave is a very old story. I would rather be an unusual one.~
+@1337 = ~He used to say that a good grave is the last kindness anyone does you, and the only one you can't thank them for. I thanked him anyway, out loud, when I'd finished the letters. People stared. Let them.~
+
+// --- Talk 3: the elven mother who left ---
+@1360 = ~There is a street near the Bridge District where a few elven families keep house. I walked down it yesterday and caught myself looking at every silver-haired woman as if I had a right to.
+
+My mother left when I was six. She is very likely still alive. Elves have the patience for it.~
+@1361 = ~Some people are meant to stay gone. Let her go.~
+@1362 = ~Then she could still be found. It isn't too late.~
+@1363 = ~Why do you think she left?~
+@1364 = ~I did, a long time ago. Or I thought I had. Letting go is a strange thing: you put the weight down, and years later you find you have been carrying the place where it used to be.
+
+...But you are right. She chose. I have no business unchoosing it for her.~
+@1365 = ~Perhaps. Elves have time for second chances; it is the one thing they own in abundance. I am less sure what I would say. "Hello, I became a priest of death, you would have hated it"?
+
+(She very nearly laughs.) Still. It is kind of you to think the door isn't shut.~
+@1366 = ~I have a theory, and I dislike it. She married a human. She would have watched him grow old in forty years, which is an afternoon to an elf. I think she could not bear to watch the ending, so she left before the middle. I understand that better than I would like to.~
+@1367 = ~I'm half of her, you know. Half an elf: long-lived enough to bury everyone I love, short-lived enough to mind. Aldren said that was why Jergal wanted me. I have never been sure it was a compliment.~
+
+// --- Talk 4: Jergal's ledger ---
+@1390 = ~I have been keeping my own little ledger tonight. Jergal keeps the great one: every life opened, every account closed. He was lord of all death once, the whole of it, and he gave it away, throne and terror and all, and kept only the pen.
+
+I have always liked him for that. He decided that what mattered was getting it right, not being feared.~
+@1391 = ~Then what matters is that every account gets closed.~
+@1392 = ~A ledger can always take new entries. A life isn't only a debt.~
+@1393 = ~What do you write in yours?~
+@1394 = ~Yes. Exactly that. An open account is a wound. A man who should be dead and is not, a debt that should be paid and is not... the world limps around them. Closing them is not cruel. It is tidy, and tidy is kind more often than people think.~
+@1395 = ~Hm. Aldren used to say that. "Jergal writes in ink, child, but he has never once refused a new page." I took it for the sort of thing old priests say to make young priests smile. Perhaps it was also true.~
+@1396 = ~The names of the dead we leave behind us, mostly. Not their crimes; only their names, when I can learn them. Someone ought to write them down. It is my small rebellion against Athkatla, where a body is a thing to be cleared off the street before the merchants open.~
+@1397 = ~Somewhere in Jergal's ledger there is a line for each of us, already written. I find that a comfort. Most people find it a reason to drink.~
+
+// --- Talk 5: what she would do if she found him ---
+@1420 = ~I rehearse it, you know. Finding Aldren. Every night a little differently. In most versions he is a shambling thing wearing his face, and I say the rite, and it is terrible and simple.
+
+In one version he looks at me and knows me. That is the one I cannot finish. What would you do, <CHARNAME>?~
+@1421 = ~You'd give him back to Jergal. It is what he taught you.~
+@1422 = ~If he knows you, then something of him is still there. You'd listen first.~
+@1423 = ~I'd hope it never comes to that.~
+@1424 = ~Yes. He made me swear it once, half as a joke, over a bottle of very bad wine. "If anyone ever drags me up again, Isolde, you put me back down, and you do it properly." I laughed. I would give a great deal to have laughed less.~
+@1425 = ~Listen. ...Yes. I would want to. That is exactly what frightens me. Necromancers are not known for leaving their work a mind and a heart, and if this one did, I don't know what the rite is for that. I am not sure there is one.~
+@1426 = ~So would I. Hope is cheap, and I buy it in bulk. But I am a priest of Jergal; we are taught to plan for the ending, not for the wish.~
+@1427 = ~Whatever happens, I would like you there. Not to decide for me. To be the one who doesn't leave.~
+@1430 = ~Before we found him, I used to rehearse it. Finding Aldren. Every night a different version. Not one of them was the true one. I think I rehearsed so that I would never have to imagine what actually happened.~
+@1431 = ~Rehearsed or not, you faced it. That's what duty looks like.~
+@1432 = ~No one could have rehearsed that. He was still himself.~
+@1433 = ~Do you want to talk about it?~
+@1434 = ~Duty. Yes. It looks rather less noble from the inside; mostly it looks like trembling hands. But thank you.~
+@1435 = ~He was. That was the cruelty of it, and the gift. I am still deciding which of the two I will remember.~
+@1436 = ~Not today. But ask me again some day, and I will be more honest than I am now. That is a promise. I keep a ledger.~
+@1437 = ~Thank you for being there. You were the one who didn't leave.~
+
+// --- Talk 6: Aldren's lessons (reacts to the quest) ---
+@1450 = ~Aldren taught me three things in my first week at the temple. How to wash a body. How to sit with the grieving without trying to mend them. And how to swing a mace without hitting the mourners.
+
+I have been wondering which of those I actually learned.~
+@1451 = ~The second, I think. You're good at staying.~
+@1452 = ~The third, judging by our last fight.~
+@1453 = ~What did he try to teach you that you didn't learn?~
+@1454 = ~Staying. Yes. It is the one he worked hardest at, because I was a girl who left rooms when they became difficult. At a wake he would rest a hand on my shoulder, very lightly, and that was the whole sermon: not yet.~
+@1455 = ~(She snorts.) The mourners were never in real danger. Mostly. There is a cousin of a spice merchant who still tells the story at parties, and he tells it wrong.~
+@1456 = ~The fourth lesson, the one he never finished. What to do when the thing you love and the thing you believe stand on opposite sides of a grave. I think he meant to teach it to me later. He ran out of later.~
+@1457 = ~And now I find he is still here, still himself, still teaching, and I cannot tell whether this is his last lesson or the first lie. I have not decided anything. I am only telling you that I haven't.~
+@1458 = ~I laid him to rest with his own words. He corrected my pronunciation halfway through the rite. Of course he did.
+
+(She is quiet for a moment.) Whatever else it was, it was done the way he taught me. I keep telling myself that, so that I don't only hear the other half.~
+@1459 = ~And soon, if the temple keeps its word, he will have a heartbeat again, and knees to complain about, and a death of his own when it comes. He taught me death is not a punishment. Now we are both learning that life is not a thing you can steal back, only a thing you can be given.~
+@1460 = ~And now he has a heartbeat again, complains about his knees, and will die one day like an honest man. He taught me death is not a punishment. It turns out the last lesson was his to learn: that life is not a thing you can steal back, only a thing you can be given.~
+@1461 = ~And he is still down there in the dark, keeping his promise not to harm anyone. I left him there. Some days I think that is the lesson he wanted to give me, that love can bend a rule. Other days I think it is exactly the lesson a clever dead man would want me to learn.~
+@1462 = ~(She looks at you, and for a moment the warmth goes out of her face.) You were there for that lesson too, <CHARNAME>. You chose otherwise than I hoped. I am still angry, and I am telling you so, because Aldren also taught me not to let anger go quiet and rot.~
+
+// --- Talk 7: the protagonist, death and Bhaal (reacts to her faith) ---
+@1490 = ~Irenicus. Your dreams. The blood of a dead god of murder. I have walked beside you long enough to see that death does not merely follow you; it waits at your elbow to be asked in.
+
+Jergal's priests are taught that every soul has one account. I find I want to know what yours says.~
+@1491 = ~And if it says I'm damned?~
+@1492 = ~I'm not Bhaal. Whatever is in my blood, I decide what I am.~
+@1493 = ~Would you close my account, if it came to that?~
+@1494 = ~Then it would be the first ledger I ever argued with. I am a patient woman, <CHARNAME>, but I am not a quiet one, and I know where the records are kept.~
+@1495 = ~Good. Say it again, when it is hard to. Blood is a rumour the body tells about the dead. It is not a sentence. I have buried enough murderers' children to know the difference.~
+@1496 = ~(She takes the question seriously, which is somehow worse.) If you became the thing your father meant you to be, and asked me to? Yes. I would do it properly, and then I would sit by your grave for a very long time. Do not make me.~
+@1497 = ~Jergal does not judge. He records. Whatever Bhaal's blood writes in you, your own hand writes beside it, and he keeps both columns. I find that comforting. I hope you do.~
+@1498 = ~Kelemvor judges, and I have come to think he judges fairly: not your father's crimes, only your own. If any god will read your blood as no more than a rumour, it is the one I have been praying to lately. That is not a small thing for me to say aloud.~
+@1499 = ~A year ago I could have told you exactly what Jergal writes about you. Now I am not sure the ledger is kept at all, or by whom. Which leaves what I see, and what I see is someone worth walking beside. That will have to do for scripture.~
+@1502 = ~(She does not quite meet your eyes.) I would like to say this more warmly. I can't, yet. You know why. Ask me again when I have forgiven you; I am working on it.~
+
+// --- Talk 8: rain over the city (reacts to the quest) ---
+@1530 = ~Rain over Athkatla. Do you know what it does in the Graveyard District? It brings things up. The old pauper plots are shallow, and after a storm there are always bones in the mud.
+
+Aldren and I used to go out with lanterns and spades and put them back. Nobody thanked us. Nobody knew to.~
+@1531 = ~That sounds like miserable work.~
+@1532 = ~Shall we go and do it now, then?~
+@1533 = ~Is that what this weather makes you think of?~
+@1534 = ~It was. It was also the happiest I have ever been: cold to the bone, mud to the knees, and someone beside me who thought it mattered. Happiness is very rarely where people go looking for it.~
+@1535 = ~(She looks at you, surprised, and then smiles properly.) ...Another night, perhaps. But you asked, and I will remember that you asked. Grave-tenders don't get many volunteers.~
+@1536 = ~Everything in this city makes me think of him. The rain only does it more honestly.~
+@1537 = ~Tonight I keep thinking that he is down there under all this water, awake, listening to it. Waiting for me to decide what he is. I don't like the sound of rain any more.~
+@1538 = ~He is in the ground now, properly, and the rain can have him. That sounds harsh. It isn't. It is the most peaceful sentence I know.~
+@1539 = ~Somewhere a temple is preparing to give him back a heartbeat, and I am sitting in the rain wondering whether he'll catch cold. Habits outlive reason. Mine certainly have.~
+@1540 = ~He is somewhere in this city tonight with a roof over his head and a cough he complains about. A living old man in the rain. I never thought I would be grateful for a cough.~
+@1541 = ~He is still down there, dry and awake and patient, under all this rain. I said I would visit. I haven't. I don't know which of us I am protecting.~
+@1542 = ~(She pulls her cloak closer and does not move towards you.) I am glad of the company. I would be gladder if I had stopped being angry with you. Give it time. The rain is in no hurry, and it seems neither am I.~
+
+// --- Talk 9: books (reacts to her faith) ---
+@1570 = ~You've seen me reading at every camp. I should confess what: funeral customs, temple histories, and one truly terrible romance about a paladin and a lamia, which I am reading for research.
+
+Do you read, <CHARNAME>?~
+@1571 = ~I grew up in Candlekeep. I read everything.~
+@1572 = ~Research. Of course.~
+@1573 = ~What's the best thing you've ever read?~
+@1574 = ~Then you know what it is to be raised by a library. I was raised by a graveyard. It is a library where every book is one page long and they all end the same way. I read those too, every one.~
+@1575 = ~Of course. The lamia is very well written. The paladin deserves her. (She does not quite manage to keep a straight face.) Everyone needs one book that is beneath them.~
+@1576 = ~A ledger. A real one, kept by the Graveyard District's first gravedigger two hundred years ago. Every entry is a name, a date and one line about the person. "Laughed loudly." "Owed everyone." "Kind to dogs." I have never read anything better.~
+@1577 = ~Lately I have gone back to the Scribe's Litany, the oldest Jergalite text. It is as dry as dust, and I find it restful. Nothing in it asks me to feel anything, only to remember accurately.~
+@1578 = ~Lately I have been reading a Kelemvorite book of judgments, which is not something I ever expected to say. It is about fairness after death. Jergal's books are about order. I did not know until this year that I needed both.~
+@1579 = ~Lately I can't read the temple texts at all. I open them and the words sit there being certain at me. So I read the lamia book. At least it doesn't pretend to know what comes after.~
+@1580 = ~You may borrow anything of mine except my good opinion; that one is out on loan until further notice. (A thin smile.) I am working on getting it back.~
+
+// --- Talk 10: counting herself (reacts to the quest) ---
+@1610 = ~I counted all of you again tonight. You know about that. Then I counted myself, which I never do. I think I wanted to know whether I am still all here, after this city.~
+@1611 = ~And are you?~
+@1612 = ~You're more here than you ever were on the Sword Coast.~
+@1613 = ~Count me twice. Just to be sure.~
+@1614 = ~Mostly. A few pieces left in a crypt, a few in my father's grave, one with an elf I barely remember. The rest is walking beside you. I've decided that is enough to be going on with.~
+@1615 = ~Am I? ...Perhaps. On the Sword Coast I was looking for a body. Here I had to look for a man, and it turned out to ask a great deal more of me.~
+@1616 = ~(She laughs, and doesn't hide it.) I always do. Once with the others, and once more for you. I told you not to read anything into that. I've stopped insisting.~
+@1617 = ~Final Mercy has felt heavier since we found him. Aldren's mace, in Aldren's presence. I can't tell whether it is waiting to be used or waiting for me to put it down.~
+@1618 = ~Final Mercy has felt lighter since the rite. It did the thing it was made for, once, properly. Now it can be a mace again, and I can be only a priest.~
+@1619 = ~Aldren told me to keep Final Mercy. "Once the temple is done with me, I shall be needing a walking stick, not a mace," he said. I have promised to find him a good one. Something that does not smite anything.~
+@1620 = ~Aldren says Final Mercy is mine now, properly. He has taken up the walking stick I found him, and complains that it doesn't smite anything. I have never loved anyone so irritating.~
+@1621 = ~Sometimes Final Mercy turns in my hand when we pass a crypt, as if it remembers what it was for. I tell it that he promised. I am not sure which of us I am reassuring.~
+@1622 = ~(She looks at you for a long moment.) I am still angry with you, you know. I counted you anyway. Remember that I counted you; it is more than I meant to admit.~
+@1623 = ~Thank you for staying, <CHARNAME>. Aldren liked you, you know. He told me so at some length, and then asked whether you could dig.~
+
+// --- Romance start (talk 1). The romance (bg2/dlg/romance.d) may rewrite
+// --- @1651, the placeholder reaction in state is_f1_rom.
+@1650 = ~I find I don't much mind where we are, as long as you're in it.~
+@1651 = ~(She looks at you for a long moment, and you cannot tell whether she is amused or alarmed.) ...That is either a very good line or a very poor sense of geography. I will think about which. Slowly. I do everything slowly, you may have noticed.~

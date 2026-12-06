@@ -7,15 +7,53 @@
 //   IS#I2P.DLG   post dialogue       IS#I2J.DLG  joined dialogue (later tasks
 //   IS#I2D.BCS   dream script (empty)            append talks, quest, romance)
 //   IS#I2B.DLG   banters (a later task creates it; INTERDIA.2DA names it now)
-//   IS#I2.BCS    override script (a later task creates it: talk timer)
+//   IS#I2.BCS    override script: talk timer (bg2/baf/IS#I2.baf)
 
 // -----------------------------------------------------------------------------
 // Scripts and dialogue
 // -----------------------------------------------------------------------------
 COMPILE ~IS_Isolde/bg2/baf/IS#I2D.baf~
 
+// -----------------------------------------------------------------------------
+// Talk tracks (bg2/baf/IS#I2.baf). One real-time timer, IS#I2TalkTimer, serves
+// every track. A track's counter is even while its next talk waits and odd
+// while that talk is ready; IS#I2Recon and IS#I2RomOther are ready at 1. The
+// script raises a counter only while no other track has a talk ready, so at
+// most one talk is ever ready. The lists below are the triggers "no talk of
+// this track is ready", spliced into IS#I2.baf with EVALUATE_BUFFER; every
+// block that raises one track's counter must carry the lists of all the other
+// tracks (tools/tests/bg2-checks.sh checks this).
+//
+// is_i2_rom_last_ready is the highest odd IS#I2Rom value the list covers
+// (30 romance talks); raise it if the romance (bg2/dlg/romance.d) needs more.
+// -----------------------------------------------------------------------------
+OUTER_SET is_i2_rom_last_ready = 59
+
+OUTER_SPRINT is_i2_no_friend ~~
+OUTER_FOR (v = 1; v <= 19; v += 2) BEGIN
+  OUTER_SPRINT is_i2_no_friend ~%is_i2_no_friend%  !Global("IS#I2Friend","GLOBAL",%v%)%LNL%~
+END
+OUTER_SPRINT is_i2_no_rom ~~
+OUTER_FOR (v = 1; v <= is_i2_rom_last_ready; v += 2) BEGIN
+  OUTER_SPRINT is_i2_no_rom ~%is_i2_no_rom%  !Global("IS#I2Rom","GLOBAL",%v%)%LNL%~
+END
+OUTER_SPRINT is_i2_no_after ~~
+OUTER_FOR (v = 1; v <= 5; v += 2) BEGIN
+  OUTER_SPRINT is_i2_no_after ~%is_i2_no_after%  !Global("IS#I2After","GLOBAL",%v%)%LNL%~
+END
+OUTER_SPRINT is_i2_no_recon    ~  !Global("IS#I2Recon","GLOBAL",1)%LNL%~
+OUTER_SPRINT is_i2_no_romother ~  !Global("IS#I2RomOther","GLOBAL",1)%LNL%~
+
+// Every reply of a friendship talk's opening state ends the talk this way:
+// IS#I2Friend becomes even again and the timer restarts.
+OUTER_SPRINT is_i2_friend_next ~IncrementGlobal("IS#I2Friend","GLOBAL",1) RealSetGlobalTimer("IS#I2TalkTimer","GLOBAL",%is_bg2_talk_delay%)~
+
 // Order matters: IS#I2.d creates IS#I2J, which later files append to.
 COMPILE EVALUATE_BUFFER ~IS_Isolde/bg2/dlg/IS#I2.d~
+COMPILE EVALUATE_BUFFER ~IS_Isolde/bg2/dlg/friendship.d~   // appends to IS#I2J
+
+// Override script: schedules the talks of every track.
+COMPILE EVALUATE_BUFFER ~IS_Isolde/bg2/baf/IS#I2.baf~
 
 // -----------------------------------------------------------------------------
 // Voice: look up the column of %is_bg2_voice% in CHARSND.2DA, which maps each
@@ -115,7 +153,7 @@ CREATE CRE ~IS#I2~
   WRITE_BYTE  0x241 255         // racial enemy: none
   WRITE_SHORT 0x242 60          // morale recovery time
   WRITE_LONG  0x244 0           // kit: none
-  WRITE_ASCII 0x248 ~IS#I2~ #8     // override script (created by a later task)
+  WRITE_ASCII 0x248 ~IS#I2~ #8     // override script (bg2/baf/IS#I2.baf)
   // Default script: none. DPLAYER2 must not be set here: its first block runs
   // on any creature out of the party and starts the leave-party dialogue
   // (IS#I2P). The engine gives her DPLAYER2 itself when she joins.

@@ -67,11 +67,11 @@ python3 -I "$REPO_DIR/tools/tests/cre.py" "$GAME_DIR/override/IS#I2.CRE" xp=3000
 
 # Dialogues and scripts: decompile the mod's files and the patched area script
 # from the game's override folder (WeiDU writes .d and .baf next to them).
-for f in IS#I2.DLG IS#I2P.DLG IS#I2J.DLG AR0800.BCS; do
+for f in IS#I2.DLG IS#I2P.DLG IS#I2J.DLG IS#I2.BCS AR0800.BCS; do
   cp "$GAME_DIR/override/$f" "$WORK/out/" || { echo "check: override/$f missing"; exit 1; }
   (cd "$WORK" && "$WEIDU" --use-lang en_US --out out --no-exit-pause "out/$f" >/dev/null 2>&1 </dev/null)
 done
-for f in IS#I2.d IS#I2P.d IS#I2J.d AR0800.baf; do
+for f in IS#I2.d IS#I2P.d IS#I2J.d IS#I2.baf AR0800.baf; do
   [ -s "$WORK/out/$f" ] || { echo "check: could not decompile $f"; exit 1; }
 done
 
@@ -93,6 +93,114 @@ hasnot "$WORK/out/IS#I2P.d" 'IS#I2Rom' "IS#I2P touches the romance"
 hasnot "$WORK/out/IS#I2P.d" 'IS#I2Quest' "IS#I2P touches the quest"
 hasnot "$WORK/out/IS#I2P.d" 'IS#Faith' "IS#I2P touches faith"
 hasnot "$WORK/out/IS#I2P.d" 'DPLAYER2' "IS#I2P names DPLAYER2"
+
+# Talk engine (IS#I2.BCS) and friendship talks (IS#I2J). Every block that
+# raises a track's counter must also require every other track to have no talk
+# ready (odd counter, or 1 for IS#I2Recon / IS#I2RomOther). The highest ready IS#I2Rom value the scheduler covers is read from lib/bg2.tpa.
+ROM_LAST=$(sed -n 's/^OUTER_SET is_i2_rom_last_ready = \([0-9]*\).*/\1/p' "$REPO_DIR/IS_Isolde/lib/bg2.tpa")
+python3 -I - "$WORK/out/IS#I2.baf" "$WORK/out/IS#I2J.d" "${ROM_LAST:-0}" <<'PY' || FAILED=1
+import re, sys
+baf, dlg, rom_last = open(sys.argv[1]).read(), open(sys.argv[2]).read(), int(sys.argv[3])
+bad = []
+def fail(msg): bad.append(msg)
+
+# "No talk of track T is ready": the trigger list every other track's raise
+# blocks must carry. IS#I2Recon and IS#I2RomOther are ready at 1.
+ready = {
+    "IS#I2Friend": list(range(1, 20, 2)),
+    "IS#I2Rom": list(range(1, rom_last + 1, 2)),
+    "IS#I2After": [1, 3, 5],
+    "IS#I2Recon": [1],
+    "IS#I2RomOther": [1],
+}
+if rom_last < 39:
+    fail("is_i2_rom_last_ready in lib/bg2.tpa is missing or below 39 (20 romance talks)")
+
+# Script blocks: IF <triggers> THEN <responses> END.
+blocks = re.findall(r'^IF\n(.*?)^THEN\n(.*?)^END', baf, re.S | re.M)
+raisers = 0
+for trig, act in blocks:
+    raised = set()
+    for t in ready:
+        if re.search(r'IncrementGlobal\("%s","GLOBAL",1\)' % t, act):
+            raised.add(t)
+        for v in re.findall(r'SetGlobal\("%s","GLOBAL",(\d+)\)' % t, act):
+            if int(v) in ready[t]:
+                raised.add(t)
+    if not raised:
+        continue
+    raisers += 1
+    name = "/".join(sorted(raised))
+    if "RealGlobalTimerExpired(\"IS#I2TalkTimer\",\"GLOBAL\")" not in trig and raised & {"IS#I2Friend", "IS#I2Rom", "IS#I2After"}:
+        fail("a block raising %s does not wait for IS#I2TalkTimer" % name)
+    if "InParty(Myself)" not in trig:
+        fail("a block raising %s does not require InParty(Myself)" % name)
+    for t, vals in ready.items():
+        if t in raised:
+            continue
+        missing = [v for v in vals if '!Global("%s","GLOBAL",%d)' % (t, v) not in trig]
+        if missing:
+            fail("a block raising %s does not require %s not ready (missing %s)" % (name, t, missing[:4]))
+if raisers < 2:
+    fail("IS#I2.BCS has fewer than two counter-raising blocks (friendship talks 1-5 and 6-10)")
+
+# Friendship raise blocks: talks 1-5 any time, 6-10 only with IS#I2Quest >= 3.
+fr = [(t, a) for t, a in blocks if re.search(r'IncrementGlobal\("IS#I2Friend","GLOBAL",1\)', a)]
+waits = lambda t: {int(v) for v in re.findall(r'Global\("IS#I2Friend","GLOBAL",(\d+)\)', t) if '!Global("IS#I2Friend","GLOBAL",%s)' % v not in t}
+early = [t for t, a in fr if waits(t) == {0, 2, 4, 6, 8}]
+late = [t for t, a in fr if waits(t) == {10, 12, 14, 16, 18}]
+if len(early) != 1 or 'IS#I2Quest' in early[0]:
+    fail("no single friendship block raising IS#I2Friend 0,2,4,6,8 without a quest gate")
+if len(late) != 1 or 'GlobalGT("IS#I2Quest","GLOBAL",2)' not in late[0]:
+    fail("no single friendship block raising IS#I2Friend 10,...,18 gated on GlobalGT(IS#I2Quest,2)")
+
+# A ready friendship talk starts only when it is safe.
+# (the decompiler writes StartDialogueNoSet as StartDialogNoSet)
+start = [t for t, a in blocks if re.search(r'StartDialog(ue)?NoSet\(Player1\)', a) and 'IS#I2Friend' in t]
+need = ['InParty(Myself)', 'IsValidForPartyDialogue(Myself)', 'IsValidForPartyDialogue(Player1)', 'CombatCounter(0)', '!See([ENEMY])']
+need += ['Global("IS#I2Friend","GLOBAL",%d)' % v for v in ready["IS#I2Friend"]]
+if not any(all(n in t for n in need) for t in start):
+    fail("no block starts a ready friendship talk (IS#I2Friend odd) under the party-dialogue conditions")
+if not re.search(r'Global\("IS#I2TalkTimerStarted","GLOBAL",0\).*?THEN.*?RealSetGlobalTimer\("IS#I2TalkTimer","GLOBAL",[^)]+\)', baf, re.S):
+    fail("IS#I2.BCS never starts the first IS#I2TalkTimer")
+
+# Dialogue states: IF ~trigger~ THEN BEGIN n ... END.
+states = re.findall(r'^IF ~(.*?)~ THEN BEGIN (\d+).*?\n(.*?)^END', dlg, re.S | re.M)
+for i, v in enumerate(ready["IS#I2Friend"], 1):
+    entry = [(t, body) for t, n, body in states if re.search(r'(?<!!)Global\("IS#I2Friend","GLOBAL",%d\)' % v, t)]
+    if not entry:
+        fail("IS#I2J has no entry state for friendship talk %d (IS#I2Friend %d)" % (i, v))
+        continue
+    for t, body in entry:
+        trans = re.findall(r'^  IF ~.*?(?=^  IF ~|\Z)', body, re.S | re.M)
+        if not trans:
+            fail("friendship talk %d entry state has no transitions" % i)
+        for tr in trans:
+            if 'IncrementGlobal("IS#I2Friend","GLOBAL",1)' not in tr or 'RealSetGlobalTimer("IS#I2TalkTimer","GLOBAL",' not in tr:
+                fail("a reply of friendship talk %d does not raise IS#I2Friend and restart IS#I2TalkTimer" % i)
+        if i <= 5:
+            for w in ("IS#WishRest", "IS#WishLife"):
+                if len([tr for tr in trans if 'IncrementGlobal("%s","GLOBAL",1)' % w in tr]) != 1:
+                    fail("friendship talk %d needs exactly one reply raising %s" % (i, w))
+    if i == 1:
+        rom = [tr for t, body in entry for tr in re.findall(r'^  IF ~.*?(?=^  IF ~|\Z)', body, re.S | re.M)
+               if 'SetGlobal("IS#I2RomActive","GLOBAL",1)' in tr]
+        if len(rom) != 1 or not re.match(r'\s*IF ~\s*Global\("IS#I2RomActive","GLOBAL",0\)\s*~', rom[0]):
+            fail("talk 1 needs one romance-start reply, offered only while IS#I2RomActive is 0")
+        elif re.search(r'Gender|Race\(|Sex', rom[0]):
+            fail("the romance-start reply is gated on gender or race")
+# Talks 6-10 react to the quest (IS#I2Quest 10/11/12/13), to IS#Faith and to
+# a frozen romance (IS#I2RomFreeze 1).
+for g in ('Global("IS#I2Quest","GLOBAL",10)', 'Global("IS#I2Quest","GLOBAL",11)', 'Global("IS#I2Quest","GLOBAL",12)',
+          'GlobalGT("IS#I2Quest","GLOBAL",12)', 'Global("IS#Faith","GLOBAL",2)', 'GlobalGT("IS#Faith","GLOBAL",2)',
+          'Global("IS#I2RomFreeze","GLOBAL",1)'):
+    if g not in dlg:
+        fail("IS#I2J never branches on %s" % g)
+
+for b in bad:
+    print("check: " + b)
+sys.exit(1 if bad else 0)
+PY
 
 # Registration: PDIALOG.2DA and INTERDIA.2DA have exactly one IS#I2 row each.
 cp "$GAME_DIR/override/PDIALOG.2DA" "$GAME_DIR/override/INTERDIA.2DA" "$WORK/out/"

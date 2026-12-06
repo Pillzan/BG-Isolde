@@ -24,8 +24,8 @@
 //
 // Component 1, BG2:EE Shadows of Amn (lib/bg2.tpa, bg2/):
 //   IS#I2.CRE     creature (Fighter 8 / Cleric 8)   IS#I2.DLG   pre-join dialogue
-//   IS#I2P.DLG    post dialogue                     IS#I2J.DLG  joined (empty)
-//   IS#I2D.BCS    dream script (empty)
+//   IS#I2P.DLG    post dialogue                     IS#I2J.DLG  joined: talks
+//   IS#I2.BCS     override (talk timer)             IS#I2D.BCS  dream script (empty)
 //   PDIALOG.2DA, INTERDIA.2DA and AR0800.BCS (the Graveyard District spawn)
 //                 are patched in place and restored on uninstall.
 //   IS#MERC2.ITM  Final Mercy +1, restricted to IS#I2 (built by IS_MERCY_ITEM,
@@ -46,6 +46,7 @@ LANGUAGE ~English~ ~english~
   ~IS_Isolde/tra/english/bg1_banters.tra~
   ~IS_Isolde/tra/english/bg1_interjections.tra~
   ~IS_Isolde/tra/english/bg2_isolde.tra~
+  ~IS_Isolde/tra/english/bg2_friendship.tra~
 
 // -----------------------------------------------------------------------------
 BEGIN @1

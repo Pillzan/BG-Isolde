@@ -1,0 +1,118 @@
+// Isolde's override script in Shadows of Amn (IS#I2.CRE). Compiled with
+// EVALUATE_BUFFER: %is_bg2_talk_delay% from lib/config.tpa, and the trigger
+// lists %is_i2_no_<track>% ("no talk of this track is ready") from
+// lib/bg2.tpa (comments must not name those variables: they expand too).
+//
+// Out of the party it does nothing. In the party, party AI (DPLAYER2, default
+// script slot) drives her and this script schedules her talks with the player.
+// One real-time timer serves every track:
+//
+//   IS#I2TalkTimer         real-time delay between talks (%is_bg2_talk_delay% s)
+//   IS#I2TalkTimerStarted  1 once the first timer has been started
+//   IS#I2Recon             reconciliation talk: 1 ready, 2 waiting, 3 reconciled
+//   IS#I2RomOther          "other romance" talk: 1 ready, 2 said
+//   IS#I2After             quest aftermath talks: even = waiting, odd = ready,
+//                          6 = done
+//   IS#I2Rom               romance talks: even = waiting, odd = ready (only
+//                          while IS#I2RomActive 1 and IS#I2RomFreeze 0)
+//   IS#I2Friend            friendship talks (bg2/dlg/friendship.d): even =
+//                          waiting, odd = ready (1,3,...,19), 20 = done
+//
+// When the timer expires, exactly one counter is raised to "ready", in this
+// order of priority: reconciliation, other romance, aftermath, romance,
+// friendship. Blocks run top to bottom and the first true one wins, so the
+// higher-priority tracks' blocks sit above the friendship blocks. A counter is
+// raised only while no other track has a talk ready (every raise block carries
+// the %is_i2_no_*% lists of all the other tracks), so at most one talk is ever
+// ready. The talk's replies make its counter even (or "said") again and
+// restart the timer; the timer keeps running while she is out of the party,
+// and the counters keep their values, so dismissing and re-recruiting her
+// resumes every track where it was.
+
+// Start the first timer when she first joins.
+IF
+  InParty(Myself)
+  Global("IS#I2TalkTimerStarted","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#I2TalkTimerStarted","GLOBAL",1)
+    RealSetGlobalTimer("IS#I2TalkTimer","GLOBAL",%is_bg2_talk_delay%)
+END
+
+// =============================================================================
+// HIGHER-PRIORITY TRACKS go here, above the friendship timer, each as its own
+// raise block(s), in this order:
+//   1. reconciliation  (IS#I2Recon 2 -> 1)          quest (bg2/dlg/quest.d)
+//   2. other romance   (IS#I2RomOther 0 -> 1)       romance (bg2/dlg/romance.d)
+//   3. quest aftermath (IS#I2After 0/2/4 -> odd)    quest
+//   4. romance         (IS#I2Rom even -> odd, only while IS#I2RomActive 1
+//                       and IS#I2RomFreeze 0)       romance
+// Every one of them needs InParty(Myself) and
+// RealGlobalTimerExpired("IS#I2TalkTimer","GLOBAL"), and the %is_i2_no_*%
+// lists of all the other tracks, the friendship list included.
+// =============================================================================
+
+// =============================================================================
+// FRIENDSHIP TIMER. Runs when no higher-priority block above fired. Blocked
+// while a talk of any other track is ready.
+// =============================================================================
+
+// Talks 1-5: any time.
+IF
+  InParty(Myself)
+  RealGlobalTimerExpired("IS#I2TalkTimer","GLOBAL")
+  OR(5)
+    Global("IS#I2Friend","GLOBAL",0)
+    Global("IS#I2Friend","GLOBAL",2)
+    Global("IS#I2Friend","GLOBAL",4)
+    Global("IS#I2Friend","GLOBAL",6)
+    Global("IS#I2Friend","GLOBAL",8)
+%is_i2_no_recon%%is_i2_no_romother%%is_i2_no_after%%is_i2_no_rom%THEN
+  RESPONSE #100
+    IncrementGlobal("IS#I2Friend","GLOBAL",1)
+END
+
+// Talks 6-10: once she has met Aldren (IS#I2Quest >= 3).
+IF
+  InParty(Myself)
+  RealGlobalTimerExpired("IS#I2TalkTimer","GLOBAL")
+  GlobalGT("IS#I2Quest","GLOBAL",2)
+  OR(5)
+    Global("IS#I2Friend","GLOBAL",10)
+    Global("IS#I2Friend","GLOBAL",12)
+    Global("IS#I2Friend","GLOBAL",14)
+    Global("IS#I2Friend","GLOBAL",16)
+    Global("IS#I2Friend","GLOBAL",18)
+%is_i2_no_recon%%is_i2_no_romother%%is_i2_no_after%%is_i2_no_rom%THEN
+  RESPONSE #100
+    IncrementGlobal("IS#I2Friend","GLOBAL",1)
+END
+
+// =============================================================================
+// START A READY TALK once it is safe to talk: both can talk, no combat, no
+// enemy in sight. The talks are states of IS#I2J, her joined dialogue. Later
+// tracks add their own start blocks here.
+// =============================================================================
+
+// A friendship talk is ready.
+IF
+  InParty(Myself)
+  OR(10)
+    Global("IS#I2Friend","GLOBAL",1)
+    Global("IS#I2Friend","GLOBAL",3)
+    Global("IS#I2Friend","GLOBAL",5)
+    Global("IS#I2Friend","GLOBAL",7)
+    Global("IS#I2Friend","GLOBAL",9)
+    Global("IS#I2Friend","GLOBAL",11)
+    Global("IS#I2Friend","GLOBAL",13)
+    Global("IS#I2Friend","GLOBAL",15)
+    Global("IS#I2Friend","GLOBAL",17)
+    Global("IS#I2Friend","GLOBAL",19)
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  CombatCounter(0)
+  !See([ENEMY])
+THEN
+  RESPONSE #100
+    StartDialogueNoSet(Player1)
+END
