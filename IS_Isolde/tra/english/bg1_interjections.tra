@@ -5,3 +5,21 @@
 
 // Brage
 @610  = ~(Isolde speaks quietly.) Whatever was done to him, he did not choose it. His wife and children are owed their rites, and so is he, when the time comes. Let's not add to the dead tonight if we can help it.~
+
+// Mulahey yields
+@620  = ~Look around you, shaman. Every skeleton in these tunnels was someone once, and you dug them up to guard your master's ore. Whatever <CHARNAME> decides, I'll be putting them back where they belong.~
+
+// Korax, the talking ghoul
+@630  = ~(Isolde studies the ghoul for a long moment.) He was a man once. Somebody buried him and expected him to stay buried. I can't hate him for what was done to him, <CHARNAME>, but I won't pretend he is anything but a grave that was robbed.~
+
+// The ghost of Ulcaster
+@640  = ~He isn't angry, only lost. The dead who linger usually have one thing left undone. If a book is what holds him here, let's find it, and let him rest.~
+
+// Davaeorn
+@650  = ~You don't care to know the dead, Davaeorn? That's a pity. I know a great many of them, and I'll make sure they hear about you.~
+
+// Neb
+@660  = ~(Isolde's voice goes very quiet.) Jergal has their names, Neb. Every one of those children. He will have yours too, and I promise you it won't be written beside theirs.~
+
+// Sarevok
+@670  = ~Gorion's account was closed honestly, Sarevok. He died standing between you and his child. Yours will read differently, and I'll be there to see it written.~

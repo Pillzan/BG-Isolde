@@ -18,7 +18,8 @@
 //   Nashkel graveyard). If the spawn point is moved into Candlekeep, that
 //   area's script is patched too (see lib/config.tpa).
 //   With Elara Dawnshield (ED_Elara) installed first: ED#ELARB.DLG.
-//   BASSIL.DLG and BRAGE.DLG: one interjection each.
+//   BASSIL, BRAGE, DAVAEO, KORAX, MULAHE, NEB, SAREVO and ULCAST.DLG: one
+//   interjection each.
 // All added text is text only: no sounds are added.
 //
 // Shadows of Amn (BG2:EE) is planned but not part of this version.

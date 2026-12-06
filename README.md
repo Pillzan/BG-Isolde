@@ -18,7 +18,7 @@ When bodies began to vanish from Athkatla's graves, she and her mentor, Father A
 - **Eight personal conversations.** As you travel, she talks about death, her father, rainy evenings, Father Aldren and the night in the crypt. These talks unfold across the whole game.
 - **A friendship with Elara Dawnshield.** If you also have the [Elara Dawnshield](https://github.com/Pillzan/Baldursgate1Mods) mod, the two women share eight banters and slowly become friends.
 - **Banters with four companions:** Imoen, Xzar, Jaheira and Viconia.
-- **Two interjections,** with Bassilus and with Brage.
+- **Eight interjections.** She speaks up in key story moments, from Mulahey in the Nashkel mines to the ghost of Ulcaster and Sarevok himself.
 - **Easy to recruit and re-recruit.** You can dismiss her, tell her where to wait and bring her back at any time.
 - **Fits the original game.** She has her own portrait and biography and uses a built-in female voice. All her dialogue is written text.
 - **Safe to install.** The mod patches the game files instead of replacing them, and you can uninstall her cleanly.
@@ -61,7 +61,7 @@ Isolde has a lot to say once she trusts you.
 - **Conversations with you.** She asks whether you fear dying. She tells you about her father, who kept a tally of every grave he dug, about why she loves the sound of rain, and about Father Aldren and the night in the crypt. She offers to speak the rites for Gorion. Later in the journey, she confesses that she counts the party every night before she sleeps, and she asks what kind of death follows you.
 - **A friendship with Elara.** A paladin of Torm and a priest of the dead do not see the world the same way. Over eight banters they argue about prayer, courage and enemies, talk about their fathers and their fears, and end up the kind of friends who tell each other the stew has died.
 - **Banters with companions.** She teases Imoen, warns Xzar, finds common ground with Jaheira and keeps her distance from Viconia.
-- **Comments in key moments.** She speaks up when you face Bassilus and his undead "family", and when you find Brage.
+- **Comments in key moments.** She speaks up when the dead are not allowed to rest: Mulahey and his skeletons, Bassilus and his undead "family", Korax the talking ghoul and the ghost of Ulcaster. She also has words for Brage, the mage Davaeorn, the child-murderer Neb, and Sarevok, when he boasts of killing Gorion.
 
 All of her dialogue is written text in the style of the original game. She speaks with one of the game's built-in voices.
 
