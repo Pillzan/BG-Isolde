@@ -248,9 +248,12 @@ LAF IS_AREA_BLOCK STR_VAR area = EVAL ~%is_bg2_area%~ baf = ~IS_Isolde/bg2/baf/s
 // -----------------------------------------------------------------------------
 // Father Aldren: an intelligent undead in a priest's body (CLERIC_MALE_HUMAN,
 // grey robes, waxen skin), neutral, never hostile. GENERAL = UNDEAD. He must
-// survive until the player decides: minimum HP 1 (opcode 208) and immunity to
-// instant death (opcode 101 on opcode 13), and level 18 so a party cleric
-// cannot turn him to dust. No default script (he never fights).
+// survive until the player decides: minimum HP 1 (opcode 208), level 18 so a
+// party cleric cannot turn him to dust, and immunity (opcode 101) to the
+// effects that remove a creature without damage: 5 charm, 13 kill, 55 slay,
+// 124 teleport, 134 petrification, 209 Power Word: Kill, 211 imprisonment,
+// 213 maze, 238 disintegrate, 241 control. bg2/baf/aldr.baf turns him back to
+// neutral if he is ever made hostile. No default script (he never fights).
 CREATE CRE ~IS#ALDR~
   SAY NAME1 @1700
   SAY NAME2 @1700
@@ -300,7 +303,9 @@ CREATE CRE ~IS#ALDR~
   WRITE_ASCII 0x280 ~IS#ALDR~ #32  // script name / death variable
   WRITE_ASCII 0x2cc ~IS#ALDR~ #8   // dialogue
   LPF ADD_CRE_EFFECT INT_VAR opcode = 208 target = 1 timing = 9 parameter1 = 1 END             // minimum HP 1
-  LPF ADD_CRE_EFFECT INT_VAR opcode = 101 target = 1 timing = 9 parameter2 = 13 END            // immune to instant death
+  PATCH_FOR_EACH is_immune IN 5 13 55 124 134 209 211 213 238 241 BEGIN
+    LPF ADD_CRE_EFFECT INT_VAR opcode = 101 target = 1 timing = 9 parameter2 = is_immune END // immunity to that opcode
+  END
 
 // Hollis Venn: a level 10 necromancer with the spells of the vanilla MAGE10A
 // and its class script (MAGE10A casts by spell name), default script WTASIGHT.

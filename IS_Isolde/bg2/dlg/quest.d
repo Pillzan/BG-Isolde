@@ -247,10 +247,31 @@ OR(2)
   IF ~~ THEN EXIT
 END
 
-// Mortality pending: he waits for the Dawnmaster's priests.
-IF ~Global("IS#I2Quest","GLOBAL",11)~ THEN BEGIN is_al_dawn
+// Mortality pending: he waits for the Dawnmaster's priests. With Isolde there
+// the player can always say the rite could not be had (the Dawnmaster dead,
+// the temple hostile, or a change of heart) and choose again between Rest
+// and Acceptance, so Mortality can never dead-end at 11.
+IF ~Global("IS#I2Quest","GLOBAL",11)
+InParty("IS#I2")
+IsValidForPartyDialogue("IS#I2")~ THEN BEGIN is_al_dawn
+  SAY @1803
+  IF ~~ THEN REPLY @1937 EXIT
+  IF ~~ THEN REPLY @1809 GOTO is_al_rechoose
+END
+
+IF ~Global("IS#I2Quest","GLOBAL",11)
+OR(2)
+  !InParty("IS#I2")
+  !IsValidForPartyDialogue("IS#I2")~ THEN BEGIN is_al_dawn_alone
   SAY @1803
   IF ~~ THEN EXIT
+END
+
+IF ~~ THEN BEGIN is_al_rechoose
+  SAY @1808
+  IF ~~ THEN REPLY @1782 GOTO is_al_rest
+  IF ~~ THEN REPLY @1784 GOTO is_al_acc
+  IF ~~ THEN REPLY @1937 EXIT
 END
 
 // Acceptance: he keeps his promise.
@@ -263,6 +284,10 @@ END // APPEND IS#ALDR
 
 // --- Rest: Jergal's rite. Against her wish if she hoped for Mortality. --------
 // Aldren's script (aldr.baf) fades the screen and removes him afterwards.
+// Rest and Acceptance can also be chosen after Mortality (from 11, state
+// is_al_rechoose), so their transitions set the reconciliation state outright:
+// against the wish, a fresh reconciliation (IS#I2Recon 0); with the wish,
+// nothing against her (IS#I2Against 0) and no freeze left from Mortality.
 CHAIN ~IS#ALDR~ is_al_rest
   @1788
   == ~IS#I2J~ IF ~Global("IS#I2Wish","GLOBAL",1)~ THEN @1789
@@ -271,8 +296,8 @@ CHAIN ~IS#ALDR~ is_al_rest
   == ~IS#I2J~ @1792
   == ~IS#ALDR~ @1793
 END
-  IF ~Global("IS#I2Wish","GLOBAL",2)~ THEN DO ~SetGlobal("IS#I2Quest","GLOBAL",10) SetGlobal("IS#Faith","GLOBAL",1) SetGlobal("IS#I2Against","GLOBAL",1) SetGlobal("IS#I2Rested","GLOBAL",0) RealSetGlobalTimer("IS#I2TalkTimer","GLOBAL",%is_bg2_talk_delay%) TakePartyItem("IS#MERC2") DestroyItem("IS#MERC2") GiveItemCreate("IS#MERC3","IS#I2",0,0,0)~ SOLVED_JOURNAL @1707 EXIT
-  IF ~!Global("IS#I2Wish","GLOBAL",2)~ THEN DO ~SetGlobal("IS#I2Quest","GLOBAL",10) SetGlobal("IS#Faith","GLOBAL",1) RealSetGlobalTimer("IS#I2TalkTimer","GLOBAL",%is_bg2_talk_delay%) TakePartyItem("IS#MERC2") DestroyItem("IS#MERC2") GiveItemCreate("IS#MERC3","IS#I2",0,0,0)~ SOLVED_JOURNAL @1707 EXIT
+  IF ~Global("IS#I2Wish","GLOBAL",2)~ THEN DO ~SetGlobal("IS#I2Quest","GLOBAL",10) SetGlobal("IS#Faith","GLOBAL",1) SetGlobal("IS#I2Against","GLOBAL",1) SetGlobal("IS#I2Rested","GLOBAL",0) SetGlobal("IS#I2Recon","GLOBAL",0) RealSetGlobalTimer("IS#I2TalkTimer","GLOBAL",%is_bg2_talk_delay%) TakePartyItem("IS#MERC2") DestroyItem("IS#MERC2") GiveItemCreate("IS#MERC3","IS#I2",0,0,0)~ SOLVED_JOURNAL @1707 EXIT
+  IF ~!Global("IS#I2Wish","GLOBAL",2)~ THEN DO ~SetGlobal("IS#I2Quest","GLOBAL",10) SetGlobal("IS#Faith","GLOBAL",1) SetGlobal("IS#I2Against","GLOBAL",0) SetGlobal("IS#I2RomFreeze","GLOBAL",0) SetGlobal("IS#I2Recon","GLOBAL",0) RealSetGlobalTimer("IS#I2TalkTimer","GLOBAL",%is_bg2_talk_delay%) TakePartyItem("IS#MERC2") DestroyItem("IS#MERC2") GiveItemCreate("IS#MERC3","IS#I2",0,0,0)~ SOLVED_JOURNAL @1707 EXIT
 
 // --- Mortality: to the Dawnmaster of Lathander. Against her wish if she -------
 // hoped for Rest. Final Mercy and IS#Faith change at the temple (DAWNMAS).
@@ -292,7 +317,7 @@ CHAIN ~IS#ALDR~ is_al_acc
   == ~IS#I2J~ @1800
   == ~IS#ALDR~ @1801
 END
-  IF ~~ THEN DO ~SetGlobal("IS#I2Quest","GLOBAL",13) SetGlobal("IS#Faith","GLOBAL",3) SetGlobal("IS#I2Against","GLOBAL",1) SetGlobal("IS#I2Rested","GLOBAL",0) RealSetGlobalTimer("IS#I2TalkTimer","GLOBAL",%is_bg2_talk_delay%) TakePartyItem("IS#MERC2") DestroyItem("IS#MERC2") GiveItemCreate("IS#MERC3","IS#I2",0,0,0)~ SOLVED_JOURNAL @1709 EXIT
+  IF ~~ THEN DO ~SetGlobal("IS#I2Quest","GLOBAL",13) SetGlobal("IS#Faith","GLOBAL",3) SetGlobal("IS#I2Against","GLOBAL",1) SetGlobal("IS#I2Rested","GLOBAL",0) SetGlobal("IS#I2Recon","GLOBAL",0) RealSetGlobalTimer("IS#I2TalkTimer","GLOBAL",%is_bg2_talk_delay%) TakePartyItem("IS#MERC2") DestroyItem("IS#MERC2") GiveItemCreate("IS#MERC3","IS#I2",0,0,0)~ SOLVED_JOURNAL @1709 EXIT
 
 // --- Mortality done: a living man says goodbye and leaves the crypt. ---------
 // Started by aldr.baf when the party next sees him (IS#I2Quest 12).

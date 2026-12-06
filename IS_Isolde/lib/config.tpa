@@ -92,18 +92,20 @@ OUTER_SET    is_bg2_talk_delay = 2700
 // The only entrance (Exit0800) is at [499.423], the travel region Tran0800 is
 // [502.437-625.528] and the container at [443.397]; no point lies in either
 // box. Facing (DIR.IDS) is towards the entrance.
-//   Aldren          [408.267] cell (25,22), the alcove at the head of the tomb
-//   the necromancer [440.314] cell (27,26), between Aldren and the door
+//   Aldren          [376.267] cell (23,22), the alcove at the head of the tomb
+//   the necromancer [280.338] cell (17,28), on the west side, about 120 px
+//                   from Aldren, so that blows and spells aimed at Venn
+//                   are less likely to catch Aldren
 //   Skeleton Warrior [312.302] cell (19,25)
 //   Greater Ghoul   [504.326] cell (31,27)
 //   Greater Ghoul   [392.409] cell (24,34)
 OUTER_SPRINT is_bg2_crypt    ~AR0807~
-OUTER_SET    is_bg2_aldr_x   = 408
+OUTER_SET    is_bg2_aldr_x   = 376
 OUTER_SET    is_bg2_aldr_y   = 267
 OUTER_SET    is_bg2_aldr_face = 15    // SSE
-OUTER_SET    is_bg2_necr_x   = 440
-OUTER_SET    is_bg2_necr_y   = 314
-OUTER_SET    is_bg2_necr_face = 15    // SSE
+OUTER_SET    is_bg2_necr_x   = 280
+OUTER_SET    is_bg2_necr_y   = 338
+OUTER_SET    is_bg2_necr_face = 13    // ESE
 
 // The Mortality step: a CHAIN into the Dawnmaster of Lathander (DAWNMAS.DLG,
 // the Morninglord's temple AR0902 in the Temple District). Vanilla DAWNMAS

@@ -1,11 +1,23 @@
 // Father Aldren (IS#ALDR.CRE), compiled to IS#ALDR.BCS. Created in the crypt
 // (AR0807) by bg2/baf/crypt.baf. Neutral; he never fights and cannot be killed
-// (lib/bg2.tpa). His talks are in bg2/dlg/quest.d.
+// or removed (lib/bg2.tpa). His talks are in bg2/dlg/quest.d.
 //
 // Rest (IS#I2Quest 10): the rite is over; the screen fades and he is gone.
 // Mortality done (12): he says goodbye as a living man and leaves (his talk
 // ends in DestroySelf()). Acceptance (13) and Mortality pending (11): he stays
 // and talks only when clicked.
+
+// He must never stay hostile: the crypt fight starts at once, and the party's
+// blows or spells aimed at Venn's undead can catch him, which makes a neutral
+// creature hostile. A hostile Aldren would never start the meeting (the
+// party would be enemies in his sight), so turn him back at once.
+IF
+  !Allegiance(Myself,NEUTRAL)
+THEN
+  RESPONSE #100
+    ChangeEnemyAlly(Myself,NEUTRAL)
+    ClearActions(Myself)
+END
 
 IF
   Global("IS#I2Quest","GLOBAL",10)

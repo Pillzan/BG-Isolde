@@ -356,7 +356,7 @@ for q, where, src, faith in ((10, "IS#ALDR", TA, 1), (11, "IS#ALDR", TA, None), 
         if q == 11 and 'IS#MERC3' in tr: fail("Mortality pending (11) already gives IS#MERC3")
         if against in tr and 'SetGlobal("IS#I2Rested","GLOBAL",0)' not in tr:
             fail("IS#I2Quest %d sets IS#I2Against without resetting IS#I2Rested" % q)
-        if 'IS#I2RomFreeze' in tr: fail("an outcome sets IS#I2RomFreeze directly (the scheduler does)")
+        if 'SetGlobal("IS#I2RomFreeze","GLOBAL",1)' in tr: fail("an outcome sets IS#I2RomFreeze 1 directly (the scheduler does)")
     if q in (10, 11):
         bad_wish = 2 if q == 10 else 1
         hit = [tr for tr in ts if pos("IS#I2Wish", bad_wish, tr.split('~ THEN')[0])]
@@ -365,7 +365,16 @@ for q, where, src, faith in ((10, "IS#ALDR", TA, 1), (11, "IS#ALDR", TA, None), 
             fail("IS#I2Quest %d transitions must split on IS#I2Wish %d" % (q, bad_wish))
         if any(against not in tr for tr in hit): fail("IS#I2Quest %d against the wish does not set IS#I2Against 1" % q)
         if any(against in tr for tr in miss): fail("IS#I2Quest %d with the wish sets IS#I2Against" % q)
+        if q == 10:
+            # Rest can be re-chosen after Mortality (from 11): with the wish it
+            # clears what Mortality set; against it, the reconciliation restarts.
+            if any(not all(x in tr for x in ('SetGlobal("IS#I2Against","GLOBAL",0)', 'SetGlobal("IS#I2RomFreeze","GLOBAL",0)',
+                                              'SetGlobal("IS#I2Recon","GLOBAL",0)')) for tr in miss):
+                fail("Rest with the wish does not clear IS#I2Against, IS#I2RomFreeze and IS#I2Recon")
+            if any('SetGlobal("IS#I2Recon","GLOBAL",0)' not in tr for tr in hit):
+                fail("Rest against the wish does not restart the reconciliation (IS#I2Recon 0)")
     if q == 13 and any(against not in tr for tr in ts): fail("Acceptance (13) does not always set IS#I2Against 1")
+    if q == 13 and any('SetGlobal("IS#I2Recon","GLOBAL",0)' not in tr for tr in ts): fail("Acceptance (13) does not restart the reconciliation (IS#I2Recon 0)")
     if q == 12 and any(against in tr for tr in ts): fail("the temple step (12) changes IS#I2Against")
 # (the meeting's last line before the wish is Isolde's, so these transitions
 # may sit in IS#I2J)
@@ -374,6 +383,30 @@ w1 = [tr for tr in w if 'SetGlobal("IS#I2Wish","GLOBAL",1)' in tr and '!GlobalsL
 w2 = [tr for tr in w if 'SetGlobal("IS#I2Wish","GLOBAL",2)' in tr and re.search(r'(?<!!)GlobalsLT\("IS#WishRest","IS#WishLife"\)', tr)]
 if not w1 or not w2 or len(w1) + len(w2) != len(w) or any(not sets_q(tr, 3) or timer not in tr for tr in w):
     fail("the meeting must fix IS#I2Wish (1 if WishRest >= WishLife, else 2) while setting IS#I2Quest 3 and restarting the timer")
+# Mortality pending (11) can never dead-end: with Isolde there, Aldren's state
+# on IS#I2Quest 11 leads (through his and Isolde's states) to both Rest (10)
+# and Acceptance (13).
+def graph(text):
+    return {int(n): tr for t, n, b, tr in states(text)}
+G = {"IS#ALDR": graph(ald), "IS#I2J": graph(dlg)}
+e11 = [int(n) for t, n, b, tr in states(ald) if pos("IS#I2Quest", 11, t) and 'IsValidForPartyDialogue("IS#I2")' in t
+       and '!IsValidForPartyDialogue("IS#I2")' not in t]
+if len(e11) != 1:
+    fail("IS#ALDR needs one state on IS#I2Quest 11 for when Isolde can talk")
+else:
+    seen, todo, outs = set(), [("IS#ALDR", e11[0])], set()
+    while todo:
+        f, n = todo.pop()
+        if (f, n) in seen or n not in G[f]: continue
+        seen.add((f, n))
+        for tr in G[f][n]:
+            for q in (10, 13):
+                if sets_q(tr, q): outs.add(q)
+            for m in re.findall(r'GOTO (\d+)', tr): todo.append((f, int(m)))
+            for x, m in re.findall(r'EXTERN ~([^~]+)~ (\d+)', tr):
+                if x in G: todo.append((x, int(m)))
+    if outs != {10, 13}:
+        fail("from Mortality pending (IS#I2Quest 11) Aldren does not lead to both Rest and Acceptance (reaches %s)" % sorted(outs))
 if any('LeaveParty' in x or 'ChangeAIScript' in x for x in (ald, dawn, dlg, crypt, aldb, necd)):
     fail("the quest makes Isolde leave the party")
 if not re.search(r'Global\("IS#I2Quest","GLOBAL",11\)', dawn) or 'IsValidForPartyDialogue("IS#I2")' not in dawn or 'StartStore("Temlath"' not in dawn:
@@ -382,7 +415,7 @@ if not re.search(r'Global\("IS#I2Quest","GLOBAL",11\)', dawn) or 'IsValidForPart
 # --- Crypt and creatures -----------------------------------------------------
 for x, why in (('Global("IS#I2Quest","GLOBAL",2)', "waits for IS#I2Quest 2"), ('InParty("IS#I2")', "needs Isolde in the party"),
                ('Global("IS#I2Crypt","GLOBAL",0)', "is guarded by IS#I2Crypt"), ('SetGlobal("IS#I2Crypt","GLOBAL",1)', "sets IS#I2Crypt"),
-               ('CreateCreature("IS#ALDR",[408.267]', "creates Aldren at [408.267]"), ('CreateCreature("IS#NECR",[440.314]', "creates the necromancer at [440.314]")):
+               ('CreateCreature("IS#ALDR",[376.267]', "creates Aldren at [376.267]"), ('CreateCreature("IS#NECR",[280.338]', "creates the necromancer at [280.338]")):
     if x not in crypt: fail("AR0807.BCS spawn block: %s" % why)
 if len(re.findall(r'CreateCreature\("(SKELWA01|GHOGR01)"', crypt)) not in (2, 3):
     fail("AR0807.BCS must create two or three vanilla undead")
@@ -390,6 +423,9 @@ if not re.search(r'Global\("IS#I2Quest","GLOBAL",2\).*?IsValidForPartyDialogue\(
     fail("IS#ALDR.BCS does not start the meeting on IS#I2Quest 2 with Isolde able to talk")
 if not re.search(r'Global\("IS#I2Quest","GLOBAL",10\).*?DestroySelf\(\)', aldb, re.S):
     fail("IS#ALDR.BCS does not remove Aldren after Rest (IS#I2Quest 10)")
+# Aldren must never stay hostile: the first block turns him back to neutral.
+if not re.match(r'\s*IF\n\s*!Allegiance\(Myself,NEUTRAL\)\nTHEN\n\s*RESPONSE #100\n\s*ChangeEnemyAlly\(Myself,NEUTRAL\)', aldb):
+    fail("IS#ALDR.BCS does not start with a block turning him back to neutral")
 if 'Enemy()' not in necd or not re.search(r'StartDialog(ue)?NoSet', necb):
     fail("IS#NECR must open its own talk and can turn hostile (Enemy())")
 
@@ -403,6 +439,17 @@ PY
 [ "$(dd if="$GAME_DIR/override/AR0807.ARE" bs=1 skip=$((0x94)) count=6 2>/dev/null)" = AR0807 ] || { echo "check: AR0807.ARE does not name the script AR0807"; FAILED=1; }
 python3 -I "$REPO_DIR/tools/tests/cre.py" "$GAME_DIR/override/IS#ALDR.CRE" ea=128 general=4 script_name=IS#ALDR dialog=IS#ALDR \
   override_script=IS#ALDR >/dev/null || { echo "check: IS#ALDR.CRE fields wrong (neutral undead, script/dialogue IS#ALDR)"; FAILED=1; }
+# Aldren cannot be killed or removed before the choice: minimum HP 1 (208) and
+# immunity (101) to charm, kill, slay, teleport, petrification, Power Word:
+# Kill, imprisonment, maze, disintegrate and control.
+python3 -I - "$GAME_DIR/override/IS#ALDR.CRE" <<'PY' || { echo "check: IS#ALDR.CRE lacks minimum HP 1 or an immunity (opcode 101)"; FAILED=1; }
+import struct, sys
+c = open(sys.argv[1], "rb").read()
+off, n = struct.unpack_from("<II", c, 0x2c4)
+fx = [struct.unpack_from("<Iii", c, off + i * 0x108 + 8)[0:1] + struct.unpack_from("<ii", c, off + i * 0x108 + 0x14) for i in range(n)] if c[0x33] else []
+imm = {p2 for op, p1, p2 in fx if op == 101}
+sys.exit(0 if (208, 1, 0) in [(op, p1, p2) for op, p1, p2 in fx] and imm >= {5, 13, 55, 124, 134, 209, 211, 213, 238, 241} else 1)
+PY
 python3 -I "$REPO_DIR/tools/tests/cre.py" "$GAME_DIR/override/IS#NECR.CRE" script_name=IS#NECR dialog=IS#NECR \
   override_script=IS#NECR >/dev/null || { echo "check: IS#NECR.CRE fields wrong"; FAILED=1; }
 cp "$GAME_DIR/override/IS#MERC3.ITM" "$WORK/out/" 2>/dev/null || { echo "check: override/IS#MERC3.ITM missing"; FAILED=1; }
