@@ -1,2 +1,140 @@
 // Aldren's follow-up in Throne of Bhaal (IS#ALDT, IS#I25J). Range
 // @5800-@6099. Text only.
+
+// --- Rest (IS#I2Quest 10): a sign that he is at peace, after a rest ---
+@5800 = ~<CHARNAME>. I dreamed of him last night. Not the crypt. A long, plain room with a table, and a ledger open on it, and Father Aldren sitting there with his sleeves rolled up, correcting somebody else's handwriting.
+
+He looked up when I came in. He said, "Third verse, little lamp," and laughed, and turned the page. (She is quiet a moment.) Priests of Jergal do not get visions. We get ledgers. But I know a closed one when I see it. His name is in the right column.~
+@5801 = ~It sounds like he's at peace.~
+@5802 = ~You did right by him, Isolde.~
+@5803 = ~Are you sure it was more than a dream?~
+@5804 = ~He is. (A small, real smile.) I have spent my whole life telling the grieving that the ledger is kind. It is very strange, and very good, to be told so myself.~
+@5805 = ~I did what he taught me. That is not always the same as doing right by someone. (She laughs softly.) But last night he told me it was, and he never could let me have the last word.~
+@5806 = ~No. I am not sure of anything that happens while I sleep. (She lifts one shoulder.) But I woke up with this.~
+@5807 = ~(She rests her hand on Final Mercy, frowns, and draws it from her belt. The words engraved on the haft, the ones he made her copy out forty times, are cut deep and clean, as if a mason had gone over them in the night, and the metal is warm.)
+
+...Forty-two, Father. I know.~
+
+// --- Mortality (IS#I2Quest 12), talk 1: the letter ---
+@5820 = ~(Isolde has a letter in her hands, folded and refolded until the creases have gone soft. The seal is the Morninglord's sunburst.)
+
+It found me. I don't know how. One of the Dawnmaster's acolytes, a boy with very red ears, was waiting at the edge of our last camp, and he would give it to nobody but me.
+
+(She does not open it again. She does not need to.) Father Aldren died in his sleep, in the house of the Morninglord's old priests. He had a cold. He had spent the evening correcting the novices' hymnal. They found him in the morning with his spectacles on and his finger in the book, keeping his place.~
+@5821 = ~He was an old man, <CHARNAME>. He died an old man's death, in a bed, complaining about the porridge. It is exactly what I asked for. (Her voice breaks on the last word.) It is exactly what I asked for.~
+@5822 = ~Come here. (Hold her.)~
+@5823 = ~He got what he wanted. A mortal life, and a mortal end.~
+@5824 = ~Tell me about him.~
+@5825 = ~We don't have time to mourn. Not now.~
+@5826 = ~(She lets you. For a long while she says nothing at all, and her shoulders shake, and then they stop.)
+
+Thank you. I have stood at a hundred gravesides and never once wept at one. I thought that was discipline. It was only that none of them were him.~
+@5827 = ~He did. He wrote a line at the end, in that terrible hand: "Tell little lamp the knees were worth it." (A laugh, wet and helpless.) The knees. Of course it's the knees.~
+@5828 = ~He hummed when he copied scripture. Off-key, always the same three hymns. He hid sweets in the reliquary, because nobody else would ever look there. He took in a frightened girl of seventeen and taught her that death is not the enemy, and then he spent his last year proving it, one complaint at a time.
+
+(She folds the letter.) That's enough. If I go on, I won't stop.~
+@5829 = ~(Her face closes, neatly, like a book.) No. We don't. (She tucks the letter inside her armour, over her heart.) Later, then. I will hold you to later.~
+
+// --- Mortality (IS#I2Quest 12), talk 2: the rite ---
+@5830 = ~<CHARNAME>. I have carried his letter for days, and I think I am ready to do what it asks. (She unfolds it and reads aloud.) "When word reaches you, say the rite for me. Not the short one. All of it, and the third verse properly. I shall be listening, and I shall know."
+
+(She looks up.) Will you sit with me while I say it?~
+@5831 = ~Of course I will.~
+@5832 = ~I'll keep watch while you pray.~
+@5833 = ~Say it. I'm listening too.~
+@5834 = ~(Isolde kneels with Final Mercy across her knees and says the Rite of the Closed Ledger for Father Aldren of Jergal, who died a mortal man. She does not rush the third verse. At the end she is quiet for a long time, and then she says, to no one you can see:)
+
+Kelemvor keep you. Jergal count you. I'll mind the stairs.~
+@5835 = ~(When she stands, the mace in her hands has changed. The steel is brighter, and the words on the haft are cut fresh and deep.)
+
+He was listening. Of course he was listening. (She wipes her eyes with the heel of her hand, briskly, the way she does everything.) Thank you, <CHARNAME>. I am ready to go on.~
+
+// --- Unresolved (IS#I2Quest below 10, or 11): the vision ---
+@5860 = ~<CHARNAME>. I dreamed of Father Aldren last night, and it was not a dream. (She is pale, and very steady.)
+
+He was sitting in a tomb under Athkatla, in his grey robe, with a book on his knee and skin the colour of old candle wax. He is risen. A necromancer woke him, and he would not serve, and he has been sitting there in the dark ever since, waiting for someone to come. I buried an empty patch of ground and called it his grave. I never came.~
+@5861 = ~<CHARNAME>. I dreamed of Father Aldren last night, and it was not a dream. (She is pale, and very steady.)
+
+He was in his alcove under Athkatla, exactly as we left him, with his book on his knee. Still waiting. We walked away from that tomb with nothing settled, and then the world caught fire, and I let it burn the question out of my head. He has not had that luxury.~
+@5862 = ~He spoke to me. He said the Lord of the Dead has let him reach me once, through sleep, because I cannot walk back to Amn while Bhaal's children are being hunted. Tonight, when I sleep, I go back to him with an answer, and whatever we answer, the gods will see it done.~
+@5863 = ~I know what I want for him. I knew it the moment I saw his face: rest. Jergal's rite, the ledger closed, his name in the right column at last. It is what he taught me to want for anyone I love.
+
+But it is not only my choice, and my hands are not steady. Tell me what I should carry back to him tonight.~
+@5864 = ~I know what I want for him. I want him alive, <CHARNAME>. Mortal, with a heartbeat and bad knees, growing old somewhere warm and dying when his time comes, with Kelemvor to judge him fairly at the end. He never chose to be what he is. He should be allowed to choose how he ends.
+
+But it is not only my choice. Tell me what I should carry back to him tonight.~
+@5865 = ~Give him rest. Say the rite for him tonight.~
+@5866 = ~Ask Kelemvor to let him live out his life as a mortal man.~
+@5867 = ~Let him stay as he is. He has harmed no one.~
+@5868 = ~(She closes her eyes.) Thank you. Tonight I will kneel in his alcove and say the rite with my hand on his. It is the right thing, and it is the worst thing I will ever do.~
+@5869 = ~(Her face goes white.) Rest. I asked you for his life. (She stops herself.) No. I asked you for an answer, and you gave me one. I will carry it to him, and I will say the rite properly, because he taught me how. (Quietly.) But we will speak of this.~
+@5870 = ~(Before dawn Isolde finds you awake. Her eyes are red and her voice is steady.)
+
+It's done. I knelt in his alcove and said the Rite of the Closed Ledger, and he said the third verse with me. At the end he looked at me and said, quite clearly, "Proud of you. Always. Mind the stairs." And then he was only an old man, very still, with his hands folded over his book.
+
+(She holds out Final Mercy. The steel is brighter than it was, and the words on the haft are cut fresh and deep.) I woke with it like this.~
+@5871 = ~(She laughs, a raw, wet sound, and presses the back of her hand to her mouth.) Thank you. Oh, thank you. He'll grumble about his knees for twenty years. He'll love every minute of it.~
+@5872 = ~(She is silent a long moment.) That is not what I asked for. I wanted him at peace, and you want him back. (Her jaw tightens.) I asked you for an answer, so I will carry it. But we will speak of this.~
+@5873 = ~(Before dawn Isolde finds you awake.)
+
+It's done. I knelt in his alcove and asked the Lord of the Dead to judge him fairly, and something answered. When I woke I knew it the way I know my own name: his heart is beating. He will live out his years, and Kelemvor will see him die a mortal man, when his time comes and not before.
+
+(She holds out Final Mercy. The steel is brighter than it was, and the words on the haft are cut fresh and deep.) I woke with it like this.~
+@5874 = ~(She goes very still.) You would leave him there. As he is. (For once you cannot read her face at all.) I did not ask for this. I never once asked for this. I will carry your answer, because I asked you for one, and because he will be glad of it. But we will speak of this, <CHARNAME>.~
+@5875 = ~(Before dawn Isolde finds you awake. She looks as though she has not slept at all.)
+
+I told him. He wept a little, and thanked you, and promised again that he would harm no one. He will sit in his alcove and read the necromancer's books and keep the damp out.
+
+(She turns Final Mercy over in her hands. The steel is brighter than it was, and the words on the haft are cut fresh and deep.) I woke with this. I don't know whether it is a blessing or a reproach.~
+
+// --- Acceptance (IS#I2Quest 13): "Aldren" in the pocket plane (IS#ALDT) ---
+@5920 = ~(Between the pillars of the pocket plane sits an old man in a priest's grey robe, with a book on his knee. His skin is the colour of old candle wax. His eyes catch the light the way a cat's do, and they do not blink.)
+
+Little lamp. There you are. I have come such a long way to see you.~
+@5921 = ~Father? You promised you would never leave the tomb. How are you here?~
+@5922 = ~The dead walk where they like, in a place like this. It is full of doors. (He smiles, and it is nearly the same smile.) I was so cold down there. I have been cold for such a very long time. You are warm, little lamp. All of you are so warm.~
+@5923 = ~(She does not move towards him.) <CHARNAME>, that is his face and his voice, and something is wrong with both. He never once called me warm. He called me damp, and stubborn, and the better theologian. Whatever he has become since we left him, it is hungrier than the man I knew.
+
+(Her hand is on Final Mercy.) Let me give him rest. Please. This time, let me.~
+@5924 = ~Rest. Always rest, with her. (He turns the book over in his waxen hands.) I kept my promise, you know. I harmed no one. Must I be punished for keeping it?~
+@5925 = ~Isolde is right. Lay him to rest.~
+@5926 = ~He kept his promise. Let him go back to his tomb.~
+@5927 = ~You aren't Aldren. Whatever is wearing his face, show yourself.~
+@5928 = ~(For a moment the hunger goes out of his face, and he only looks tired, and very old.) Yes. Yes, I think... I think I would like that. Third verse, little lamp.~
+@5929 = ~(Isolde kneels before him with Final Mercy across her knees and begins the Rite of the Closed Ledger. Her voice is steady. When she reaches the third verse his lips move with hers, and at the end the old man in the grey robe is only a shape of light, and then not even that.)
+
+...Closed. His name is in the right column. (The mace in her hands is brighter than it was, the words on its haft cut fresh and deep.) Thank you, <CHARNAME>. Thank you for letting me, this time.~
+@5930 = ~(He smiles, slow and grateful.) There. A friend with the deciding vote again. I shall go back down into the dark, and sit, and read, and harm no one. I promise. (He looks at Isolde.) I am sorry, little lamp. I find I am more afraid than I am anything else.~
+@5931 = ~(Isolde watches him go until there is nothing left to watch.)
+
+You let it walk away. Whatever it is now, you let it walk back into the world. (She looks down at Final Mercy. The steel is brighter than it was, the words on its haft cut fresh and deep, as if the mace at least knows what it is for.) I did not ask for this, <CHARNAME>. Twice now, I did not ask for this. We will speak of it.~
+@5932 = ~(The smile stays where it is. Everything behind it goes away.) Clever. She was always the clever one, too. Very well. I am what the dark makes of a good man, given long enough. And I am so very hungry.~
+@5933 = ~Then I will do this the hard way. Forgive me, Father. (Final Mercy flares in her hand, brighter than it has ever been, the words on its haft blazing white.) Jergal, count him!~
+@5934 = ~Come, then. Come and be warm.~
+@5935 = ~You are not her. Where is my little lamp? (He settles, patient as stone.) I shall wait. I am very good at waiting.~
+@5936 = ~(The old man in the grey robe does not look up from his book.)~
+@5940 = ~Aldren~
+
+// --- ToB reconciliation (IS#I25Recon 1) ---
+@5980 = ~<CHARNAME>. Sit with me a moment. (She does not look at you.) We never finished talking about Father Aldren. We walked out of that tomb, and then there were Bhaal's children and the Five and the end of the world, and I kept telling myself it could wait. It has waited. I am still angry with you, and I am tired of being angry.
+
+I would like to stop. I don't know how.~
+@5981 = ~<CHARNAME>. Sit with me a moment. (She does not look at you.) He is at rest. I said the words myself, and they were the right words, and I asked you for his life and you gave him the ledger instead. I have been angry with you ever since, and with myself for saying them so well.
+
+I would like to stop. I don't know how.~
+@5982 = ~<CHARNAME>. Sit with me a moment. (She does not look at you.) He has a heartbeat, and one day he will die an old man, and I am glad, and I hate that I am glad. I asked you for his rest, and you gave him back his life. I have been angry with you for it ever since.
+
+I would like to stop. I don't know how.~
+@5983 = ~<CHARNAME>. Sit with me a moment. (She does not look at you.) He is still down there in the dark, or something with his face is. I asked you to let me give him rest, and you would not. I know why. I know it was meant kindly. I have been angry with you ever since, and I am tired of it.
+
+I would like to stop. I don't know how.~
+@5984 = ~I chose what I thought was right. I never wanted it to cost me you. I'm sorry it hurt you, Isolde.~
+@5985 = ~You don't have to stop being angry today. I'll still be here when you do.~
+@5986 = ~It was my decision. I won't apologise for it.~
+@5987 = ~There's a god's throne at stake. This can wait.~
+@5988 = ~(She lets out a long breath.) Sorry for the hurt, not for the choice. That is honest. He would have liked it; he always said an apology that takes back the deed is only a bargain.~
+@5989 = ~(Something in her shoulders loosens.) That is a very patient thing to say to a woman who has been glaring at the back of your head for a tenday. All right. I will stop counting it against you. I may still count it, a little. Habit.~
+@5990 = ~No. I suppose you won't. (She stands.) Then I shall go on being angry a while longer, since that is apparently also my decision to make.~
+@5991 = ~(A short, humourless laugh.) It has waited through the end of the world already. I am sure it can wait a little longer. Excuse me.~
+@5992 = ~(She hesitates, then takes your hand, briefly, the way she would test whether a step will bear her weight.) Whatever we are becoming, I would like to go on becoming it. Even now. Especially now.~
+@5993 = ~Thank you, <CHARNAME>. Truly. I am glad it is still you walking beside me, here at the end of everything.~

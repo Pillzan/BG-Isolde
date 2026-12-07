@@ -8,10 +8,13 @@
 //   IS#I25J.DLG   ToB joined dialogue (created empty; later files append)
 //   IS#I225.BCS   ToB override script
 //   IS#MERC5.ITM  Final Mercy +5, restricted to IS#I2
+//   IS#ALDT.CRE   "Aldren" in the pocket plane (Acceptance follow-up), a copy
+//   IS#ALDT.DLG   of component 1's IS#ALDR; dialogue in tob/dlg/aldren.d,
+//   IS#ALDT.BCS   script tob/baf/aldt.baf
 //
 // Patched in place and restored on uninstall: PDIALOG.2DA and INTERDIA.2DA
 // (her rows, added by component 1), FATESP.DLG, AR4500.BCS, and component 1's
-// IS#I2.BCS.
+// IS#I2.BCS and IS#I2D.BCS.
 
 // -----------------------------------------------------------------------------
 // Scripts and dialogue
@@ -21,6 +24,7 @@
 // track's counter carries the "no talk of this track is ready" trigger lists
 // of all the other tracks, spliced in with EVALUATE_BUFFER
 // (tools/tests/tob-checks.sh checks this). The lists below cover the
+// ToB reconciliation (IS#I25Recon 1), Aldren's follow-up (IS#I25Ald odd), the
 // friendship track and the SoA counters the one-time carry-over block makes
 // even (IS#I2Friend, IS#I2Rom, IS#I2After). Later tracks add their own lists
 // here and carry these.
@@ -32,6 +36,11 @@ OUTER_SET is_i25_soa_rom_last = 59
 OUTER_SPRINT is_i25_no_friend ~~
 OUTER_FOR (v = 1; v <= 13; v += 2) BEGIN
   OUTER_SPRINT is_i25_no_friend ~%is_i25_no_friend%  !Global("IS#I25Friend","GLOBAL",%v%)%LNL%~
+END
+OUTER_SPRINT is_i25_no_recon ~  !Global("IS#I25Recon","GLOBAL",1)%LNL%~
+OUTER_SPRINT is_i25_no_ald ~~
+OUTER_FOR (v = 1; v <= 5; v += 2) BEGIN
+  OUTER_SPRINT is_i25_no_ald ~%is_i25_no_ald%  !Global("IS#I25Ald","GLOBAL",%v%)%LNL%~
 END
 OUTER_SPRINT is_i25_no_soa ~~
 OUTER_FOR (v = 1; v <= 19; v += 2) BEGIN
@@ -60,9 +69,35 @@ END
 // take the next turn (IS#I2RomTurn 0, as in SoA).
 OUTER_SPRINT is_i25_friend_next ~IncrementGlobal("IS#I25Friend","GLOBAL",1) RealSetGlobalTimer("IS#I25Timer","GLOBAL",%is_tob_talk_delay%) SetGlobal("IS#I2RomTurn","GLOBAL",0)~
 
+// Final Mercy +5 (tob/dlg/aldren.d, tob/baf/aldt.baf). Whichever mace she
+// carries, +1 (IS#MERC2) or +3 (IS#MERC3), equipped or in her pack or in a
+// companion's: the speaker takes it from the party and destroys it, Isolde
+// destroys any copy still on her, gets IS#MERC5 and re-arms.
+OUTER_SPRINT is_i25_merc5 ~TakePartyItem("IS#MERC2") TakePartyItem("IS#MERC3") DestroyItem("IS#MERC2") DestroyItem("IS#MERC3") ActionOverride("IS#I2",DestroyItem("IS#MERC2")) ActionOverride("IS#I2",DestroyItem("IS#MERC3")) GiveItemCreate("IS#MERC5","IS#I2",0,0,0) ActionOverride("IS#I2",EquipMostDamagingMelee())~
+// Every branch of Aldren's follow-up ends this way (IS#I25Ald 20 = done).
+OUTER_SPRINT is_i25_ald_done ~SetGlobal("IS#I25Ald","GLOBAL",20) RealSetGlobalTimer("IS#I25Timer","GLOBAL",%is_tob_talk_delay%) %is_i25_merc5%~
+// A choice against her wish: IS#I2Against 1, and the ToB reconciliation waits
+// for the timer and a rest (IS#I225.BCS raises IS#I25Recon 2 to 1 and freezes
+// an active romance until the warm answer).
+OUTER_SPRINT is_i25_against ~SetGlobal("IS#I2Against","GLOBAL",1) SetGlobal("IS#I25Recon","GLOBAL",2) SetGlobal("IS#I2Rested","GLOBAL",0)~
+// The four replies of every ToB reconciliation opening: two warm (reconciled,
+// the freeze ends), two cold (put off until after another delay and rest).
+OUTER_SPRINT is_i25_recon_warm ~SetGlobal("IS#I25Recon","GLOBAL",3) SetGlobal("IS#I2RomFreeze","GLOBAL",0) RealSetGlobalTimer("IS#I25Timer","GLOBAL",%is_tob_talk_delay%)~
+OUTER_SPRINT is_i25_recon_cold ~SetGlobal("IS#I25Recon","GLOBAL",2) SetGlobal("IS#I2Rested","GLOBAL",0) RealSetGlobalTimer("IS#I25Timer","GLOBAL",%is_tob_talk_delay%)~
+OUTER_SPRINT is_i25_recon_replies ~~~~~  IF ~~ THEN REPLY @5984 DO ~%is_i25_recon_warm%~ GOTO is_rc_w1%LNL%~~~~~
+OUTER_SPRINT is_i25_recon_replies ~~~~~%is_i25_recon_replies%  IF ~~ THEN REPLY @5985 DO ~%is_i25_recon_warm%~ GOTO is_rc_w2%LNL%~~~~~
+OUTER_SPRINT is_i25_recon_replies ~~~~~%is_i25_recon_replies%  IF ~~ THEN REPLY @5986 DO ~%is_i25_recon_cold%~ GOTO is_rc_c1%LNL%~~~~~
+OUTER_SPRINT is_i25_recon_replies ~~~~~%is_i25_recon_replies%  IF ~~ THEN REPLY @5987 DO ~%is_i25_recon_cold%~ GOTO is_rc_c2%LNL%~~~~~
+
 // Order matters: IS#I25.d creates IS#I25J, which later files append to.
 COMPILE EVALUATE_BUFFER ~IS_Isolde/tob/dlg/IS#I25.d~
 COMPILE EVALUATE_BUFFER ~IS_Isolde/tob/dlg/talks.d~      // appends to IS#I25J
+// Aldren's follow-up and the ToB reconciliation: appends to IS#I25J, creates
+// IS#ALDT.DLG.
+COMPILE EVALUATE_BUFFER ~IS_Isolde/tob/dlg/aldren.d~
+COPY ~IS_Isolde/tob/baf/aldt.baf~ ~override/IS#ALDT.BCS~
+  EVALUATE_BUFFER
+  COMPILE_BAF_TO_BCS
 COMPILE ~IS_Isolde/tob/dlg/fatesp.d~
 COMPILE EVALUATE_BUFFER ~IS_Isolde/tob/baf/IS#I225.baf~
 
@@ -71,6 +106,9 @@ EXTEND_TOP ~AR4500.BCS~ ~IS_Isolde/tob/baf/ar4500.baf~
 // Safety net: an Isolde carried over from SoA gets the ToB override script
 // even if the engine did not set it from PDIALOG.2DA.
 EXTEND_TOP ~IS#I2.BCS~ ~IS_Isolde/tob/baf/i2_switch.baf~
+// In ToB the dream script records every rest (IS#I2Rested 1), which the
+// vision, Rest's sign and the ToB reconciliation wait for.
+EXTEND_TOP ~IS#I2D.BCS~ ~IS_Isolde/tob/baf/i2d_tob.baf~
 
 // -----------------------------------------------------------------------------
 // NPC registration: component 1 added her rows with the SoA columns only.
@@ -156,4 +194,23 @@ COPY_EXISTING ~IS#MERC3.ITM~ ~override/IS#MERC5.ITM~
       WRITE_SHORT (is_ab_off + i * 0x38 + 0x1a) 5   // damage bonus
     END
   END
+  BUT_ONLY
+
+// -----------------------------------------------------------------------------
+// "Aldren" in the pocket plane (Acceptance follow-up): a copy of component 1's
+// IS#ALDR, with his own script, dialogue and script name. Something colder
+// wears him now: no minimum-HP effect (the optional fight must be able to end),
+// more HP, and the vanilla attack-on-sight script once he turns hostile. He
+// stays neutral until the player attacks him or calls him out.
+// -----------------------------------------------------------------------------
+COPY_EXISTING ~IS#ALDR.CRE~ ~override/IS#ALDT.CRE~
+  SAY NAME1 @5940
+  SAY NAME2 @5940
+  WRITE_SHORT 0x24 120          // current HP
+  WRITE_SHORT 0x26 120          // maximum HP
+  WRITE_ASCII 0x248 ~IS#ALDT~ #8   // override script (tob/baf/aldt.baf)
+  WRITE_ASCII 0x268 ~WTASIGHT~ #8  // default script: attack on sight once hostile
+  WRITE_ASCII 0x280 ~IS#ALDT~ #32  // script name / death variable
+  WRITE_ASCII 0x2cc ~IS#ALDT~ #8   // dialogue (tob/dlg/aldren.d)
+  LPF DELETE_CRE_EFFECT INT_VAR opcode_to_delete = 208 END   // no minimum HP
   BUT_ONLY

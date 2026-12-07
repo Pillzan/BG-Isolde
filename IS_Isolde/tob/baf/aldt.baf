@@ -1,0 +1,69 @@
+// "Aldren" in Throne of Bhaal (IS#ALDT.CRE), compiled to IS#ALDT.BCS with
+// EVALUATE_BUFFER (the mace swap and end-of-branch actions come from
+// lib/tob.tpa; comments here must not name those variables). Created once in
+// the pocket plane (AR4500) by IS#I225 for the Acceptance follow-up only
+// (IS#I2Quest 13, IS#I25Ald 1, guarded by IS#I25AldT). His scene is in
+// tob/dlg/aldren.d.
+//
+// LOCALS: IS#AldtFight 1 once the fight has begun (he then fights until he
+// dies); IS#AldtGone 1 once he is leaving after the choice.
+
+// Attacked before the choice (a neutral creature turns hostile when the party
+// hurts it): the thing wearing him shows itself, and the fight ends the
+// follow-up as if it had been called out in his scene.
+IF
+  !Allegiance(Myself,NEUTRAL)
+  Global("IS#I25Ald","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#AldtFight","LOCALS",1)
+    SetGlobal("IS#Faith","GLOBAL",1)
+    SetGlobal("IS#I25End","GLOBAL",3)
+    %is_i25_ald_done%
+    Enemy()
+END
+
+// His scene: once the party is in sight, nothing hostile is, and Isolde can
+// talk. Every choice sets IS#I25Ald 20, so it plays once.
+IF
+  Global("IS#I25Ald","GLOBAL",1)
+  See(Player1)
+  InParty("IS#I2")
+  IsValidForPartyDialogue("IS#I2")
+  IsValidForPartyDialogue(Player1)
+  CombatCounter(0)
+  !See([ENEMY])
+THEN
+  RESPONSE #100
+    StartDialogueNoSet(Player1)
+END
+
+// Laid to rest by her rite: the screen fades and he is gone.
+IF
+  Global("IS#I25Ald","GLOBAL",20)
+  Global("IS#I25End","GLOBAL",3)
+  Global("IS#AldtFight","LOCALS",0)
+  Global("IS#AldtGone","LOCALS",0)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#AldtGone","LOCALS",1)
+    ClearAllActions()
+    FadeToColor([20.0],0)
+    Wait(2)
+    FadeFromColor([20.0],0)
+    DestroySelf()
+END
+
+// Spared again: he goes back into the dark.
+IF
+  Global("IS#I25Ald","GLOBAL",20)
+  Global("IS#I25End","GLOBAL",4)
+  Global("IS#AldtGone","LOCALS",0)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#AldtGone","LOCALS",1)
+    ClearAllActions()
+    CreateVisualEffectObject("SPDIMNDR",Myself)
+    Wait(1)
+    DestroySelf()
+END

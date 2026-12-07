@@ -1,0 +1,12 @@
+// Added to the top of Isolde's dream script IS#I2D.BCS (25DREAM in
+// PDIALOG.2DA) by the ToB component. In ToB every rest is recorded
+// (IS#I2Rested 1), whether or not an outcome went against her wish: the
+// unresolved vision, Rest's sign and the ToB reconciliation all wait for it.
+// IS#I225.BCS records it too (PartyRested()), whichever the engine runs first.
+IF
+  Global("IS#I2TobStart","GLOBAL",1)
+  Global("IS#I2Rested","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#I2Rested","GLOBAL",1)
+END

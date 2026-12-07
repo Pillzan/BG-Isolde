@@ -22,8 +22,10 @@
 //                     even = waiting, 20 = done
 //   IS#I25End         how Aldren's story ended: 1 at peace (Rest), 2 died a
 //                     mortal man, 3 laid to rest in ToB, 4 spared again
-//   IS#I25Recon       ToB reconciliation talk: 1 ready, 2 waiting after a cold
-//                     answer, 3 reconciled
+//   IS#I25Recon       ToB reconciliation talk: 1 ready, 2 waiting (after a
+//                     choice against her wish or a cold answer), 3 reconciled
+//   IS#I25AldT        1 once the pocket plane has created "Aldren",
+//                     IS#ALDT (Acceptance follow-up), so never twice
 //   IS#I2Bio          1 once one of her epilogues has been shown
 //   IS#I25B<Name>     a ToB banter played
 //   IS#I2TMerc        LOCALS: 1 once Final Mercy +1 has been swapped for +3
@@ -40,13 +42,16 @@
 //   1. safety blocks (Continue) and the summoned creature's greeting
 //   2. the rest record (PartyRested is an event, so it sits high)
 //   3. the one-time carry-over from SoA (IS#I2TobStart 0 -> 1)
-//   4. the first timer, and the romance turn-taking hook (IS#I2RomTurn)
+//   4. the first timer, the romance freeze and the romance turn-taking hook
+//      (IS#I2RomTurn)
 //   5. raise blocks, highest priority first: ToB reconciliation
-//      (IS#I25Recon 1), Aldren's follow-up (IS#I25Ald odd), other romance
-//      (IS#I2RomOther 1), romance (IS#I25Rom), friendship (IS#I25Friend).
-//      Only friendship exists yet; the others slot in above it.
+//      (IS#I25Recon 2 -> 1), Aldren's follow-up (IS#I25Ald even -> odd),
+//      other romance (IS#I2RomOther 1), romance (IS#I25Rom), friendship
+//      (IS#I25Friend). The romance tracks slot in above friendship.
 //   6. start blocks: a ready talk starts only when Isolde and Player1 pass
 //      IsValidForPartyDialogue, there is no combat and no enemy in sight.
+//      Acceptance's step is no talk of hers: the pocket plane creates IS#ALDT,
+//      whose own script starts the scene.
 // Exactly one counter is raised at a time, and never while another track has
 // a talk ready: every raise block carries the lists of every other track.
 // The timer keeps running while she is out of the party, and dismissal changes
@@ -92,13 +97,15 @@ THEN
 END
 
 // =============================================================================
-// REST RECORD. Copied from the SoA script: the reconciliation waits for the
-// first rest after a delay. The dream script IS#I2D (25DREAM) records it too.
+// REST RECORD. In ToB every rest is recorded (IS#I2Rested 1): the ToB
+// reconciliation, Rest's sign and the unresolved vision wait for it, and
+// whatever waits for a fresh rest sets it to 0 first (a choice against her
+// wish, a cold answer; the carry-over clears a rest left over from SoA). The
+// dream script IS#I2D (25DREAM) records it too (tob/baf/i2d_tob.baf).
 // =============================================================================
 IF
   PartyRested()
-  Global("IS#I2Against","GLOBAL",1)
-  GlobalLT("IS#I2Recon","GLOBAL",3)
+  Global("IS#I2TobStart","GLOBAL",1)
   Global("IS#I2Rested","GLOBAL",0)
 THEN
   RESPONSE #100
@@ -113,8 +120,10 @@ END
 // - An SoA talk left ready (IS#I2Friend, IS#I2Rom or IS#I2After odd) is
 //   skipped: its counter goes to the next even value. The SoA talks live in
 //   IS#I2J, which is not her dialogue in ToB.
-// - An SoA reconciliation still pending (IS#I2Recon 1 or 2) with the romance
-//   frozen readies the ToB reconciliation (IS#I25Recon 1).
+// - An SoA reconciliation still pending (IS#I2Recon 1 or 2) readies the ToB
+//   reconciliation (IS#I25Recon 1), whether or not the romance is frozen.
+// - A rest recorded in SoA (IS#I2Rested 1) is cleared: what waits for a rest
+//   in ToB waits for a ToB rest.
 // - IS#I2RomOther stays as it is.
 // =============================================================================
 IF
@@ -122,11 +131,18 @@ IF
   OR(2)
     Global("IS#I2Recon","GLOBAL",1)
     Global("IS#I2Recon","GLOBAL",2)
-  Global("IS#I2RomFreeze","GLOBAL",1)
   Global("IS#I25Recon","GLOBAL",0)
 THEN
   RESPONSE #100
     SetGlobal("IS#I25Recon","GLOBAL",1)
+END
+
+IF
+  Global("IS#I2TobStart","GLOBAL",0)
+  Global("IS#I2Rested","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#I2Rested","GLOBAL",0)
 END
 
 IF
@@ -174,6 +190,21 @@ THEN
     RealSetGlobalTimer("IS#I25Timer","GLOBAL",%is_tob_talk_delay%)
 END
 
+// A choice against her wish (IS#I2Against 1) freezes an active romance until
+// the ToB reconciliation is warm (IS#I25Recon 3 and IS#I2RomFreeze 0), as the
+// SoA script does.
+IF
+  Global("IS#I2Against","GLOBAL",1)
+  Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#I2RomFreeze","GLOBAL",0)
+  OR(2)
+    Global("IS#I25Recon","GLOBAL",1)
+    Global("IS#I25Recon","GLOBAL",2)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#I2RomFreeze","GLOBAL",1)
+END
+
 // Romance turn-taking, as in SoA: a romance item gives the turn to friendship
 // (IS#I2RomTurn 1), a friendship talk's replies give it back (0). If no
 // friendship talk can be raised (all done, or the next one waits for a later
@@ -209,18 +240,102 @@ THEN
 END
 
 // =============================================================================
-// HIGHER-PRIORITY TRACKS go here, above the friendship raise blocks, in this
-// order:
+// RAISE BLOCKS, highest priority first:
 //   1. ToB reconciliation  (IS#I25Recon 2 -> 1)
 //   2. Aldren's follow-up  (IS#I25Ald even -> odd)
-//   3. other romance       (IS#I2RomOther 0 -> 1)
+//   3. other romance       (IS#I2RomOther 0 -> 1)        Task 4
 //   4. romance             (IS#I25Rom even -> odd, only while IS#I2RomActive 1,
-//                           IS#I2RomFreeze 0 and IS#I2RomTurn 0)
+//                           IS#I2RomFreeze 0 and IS#I2RomTurn 0)   Task 4
+//   5. friendship          (IS#I25Friend even -> odd)
 // Every one of them needs InParty(Myself) and
 // RealGlobalTimerExpired("IS#I25Timer","GLOBAL"), and the "no talk ready"
 // lists of all the other tracks, the friendship and SoA lists included. Their
-// start blocks go with the friendship start block at the end.
+// start blocks are at the end.
 // =============================================================================
+
+// =============================================================================
+// TOB RECONCILIATION (tob/dlg/aldren.d). A choice against her wish, or a cold
+// answer, leaves IS#I25Recon 2 and IS#I2Rested 0; the talk comes back after
+// the timer and a rest. A reconciliation still pending in SoA is readied by
+// the carry-over.
+// =============================================================================
+IF
+  InParty(Myself)
+  RealGlobalTimerExpired("IS#I25Timer","GLOBAL")
+  Global("IS#I25Recon","GLOBAL",2)
+  Global("IS#I2Rested","GLOBAL",1)
+%is_i25_no_ald%%is_i25_no_friend%%is_i25_no_soa%THEN
+  RESPONSE #100
+    SetGlobal("IS#I25Recon","GLOBAL",1)
+END
+
+// =============================================================================
+// ALDREN'S FOLLOW-UP (tob/dlg/aldren.d). Step 1 waits for friendship talk 2
+// (IS#I25Friend 4 or more), so Chapter 8 or later. One block per SoA outcome:
+//   Rest (IS#I2Quest 10)          after a rest
+//   Mortality (12)                two talks (IS#I25Ald 1, then 3)
+//   Acceptance (13)               in the pocket plane (AR4500): IS#ALDT
+//                                 appears there and starts the scene
+//   Unresolved (< 10 or 11)       after a rest: the vision
+// =============================================================================
+IF
+  InParty(Myself)
+  RealGlobalTimerExpired("IS#I25Timer","GLOBAL")
+  Global("IS#I25Ald","GLOBAL",0)
+  Global("IS#I2Quest","GLOBAL",10)
+  GlobalGT("IS#I25Friend","GLOBAL",3)
+  Global("IS#I2Rested","GLOBAL",1)
+%is_i25_no_recon%%is_i25_no_friend%%is_i25_no_soa%THEN
+  RESPONSE #100
+    SetGlobal("IS#I25Ald","GLOBAL",1)
+END
+
+IF
+  InParty(Myself)
+  RealGlobalTimerExpired("IS#I25Timer","GLOBAL")
+  Global("IS#I25Ald","GLOBAL",0)
+  Global("IS#I2Quest","GLOBAL",12)
+  GlobalGT("IS#I25Friend","GLOBAL",3)
+%is_i25_no_recon%%is_i25_no_friend%%is_i25_no_soa%THEN
+  RESPONSE #100
+    SetGlobal("IS#I25Ald","GLOBAL",1)
+END
+
+IF
+  InParty(Myself)
+  RealGlobalTimerExpired("IS#I25Timer","GLOBAL")
+  Global("IS#I25Ald","GLOBAL",2)
+  Global("IS#I2Quest","GLOBAL",12)
+%is_i25_no_recon%%is_i25_no_friend%%is_i25_no_soa%THEN
+  RESPONSE #100
+    SetGlobal("IS#I25Ald","GLOBAL",3)
+END
+
+IF
+  InParty(Myself)
+  RealGlobalTimerExpired("IS#I25Timer","GLOBAL")
+  Global("IS#I25Ald","GLOBAL",0)
+  Global("IS#I2Quest","GLOBAL",13)
+  GlobalGT("IS#I25Friend","GLOBAL",3)
+  AreaCheck("AR4500")
+%is_i25_no_recon%%is_i25_no_friend%%is_i25_no_soa%THEN
+  RESPONSE #100
+    SetGlobal("IS#I25Ald","GLOBAL",1)
+END
+
+IF
+  InParty(Myself)
+  RealGlobalTimerExpired("IS#I25Timer","GLOBAL")
+  Global("IS#I25Ald","GLOBAL",0)
+  OR(2)
+    GlobalLT("IS#I2Quest","GLOBAL",10)
+    Global("IS#I2Quest","GLOBAL",11)
+  GlobalGT("IS#I25Friend","GLOBAL",3)
+  Global("IS#I2Rested","GLOBAL",1)
+%is_i25_no_recon%%is_i25_no_friend%%is_i25_no_soa%THEN
+  RESPONSE #100
+    SetGlobal("IS#I25Ald","GLOBAL",1)
+END
 
 // =============================================================================
 // FRIENDSHIP (tob/dlg/talks.d). Blocked while a talk of any other track is
@@ -235,7 +350,7 @@ IF
     Global("IS#I25Friend","GLOBAL",0)
     Global("IS#I25Friend","GLOBAL",2)
     Global("IS#I25Friend","GLOBAL",4)
-%is_i25_no_soa%THEN
+%is_i25_no_recon%%is_i25_no_ald%%is_i25_no_soa%THEN
   RESPONSE #100
     IncrementGlobal("IS#I25Friend","GLOBAL",1)
 END
@@ -248,7 +363,7 @@ IF
   OR(2)
     Global("IS#I25Friend","GLOBAL",6)
     Global("IS#I25Friend","GLOBAL",8)
-%is_i25_no_soa%THEN
+%is_i25_no_recon%%is_i25_no_ald%%is_i25_no_soa%THEN
   RESPONSE #100
     IncrementGlobal("IS#I25Friend","GLOBAL",1)
 END
@@ -261,7 +376,7 @@ IF
   OR(2)
     Global("IS#I25Friend","GLOBAL",10)
     Global("IS#I25Friend","GLOBAL",12)
-%is_i25_no_soa%THEN
+%is_i25_no_recon%%is_i25_no_ald%%is_i25_no_soa%THEN
   RESPONSE #100
     IncrementGlobal("IS#I25Friend","GLOBAL",1)
 END
@@ -289,4 +404,50 @@ IF
 THEN
   RESPONSE #100
     StartDialogueNoSet(Player1)
+END
+
+// The ToB reconciliation is ready.
+IF
+  InParty(Myself)
+  Global("IS#I25Recon","GLOBAL",1)
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  CombatCounter(0)
+  !See([ENEMY])
+THEN
+  RESPONSE #100
+    StartDialogueNoSet(Player1)
+END
+
+// A step of Aldren's follow-up is ready (Acceptance excepted: see below).
+IF
+  InParty(Myself)
+  OR(3)
+    Global("IS#I25Ald","GLOBAL",1)
+    Global("IS#I25Ald","GLOBAL",3)
+    Global("IS#I25Ald","GLOBAL",5)
+  !Global("IS#I2Quest","GLOBAL",13)
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  CombatCounter(0)
+  !See([ENEMY])
+THEN
+  RESPONSE #100
+    StartDialogueNoSet(Player1)
+END
+
+// Acceptance: "Aldren" appears beside her in the pocket plane, once. The
+// guard IS#I25AldT is a global, so a save and reload never makes a second one;
+// if the party leaves before his scene, he waits there (tob/baf/aldt.baf).
+IF
+  InParty(Myself)
+  AreaCheck("AR4500")
+  Global("IS#I25Ald","GLOBAL",1)
+  Global("IS#I2Quest","GLOBAL",13)
+  Global("IS#I25AldT","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#I25AldT","GLOBAL",1)
+    CreateVisualEffectObject("SPDIMNDR",Myself)
+    CreateCreatureObject("IS#ALDT",Myself,0,0,0)
 END
