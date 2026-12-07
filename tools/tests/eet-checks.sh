@@ -10,7 +10,8 @@
 # restriction to IS#ISOL, that "IS#I2" and "ED#E2" are never used as a script
 # name, the BG1 "_" dialogues, IMOEN2, the BG1 spawn in the script named by
 # BG4800.ARE, ToB chapter numbers, and that every EXTERN into her join files
-# resolves. Exit 0 = pass; otherwise prints "check: <reason>" lines and exits 1.
+# resolves, and the SoD rejoin blocks in BD0101/BD7100/BD3000 and IS#ISOLP's SoD
+# states (sod-gate.sh). Exit 0 = pass; otherwise prints "check: <reason>" lines and exits 1.
 # With IS_CHECK_KEEP=DIR the decompiled files are copied to DIR for review.
 #
 # EET_end state is read from WeiDU.log, never assumed: when EET_end is installed
@@ -182,6 +183,7 @@ for f in "$O"/*.baf "$O"/*.d; do
 done
 
 . "$REPO_DIR/tools/tests/chapter-gate.sh"
+. "$REPO_DIR/tools/tests/sod-gate.sh"
 
 # --- BG1 paths ------------------------------------------------------------------
 has() { /usr/bin/grep -qiF "$2" "$1" 2>/dev/null || fail "$3"; }
@@ -217,6 +219,12 @@ gate_elara_bt "$O/IS#BTLDR.d" "$O/$J1.d"
 for g in "$CH8" "$SOD0"; do
   grep -qF "$g" "$REPO_DIR/IS_Isolde/bg1/baf/relocate.baf" || fail "bg1/baf/relocate.baf lacks $g"
 done
+
+# --- SoD rejoin and dismissal (lib/sod.tpa) -----------------------------------
+sod_move_block "$O/BD0101.baf" BD0101 'Global("IS#SoDMoved","GLOBAL",0)' 1
+sod_move_block "$O/BD7100.baf" BD7100 'GlobalLT("IS#SoDMoved","GLOBAL",3)' 3
+sod_move_block "$O/BD3000.baf" BD3000 'GlobalLT("IS#SoDMoved","GLOBAL",4)' 4
+sod_dialogue "$O/IS#ISOLP.d"
 
 # --- ToB chapters: vanilla 9 is 21 on EET -----------------------------------------
 has "$O/IS#I225.baf" "GlobalGT(\"Chapter\",\"GLOBAL\",21)" "IS#I225.BCS has no chapter 21 check"

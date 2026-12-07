@@ -1,0 +1,20 @@
+// Siege of Dragonspear: reunion and dismissal (IS#ISOLP; bg1/dlg/sod.d). Text
+// only. Range @700-@799. The dismissal states reuse @139-@145 of
+// bg1_isolde.tra.
+
+// --- Reunion: the first talk in SoD after she was moved to a rejoin point ---
+@700 = ~<CHARNAME>. I heard you were in the thick of it again, and that the road north was filling with soldiers and with graves. I came as far as the Fist would let me. If you have a use for a priest and a mace on that road, you have both.~
+@701 = ~It is good to see you, Isolde. Join me again.~
+@702 = ~Not yet. Wait for me here.~
+@703 = ~Then I shall wait. It is half of my profession, as I have said. Come for me when you need me.~
+
+// --- Dismissal in SoD ---
+@710 = ~Go to the Ducal Palace and wait for me there.~
+@711 = ~The palace, then. I will find a quiet corner of it, though I doubt it has one. Come back whole, <CHARNAME>. I would rather not be of professional use.~
+@712 = ~Go back to the camp and wait for me there.~
+@713 = ~The camp, then. I will keep a fire and say nothing to the men who pretend they are not afraid. Mind the road, <CHARNAME>.~
+// Dismissed in chapter 12 in an area that closes behind the party (sod.d is_sod_dismissed_closed): she refuses and stays.
+@714 = ~Leave me here? No, <CHARNAME>. There is no road back from this place, and I did not follow you this far to be left on the wrong side of it. I stay.~
+
+// --- After the arrest (chapter 13): she cannot follow ---
+@720 = ~They mean to take you away in chains, and I cannot follow where you are going. I will not abandon you, <CHARNAME>. I will go south, to Athkatla and the graves of its Graveyard District, and wait for you there. May Jergal write your name kindly, and late.~

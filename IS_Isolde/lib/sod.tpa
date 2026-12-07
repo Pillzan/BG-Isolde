@@ -1,0 +1,114 @@
+// Isolde Ashveil - Siege of Dragonspear: rejoin and dismissal. Included by
+// component 0 when SoD is present (is_sod, BG:EE with SoD merged) and by
+// component 3 (EET), after lib/bg1.tpa has created IS#ISOLP, IS#ISOLJ and
+// IS#ISOLB. Needs lib/platform.tpa (which includes lib/config.tpa) first.
+//
+// In SoD Isolde can only be met again, never for the first time: a former
+// companion (BeenInParty) who is alive and out of the party is moved to the
+// Ducal Palace (BD0101) when the party first enters it in SoD, or to the
+// camps of the march (BD7100, chapter 9; BD3000, chapters 10-12) as the
+// party reaches them, and greets the party once. Dismissed in SoD she can be
+// sent to the Ducal Palace (chapter 7) or to the current camp, as the vanilla
+// SoD companions are. In chapter 12, in the areas that close behind the party,
+// she refuses to leave. She has no quests or talks in SoD. Nothing brings her
+// back after the arrest (chapter 13). Points: lib/config.tpa (is_sod_*).
+//
+// Files:
+//   BD0101.BCS, BD7100.BCS, BD3000.BCS  the areas' own scripts (named in the
+//                           ARE header), extended with bg1/baf/sod_move.baf
+//   IS#ISOLP.DLG            reunion and SoD dismissal states (bg1/dlg/sod.d)
+//   BDDIALOG.2DA            her SoD row (BG:EE; lib/eet.tpa writes it on EET)
+//   BDBANTER.2DA            her SoD banter row; created on BG:EE, which names
+//                           the table in CAMPAIGN.2DA but ships none
+
+// -----------------------------------------------------------------------------
+// Rejoin points: one block set per area, in the script named by its ARE header.
+// -----------------------------------------------------------------------------
+DEFINE_ACTION_FUNCTION IS_SOD_MOVE
+  INT_VAR x = 0 y = 0 face = 0 value = 1
+  STR_VAR area = ~~ guard = ~~
+BEGIN
+  OUTER_SPRINT is_m_area  ~%area%~
+  OUTER_SET    is_m_x     = x
+  OUTER_SET    is_m_y     = y
+  OUTER_SET    is_m_face  = face
+  OUTER_SET    is_m_value = value
+  OUTER_SPRINT is_m_guard ~%guard%~
+  COPY_EXISTING ~%area%.ARE~ ~override~
+    READ_ASCII 0x94 is_m_script (8) NULL
+    BUT_ONLY
+  ACTION_IF (~%is_m_script%~ STRING_EQUAL ~~) BEGIN
+    FAIL ~%area%.ARE has no area script name; choose another SoD point in lib/config.tpa.~
+  END
+  ACTION_IF (FILE_EXISTS_IN_GAME ~%is_m_script%.BCS~) BEGIN
+    EXTEND_TOP ~%is_m_script%.BCS~ ~IS_Isolde/bg1/baf/sod_move.baf~ EVALUATE_BUFFER
+  END ELSE BEGIN
+    COPY ~IS_Isolde/bg1/baf/sod_move.baf~ ~override/%is_m_script%.BCS~
+      EVALUATE_BUFFER
+      COMPILE_BAF_TO_BCS
+  END
+END
+
+LAF IS_SOD_MOVE
+  INT_VAR x = is_sod_x y = is_sod_y face = is_sod_face value = 1
+  STR_VAR area = EVAL ~%is_sod_area%~
+          guard = ~Global("IS#SoDMoved","GLOBAL",0)~
+END
+LAF IS_SOD_MOVE
+  INT_VAR x = is_sod_camp3_x y = is_sod_camp3_y face = is_sod_camp3_face value = 3
+  STR_VAR area = EVAL ~%is_sod_camp3_area%~
+          guard = ~GlobalLT("IS#SoDMoved","GLOBAL",3)~
+END
+LAF IS_SOD_MOVE
+  INT_VAR x = is_sod_camp_x y = is_sod_camp_y face = is_sod_camp_face value = 4
+  STR_VAR area = EVAL ~%is_sod_camp_area%~
+          guard = ~GlobalLT("IS#SoDMoved","GLOBAL",4)~
+END
+
+// -----------------------------------------------------------------------------
+// Reunion and dismissal in SoD
+// -----------------------------------------------------------------------------
+COMPILE EVALUATE_BUFFER ~IS_Isolde/bg1/dlg/sod.d~
+
+// -----------------------------------------------------------------------------
+// SoD NPC tables (BG:EE; lib/eet.tpa writes every table row on EET). The
+// tables are the ones CAMPAIGN.2DA names for the SOD campaign (PDIALOG and
+// INTERDIA columns): BDDIALOG and BDBANTER in BG:EE. BG:EE ships no
+// BDBANTER.2DA although the campaign names it, so the installer creates it
+// (bg1/sod_banter.2da, header only) unless it exists (ED_Elara creates it
+// too) and adds her row, so that IS#ISOLB is her banter file in SoD as
+// INTERDIA.2DA makes it in BG1.
+// -----------------------------------------------------------------------------
+ACTION_IF NOT is_eet BEGIN
+  OUTER_SPRINT is_sod_pdialog  ~~
+  OUTER_SPRINT is_sod_interdia ~~
+  COPY_EXISTING ~CAMPAIGN.2DA~ ~override~
+    // Data rows have one entry more than the column header row (the row
+    // label); READ_2DA_ENTRY counts only lines with at least that many.
+    COUNT_2DA_COLS is_c_cols
+    COUNT_2DA_ROWS is_c_cols is_c_rows
+    FOR (r = 0; r < is_c_rows; ++r) BEGIN
+      READ_2DA_ENTRY r 0 is_c_cols is_c_name
+      PATCH_IF (~%is_c_name%~ STRING_EQUAL_CASE ~SOD~) BEGIN
+        FOR (c = 0; c < is_c_cols - 1; ++c) BEGIN
+          READ_2DA_ENTRY 0 c (is_c_cols - 1) is_c_hdr
+          READ_2DA_ENTRY r (c + 1) is_c_cols is_c_val
+          PATCH_IF (~%is_c_hdr%~ STRING_EQUAL_CASE ~PDIALOG~)  BEGIN SPRINT is_sod_pdialog  ~%is_c_val%~ END
+          PATCH_IF (~%is_c_hdr%~ STRING_EQUAL_CASE ~INTERDIA~) BEGIN SPRINT is_sod_interdia ~%is_c_val%~ END
+        END
+      END
+    END
+    BUT_ONLY
+  ACTION_IF (~%is_sod_pdialog%~ STRING_EQUAL ~~ OR ~%is_sod_interdia%~ STRING_EQUAL ~~) BEGIN
+    FAIL ~CAMPAIGN.2DA has no SOD row with PDIALOG and INTERDIA tables.~
+  END
+
+  APPEND ~%is_sod_pdialog%.2DA~ ~IS#ISOL          IS#ISOLP          IS#ISOLJ          IS#ISOLD~
+    UNLESS ~^IS#ISOL[ %TAB%]~
+
+  ACTION_IF NOT (FILE_EXISTS_IN_GAME ~%is_sod_interdia%.2DA~) BEGIN
+    COPY ~IS_Isolde/bg1/sod_banter.2da~ ~override/%is_sod_interdia%.2DA~
+  END
+  APPEND ~%is_sod_interdia%.2DA~ ~IS#ISOL  IS#ISOLB~
+    UNLESS ~^IS#ISOL[ %TAB%]~
+END

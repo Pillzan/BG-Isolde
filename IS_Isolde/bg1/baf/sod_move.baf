@@ -1,0 +1,45 @@
+// Siege of Dragonspear: places Isolde for the SoD rejoin. lib/sod.tpa adds this
+// to the top of the script of three SoD areas (EXTEND_TOP, EVALUATE_BUFFER),
+// each time with its own values:
+//
+//   area (%is_m_area%)    %is_m_value%   %is_m_guard%
+//   BD0101 Baldur's Gate  1              Global("IS#SoDMoved","GLOBAL",0)
+//   BD7100 camp, ch. 9    3              GlobalLT("IS#SoDMoved","GLOBAL",3)
+//   BD3000 camp, ch. 10   4              GlobalLT("IS#SoDMoved","GLOBAL",4)
+//
+// IS#SoDMoved: 0 = not placed for SoD, 1 = Baldur's Gate (or in the party when
+// SoD reached it), 2-4 = the camp of SoD's bd_npc_camp_chapter 2-4 (BD1000,
+// BD7100, BD3000), where she was sent or told to wait (bg1/dlg/sod.d). As the
+// vanilla SoD camp scripts do with the companions, each camp takes her in once
+// if she is out of the party and was left at an earlier stage of the march.
+//
+// Only while CHAPTER is below 13: the arrest at the end of chapter 12 ends the
+// SoD party for good (on EET a script destroys party members at the move to
+// SoA), so nothing may bring her back after it.
+
+// With the party already: nothing to move, and no reunion greeting.
+IF
+  InParty("IS#ISOL")
+  Global("IS#SoDMoved","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#SoDMoved","GLOBAL",1)
+    SetGlobal("IS#SoDMet","GLOBAL",1)
+    Continue()
+END
+
+// Left behind (in BG1 or earlier in SoD): bring her here to wait.
+IF
+  BeenInParty("IS#ISOL")
+  !InParty("IS#ISOL")
+  !Dead("IS#ISOL")
+  %is_m_guard%
+  GlobalLT("CHAPTER","GLOBAL",13)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#SoDMoved","GLOBAL",%is_m_value%)
+    SetGlobal("IS#KickedOut","GLOBAL",1)
+    MoveGlobal("%is_m_area%","IS#ISOL",[%is_m_x%.%is_m_y%])
+    ActionOverride("IS#ISOL",Face(%is_m_face%))
+    Continue()
+END

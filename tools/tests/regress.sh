@@ -14,8 +14,8 @@
 # OUT_MANIFEST receives one "NAME SHA1" line per file: every override/ file
 #              listed in tools/tests/bg1-files.txt and bg2-files.txt (absent
 #              ones show as "absent"), every override/ file listed in
-#              tools/tests/tob-files.txt and eet-files.txt (if it exists) that
-#              is present (absent ones are left out), plus
+#              tools/tests/tob-files.txt, eet-files.txt and sod-files.txt (if
+#              it exists) that is present (absent ones are left out), plus
 #              lang/en_US/dialog.tlk as dialog.tlk
 #
 # The clone is made with `cp -cR` (copy-on-write, no space used). If the source
@@ -82,7 +82,7 @@ NAMES=$( { grep -hv '^#' "$HERE/bg1-files.txt" "$HERE/bg2-files.txt"
     if [ -f "override/$n" ]; then echo "$n $(shasum -a 1 "override/$n" | cut -d' ' -f1)"; else echo "$n absent"; fi
   done
   # Present-only lists: games without these components get the same manifest.
-  EXTRA_NAMES=$( { for f in tob-files.txt eet-files.txt; do
+  EXTRA_NAMES=$( { for f in tob-files.txt eet-files.txt sod-files.txt; do
                      [ -f "$HERE/$f" ] || continue
                      grep -hv '^#' "$HERE/$f"; sed -n 's/^# patched: *//p' "$HERE/$f"
                    done; } | grep -v '^$' | sort -u)

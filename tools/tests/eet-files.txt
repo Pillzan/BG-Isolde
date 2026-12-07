@@ -6,6 +6,9 @@
 # (BG1) -> BGDIALOG, INTERDIA (BG1) -> BGBANTER; SoD tables BDDIALOG/BDBANTER and
 # ToB tables 25DIALOG/25BANTER get her rows. The file list grows with later tasks.
 
+BD0101.BCS
+BD3000.BCS
+BD7100.BCS
 IS#ALDR.BCS
 IS#ALDR.CRE
 IS#ALDR.DLG
@@ -138,6 +141,9 @@ ULCAST.DLG
 # patched: BAERIE.DLG
 # patched: BANOMEN.DLG
 # patched: BASSIL.DLG
+# patched: BD0101.BCS
+# patched: BD3000.BCS
+# patched: BD7100.BCS
 # patched: BDBANTER.2DA
 # patched: BDDIALOG.2DA
 # patched: BEDWIN.DLG

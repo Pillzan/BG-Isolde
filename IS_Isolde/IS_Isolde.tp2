@@ -31,6 +31,12 @@
 //   ED#ELARJ.DLG (two lines in "The Body Trade").
 //   BASSIL, BRAGE, DAVAEO, KORAX, MULAHE, NEB, SAREVO and ULCAST.DLG: one
 //   interjection each.
+//   With Siege of Dragonspear merged into BG:EE (lib/sod.tpa): BD0101.BCS,
+//   BD7100.BCS and BD3000.BCS (the SoD areas' own scripts, extended: she is
+//   moved to the Ducal Palace or the camp of the march if the party left her
+//   behind), BDDIALOG.2DA (her row), and BDBANTER.2DA (her row; created,
+//   BG:EE names it for SoD but ships none). IS#ISOLP.DLG gains her SoD
+//   reunion and dismissal states (tra/english/sod.tra).
 // All added text is text only: no sounds are added.
 //
 // Component 1, BG2:EE Shadows of Amn (lib/bg2.tpa, bg2/):
@@ -89,6 +95,7 @@ LANGUAGE ~English~ ~english~
   ~IS_Isolde/tra/english/bg1_banters.tra~
   ~IS_Isolde/tra/english/bg1_interjections.tra~
   ~IS_Isolde/tra/english/bg1_quest.tra~
+  ~IS_Isolde/tra/english/sod.tra~
   ~IS_Isolde/tra/english/bg2_isolde.tra~
   ~IS_Isolde/tra/english/bg2_friendship.tra~
   ~IS_Isolde/tra/english/bg2_quest.tra~
@@ -115,6 +122,11 @@ LAF IS_PORTRAITS END
 LAF IS_MERCY_ITEM END
 
 INCLUDE ~IS_Isolde/lib/bg1.tpa~
+
+// Siege of Dragonspear (merged into BG:EE): her rejoin and dismissal.
+ACTION_IF is_sod BEGIN
+  INCLUDE ~IS_Isolde/lib/sod.tpa~
+END
 
 // -----------------------------------------------------------------------------
 BEGIN @30
@@ -177,6 +189,9 @@ END
 INCLUDE ~IS_Isolde/lib/bg1.tpa~
 INCLUDE ~IS_Isolde/lib/bg2.tpa~
 INCLUDE ~IS_Isolde/lib/tob.tpa~
+
+// Her SoD rejoin and dismissal (the NPC table rows are written below).
+INCLUDE ~IS_Isolde/lib/sod.tpa~
 
 // Last: her rows in the NPC tables of every campaign.
 INCLUDE ~IS_Isolde/lib/eet.tpa~
