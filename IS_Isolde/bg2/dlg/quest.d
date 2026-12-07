@@ -397,9 +397,16 @@ Global("IS#I2Quest","GLOBAL",10)~ THEN BEGIN is_r_rest
 END
 
 IF ~Global("IS#I2Recon","GLOBAL",1)
-OR(2)
-  Global("IS#I2Quest","GLOBAL",11)
-  Global("IS#I2Quest","GLOBAL",12)~ THEN BEGIN is_r_mort
+Global("IS#I2Quest","GLOBAL",11)~ THEN BEGIN is_r_mort_wait
+  SAY @1938
+  IF ~~ THEN REPLY @1833 DO ~SetGlobal("IS#I2Recon","GLOBAL",3) SetGlobal("IS#I2RomFreeze","GLOBAL",0) RealSetGlobalTimer("IS#I2TalkTimer","GLOBAL",%is_bg2_talk_delay%)~ GOTO is_r_w1
+  IF ~~ THEN REPLY @1834 DO ~SetGlobal("IS#I2Recon","GLOBAL",3) SetGlobal("IS#I2RomFreeze","GLOBAL",0) RealSetGlobalTimer("IS#I2TalkTimer","GLOBAL",%is_bg2_talk_delay%)~ GOTO is_r_w2
+  IF ~~ THEN REPLY @1835 DO ~SetGlobal("IS#I2Recon","GLOBAL",2) SetGlobal("IS#I2Rested","GLOBAL",0) RealSetGlobalTimer("IS#I2TalkTimer","GLOBAL",%is_bg2_talk_delay%)~ GOTO is_r_c1
+  IF ~~ THEN REPLY @1836 DO ~SetGlobal("IS#I2Recon","GLOBAL",2) SetGlobal("IS#I2Rested","GLOBAL",0) RealSetGlobalTimer("IS#I2TalkTimer","GLOBAL",%is_bg2_talk_delay%)~ GOTO is_r_c2
+END
+
+IF ~Global("IS#I2Recon","GLOBAL",1)
+Global("IS#I2Quest","GLOBAL",12)~ THEN BEGIN is_r_mort
   SAY @1831
   IF ~~ THEN REPLY @1833 DO ~SetGlobal("IS#I2Recon","GLOBAL",3) SetGlobal("IS#I2RomFreeze","GLOBAL",0) RealSetGlobalTimer("IS#I2TalkTimer","GLOBAL",%is_bg2_talk_delay%)~ GOTO is_r_w1
   IF ~~ THEN REPLY @1834 DO ~SetGlobal("IS#I2Recon","GLOBAL",3) SetGlobal("IS#I2RomFreeze","GLOBAL",0) RealSetGlobalTimer("IS#I2TalkTimer","GLOBAL",%is_bg2_talk_delay%)~ GOTO is_r_w2

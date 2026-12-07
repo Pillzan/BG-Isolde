@@ -328,6 +328,17 @@ for st in e:
         kinds.add("warm" if warm else "cold")
 if kinds != {"warm", "cold"}:
     fail("the reconciliation needs both warm and cold replies")
+# Mortality: while the rite is pending (IS#I2Quest 11) the reconciliation opens
+# with its own line (@1938: "Nothing is done yet"); only after the rite (12)
+# does it say Aldren is happy (@1831). Each state has the same four replies.
+m11 = entries(r'(?<![!tT])Global\("IS#I2Recon","GLOBAL",1\)', r'(?<![!tT])Global\("IS#I2Quest","GLOBAL",11\)')
+m12 = entries(r'(?<![!tT])Global\("IS#I2Recon","GLOBAL",1\)', r'(?<![!tT])Global\("IS#I2Quest","GLOBAL",12\)')
+if len(m11) != 1 or 'Nothing is done yet' not in m11[0][2] or 'I saw his face' in m11[0][2] or len(m11[0][3]) != 4:
+    fail("the reconciliation on IS#I2Quest 11 needs one state with the rite-pending line (@1938) and four replies")
+if len(m12) != 1 or 'He is happy; I saw his face' not in m12[0][2] or 'Nothing is done yet' in m12[0][2] or len(m12[0][3]) != 4:
+    fail("the reconciliation on IS#I2Quest 12 needs one state with the rite-done line (@1831) and four replies")
+if len(m11) == 1 and len(m12) == 1 and [re.sub(r'\s+', ' ', x) for x in m11[0][3]] != [re.sub(r'\s+', ' ', x) for x in m12[0][3]]:
+    fail("the Mortality reconciliation states (11 and 12) do not have the same replies and actions")
 for v in (1, 3, 5):
     for q, qc in ((10, r'(?<![!t])Global\("IS#I2Quest","GLOBAL",10\)'), (12, r'(?<![!t])Global\("IS#I2Quest","GLOBAL",12\)'),
                   (13, r'GlobalGT\("IS#I2Quest","GLOBAL",12\)')):
