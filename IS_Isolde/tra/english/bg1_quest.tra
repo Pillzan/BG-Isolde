@@ -3,6 +3,7 @@
 //   @6700-@6709  journal (title and entries), the sexton's name, her remark
 //   @6710-@6739  Nashkel: the sexton
 //   @6740-@6759  Nashkel: the grave talk
+//   @6760-@6789  Beregost: the carter, the dead-carter talk, the closed city
 
 // --- Journal ---
 @6700 = ~The Body Trade~
@@ -16,6 +17,19 @@ Isolde read the robbed grave in Nashkel: one straight cut made with a proper spa
 @6705 = ~The Body Trade
 
 Graves have been robbed in Nashkel: three in the last month, the bodies taken whole and the shrouds left behind. The sexton who kept the graveyard is dead, so Isolde read the last robbed grave herself, on the west side of the Nashkel graveyard: one straight cut made with a proper spade, the soil put back to hide the work, and cart ruts heading north. She has seen that cut before, in Athkatla, where Father Aldren's body was taken. Beregost is the first town up the road, and carters notice other carts. We should look for a carter on the north road out of Beregost, where the road leaves town towards the Friendly Arm Inn.~
+
+@6706 = ~The Body Trade
+
+A carter on the north road out of Beregost saw the covered cart: two men driving hard at night, paying in good silver, and talking about "the buyer in the city". The only city up that road is Baldur's Gate, and he says men like that go in where the boats are. We should go to the Docks of Baldur's Gate and look for a buyer in the city who trades in the dead. Baldur's Gate is closed for now; the city gates open later in the story.~
+@6707 = ~The Body Trade
+
+A carter on the north road out of Beregost saw the covered cart: two men driving hard at night, paying in good silver, and talking about "the buyer in the city". The only city up that road is Baldur's Gate, and he says men like that go in where the boats are. We should go to the Docks of Baldur's Gate and look for a buyer in the city who trades in the dead.~
+@6708 = ~The Body Trade
+
+The carter on the north road out of Beregost is dead, and he never told us what he saw. In his purse Isolde found new silver from Baldur's Gate, more than a carter earns, and she thinks the men on the covered cart paid him. The ruts ran north, and the only city up that road is Baldur's Gate. She is sure the bodies go to a buyer in the city, and that goods like these go in by the Docks, where nobody looks under the canvas. We should go to the Docks of Baldur's Gate and look for whoever trades in the dead. Baldur's Gate is closed for now; the city gates open later in the story.~
+@6709 = ~The Body Trade
+
+The carter on the north road out of Beregost is dead, and he never told us what he saw. In his purse Isolde found new silver from Baldur's Gate, more than a carter earns, and she thinks the men on the covered cart paid him. The ruts ran north, and the only city up that road is Baldur's Gate. She is sure the bodies go to a buyer in the city, and that goods like these go in by the Docks, where nobody looks under the canvas. We should go to the Docks of Baldur's Gate and look for whoever trades in the dead.~
 
 // --- Nashkel: Isolde notices the sexton (her script) ---
 @6703 = ~That man is arguing with a grave. Either he is mad or he is the sexton. Possibly both.~
@@ -48,3 +62,33 @@ Graves have been robbed in Nashkel: three in the last month, the bodies taken wh
 @6750 = ~The sexton won't be digging any more, so I'll do his looking for him. (Isolde walks the edge of the west plot and stops at a grave where the soil has been turned and trodden flat again. She crouches and runs her fingers along the edge of it.) This one. One straight cut, down and across, with a square spade. Not a farmer's shovel. They knew how deep he lay before they started.~
 @6751 = ~These ruts run north, up the road. Beregost is the first town that way, and carters notice other carts. Someone on the north road out of Beregost will have seen this one pass at night.~
 @6749 = ~The sexton spoke of a carter from Beregost who saw a covered cart on the north road at night. Carters notice other carts. Let's find him.~
+
+// --- Beregost: the carter ---
+@6760 = ~Carter~
+@6761 = ~(A carter sits on the tongue of his wagon by the road, working grease into a harness strap. He looks up without much hope.) If you want a ride north, I'm not going. If you're selling something, I'm not buying.~
+@6762 = ~Neither. Graves are being robbed in Nashkel, and the sexton there says you saw a covered cart on this road at night. Will you tell us about it?~
+@6763 = ~We're asking about a covered cart that came up this road at night. Here are 25 gold for your trouble.~
+@6764 = ~Isolde, you know what to ask him.~
+@6765 = ~Graves? (He puts the strap down.) My mother's in the ground at Nashkel. Aye, all right. I'll tell you.~
+@6766 = ~(He weighs the coins in his hand, then pockets them.) That's more than they gave me, and they gave me plenty. All right.~
+@6767 = ~I'm a priest of Jergal, and somebody is taking the dead of Nashkel out of their graves. You saw them pass. You can tell me now, or I can sit on your wagon and ask again every hour until you do. I'm very patient. It comes with the work.~
+@6768 = ~(He looks at her, then at the wagon, and decides she means it.) No need for that. No need at all. I'll tell you.~
+@6769 = ~Tenday back, maybe more. My horse threw a shoe, so I was camped off the road north of town. A fire and no sleep. Middle of the night, a covered cart comes up from the south. Going hard, no lantern, canvas tied down tight.~
+@6770 = ~Two men on the box. They pulled up at my fire and asked for water, for themselves, mind. Paid in good silver, new coin. But they wouldn't let the horse drink, and the poor beast was blown. You don't treat a horse like that unless what's behind you scares you more than a dead horse does.~
+@6771 = ~One of them laughed and said they'd best not be late, because the buyer in the city doesn't like his goods going off. I thought it was meat. It smelled a bit like meat.~
+@6772 = ~It was, in a way. Which city?~
+@6773 = ~Only one city up that road worth the name. Baldur's Gate. And men like that, with goods like that, they don't go in by the high gate where the Flaming Fist look in your cart. They go down where the boats are. The Docks.~
+@6774 = ~Thank you. You've done the dead of Nashkel a kindness, whether you meant to or not.~
+@6775 = ~Not that you'll get in. The Gate's been shut tight since the iron went bad, and the Fist turn back anyone without papers. You'll be waiting a while.~
+@6776 = ~Mind yourselves down at the Docks. They swallow folk who ask questions.~
+@6777 = ~Baldur's Gate, the Docks. That's all I know, and more than I'd like to.~
+
+// --- Beregost: the carter dead (IS#ISOLJ, bt_car_dead) ---
+@6778 = ~(Isolde kneels by the carter and turns out his purse: a few coppers, and a handful of bright new silver.) He can't tell us anything now. The dead keep secrets better than the living. It's the most inconvenient of their virtues.~
+@6779 = ~But this silver is too good for a carter, and fresh from the mint in Baldur's Gate. Someone on that cart paid him, for water or for silence. The ruts ran north, and there is one city up this road worth selling a body in. So: a buyer in the city. And goods like these go in where the boats are and nobody looks under the canvas. The Docks.~
+
+// --- Beregost: Isolde notices the carter (her script) ---
+@6781 = ~A carter, on the north road. If anyone in Beregost noticed a cart passing at night, it was him.~
+
+// --- The city still closed (IS#ISOLJ, bt_wait) ---
+@6780 = ~So the trail runs to the Docks of Baldur's Gate, and the city has shut its gates. (She sighs.) Waiting is the hardest part of this work. The dead have all the patience in the world; it's only the living who fidget. We'll go when the gates open.~

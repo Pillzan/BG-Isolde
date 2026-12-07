@@ -2,7 +2,8 @@
 // appended to IS#ISOLJ. Compiled with EVALUATE_BUFFER (lib/bodytrade.tpa).
 //
 //   IS#BT      quest stage (0 none ... 10 done)
-//   IS#BTTalk  Isolde's quest talk ready: 1 grave (sexton alive or dead)
+//   IS#BTTalk  Isolde's quest talk ready: 1 grave (sexton alive or dead),
+//              2 the city still closed (once), 7 the carter dead
 //
 // Every transition that changes IS#BT writes a journal entry that says where
 // to go next. Quest talks never touch IS#Talk or IS#TalkTimer (the friendship
@@ -39,6 +40,62 @@ CHAIN ~IS#BTSEX~ sx_living
   == ~IS#BTSEX~ @6719 = @6720
 END
   IF ~~ THEN DO ~MoveToPoint([%is_bt_grave_x%.%is_bt_grave_y%])~ EXIT
+
+// =============================================================================
+// Beregost: the carter (IS#BTCAR), created by Isolde's script (IS#BT 3)
+// =============================================================================
+// Three ways in, no fail state: asking kindly, paying 25 gold, or letting
+// Isolde lean on him (only with her in the party). All three end in his story
+// (ca_story), whose last transitions set IS#BT 4 and write the journal, with
+// the gates-later note below Chapter 5.
+BEGIN ~IS#BTCAR~
+
+IF ~Global("IS#BT","GLOBAL",3)~ THEN BEGIN ca_start
+  SAY @6761
+  IF ~~ THEN REPLY @6762 GOTO ca_kind
+  IF ~PartyGoldGT(24)~ THEN REPLY @6763 DO ~TakePartyGold(25)~ GOTO ca_gold
+  IF ~IsValidForPartyDialogue("IS#ISOL")~ THEN REPLY @6764 EXTERN ~IS#ISOLJ~ bt_car_press
+END
+
+IF ~~ THEN BEGIN ca_kind
+  SAY @6765
+  IF ~~ THEN GOTO ca_story
+END
+
+IF ~~ THEN BEGIN ca_gold
+  SAY @6766
+  IF ~~ THEN GOTO ca_story
+END
+
+IF ~~ THEN BEGIN ca_closed
+  SAY @6775
+  IF ~~ THEN EXIT
+END
+
+IF ~~ THEN BEGIN ca_open
+  SAY @6776
+  IF ~~ THEN EXIT
+END
+
+// After his story.
+IF ~GlobalGT("IS#BT","GLOBAL",3)~ THEN BEGIN ca_after
+  SAY @6777
+  IF ~~ THEN EXIT
+END
+
+CHAIN ~IS#ISOLJ~ bt_car_press
+  @6767
+  == ~IS#BTCAR~ @6768
+EXTERN ~IS#BTCAR~ ca_story
+
+CHAIN ~IS#BTCAR~ ca_story
+  @6769 = @6770 = @6771
+  == ~IS#ISOLJ~ IF ~IsValidForPartyDialogue("IS#ISOL")~ THEN @6772
+  == ~IS#BTCAR~ @6773
+  == ~IS#ISOLJ~ IF ~IsValidForPartyDialogue("IS#ISOL")~ THEN @6774
+END
+  IF ~GlobalLT("Chapter","GLOBAL",5)~ THEN DO ~SetGlobal("IS#BT","GLOBAL",4)~ UNSOLVED_JOURNAL @6706 EXTERN ~IS#BTCAR~ ca_closed
+  IF ~GlobalGT("Chapter","GLOBAL",4)~ THEN DO ~SetGlobal("IS#BT","GLOBAL",4)~ UNSOLVED_JOURNAL @6707 EXTERN ~IS#BTCAR~ ca_open
 
 // =============================================================================
 // Isolde's quest talks (IS#ISOLJ)
@@ -93,6 +150,23 @@ END
 IF ~~ THEN BEGIN bt_grave_north
   SAY @6751
   IF ~~ THEN EXIT
+END
+
+// --- Beregost: the carter dead before he talked (IS#BTTalk 7) ---------------
+// Raised in AR3300 by bg1/baf/bodytrade.baf. She reads his purse instead and
+// reasons out the same pointer: Baldur's Gate, a buyer, the Docks.
+IF ~Global("IS#BTTalk","GLOBAL",7)~ THEN BEGIN bt_car_dead
+  SAY @6778 = @6779
+  IF ~GlobalLT("Chapter","GLOBAL",5)~ THEN DO ~SetGlobal("IS#BT","GLOBAL",4) SetGlobal("IS#BTTalk","GLOBAL",0)~ UNSOLVED_JOURNAL @6708 EXIT
+  IF ~GlobalGT("Chapter","GLOBAL",4)~ THEN DO ~SetGlobal("IS#BT","GLOBAL",4) SetGlobal("IS#BTTalk","GLOBAL",0)~ UNSOLVED_JOURNAL @6709 EXIT
+END
+
+// --- The city still closed (IS#BTTalk 2) -------------------------------------
+// One line, played once (IS#BTWait), after the party leaves Beregost with the
+// trail pointing to a city that opens only in Chapter 5.
+IF ~Global("IS#BTTalk","GLOBAL",2)~ THEN BEGIN bt_wait
+  SAY @6780
+  IF ~~ THEN DO ~SetGlobal("IS#BTWait","GLOBAL",1) SetGlobal("IS#BTTalk","GLOBAL",0)~ EXIT
 END
 
 END

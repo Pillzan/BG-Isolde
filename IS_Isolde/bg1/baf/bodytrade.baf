@@ -8,6 +8,18 @@
 // dismissed and re-recruited Isolde never creates them twice. Nothing here
 // touches IS#Talk or IS#TalkTimer (the friendship talks).
 
+// The closed-city line (IS#BTTalk 2) is pending but the city has opened
+// (Chapter 5): drop it unplayed, so she never says the gates are shut when
+// they are not. Before the start block, so it wins.
+IF
+  Global("IS#BTTalk","GLOBAL",2)
+  GlobalGT("Chapter","GLOBAL",4)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#BTWait","GLOBAL",1)
+    SetGlobal("IS#BTTalk","GLOBAL",0)
+END
+
 // Quest talk ready (IS#BTTalk > 0): start it once it is safe to talk, under
 // the same conditions as the friendship talks.
 IF
@@ -66,4 +78,46 @@ THEN
   RESPONSE #100
     SetGlobal("IS#BT","GLOBAL",2)
     SetGlobal("IS#BTTalk","GLOBAL",1)
+END
+
+// Beregost, the grave read (IS#BT 3): the carter waits on the north road.
+// He talks to the party himself (IS#BTCAR.DLG) and moves the quest to 4.
+IF
+  AreaCheck("AR3300")
+  InParty(Myself)
+  Global("IS#BT","GLOBAL",3)
+  Global("IS#BTCart","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#BTCart","GLOBAL",1)
+    CreateCreature("IS#BTCAR",[%is_bt_carter_x%.%is_bt_carter_y%],%is_bt_carter_face%)
+    DisplayStringHead(Myself,@6781)
+END
+
+// Beregost, the carter dead before he talked: she reads what he carried
+// instead (IS#ISOLJ, bt_car_dead, IS#BTTalk 7), so the quest never stalls.
+IF
+  InParty(Myself)
+  AreaCheck("AR3300")
+  Dead("IS#BTCAR")
+  Global("IS#BT","GLOBAL",3)
+  Global("IS#BTTalk","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#BTTalk","GLOBAL",7)
+END
+
+// The trail leads to Baldur's Gate (IS#BT 4) while the city is still shut
+// (Chapter < 5): one short line about waiting, played once, once the party
+// has left Beregost. Only when no other quest talk is pending.
+IF
+  InParty(Myself)
+  !AreaCheck("AR3300")
+  Global("IS#BT","GLOBAL",4)
+  GlobalLT("Chapter","GLOBAL",5)
+  Global("IS#BTWait","GLOBAL",0)
+  Global("IS#BTTalk","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#BTTalk","GLOBAL",2)
 END

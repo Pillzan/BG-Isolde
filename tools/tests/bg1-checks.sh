@@ -62,14 +62,14 @@ PY
 
 # Decompile Isolde's override script, her joined dialogue and the quest NPCs'
 # dialogues (WeiDU writes .baf and .d next to them).
-for f in IS#ISOL.BCS IS#ISOLJ.DLG IS#BTSEX.DLG; do
+for f in IS#ISOL.BCS IS#ISOLJ.DLG IS#BTSEX.DLG IS#BTCAR.DLG; do
   if cp "$GAME_DIR/override/$f" "$WORK/out/" 2>/dev/null; then
     (cd "$WORK" && "$WEIDU" --use-lang en_US --out out --no-exit-pause "out/$f" >/dev/null 2>&1 </dev/null)
   else
     echo "check: override/$f missing"; FAILED=1
   fi
 done
-for f in IS#ISOL.baf IS#ISOLJ.d IS#BTSEX.d; do
+for f in IS#ISOL.baf IS#ISOLJ.d IS#BTSEX.d IS#BTCAR.d; do
   [ -s "$WORK/out/$f" ] || : > "$WORK/out/$f"
 done
 
@@ -89,7 +89,7 @@ for i in range(n - 1, -1, -1):
     if l == 14 and d[off + o:off + o + l] == b"The Body Trade":
         title = i; break
 dlg = set()
-for f in ("IS#ISOLJ.d", "IS#BTSEX.d"):
+for f in ("IS#ISOLJ.d", "IS#BTSEX.d", "IS#BTCAR.d"):
     text = open(os.path.join(out, f), encoding="latin1").read()
     for x in re.findall(r'^  IF ~.*?(?=^  IF ~|^END)', text, re.S | re.M):
         if 'SetGlobal("IS#BT","GLOBAL",' in x:
@@ -117,7 +117,7 @@ python3 -I - "$WORK/out" <<'PY' || FAILED=1
 import re, sys, os
 d = sys.argv[1]
 rd = lambda f: open(os.path.join(d, f), encoding="latin1").read()
-baf, isolj, sex = rd("IS#ISOL.baf"), rd("IS#ISOLJ.d"), rd("IS#BTSEX.d")
+baf, isolj, sex, car = rd("IS#ISOL.baf"), rd("IS#ISOLJ.d"), rd("IS#BTSEX.d"), rd("IS#BTCAR.d")
 bad = []
 def fail(msg): bad.append(msg)
 
@@ -254,9 +254,170 @@ for t, a in blocks:
     if 'IS#BT' in t + a and re.search(r'IS#TalkTimer|Global\("IS#Talk","GLOBAL"', a):
         fail("a quest block changes IS#Talk or IS#TalkTimer")
 
+# --- Beregost: the carter (IS#BT 3 -> 4) -------------------------------------
+# Exactly one block creates the carter, gated as the brief says, and sets its
+# guard IS#BTCart in the same response.
+cb = [(t, a) for t, a in blocks if 'CreateCreature("IS#BTCAR"' in a]
+if len(cb) != 1:
+    fail("IS#ISOL.BCS needs exactly one block creating IS#BTCAR (found %d)" % len(cb))
+else:
+    t, a = cb[0]
+    for need in ('AreaCheck("AR3300")', 'InParty(Myself)', 'Global("IS#BT","GLOBAL",3)',
+                 'Global("IS#BTCart","GLOBAL",0)'):
+        if low(need) not in low(t):
+            fail("the IS#BTCAR block lacks the trigger %s" % need)
+    if 'SetGlobal("IS#BTCart","GLOBAL",1)' not in a:
+        fail("the IS#BTCAR block does not set IS#BTCart to 1")
+    if 'CreateCreature("IS#BTCAR",[1760.620],N)' not in a:
+        fail("IS#BTCAR is not created at [1760.620] facing N (8)")
+for t, a in blocks:
+    if 'SetGlobal("IS#BT","GLOBAL",4)' in a:
+        fail("a script block sets IS#BT 4; only dialogue may (it writes the journal)")
+
+# Dialogue graph over the carter and Isolde: every path from a reply of the
+# carter's opening state must pass a transition that sets IS#BT 4 with a
+# journal entry before it exits.
+nocomm = lambda x: re.sub(r'/\*.*?\*/', '', x, flags=re.S)
+graph = {}
+for fname, text in (("IS#BTCAR", car), ("IS#ISOLJ", isolj)):
+    for t, n, b in states(text):
+        graph[(fname, n)] = trans(b)
+def sets4(x):
+    return 'SetGlobal("IS#BT","GLOBAL",4)' in x and re.search(r'UNSOLVED_JOURNAL #\d+', x)
+def walk(x, fname, flag, seen, where):
+    flag = flag or bool(sets4(x))
+    c = nocomm(x)
+    m = re.search(r'\bGOTO (\d+)', c); e = re.search(r'\bEXTERN ~([^~]+)~ (\d+)', c)
+    if m: nxt = (fname, m.group(1))
+    elif e: nxt = (e.group(1).upper(), e.group(2))
+    elif re.search(r'\bEXIT\b', c):
+        if not flag: fail("%s: a path exits without setting IS#BT 4 with a journal entry" % where)
+        return
+    else:
+        fail("%s: a transition with no target" % where); return
+    if (nxt, flag) in seen: return
+    seen.add((nxt, flag))
+    if nxt not in graph:
+        fail("%s: transition to unknown state %s" % (where, nxt)); return
+    for y in graph[nxt]:
+        walk(y, nxt[0], flag, seen, where)
+cst = entry(car, r'(?<!!)Global\("IS#BT","GLOBAL",3\)')
+if not cst:
+    fail("IS#BTCAR has no state for IS#BT 3")
+for b in cst:
+    tr = [x for x in trans(b) if 'REPLY' in x]
+    if len(tr) < 3:
+        fail("the carter's IS#BT 3 state has fewer than three replies")
+    gold = [x for x in tr if 'PartyGoldGT(' in x.split(' THEN ')[0] and 'TakePartyGold(' in x]
+    press = [x for x in tr if 'IsValidForPartyDialogue("IS#ISOL")' in x.split(' THEN ')[0] and 'EXTERN ~IS#ISOLJ~' in nocomm(x)]
+    kind = [x for x in tr if x not in gold and x not in press and re.match(r'\s*IF ~~ THEN REPLY', x)]
+    if not gold: fail("the carter has no gold reply (PartyGoldGT in the trigger, TakePartyGold in the action)")
+    for x in gold:
+        g = re.search(r'PartyGoldGT\((\d+)\)', x); tk = re.search(r'TakePartyGold\((\d+)\)', x)
+        if not g or not tk or int(g.group(1)) + 1 != int(tk.group(1)) or not 10 <= int(tk.group(1)) <= 50:
+            fail("the carter's gold reply must test PartyGoldGT(n-1) and take a modest n gold (10-50)")
+    if not press: fail("the carter has no Isolde pressure reply (IsValidForPartyDialogue IS#ISOL, EXTERN IS#ISOLJ)")
+    if not kind: fail("the carter has no unconditional kind reply")
+    for x in tr:
+        walk(x, "IS#BTCAR", False, set(), "IS#BTCAR opening reply")
+
+# Every transition that sets IS#BT 4 (carter or Isolde) writes the onward
+# journal entry; below Chapter 5 it says the gates open later in the story.
+n4 = 0
+for fname, text in (("IS#BTCAR", car), ("IS#ISOLJ", isolj)):
+    for t, n, b in states(text):
+        for x in trans(b):
+            if 'SetGlobal("IS#BT","GLOBAL",4)' not in x:
+                continue
+            n4 += 1
+            j = re.search(r'UNSOLVED_JOURNAL #\d+ /\* ~(.*?)~ \*/', x, re.S)
+            j = j.group(1) if j else ""
+            for w in ("Baldur's Gate", "a buyer in the city", "the Docks"):
+                if w not in j:
+                    fail("%s state %s sets IS#BT 4 without '%s' in its journal entry" % (fname, n, w))
+            cond = x.split(' THEN ')[0]
+            if 'GlobalLT("Chapter","GLOBAL",5)' in cond:
+                if "later in the story" not in j:
+                    fail("%s state %s (Chapter < 5): the journal entry does not say the gates open later in the story" % (fname, n))
+            elif 'GlobalGT("Chapter","GLOBAL",4)' in cond:
+                if "later in the story" in j:
+                    fail("%s state %s (Chapter 5+): the journal entry still says the gates open later" % (fname, n))
+            else:
+                fail("%s state %s sets IS#BT 4 without a Chapter branch" % (fname, n))
+if n4 == 0:
+    fail("no dialogue transition sets IS#BT 4")
+
+# Fallback: a dead carter must not stall the quest. One block in AR3300
+# raises an Isolde talk; that talk sets IS#BT 4 with the journal (checked
+# above) and clears IS#BTTalk.
+dc = [(t, a) for t, a in blocks if re.search(r'(?<!!)Dead\("IS#BTCAR"\)', t)]
+if len(dc) != 1:
+    fail("IS#ISOL.BCS needs exactly one dead-carter fallback block (found %d)" % len(dc))
+else:
+    t, a = dc[0]
+    for need in ('InParty(Myself)', 'AreaCheck("AR3300")', 'Global("IS#BT","GLOBAL",3)', 'Global("IS#BTTalk","GLOBAL",0)'):
+        if low(need) not in low(t):
+            fail("the dead-carter fallback block lacks the trigger %s" % need)
+    v = re.search(r'SetGlobal\("IS#BTTalk","GLOBAL",(\d+)\)', a)
+    if not v or v.group(1) == "0":
+        fail("the dead-carter fallback block does not raise an Isolde talk (IS#BTTalk)")
+    else:
+        ds = entry(isolj, r'(?<!!)Global\("IS#BTTalk","GLOBAL",%s\)' % v.group(1))
+        if not ds:
+            fail("IS#ISOLJ has no state for the dead-carter talk (IS#BTTalk %s)" % v.group(1))
+        for b in ds:
+            for x in trans(b):
+                if 'SetGlobal("IS#BT","GLOBAL",4)' not in x or 'SetGlobal("IS#BTTalk","GLOBAL",0)' not in x:
+                    fail("a transition of the dead-carter talk does not set IS#BT 4 and IS#BTTalk 0")
+                walk(x, "IS#ISOLJ", False, set(), "dead-carter talk")
+
+# The closed city: one block raises the line once (IS#BTWait), only when no
+# other quest talk is pending; the state clears it. A block before the start
+# block drops it if the city opens first.
+wb = [(t, a) for t, a in blocks if 'SetGlobal("IS#BTTalk","GLOBAL",2)' in a]
+if len(wb) != 1:
+    fail("IS#ISOL.BCS needs exactly one block raising the closed-city line (IS#BTTalk 2) (found %d)" % len(wb))
+else:
+    t, a = wb[0]
+    for need in ('InParty(Myself)', 'Global("IS#BT","GLOBAL",4)', 'GlobalLT("Chapter","GLOBAL",5)',
+                 'Global("IS#BTWait","GLOBAL",0)', 'Global("IS#BTTalk","GLOBAL",0)'):
+        if low(need) not in low(t):
+            fail("the closed-city block lacks the trigger %s" % need)
+ws = entry(isolj, r'(?<!!)Global\("IS#BTTalk","GLOBAL",2\)')
+if not ws:
+    fail("IS#ISOLJ has no state for IS#BTTalk 2 (the closed city)")
+for b in ws:
+    for x in trans(b):
+        if 'SetGlobal("IS#BTWait","GLOBAL",1)' not in x or 'SetGlobal("IS#BTTalk","GLOBAL",0)' not in x:
+            fail("a transition of the closed-city line does not set IS#BTWait 1 and IS#BTTalk 0")
+        if re.search(r'IS#Talk"|IS#TalkTimer', x):
+            fail("the closed-city line touches the friendship talks")
+cl = [i for i, (t, a) in enumerate(blocks) if 'Global("IS#BTTalk","GLOBAL",2)' in t
+      and 'GlobalGT("Chapter","GLOBAL",4)' in t and 'SetGlobal("IS#BTTalk","GLOBAL",0)' in a
+      and 'SetGlobal("IS#BTWait","GLOBAL",1)' in a]
+if len(cl) != 1 or (qs and cl[0] > qs[0]):
+    fail("IS#ISOL.BCS needs one block, before the quest-talk start block, that drops the closed-city line once Chapter > 4")
+
+# No pending quest talk can stall the start block: for every IS#BTTalk value a
+# block raises, IS#ISOLJ has a state whose trigger is that value alone, or a
+# pair of states with complementary extra conditions.
+for v in sorted(set(re.findall(r'SetGlobal\("IS#BTTalk","GLOBAL",(\d+)\)', baf)) - {"0"}):
+    term = 'Global("IS#BTTalk","GLOBAL",%s)' % v
+    extra = [re.sub(r'\s+', ' ', t.replace(term, '')).strip() for t, n, b in states(isolj) if term in t]
+    if not extra:
+        fail("IS#ISOLJ has no state for IS#BTTalk %s" % v)
+    elif '' not in extra and not any(('!' + e) in extra for e in extra):
+        fail("the IS#ISOLJ states for IS#BTTalk %s can all be false: the start block would loop" % v)
+
+# No BG2 spoilers in the new text.
+for name, text in (("IS#BTCAR", car), ("IS#ISOLJ", isolj)):
+    for w in ("Hollis", "Venn", "undead"):
+        if w in text:
+            fail("%s mentions '%s' (BG2 spoiler)" % (name, w))
+
 # Journal coverage: every dialogue transition that changes IS#BT writes a
 # journal entry.
-for name, text in (("IS#ISOLJ", isolj), ("IS#BTSEX", sex)):
+for name, text in (("IS#ISOLJ", isolj), ("IS#BTSEX", sex), ("IS#BTCAR", car)):
     for t, n, b in states(text):
         for x in trans(b):
             if 'SetGlobal("IS#BT","GLOBAL",' in x and not re.search(r'(UN)?SOLVED_JOURNAL', x):

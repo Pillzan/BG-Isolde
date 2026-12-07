@@ -2,7 +2,8 @@
 // dialogues and journal. Included from lib/bg1.tpa after her BG1 dialogues
 // (IS#ISOLJ and IS#ISOL.BCS must exist). Places are set in lib/config.tpa.
 //
-// Steps: Nashkel (the sexton, the robbed grave). Later steps append here.
+// Steps: Nashkel (the sexton, the robbed grave), Beregost (the carter, the
+// closed city). Later steps append here.
 // No area file or area script is touched: quest creatures come from her own
 // override script (bg1/baf/bodytrade.baf).
 
@@ -62,6 +63,62 @@ CREATE CRE ~IS#BTSEX~
   WRITE_ASCII 0x2cc ~IS#BTSEX~ #8  // dialogue
 
 // -----------------------------------------------------------------------------
+// The carter of Beregost (IS#BTCAR): the witness on the north road. A
+// commoner, neutral, no script; killing him costs reputation like any
+// innocent, and Isolde's script covers his death (bg1/baf/bodytrade.baf).
+// -----------------------------------------------------------------------------
+CREATE CRE ~IS#BTCAR~
+  SAY NAME1 @6760
+  SAY NAME2 @6760
+  FOR (i = 0xa4; i < 0x234; i += 4) BEGIN    // no sounds
+    WRITE_LONG i (0 - 1)
+  END
+  WRITE_LONG  0x10 0x1          // flags: show long name
+  WRITE_LONG  0x14 0            // XP value
+  WRITE_SHORT 0x24 10           // current HP
+  WRITE_SHORT 0x26 10           // maximum HP
+  WRITE_LONG  0x28 0xc900       // animation: PEASANT_MAN (vanilla walking commoner)
+  // Colours (MPALETTE.BMP rows, as used elsewhere in the mod): a dark green
+  // and grey road coat, black hair.
+  WRITE_BYTE  0x2c 30           // metal: grey
+  WRITE_BYTE  0x2d 112          // minor: dark green
+  WRITE_BYTE  0x2e 28           // major: grey
+  WRITE_BYTE  0x2f 1            // skin: pale
+  WRITE_BYTE  0x30 66           // leather: charcoal
+  WRITE_BYTE  0x31 30           // armor: grey
+  WRITE_BYTE  0x32 136          // hair: black
+  WRITE_SHORT 0x46 10           // natural AC
+  WRITE_SHORT 0x48 10           // effective AC
+  WRITE_BYTE  0x52 20           // THAC0
+  WRITE_BYTE  0x53 1            // attacks per round
+  WRITE_BYTE  0x54 16           // saves: death, wands, polymorph, breath, spells
+  WRITE_BYTE  0x55 18
+  WRITE_BYTE  0x56 17
+  WRITE_BYTE  0x57 20
+  WRITE_BYTE  0x58 19
+  WRITE_BYTE  0x234 1           // level
+  WRITE_BYTE  0x237 1           // SEX stat: male
+  WRITE_BYTE  0x238 14          // STR
+  WRITE_BYTE  0x23a 10          // INT
+  WRITE_BYTE  0x23b 12          // WIS
+  WRITE_BYTE  0x23c 9           // DEX
+  WRITE_BYTE  0x23d 11          // CON
+  WRITE_BYTE  0x23e 9           // CHA
+  WRITE_BYTE  0x23f 5           // morale
+  WRITE_BYTE  0x240 3           // morale break
+  WRITE_BYTE  0x241 255         // racial enemy: none
+  WRITE_ASCII 0x248 ~~ #8       // override script: none
+  WRITE_ASCII 0x268 ~~ #8       // default script: none
+  WRITE_BYTE  0x270 128         // EA: NEUTRAL
+  WRITE_BYTE  0x271 1           // GENERAL: HUMANOID
+  WRITE_BYTE  0x272 1           // RACE: HUMAN
+  WRITE_BYTE  0x273 155         // CLASS: INNOCENT
+  WRITE_BYTE  0x275 1           // GENDER: MALE
+  WRITE_BYTE  0x27b 0x32        // ALIGNMENT: TRUE_NEUTRAL
+  WRITE_ASCII 0x280 ~IS#BTCAR~ #32 // script name / death variable
+  WRITE_ASCII 0x2cc ~IS#BTCAR~ #8  // dialogue
+
+// -----------------------------------------------------------------------------
 // Script blocks (top of IS#ISOL.BCS) and dialogues
 // -----------------------------------------------------------------------------
 EXTEND_TOP ~IS#ISOL.BCS~ ~IS_Isolde/bg1/baf/bodytrade.baf~ EVALUATE_BUFFER
@@ -73,4 +130,4 @@ COMPILE EVALUATE_BUFFER ~IS_Isolde/bg1/dlg/bodytrade.d~
 // into BGEE.LUA). Each entry's first line repeats the title, as vanilla
 // entries do.
 // -----------------------------------------------------------------------------
-ADD_JOURNAL TITLE (@6700) @6701 @6702 @6705
+ADD_JOURNAL TITLE (@6700) @6701 @6702 @6705 @6706 @6707 @6708 @6709
