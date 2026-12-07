@@ -45,6 +45,8 @@ The second component brings Isolde to Baldur's Gate II: Enhanced Edition. She ha
 - **Elara Dawnshield.** If you have the Elara Dawnshield mod for Shadows of Amn, the two friends meet again and talk.
 - **Banters and interjections.** She trades words with several of the other companions, and she speaks up at key moments of the story.
 
+**Walkthrough.** Stuck, or want to know every route? The [quest walkthrough](WALKTHROUGH.md) covers *The Unquiet Dead* and its ending in Throne of Bhaal step by step. **It contains spoilers** for the whole quest, all its outcomes and her epilogue.
+
 **Installing it.** Run the installer in your Baldur's Gate II: Enhanced Edition folder and choose the component *Isolde Ashveil NPC for BG2:EE (Shadows of Amn)*. Start a new game or load a Shadows of Amn save.
 
 ## Isolde in Throne of Bhaal

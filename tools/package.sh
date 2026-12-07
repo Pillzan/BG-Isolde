@@ -17,8 +17,8 @@ trap 'rm -rf "$STAGE"' EXIT
 
 # Committed files only (git archive), so nothing untracked such as .DS_Store
 # ships. Commit before packaging.
-(cd "$REPO_DIR" && git archive --format=tar HEAD IS_Isolde README.md Isolde.png) | tar -x -C "$STAGE"
-mv "$STAGE/README.md" "$STAGE/Isolde.png" "$STAGE/IS_Isolde/"
+(cd "$REPO_DIR" && git archive --format=tar HEAD IS_Isolde README.md WALKTHROUGH.md Isolde.png) | tar -x -C "$STAGE"
+mv "$STAGE/README.md" "$STAGE/WALKTHROUGH.md" "$STAGE/Isolde.png" "$STAGE/IS_Isolde/"
 cp "$REPO_DIR/tools/weidu/weidu" "$STAGE/setup-IS_Isolde"
 cp "$REPO_DIR/tools/weidu/COPYING" "$STAGE/WeiDU-COPYING"
 cat > "$STAGE/setup-IS_Isolde.command" <<'EOF'
