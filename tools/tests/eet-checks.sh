@@ -268,6 +268,19 @@ sod_dangling "$O"
 python3 -I "$REPO_DIR/tools/tests/soa-flirt-gate.py" talk1 "$O/IS#I2J.d" || FAILED=1
 python3 -I "$REPO_DIR/tools/tests/soa-flirt-gate.py" reunion "$O/IS#I2.d" || FAILED=1
 
+# --- Romance jokes (joke-gate.py): both campaigns ------------------------------
+# EET_end merges IS#I25J into IS#I2J, so each joke is then there twice.
+JOKES="$REPO_DIR/IS_Isolde/tra/english/bg2_jokes.tra"
+if [ "$EETEND_AFTER" = 1 ]; then
+  python3 -I "$REPO_DIR/tools/tests/joke-gate.py" dlg "$O/IS#I2J.d" "$JOKES" 2 || FAILED=1
+else
+  for f in IS#I2J IS#I25J; do
+    python3 -I "$REPO_DIR/tools/tests/joke-gate.py" dlg "$O/$f.d" "$JOKES" 1 || FAILED=1
+  done
+fi
+python3 -I "$REPO_DIR/tools/tests/joke-gate.py" baf "$O/IS#I2.baf" soa || FAILED=1
+python3 -I "$REPO_DIR/tools/tests/joke-gate.py" baf "$O/IS#I225.baf" tob || FAILED=1
+
 # --- SoD to SoA (lib/eet.tpa): AR0800 spawn, arrest, K#TELBGT, reunion ----------
 python3 -I "$REPO_DIR/tools/tests/eet-soa-gate.py" "$O" || FAILED=1
 

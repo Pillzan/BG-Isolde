@@ -1006,5 +1006,9 @@ for b in bad: print("check: " + b)
 sys.exit(1 if bad else 0)
 PY
 
+# --- Romance jokes (joke-gate.py) -------------------------------------------
+python3 -I "$REPO_DIR/tools/tests/joke-gate.py" dlg "$WORK/out/IS#I2J.d" "$REPO_DIR/IS_Isolde/tra/english/bg2_jokes.tra" 1 || FAILED=1
+python3 -I "$REPO_DIR/tools/tests/joke-gate.py" baf "$WORK/out/IS#I2.baf" soa || FAILED=1
+
 [ "$FAILED" = 0 ] && echo "bg2-checks: ok"
 exit $FAILED

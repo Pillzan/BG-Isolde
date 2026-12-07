@@ -552,6 +552,22 @@ THEN
     SetGlobal("IS#I25Rom","GLOBAL",%is_i25_rom_done%)
 END
 
+// A left-over IS#JokeNow (see the joke blocks at the end): the joke's dialogue
+// did not open. Drop it as soon as a talk is ready or the romance is frozen,
+// and in any case once IS#JokeLatch runs out (long enough for her to walk up),
+// so it can never take a later click or another talk's place. Above every
+// block that raises or starts a talk; Continue(), so nothing waits a pass.
+IF
+  Global("IS#JokeNow","GLOBAL",1)
+  OR(24)
+    Global("IS#I2RomFreeze","GLOBAL",1)
+    RealGlobalTimerExpired("IS#JokeLatch","GLOBAL")
+%is_i25_joke_ready%THEN
+  RESPONSE #100
+    SetGlobal("IS#JokeNow","GLOBAL",0)
+    Continue()
+END
+
 // =============================================================================
 // RAISE BLOCKS, highest priority first:
 //   1. ToB reconciliation  (IS#I25Recon 2 -> 1)
@@ -982,5 +998,47 @@ IF
   !See([ENEMY])
 THEN
   RESPONSE #100
+    StartDialogueNoSet(Player1)
+END
+
+// =============================================================================
+// ROMANCE JOKES (bg2/dlg/jokes.d), eleven, in order (IS#Joke). Never in the final battle's area.
+// Only after the night was accepted, with the romance active and not frozen,
+// no talk ready on any track, and safe to talk. They are no talk of a track:
+// they use their own timer (IS#JokeTimer) and change nothing of the romance.
+// Last in the script, so every talk block goes first.
+// =============================================================================
+// The first joke comes one delay after she is first eligible.
+IF
+  InParty(Myself)
+  Global("IS#JokeTimerOn","GLOBAL",0)
+  Global("IS#I2RomActive","GLOBAL",1)
+  OR(2)
+    Global("IS#I2Inv3","GLOBAL",1)
+    Global("IS#I2Inv6","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#JokeTimerOn","GLOBAL",1)
+    RealSetGlobalTimer("IS#JokeTimer","GLOBAL",%is_joke_delay%)
+END
+
+IF
+  InParty(Myself)
+  GlobalLT("IS#Joke","GLOBAL",11)
+  RealGlobalTimerExpired("IS#JokeTimer","GLOBAL")
+  Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#I2RomFreeze","GLOBAL",0)
+  OR(2)
+    Global("IS#I2Inv3","GLOBAL",1)
+    Global("IS#I2Inv6","GLOBAL",1)
+  !AreaCheck("AR6200")
+%is_i25_no_recon%%is_i25_no_ald%%is_i25_no_romother%%is_i25_no_rom%%is_i25_no_friend%%is_i25_no_soa%  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  CombatCounter(0)
+  !See([ENEMY])
+THEN
+  RESPONSE #100
+    SetGlobal("IS#JokeNow","GLOBAL",1)
+    RealSetGlobalTimer("IS#JokeLatch","GLOBAL",15)
     StartDialogueNoSet(Player1)
 END

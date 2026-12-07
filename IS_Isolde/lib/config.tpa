@@ -129,6 +129,11 @@ OUTER_SPRINT is_bg2_voice    ~FEMALE1~
 // track (friendship, quest, romance). 2700 = 45 minutes of play.
 OUTER_SET    is_bg2_talk_delay = 2700
 
+// Real-time seconds between her romance jokes (bg2/dlg/jokes.d), in Shadows of
+// Amn and in Throne of Bhaal; the first one comes this long after the night was
+// accepted with her in the party. 1800 = 30 minutes.
+OUTER_SET    is_joke_delay = 1800
+
 // -----------------------------------------------------------------------------
 // The Unquiet Dead (SoA quest, bg2/dlg/quest.d)
 // -----------------------------------------------------------------------------
