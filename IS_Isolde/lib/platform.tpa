@@ -53,6 +53,16 @@
 //                     own BDDIALOG.2DA names the BG1/SoA join files and
 //                     leaves the BD...J ones as empty stubs. NAME is
 //                     RASAAD, BAELOTH, MINSC, DORN, NEERA.)
+//   is_i2_not_met_bg1 (empty)                        Global("IS#Spawned",
+//                                                    "GLOBAL",0): the SoA
+//                                                    stranger's "we travelled
+//                                                    together" reply, offered
+//                                                    only if BG1 never spawned
+//                                                    her (a game started in
+//                                                    SoA); a BG1 Isolde who
+//                                                    joined is moved instead
+//
+// The empty value leaves the BG2:EE dialogue byte-identical.
 //
 // Source: EET's Modder's Notes and BG1 reference table (areas AR -> BG; a
 // BG1 resource whose name clashes with a BG2 one gets a "_" or "A" suffix),
@@ -107,6 +117,7 @@ ACTION_IF is_eet BEGIN
   OUTER_SPRINT is_bg1_pdialog  ~BGDIALOG~
   OUTER_SPRINT is_bg1_interdia ~BGBANTER~
   OUTER_SPRINT is_sod_join     ~IS#I2J~
+  OUTER_SPRINT is_i2_not_met_bg1 ~Global("IS#Spawned","GLOBAL",0)~
   OUTER_SPRINT is_sod_j_RASAAD  ~RASAADJ~
   OUTER_SPRINT is_sod_j_BAELOTH ~BAELOTHJ~
   OUTER_SPRINT is_sod_j_MINSC   ~MINSCJ~
@@ -130,6 +141,7 @@ END ELSE BEGIN
   OUTER_SPRINT is_bg1_pdialog  ~PDIALOG~
   OUTER_SPRINT is_bg1_interdia ~INTERDIA~
   OUTER_SPRINT is_sod_join     ~IS#ISOLJ~
+  OUTER_SPRINT is_i2_not_met_bg1 ~~
   OUTER_SPRINT is_sod_j_RASAAD  ~BDRASAAJ~
   OUTER_SPRINT is_sod_j_BAELOTH ~BDBAELOJ~
   OUTER_SPRINT is_sod_j_MINSC   ~BDMINSCJ~

@@ -10,8 +10,8 @@
 # restriction to IS#ISOL, that "IS#I2" and "ED#E2" are never used as a script
 # name, the BG1 "_" dialogues, IMOEN2, the BG1 spawn in the script named by
 # BG4800.ARE, ToB chapter numbers, and that every EXTERN into her join files
-# resolves, and the SoD rejoin blocks in BD0101/BD7100/BD3000 and IS#ISOLP's SoD
-# states (sod-gate.sh). Exit 0 = pass; otherwise prints "check: <reason>" lines and exits 1.
+# resolves, the SoD rejoin blocks in BD0101/BD7100/BD3000 and IS#ISOLP's SoD
+# states (sod-gate.sh), and the SoD to SoA move (eet-soa-gate.py). Exit 0 = pass; otherwise prints "check: <reason>" lines and exits 1.
 # With IS_CHECK_KEEP=DIR the decompiled files are copied to DIR for review.
 #
 # EET_end state is read from WeiDU.log, never assumed: when EET_end is installed
@@ -251,6 +251,9 @@ sod_banters "$O" "$ELARA" eet
 # gaps in the numbering do not hide a missing one. With EET_end installed every
 # transfer into her join files points into IS#I2J.
 sod_dangling "$O"
+
+# --- SoD to SoA (lib/eet.tpa): AR0800 spawn, arrest, K#TELBGT, reunion ----------
+python3 -I "$REPO_DIR/tools/tests/eet-soa-gate.py" "$O" || FAILED=1
 
 [ "$FAILED" = 0 ] && echo "eet-checks: all checks passed"
 exit $FAILED

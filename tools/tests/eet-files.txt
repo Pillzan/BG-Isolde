@@ -208,3 +208,5 @@ ULCAST.DLG
 # patched: PPIRENI2.DLG
 # patched: SAREVO.DLG
 # patched: ULCAST.DLG
+# patched: BDCUT61.BCS
+# patched: K#TELBGT.BCS

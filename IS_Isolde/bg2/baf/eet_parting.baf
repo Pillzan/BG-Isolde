@@ -1,0 +1,83 @@
+// EET only: added to the top of K#TELBGT.BCS (lib/eet.tpa) with
+// EVALUATE_BUFFER. EET creates K#TELBGT at the end of SoD (BD6100); it takes
+// the party's items, rests the party, then runs LeaveParty() and DestroySelf()
+// on every Player2-6 and moves the game to SoA (EET/compile/baf/K#TELBGT.baf).
+// EET_end later puts its own item blocks above these.
+//
+// Safety net: her SoD rejoin is closed from CHAPTER 13 (lib/sod.tpa), so she
+// should never be in the party here. If she is, she must leave it before the
+// destroy blocks run, and K#TELBGT must still always finish.
+//
+// EET's K#TELBGT counts its own LOCALS K#FrameDelay over its first passes:
+// 0 -> 1 (AI back on for Player1-6), 1 -> 2 (items to K#ImportContainer),
+// 2 -> 3 (rest), and on the pass at 3 its LeaveParty()+DestroySelf() blocks
+// run on Player2-6 (EET/compile/baf/K#TELBGT.baf).
+//   A  K#FrameDelay below 3, once (IS#EETLeave): her AI on, LeaveParty(),
+//      Continue(), so K#TELBGT goes on as usual. Normally she is out of the
+//      party long before the pass at 3.
+//   B  K#FrameDelay 3, last resort: holds the pass (no Continue()) and asks
+//      again, at most 30 passes (IS#EETWait). After that K#TELBGT goes on:
+//      only if she has still not left the party after 31 requests over 34
+//      passes would she be destroyed with the rest of the party.
+// While she leaves, IS#EETParting 3 (she was with the party when SoD ended);
+// she stays alive and global, and AR0800's move finds her in SoA
+// (bg2/baf/eet_spawn.baf, case 1).
+//
+// ED_Elara's component 3 adds the same two blocks (ED#EETLeave, ED#EETWait,
+// InParty("ED#ELARA")). The counters are separate, so the two sets do not
+// interfere in either order of installation: the A blocks continue, and a B
+// block holds the pass only while its own counter is below 30, so with both
+// mods installed K#TELBGT is held for at most 60 passes (30 per mod; a held
+// pass runs one B block, since it has no Continue()). A pass never holds when
+// neither of them is in the party.
+IF
+  InParty("%is_dv%")
+  GlobalLT("K#FrameDelay","LOCALS",3)
+  Global("IS#EETLeave","LOCALS",0)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#EETLeave","LOCALS",1)
+    SetGlobal("IS#EETParting","GLOBAL",3)
+    DisableAI("%is_dv%",FALSE)
+    ActionOverride("%is_dv%",LeaveParty())
+    Continue()
+END
+
+IF
+  InParty("%is_dv%")
+  Global("K#FrameDelay","LOCALS",3)
+  GlobalLT("IS#EETWait","LOCALS",30)
+THEN
+  RESPONSE #100
+    IncrementGlobal("IS#EETWait","LOCALS",1)
+    SetGlobal("IS#EETParting","GLOBAL",3)
+    DisableAI("%is_dv%",FALSE)
+    ActionOverride("%is_dv%",LeaveParty())
+END
+
+// How she and the player parted, if the arrest (bg2/baf/eet_arrest.baf) did
+// not already record 3: 2 if she was met in SoD (IS#SoDMet 1: in the party
+// when SoD reached the Ducal Palace, or greeted there or at a camp, and
+// possibly rejoined; bg1/baf/sod_move.baf, bg1/dlg/sod.d), else 1.
+// Never while she is in the party: block A above sets 3 with Continue(), and
+// these blocks are evaluated in the same pass, before its SetGlobal has run,
+// so they would still see 0 and overwrite the 3. Once she has left, 3 is set.
+IF
+  Global("IS#EETParting","GLOBAL",0)
+  Global("IS#SoDMet","GLOBAL",1)
+  !InParty("%is_dv%")
+THEN
+  RESPONSE #100
+    SetGlobal("IS#EETParting","GLOBAL",2)
+    Continue()
+END
+
+IF
+  Global("IS#EETParting","GLOBAL",0)
+  !Global("IS#SoDMet","GLOBAL",1)
+  !InParty("%is_dv%")
+THEN
+  RESPONSE #100
+    SetGlobal("IS#EETParting","GLOBAL",1)
+    Continue()
+END

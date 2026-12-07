@@ -76,7 +76,14 @@ OUTER_SPRINT is_i2_friend_next ~IncrementGlobal("IS#I2Friend","GLOBAL",1) RealSe
 OUTER_SPRINT is_i2_rom_next ~IncrementGlobal("IS#I2Rom","GLOBAL",1) RealSetGlobalTimer("IS#I2TalkTimer","GLOBAL",%is_bg2_talk_delay%) SetGlobal("IS#I2RomTurn","GLOBAL",1) SetGlobal("IS#I2RomNight","GLOBAL",0)~
 
 // Order matters: IS#I2.d creates IS#I2J, which later files append to.
-COMPILE EVALUATE_BUFFER ~IS_Isolde/bg2/dlg/IS#I2.d~
+// On EET bg2/dlg/eet_reunion.d adds the reunion after SoD to IS#I2; it is
+// compiled together with IS#I2.d because it uses that file's state labels.
+ACTION_IF is_eet BEGIN
+  COMPILE EVALUATE_BUFFER ~IS_Isolde/bg2/dlg/IS#I2.d~
+                          ~IS_Isolde/bg2/dlg/eet_reunion.d~
+END ELSE BEGIN
+  COMPILE EVALUATE_BUFFER ~IS_Isolde/bg2/dlg/IS#I2.d~
+END
 COMPILE EVALUATE_BUFFER ~IS_Isolde/bg2/dlg/friendship.d~   // appends to IS#I2J
 // The Unquiet Dead: creates IS#ALDR and IS#NECR, appends to IS#I2J, adds one
 // reply and new states to DAWNMAS (vanilla states are left untouched).
@@ -279,7 +286,15 @@ END
 // -----------------------------------------------------------------------------
 // Spawn (once per game, guarded by IS#I2Spawned)
 // -----------------------------------------------------------------------------
-LAF IS_AREA_BLOCK STR_VAR area = EVAL ~%is_bg2_area%~ baf = ~IS_Isolde/bg2/baf/spawn.baf~ END
+// On EET bg2/baf/eet_spawn.baf is used instead: it moves the creature she was
+// in BG1 and SoD here if she has been in the party, and only creates IS#I2.CRE
+// (script name IS#ISOL) if she has not.
+ACTION_IF is_eet BEGIN
+  OUTER_SPRINT is_bg2_spawn_baf ~IS_Isolde/bg2/baf/eet_spawn.baf~
+END ELSE BEGIN
+  OUTER_SPRINT is_bg2_spawn_baf ~IS_Isolde/bg2/baf/spawn.baf~
+END
+LAF IS_AREA_BLOCK STR_VAR area = EVAL ~%is_bg2_area%~ baf = EVAL ~%is_bg2_spawn_baf%~ END
 
 // -----------------------------------------------------------------------------
 // The Unquiet Dead: Father Aldren, Hollis Venn, Final Mercy +3 and the crypt.

@@ -1,0 +1,31 @@
+// EET only: the fix-up a moved Isolde runs on herself in SoA. Added to the top
+// of her override script IS#I2.BCS with EXTEND_TOP and EVALUATE_BUFFER
+// (lib/eet.tpa), with %is_fx_flag% = IS#EETMoved, %is_fx_dlg% = IS#I2 and
+// %is_fx_extra% = SetGlobal("IS#I2Reunion","GLOBAL",1).
+//
+// The area script that moved her (AR0800: bg2/baf/eet_spawn.baf) sets the flag
+// to 3 once she stands there and gives her this override script. Here she
+// undoes what SoD's party AI and the BG1 creature left (EET's DPLAYER2 gives an
+// NPC out of the party BDPARTY, which sets CULTIST, NEUTRAL, a GENERAL and RACE
+// script and bd_joined), takes her dialogue and Final Mercy for the campaign
+// (IS#MERCY, the BG1 mace, becomes IS#MERC2), and sets the flag to 2 as the
+// very last action. Done by herself in one response, in order, nothing that
+// waits for the flag (the reunion) can see 2 before her dialogue is set. No
+// Continue(): the rest of the script waits a pass.
+IF
+  Global("%is_fx_flag%","GLOBAL",3)
+THEN
+  RESPONSE #100
+    ChangeAIScript("",CLASS)
+    ChangeAIScript("",RACE)
+    ChangeAIScript("",GENERAL)
+    ChangeAIScript("",DEFAULT)
+    SetDialogue("%is_fx_dlg%")
+    SetNumTimesTalkedTo(0)
+    SetGlobal("bd_joined","LOCALS",0)
+    ChangeSpecifics(Myself,NONE)
+    ChangeEnemyAlly(Myself,NEUTRAL)
+    TakeItemReplace("IS#MERC2","IS#MERCY",Myself)
+    %is_fx_extra%
+    SetGlobal("%is_fx_flag%","GLOBAL",2)
+END

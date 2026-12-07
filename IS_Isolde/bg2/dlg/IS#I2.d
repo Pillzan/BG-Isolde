@@ -21,9 +21,13 @@
 // ---------------------------------------------------------------------------
 BEGIN ~IS#I2~
 
+// On EET the "we travelled together" reply needs is_i2_not_met_bg1
+// (lib/platform.tpa; empty on BG2:EE): an Isolde who joined in BG1 is moved
+// here and greeted by bg2/dlg/eet_reunion.d, so this stranger never travelled
+// with the player if BG1 spawned her.
 IF ~Global("IS#I2Met","GLOBAL",0)~ THEN BEGIN first_meeting
   SAY @1100
-  IF ~~ THEN REPLY @1101 DO ~SetGlobal("IS#I2Met","GLOBAL",1)
+  IF ~%is_i2_not_met_bg1%~ THEN REPLY @1101 DO ~SetGlobal("IS#I2Met","GLOBAL",1)
 SetGlobal("IS#I2Reunion","GLOBAL",1)~ GOTO reunion
   IF ~~ THEN REPLY @1102 DO ~SetGlobal("IS#I2Met","GLOBAL",1)~ GOTO introduction
   IF ~~ THEN REPLY @1103 DO ~SetGlobal("IS#I2Met","GLOBAL",1)~ GOTO rebuffed

@@ -1,0 +1,164 @@
+// EET only: Isolde's SoA spawn in the Graveyard District, used instead of
+// bg2/baf/spawn.baf. Added to the top of the area's script with
+// EXTEND_TOP and EVALUATE_BUFFER (%is_dv% is IS#ISOL on EET; %is_bg2_*% come
+// from lib/config.tpa).
+//
+// On EET the creature she was in BG1 and SoD may still exist. Every spawn
+// block is guarded by IS#I2Spawned 0 and sets it to 1, so there is never a
+// second copy:
+//   case 1  she has been in the party and is alive: she is moved here
+//           (IS#EETMoved 1). Nothing else, because she may still be in an
+//           unloaded SoD area, where object triggers and ActionOverride are
+//           not proven to reach her.
+//   case 2  never in the party, alive: the Fighter 8 / Cleric 8 creature IS#I2.CRE (script
+//           name IS#ISOL on EET) is created, as on BG2:EE, and made global
+//           at once (MakeGlobalOverride, as in EET's Modder's Notes), so ToB's
+//           pocket plane can MoveGlobal her (tob/baf/eet_ar4500.baf) even if
+//           she never joined.
+//   case 3  dead: nothing.
+//   in the party (only by console: K#TELBGT makes her leave the party at the
+//           move to SoA, bg2/baf/eet_parting.baf): she stays in the party.
+//           Case 1 would MoveGlobal a party member and its fix-up would make
+//           her leave. The out-of-party fix-up (bg2/baf/eet_fixup.baf) cannot
+//           be reused either: it clears her DEFAULT script (the engine's
+//           DPLAYER2 while she is in the party), sets NEUTRAL and gives her
+//           her post dialogue. So this block does only what applies to a
+//           party member: her SoA override script IS#I2 (talks, and the XP
+//           floor of bg2/baf/eet_xp.baf on its top), Final Mercy +1 swapped
+//           for IS#MERC2 (IS#MERCY, the BG1 mace), IS#I2Met 1 and IS#I2Reunion 1 (no reunion greeting;
+//           the SoA talks know they travelled together), and IS#EETMoved 2,
+//           so the fix-up and lost-Isolde blocks never run. Her join dialogue
+//           stays the engine's (IS#I2J once EET_end has merged her files);
+//           if she leaves later, the engine gives her IS#I2P.
+// Then, once she stands in this area (IS#EETMoved 1, AreaCheckObject), one
+// block gives her the SoA override script IS#I2 (IS#EETMoved 3), and her own
+// script makes her the SoA Isolde (scripts, dialogue, EA, Final Mercy) and
+// sets IS#I2Reunion 1, so IS#I2 greets the player by the way they parted
+// (IS#EETParting, bg2/dlg/eet_reunion.d) instead of asking "have we met";
+// IS#EETMoved 2 last (bg2/baf/eet_fixup.baf, on top of IS#I2.BCS). The XP floor
+// (Fighter 8 / Cleric 8, 300000 in EET's XPLEVEL.2DA) is in her own override script, with XPLT(Myself) as EET's own transition
+// code does it (bg2/baf/eet_xp.baf, added to IS#I2.BCS by lib/eet.tpa).
+//
+// Lost (IS#EETMoved 4): case 1 assumes she still exists, but she can be gone
+// without dying: SoD's BDPARTY makes a dismissed companion with happiness
+// -299 or less EscapeArea(), and K#TELBGT destroys her if its safety net runs
+// out (bg2/baf/eet_parting.baf). MoveGlobal then moves nobody. So case 1
+// starts the real-time timer IS#EETLostTimer (15 s, with the party in this
+// area, since an area script runs only then); if IS#EETMoved is still 1 when
+// it has run out, and she is alive, not in the party and not in this area,
+// the stranger path of case 2 is taken instead: IS#I2.CRE, made global, with
+// IS#I2Reunion 1, so she still greets the player by the way they parted.
+// IS#EETMoved 4 first, so this runs once and the fix-up blocks never do.
+// The check is by presence, and MoveGlobal lands at once, so an Isolde who
+// was merely slow is in the area long before the timer runs out.
+//
+// The resets undo what SoD's party AI (EET's DPLAYER2 gives an NPC out of the
+// party BDPARTY, which sets CULTIST, NEUTRAL, a GENERAL and RACE script and
+// bd_joined) and the BG1 creature left behind, as EET's AR0602 does for
+// Imoen.
+
+// In the party at SoA start: she stays in the party (see the header).
+IF
+  Global("IS#I2Spawned","GLOBAL",0)
+  InParty("%is_dv%")
+THEN
+  RESPONSE #100
+    SetGlobal("IS#I2Spawned","GLOBAL",1)
+    SetGlobal("IS#EETMoved","GLOBAL",2)
+    SetGlobal("IS#I2Met","GLOBAL",1)
+    SetGlobal("IS#I2Reunion","GLOBAL",1)
+    ActionOverride("%is_dv%",ChangeAIScript("IS#I2",OVERRIDE))
+    ActionOverride("%is_dv%",TakeItemReplace("IS#MERC2","IS#MERCY",Myself))
+    Continue()
+END
+
+// Case 1: move her here.
+IF
+  Global("IS#I2Spawned","GLOBAL",0)
+  BeenInParty("%is_dv%")
+  !InParty("%is_dv%")
+  !Dead("%is_dv%")
+THEN
+  RESPONSE #100
+    SetGlobal("IS#I2Spawned","GLOBAL",1)
+    SetGlobal("IS#EETMoved","GLOBAL",1)
+    RealSetGlobalTimer("IS#EETLostTimer","GLOBAL",15)
+    MoveGlobal("%is_bg2_area%","%is_dv%",[%is_bg2_x%.%is_bg2_y%])
+    Continue()
+END
+
+// Case 1, once she is here: give her the SoA override script (queued first).
+// IS#EETMoved 3 at once, so this block fires once (the retry below repeats the
+// script change while it stays 3); her own IS#I2.BCS then makes her the SoA
+// Isolde and sets IS#EETMoved 2 as its last action (bg2/baf/eet_fixup.baf). The
+// DEFAULT slot is cleared first, so SoD's BDPARTY cannot act on her meanwhile.
+IF
+  Global("IS#EETMoved","GLOBAL",1)
+  AreaCheckObject("%is_bg2_area%","%is_dv%")
+THEN
+  RESPONSE #100
+    SetGlobal("IS#EETMoved","GLOBAL",3)
+    RealSetGlobalTimer("IS#EETFixTimer","GLOBAL",3)
+    ActionOverride("%is_dv%",ChangeAIScript("IS#I2",OVERRIDE))
+    ActionOverride("%is_dv%",ChangeAIScript("",DEFAULT))
+    ActionOverride("%is_dv%",LeaveParty())
+    ActionOverride("%is_dv%",Face(%is_bg2_face%))
+    Continue()
+END
+
+// Retry: if one of her old scripts replaced the queued actions before the
+// script change ran, IS#EETMoved would stay 3 for good. While it is 3, hand
+// her IS#I2 again, at most every 3 seconds (an ActionOverride on every pass
+// would itself clear her queue and could cut off her own fix-up, which then
+// simply runs again on her next pass).
+IF
+  Global("IS#EETMoved","GLOBAL",3)
+  AreaCheckObject("%is_bg2_area%","%is_dv%")
+  !Dead("%is_dv%")
+  RealGlobalTimerExpired("IS#EETFixTimer","GLOBAL")
+THEN
+  RESPONSE #100
+    RealSetGlobalTimer("IS#EETFixTimer","GLOBAL",3)
+    ActionOverride("%is_dv%",ChangeAIScript("IS#I2",OVERRIDE))
+    ActionOverride("%is_dv%",ChangeAIScript("",DEFAULT))
+    Continue()
+END
+
+// Case 1, lost: she was moved but never arrived (see the header).
+IF
+  Global("IS#EETMoved","GLOBAL",1)
+  RealGlobalTimerExpired("IS#EETLostTimer","GLOBAL")
+  !AreaCheckObject("%is_bg2_area%","%is_dv%")
+  !Dead("%is_dv%")
+  !InParty("%is_dv%")
+THEN
+  RESPONSE #100
+    SetGlobal("IS#EETMoved","GLOBAL",4)
+    SetGlobal("IS#I2Reunion","GLOBAL",1)
+    CreateCreature("IS#I2",[%is_bg2_x%.%is_bg2_y%],%is_bg2_face%)
+    ActionOverride("%is_dv%",MakeGlobalOverride())
+    Continue()
+END
+
+// Case 2: never in the party.
+IF
+  Global("IS#I2Spawned","GLOBAL",0)
+  !BeenInParty("%is_dv%")
+  !Dead("%is_dv%")
+THEN
+  RESPONSE #100
+    SetGlobal("IS#I2Spawned","GLOBAL",1)
+    CreateCreature("IS#I2",[%is_bg2_x%.%is_bg2_y%],%is_bg2_face%)
+    ActionOverride("%is_dv%",MakeGlobalOverride())
+    Continue()
+END
+
+// Case 3: dead.
+IF
+  Global("IS#I2Spawned","GLOBAL",0)
+  Dead("%is_dv%")
+THEN
+  RESPONSE #100
+    SetGlobal("IS#I2Spawned","GLOBAL",1)
+    Continue()
+END
