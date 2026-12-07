@@ -79,18 +79,18 @@
 @862 = ~That is all?~
 @863 = ~That is all of it. The rest is the digging, and the standing there afterwards. I would rather you learned that part. Anyone can recite.~
 @864 = ~Then I will learn the shovel first. Torm teaches that no one should be left to the crows. I had not thought of it so practically.~
-@865 = ~Torm has a sound mind. He simply does not leave much room for the dishes. Take the left side; the ground is softer there.~
+@865 = ~Torm has a sound mind. He simply does not say who should do the digging. Take the left side; the ground is softer there.~
 
 // --- SoD interjections (bg1/dlg/sod_interjections.d), spoken from %is_sod_join%:
 // IS#ISOLJ on BG:EE, IS#I2J on EET (lib/platform.tpa). @880-@885 ---
 // BDLIIA 2 - the assassins' poison in the Ducal Palace (Imoen)
 @880 = ~A poison that clever wants to be noticed late. If you will allow it, I would like to sit with Imoen while you work. I have kept watch over the dying, and over those who only looked it. The second sort is a good deal more pleasant.~
 // BDCAELAR 26 - Caelar's parley at the Winding Water (the damned)
-@881 = ~(Isolde speaks low, for <CHARNAME> alone.) She is not lying. I have sat with a great many families in their grief, and I know the sound of someone who has stopped hearing anything else. What she hears is real to her. That is why she is dangerous.~
+@881 = ~She is not lying. I have sat with a great many families in their grief, and I know the sound of someone who has stopped hearing anything else. What she hears is real to her. That is why she is dangerous.~
 // BDBENCE 55 - the crusade attacks the camp
 @882 = ~Fire in a camp is rarely the worst of it. Tents burn with the sick still lying in them. Go where you are needed, <CHARNAME>. I will go to the wounded, and I will stay with those nobody else can lift.~
 // BDCAELAR 50 - the vault of Dragonspear Castle
-@883 = ~(Isolde steps up beside <CHARNAME>, her voice low.) Everyone who ever filled a mass grave believed it was worthwhile. I have met the people who dug them. Be careful, <CHARNAME>. She is sincere, and sincerity is not the same as being right.~
+@883 = ~Everyone who ever filled a mass grave believed it was worthwhile. I have met the people who dug them. Be careful, <CHARNAME>. She is sincere, and sincerity is not the same as being right.~
 // BDHEPHER 19 - Aun Argent's bargain in Avernus
 @884 = ~A soul paid for a soul. Jergal's ledger would have an entry for that and no way to balance it. The man who offered himself, the one who asked for the trade, and the child who has been repaying it ever since with other people's lives. That is a very long column of debt.~
 // BDBENCE 6 - Skie's death

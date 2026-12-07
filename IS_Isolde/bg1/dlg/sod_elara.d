@@ -7,9 +7,18 @@
 // appended to her banter file ED#ELARB, with the same SoD gate her own SoD
 // banters use (CHAPTER above 7), and below 13. Text in tra/english/sod.tra
 // (@850-@865). Elara's script name is %is_elara_dv% (ED#ELARA).
+//
+// Both talk about the parley with Caelar at the Winding Water (BD1000), so
+// both need GlobalGT("bd_plot","GLOBAL",174): BDCAELAR sets bd_plot 170 when
+// the parley starts, and BDBENCE/BDCORWIJ set 175 once it is over.
+//
+// Naming: the labels is_sod_b_elara9 and is_sod_b_elara10 are the 9th and 10th
+// banter of the IS#BElara series, which BG1's elara.d plays as 1-8
+// (IS#BElara 0-7); they are guarded by IS#BElara 8 and 9.
 
 // --- 9 (Isolde opens): the parley ----------------------------------------------------
 CHAIN IF ~GlobalGT("CHAPTER","GLOBAL",7) GlobalLT("CHAPTER","GLOBAL",13)
+GlobalGT("bd_plot","GLOBAL",174)
 IsValidForPartyDialogue("%is_elara_dv%")
 See("%is_elara_dv%")
 Global("IS#BElara","GLOBAL",8)
@@ -25,6 +34,7 @@ EXIT
 
 // --- 10 (Elara opens): the rites -----------------------------------------------------
 CHAIN IF ~GlobalGT("CHAPTER","GLOBAL",7) GlobalLT("CHAPTER","GLOBAL",13)
+GlobalGT("bd_plot","GLOBAL",174)
 IsValidForPartyDialogue("IS#ISOL")
 See("IS#ISOL")
 Global("IS#BElara","GLOBAL",9)

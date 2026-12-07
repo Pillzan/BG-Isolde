@@ -14,8 +14,8 @@
 // plays them when it picks Dorn or Neera. Each banter plays once, guarded by
 // its own IS#SoDB* global, and only in SoD: CHAPTER 8 to 12 (SoD's prologue is
 // chapter 7; the arrest, chapter 13, ends the campaign, and on EET chapters
-// from 13 are SoA's, whose banter tables never name these files). The banters with Elara Dawnshield are in
-// sod_elara.d. These five companions were chosen because Elara's SoD banters
+// from 13 are SoA's, whose banter tables never name these files).
+// The banters with Elara Dawnshield are in sod_elara.d. These five companions were chosen because Elara's SoD banters
 // use Corwin, Glint, Voghiln and M'Khiin.
 
 // --- Rasaad: the hours they keep (Isolde opens) ----------------------------------

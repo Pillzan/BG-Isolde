@@ -198,9 +198,9 @@ sod_banters() {
                    qr/SetGlobal\("IS#SoDB$n","GLOBAL",1\)/];
     }
     if ($elara) {
-      push @spec, ["Elara9", "You have been quiet since the parley", [qr/Global\("IS#BElara","GLOBAL",8\)/, qr/IsValidForPartyDialogue\("ED#ELARA"\)/, qr/See\("ED#ELARA"\)/, $sod],
+      push @spec, ["Elara9", "You have been quiet since the parley", [qr/Global\("IS#BElara","GLOBAL",8\)/, qr/IsValidForPartyDialogue\("ED#ELARA"\)/, qr/See\("ED#ELARA"\)/, $sod, qr/GlobalGT\("bd_plot","GLOBAL",174\)/i],
                    qr/IncrementGlobal\("IS#BElara","GLOBAL",1\)/];
-      push @spec, ["Elara10", "may I ask you to teach me something", [qr/Global\("IS#BElara","GLOBAL",9\)/, qr/IsValidForPartyDialogue\("IS#ISOL"\)/, qr/See\("IS#ISOL"\)/, $sod],
+      push @spec, ["Elara10", "may I ask you to teach me something", [qr/Global\("IS#BElara","GLOBAL",9\)/, qr/IsValidForPartyDialogue\("IS#ISOL"\)/, qr/See\("IS#ISOL"\)/, $sod, qr/GlobalGT\("bd_plot","GLOBAL",174\)/i],
                    qr/IncrementGlobal\("IS#BElara","GLOBAL",1\)/];
     }
     # The answer of the companion is in the SoD join file.
