@@ -769,7 +769,7 @@ else:
 
 # Ledger talk (IS#BTTalk 3): with the ledger, the canon line and on to the
 # bodies (IS#BTTalk 4); without, a journal entry and IS#BTTalk 6.
-CANON = "Taken from the cellar after the trouble: one old priest, for H. personally. Paid double."
+CANON = "Taken at the cemetery gate after the trouble: one old priest, for H. personally. Paid double."
 ly = entries("IS#ISOLJ", r'(?s)^(?=.*Global\("IS#BTTalk","GLOBAL",3\))(?=.*(?<!!)PartyHasItem\("IS#LEDG"\))')
 ln = entries("IS#ISOLJ", r'(?s)^(?=.*Global\("IS#BTTalk","GLOBAL",3\))(?=.*!\s*PartyHasItem\("IS#LEDG"\))')
 if not ly: fail("IS#ISOLJ has no ledger state (IS#BTTalk 3 with PartyHasItem IS#LEDG)")

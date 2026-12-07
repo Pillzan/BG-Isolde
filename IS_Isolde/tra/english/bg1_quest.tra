@@ -117,10 +117,10 @@ The body snatchers were waiting on the ground floor of Gantolandan's House, in t
 The gang in Gantolandan's House is beaten, but we don't have Corlen's ledger. Isolde saw him writing in it when we came in, and says a man who ships goods keeps accounts. We should go back to Gantolandan's House, in the district east of the Docks of Baldur's Gate, and search Corlen, or his body, for the ledger. If he dropped it, it will be on the floor near where he fell.~
 @6795 = ~The Body Trade
 
-Corlen's ledger lists years of deliveries: the dead of the Sword Coast, shipped south by river and road "to H., at the old cemetery, Athkatla". On one of its oldest pages, written in Athkatla, is the line: "Taken from the cellar after the trouble: one old priest, for H. personally. Paid double." Father Aldren's body was sold, and Isolde now knows to whom, if not yet who H. is. We helped her bury the dead from Gantolandan's House with Jergal's rite. She will want to talk once things are quiet; we should give her a little time, or rest.~
+Corlen's ledger lists years of deliveries: the dead of the Sword Coast, shipped south by river and road "to H., at the old cemetery, Athkatla". On one of its oldest pages, written in Athkatla, is the line: "Taken at the cemetery gate after the trouble: one old priest, for H. personally. Paid double." Father Aldren's body was sold, and Isolde now knows to whom, if not yet who H. is. We helped her bury the dead from Gantolandan's House with Jergal's rite. She will want to talk once things are quiet; we should give her a little time, or rest.~
 @6796 = ~The Body Trade
 
-Corlen's ledger lists years of deliveries: the dead of the Sword Coast, shipped south by river and road "to H., at the old cemetery, Athkatla". On one of its oldest pages, written in Athkatla, is the line: "Taken from the cellar after the trouble: one old priest, for H. personally. Paid double." Father Aldren's body was sold, and Isolde now knows to whom, if not yet who H. is. We would not stay to bury the dead from Gantolandan's House; Isolde said she would see to them herself, while we slept. She will want to talk once things are quiet; we should give her a little time, or rest.~
+Corlen's ledger lists years of deliveries: the dead of the Sword Coast, shipped south by river and road "to H., at the old cemetery, Athkatla". On one of its oldest pages, written in Athkatla, is the line: "Taken at the cemetery gate after the trouble: one old priest, for H. personally. Paid double." Father Aldren's body was sold, and Isolde now knows to whom, if not yet who H. is. We would not stay to bury the dead from Gantolandan's House; Isolde said she would see to them herself, while we slept. She will want to talk once things are quiet; we should give her a little time, or rest.~
 @6797 = ~The Body Trade
 
 Isolde has kept Corlen's ledger. When our road is done, she means to go home to Athkatla, to the old cemetery, and find out who H. is and what was done with Father Aldren. Until then, the body trade on the Sword Coast is broken and its dead are back in the ground. Isolde gave us a pewter holy symbol of Jergal that belonged to one of them, a priest who would want it used, not buried.~
@@ -182,12 +182,12 @@ Isolde has kept Corlen's ledger. When our road is done, she means to go home to 
 // --- The ledger (IS#ISOLJ) ---
 @6860 = ~(Isolde sits down on an upturned crate with Corlen's ledger across her knees and turns the pages slowly.) Neat hand. Dates, places, weights. "Nashkel, three, whole." "Beregost, one." Half the graveyards on the Sword Coast, shipped south by river and road, and all of it to the same buyer: "H., at the old cemetery, Athkatla."~
 @6861 = ~It goes back years. Before Nashkel. Before they ran north. These first pages were written in Athkatla. (She turns back a page, then another, and stops.)~
-@6862 = ~(She reads it aloud, very evenly.) "Taken from the cellar after the trouble: one old priest, for H. personally. Paid double."~
+@6862 = ~(She reads it aloud, very evenly.) "Taken at the cemetery gate after the trouble: one old priest, for H. personally. Paid double."~
 @6863 = ~(For a while she says nothing at all. Her thumb rests on the line.)~
 @6864 = ~Isolde. It's him, isn't it? Father Aldren.~
 @6865 = ~(Say nothing, and wait.)~
 @6866 = ~I'm sorry, Isolde.~
-@6867 = ~It's him. "After the trouble." I was the trouble. I broke the circle, and I carried him up, and I went for the watch. And while I was gone, someone came up out of that cellar with a sack and a price already in mind.~
+@6867 = ~It's him. "After the trouble." I was the trouble. I broke the circle, and I carried him out, and I laid him by the gate, and I went for the watch. And while I was gone, someone came by with a sack and a price already in mind.~
 @6868 = ~(After a long moment she closes the book.) Thank you. For not saying anything. There's nothing to say that I haven't already said to myself.~
 @6869 = ~So am I. (She closes the book.) Don't be too sorry. This morning I knew nothing, and now I know something. That's worth more than comfort.~
 @6870 = ~He was sold, then. Not lost. Sold, like a side of beef, to a man who signs himself "H." (She tucks the ledger inside her robes.) Good. A man with an initial has a name, and a man with a name can be found.~
@@ -229,7 +229,7 @@ Weight: 0~
 
 The oldest pages were written in Athkatla itself, before the gang came north. One entry on them reads:
 
-"Taken from the cellar after the trouble: one old priest, for H. personally. Paid double."~
+"Taken at the cemetery gate after the trouble: one old priest, for H. personally. Paid double."~
 @6897 = ~Fence's Note~
 @6898 = ~A scrap of good paper, folded small, in a merchant's careful hand:
 

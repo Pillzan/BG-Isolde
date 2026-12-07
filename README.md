@@ -114,7 +114,7 @@ You need Baldur's Gate: Enhanced Edition for the first component, and Baldur's G
      ```
    - On Windows or Linux, get [WeiDU](https://github.com/WeiDUorg/weidu/releases) and rename it to `setup-IS_Isolde.exe` (Windows) or `setup-IS_Isolde` (Linux). Then run it.
 4. Choose English and install.
-5. Start a new game, or load a save from before your first visit to Nashkel. If Isolde is already in your party in a game under way, run the installer again and carry on: *The Body Trade* starts in Nashkel once she has finished her fourth talk, in Chapter 3 or later. In Baldur's Gate II, see "Isolde in Shadows of Amn" and "Isolde in Throne of Bhaal" above.
+5. Start a new game, or load a save from before your first visit to Nashkel. If you already have an earlier version of Isolde installed, run the installer again and reinstall Isolde to put v0.3.0 over it, then carry on in your game. New users follow the steps above as they are: *The Body Trade* starts in Nashkel once she has finished her fourth talk, in Chapter 3 or later. In Baldur's Gate II, see "Isolde in Shadows of Amn" and "Isolde in Throne of Bhaal" above.
 
 **With Elara Dawnshield:** install Elara first, then Isolde. If Isolde is installed first, their banters are left out. To add them, reinstall Isolde. This holds for each component, including Throne of Bhaal, and also if you uninstall Elara and install her again later.
 
