@@ -152,8 +152,6 @@ COPY_EXISTING ~SCRL2L.ITM~ ~override/IS#BTNOT.ITM~
   SAY NAME2 @6897
   SAY UNIDENTIFIED_DESC @6898
   SAY IDENTIFIED_DESC @6898
-  READ_LONG 0x18 is_flags
-  WRITE_LONG 0x18 (is_flags BOR 0x1)  // critical item: it cannot be sold
   WRITE_LONG  0x34 0               // price
   WRITE_SHORT 0x42 0               // lore to identify: none needed
   BUT_ONLY
@@ -165,8 +163,6 @@ COPY_EXISTING ~BOOK09.ITM~ ~override/IS#LEDG.ITM~
   SAY NAME2 @6895
   SAY UNIDENTIFIED_DESC @6896
   SAY IDENTIFIED_DESC @6896
-  READ_LONG 0x18 is_flags
-  WRITE_LONG 0x18 (is_flags BOR 0x1)  // critical item: it cannot be sold
   WRITE_LONG  0x34 0               // price
   WRITE_SHORT 0x42 0               // lore to identify: none needed
   BUT_ONLY

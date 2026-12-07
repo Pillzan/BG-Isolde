@@ -313,7 +313,7 @@ END
 
 IF ~Global("IS#BTTalk","GLOBAL",8) !PartyHasItem("IS#BTNOT") Dead("IS#BTFEN")~ THEN BEGIN bt_fen_dead
   SAY @6822
-  IF ~~ THEN DO ~SetGlobal("IS#BTTalk","GLOBAL",0)~ UNSOLVED_JOURNAL @6792 EXIT
+  IF ~~ THEN DO ~SetGlobal("IS#BTFenDead","GLOBAL",1) SetGlobal("IS#BTTalk","GLOBAL",0)~ UNSOLVED_JOURNAL @6792 EXIT
 END
 
 // The note was in the party's hands when the talk was raised, but the party no
@@ -344,15 +344,17 @@ IF ~Global("IS#BTTalk","GLOBAL",3) PartyHasItem("IS#LEDG")~ THEN BEGIN bt_ledger
   IF ~~ THEN REPLY @6866 GOTO bt_ledger_sorry
 END
 
-IF ~Global("IS#BTTalk","GLOBAL",3) !PartyHasItem("IS#LEDG") !Global("IS#BTLeader","GLOBAL",1)~ THEN BEGIN bt_ledger_none
+IF ~Global("IS#BTTalk","GLOBAL",3) !PartyHasItem("IS#LEDG") Global("IS#BTLeader","GLOBAL",0)~ THEN BEGIN bt_ledger_none
   SAY @6877
   IF ~~ THEN DO ~SetGlobal("IS#BTTalk","GLOBAL",6)~ UNSOLVED_JOURNAL @6794 EXIT
 END
 
-// The Fist took Corlen away (IS#BTLeader 1) and the ledger is not in the party
-// (he passed it on, or it was lost): she got it back from the sergeant, so the
-// quest never ends at IS#BTTalk 6 on this path.
-IF ~Global("IS#BTTalk","GLOBAL",3) !PartyHasItem("IS#LEDG") Global("IS#BTLeader","GLOBAL",1)~ THEN BEGIN bt_ledger_fist
+// Corlen handed the ledger over and is not on the floor to be searched
+// (IS#BTLeader 1-3: the Fist took him, he was killed after yielding, or he was
+// tied up), and the book is not in the party (lost, dropped, sold): she finds
+// it again herself, so the quest never ends at IS#BTTalk 6 on these paths. Only
+// when Corlen died in the fight (IS#BTLeader 0) is the ledger on his body.
+IF ~Global("IS#BTTalk","GLOBAL",3) !PartyHasItem("IS#LEDG") GlobalGT("IS#BTLeader","GLOBAL",0)~ THEN BEGIN bt_ledger_handed
   SAY @6900
   IF ~~ THEN DO ~GiveItemCreate("IS#LEDG",Player1,0,0,0)~ GOTO bt_ledger
 END
@@ -451,8 +453,8 @@ END
 
 IF ~~ THEN BEGIN bt_end_home
   SAY @6887 = @6888
-  IF ~~ THEN REPLY @6889 DO ~SetGlobal("IS#BT","GLOBAL",10) SetGlobal("IS#BTTalk","GLOBAL",0) GiveItemCreate("IS#JERG",Player1,0,0,0) AddexperienceParty(2500) TakePartyItem("IS#LEDG") DestroyItem("IS#LEDG")~ SOLVED_JOURNAL @6797 GOTO bt_end_hope
-  IF ~~ THEN REPLY @6890 DO ~SetGlobal("IS#BT","GLOBAL",10) SetGlobal("IS#BTTalk","GLOBAL",0) GiveItemCreate("IS#JERG",Player1,0,0,0) AddexperienceParty(2500) TakePartyItem("IS#LEDG") DestroyItem("IS#LEDG")~ SOLVED_JOURNAL @6797 GOTO bt_end_write
+  IF ~~ THEN REPLY @6889 DO ~SetGlobal("IS#BT","GLOBAL",10) SetGlobal("IS#BTTalk","GLOBAL",0) GiveItemCreate("IS#JERG",Player1,0,0,0) AddexperienceParty(2500) TakePartyItemAll("IS#LEDG") DestroyItem("IS#LEDG")~ SOLVED_JOURNAL @6797 GOTO bt_end_hope
+  IF ~~ THEN REPLY @6890 DO ~SetGlobal("IS#BT","GLOBAL",10) SetGlobal("IS#BTTalk","GLOBAL",0) GiveItemCreate("IS#JERG",Player1,0,0,0) AddexperienceParty(2500) TakePartyItemAll("IS#LEDG") DestroyItem("IS#LEDG")~ SOLVED_JOURNAL @6797 GOTO bt_end_write
 END
 
 IF ~~ THEN BEGIN bt_end_hope

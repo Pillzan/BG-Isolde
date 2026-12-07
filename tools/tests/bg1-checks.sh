@@ -65,11 +65,6 @@ else:
 tpa = open(os.path.join(repo, "IS_Isolde/lib/bodytrade.tpa")).read()
 if not re.search(r'ACTION_IF \(FILE_EXISTS_IN_GAME ~ED#ELARB\.DLG~ AND FILE_EXISTS_IN_GAME ~ED#ELARJ\.DLG~\)', tpa):
     bad.append("bodytrade.tpa must require both ED#ELARB.DLG and ED#ELARJ.DLG before compiling Elara's lines")
-# The ledger and the note are critical items (item flags bit 0): never sold.
-for item in ("IS#BTNOT", "IS#LEDG"):
-    m = re.search(r'COPY_EXISTING ~[^~]+~ ~override/%s\.ITM~(.*?)BUT_ONLY' % re.escape(item), tpa, re.S)
-    if not m or not re.search(r'WRITE_LONG 0x18 \(is_flags BOR 0x1\)', m.group(1)):
-        bad.append("bodytrade.tpa does not set the critical flag (0x18 BOR 0x1) on %s" % item)
 for b in bad: print("check: " + b)
 sys.exit(1 if bad else 0)
 PY
@@ -495,7 +490,9 @@ if len(cl) != 1 or (qs and cl[0] > qs[0]):
 # pair of states with complementary extra conditions.
 for v in sorted(set(re.findall(r'SetGlobal\("IS#BTTalk","GLOBAL",(\d+)\)', baf)) - {"0"}):
     term = 'Global("IS#BTTalk","GLOBAL",%s)' % v
-    extra = [re.sub(r'\s+', ' ', t.replace(term, '')).strip() for t, n, b in states(isolj) if term in t]
+    # IS#BTLeader is never negative, so GlobalGT(..,0) is the complement of Global(..,0).
+    extra = [re.sub(r'\s+', ' ', t.replace(term, '').replace('GlobalGT("IS#BTLeader","GLOBAL",0)', '!Global("IS#BTLeader","GLOBAL",0)')).strip()
+             for t, n, b in states(isolj) if term in t]
     if not extra:
         fail("IS#ISOLJ has no state for IS#BTTalk %s" % v)
         continue
@@ -869,22 +866,24 @@ else:
 CANON = "Taken at the cemetery gate after the trouble: one old priest, for H. personally. Paid double."
 ly = entries("IS#ISOLJ", r'(?s)^(?=.*Global\("IS#BTTalk","GLOBAL",3\))(?=.*(?<!!)PartyHasItem\("IS#LEDG"\))')
 ln_all = entries("IS#ISOLJ", r'(?s)^(?=.*Global\("IS#BTTalk","GLOBAL",3\))(?=.*!\s*PartyHasItem\("IS#LEDG"\))')
-# Two states without the ledger: the Fist path (IS#BTLeader 1: she got it back
-# from the sergeant, never ending at IS#BTTalk 6) and every other path.
-lf = [n_ for n_ in ln_all if re.search(r'(?<!!)Global\("IS#BTLeader","GLOBAL",1\)', graph[n_][0])]
+# Two states without the ledger, exhaustive and exclusive on IS#BTLeader: Corlen
+# handed it over (IS#BTLeader 1-3: Isolde finds it again herself, never ending at
+# IS#BTTalk 6) and Corlen dead in the fight (IS#BTLeader 0: it is on his body).
+lf = [n_ for n_ in ln_all if re.search(r'GlobalGT\("IS#BTLeader","GLOBAL",0\)', graph[n_][0])]
 ln = [n_ for n_ in ln_all if n_ not in lf]
-if len(lf) != 1: fail("IS#ISOLJ needs one Fist ledger fallback state (IS#BTTalk 3, !PartyHasItem IS#LEDG, IS#BTLeader 1); found %d" % len(lf))
+if len(lf) != 1: fail("IS#ISOLJ needs one handed-over ledger fallback state (IS#BTTalk 3, !PartyHasItem IS#LEDG, GlobalGT IS#BTLeader 0); found %d" % len(lf))
+if len(ln) != 1: fail("IS#ISOLJ needs exactly one ledger-missing state for IS#BTLeader 0; found %d" % len(ln))
 for n_ in ln:
-    if not re.search(r'!\s*Global\("IS#BTLeader","GLOBAL",1\)', graph[n_][0]):
-        fail("the ledger-missing state must exclude IS#BTLeader 1 (the Fist fallback)")
+    if not re.search(r'(?<![!T])Global\("IS#BTLeader","GLOBAL",0\)', graph[n_][0]):
+        fail("the ledger-missing state must be limited to IS#BTLeader 0 (Corlen dead in the fight)")
 for n_ in lf:
     for x in graph[n_][1]:
         c = nocomm(x)
         tgt = re.search(r'\bGOTO (\d+)', c)
         if 'GiveItemCreate("IS#LEDG"' not in x or not tgt or ("IS#ISOLJ", tgt.group(1)) not in ly:
-            fail("the Fist fallback must GiveItemCreate IS#LEDG and go on to the ledger talk (it must not end at IS#BTTalk 6)")
+            fail("the handed-over fallback must GiveItemCreate IS#LEDG and go on to the ledger talk (it must not end at IS#BTTalk 6)")
         if 'SetGlobal("IS#BTTalk","GLOBAL",6)' in x:
-            fail("the Fist fallback sets IS#BTTalk 6")
+            fail("the handed-over fallback sets IS#BTTalk 6")
 # The Fist reply: Corlen drops his inventory before he is destroyed.
 if not re.search(r'DropInventory\(\)\s*DestroySelf\(\)', ldr):
     fail("IS#BTLDR: the Fist transition must run DropInventory() before DestroySelf()")
@@ -922,7 +921,7 @@ eo = entries("IS#ISOLJ", r'(?<!!)Global\("IS#BTTalk","GLOBAL",5\)')
 if not eo: fail("IS#ISOLJ has no state for IS#BTTalk 5 (the end)")
 def done(x):
     "IS#BT 10, IS#BTTalk 0, IS#JERG, AddexperienceParty(2500), the ledger removed once and SOLVED_JOURNAL"
-    return (x.count('TakePartyItem("IS#LEDG")') == 1 and x.count('DestroyItem("IS#LEDG")') == 1 and'SetGlobal("IS#BT","GLOBAL",10)' in x and 'SetGlobal("IS#BTTalk","GLOBAL",0)' in x
+    return (x.count('TakePartyItemAll("IS#LEDG")') == 1 and x.count('DestroyItem("IS#LEDG")') == 1 and'SetGlobal("IS#BT","GLOBAL",10)' in x and 'SetGlobal("IS#BTTalk","GLOBAL",0)' in x
             and 'GiveItemCreate("IS#JERG"' in x and 'AddexperienceParty(2500)' in x and 'SOLVED_JOURNAL' in x
             and 'UNSOLVED_JOURNAL' not in x)
 for node in eo: walk(node, done, "end talk")
@@ -963,15 +962,16 @@ if not l: fail("override/IS#LEDG.ITM missing")
 elif CANON not in s(struct.unpack_from("<i", l, 0x54)[0]) or "H., at the old cemetery, Athkatla" not in s(struct.unpack_from("<i", l, 0x54)[0]):
     fail("IS#LEDG's description lacks the ledger line or 'H., at the old cemetery, Athkatla'")
 for nm_, it_ in (("IS#LEDG", l), ("IS#BTNOT", itm("IS#BTNOT.ITM"))):
-    if it_ and not struct.unpack_from("<I", it_, 0x18)[0] & 1:
-        fail("%s.ITM lacks the critical-item flag (0x18 bit 0)" % nm_)
+    if it_ and struct.unpack_from("<I", it_, 0x18)[0] & 1:
+        fail("%s.ITM has the critical-item flag (0x18 bit 0); it must keep the template's flags" % nm_)
 n = itm("IS#BTNOT.ITM")
 if not n: fail("override/IS#BTNOT.ITM missing")
 elif "Gantolandan's House" not in s(struct.unpack_from("<i", n, 0x54)[0]):
     fail("IS#BTNOT's description does not name Gantolandan's House")
 
 # Elara (only with her mod): one line at the hideout, one after the burial.
-if os.path.exists(os.path.join(ov, "ED#ELARB.DLG")) or any(f.upper() == "ED#ELARB.DLG" for f in os.listdir(ov)):
+ovl = {f.upper() for f in os.listdir(ov)}
+if "ED#ELARB.DLG" in ovl and "ED#ELARJ.DLG" in ovl:
     if "EXTERN ~ED#ELARJ~" not in ldr: fail("Elara has no line at the hideout (IS#BTLDR, EXTERN ED#ELARJ)")
     if not any(any('SetGlobal("IS#BTBury","GLOBAL",1)' in x for x in trans(b_))
                and any("EXTERN ~ED#ELARJ~" in nocomm(x) for x in trans(b_)) for t, n_, b_ in states(isolj)):

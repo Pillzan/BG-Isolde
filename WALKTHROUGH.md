@@ -156,7 +156,7 @@ If the fence is dead and the note never reaches your pack (left on the ground, s
 
 Corlen does not surrender on this route either.
 
-When you take the note, the entry above ("We never had his story from him...") follows. Corlen **never surrenders** on this route, because the fence did not give you the address in talk.
+When you take the note, the note journal entry ("We never had his story from him, but we have his note...") follows. Corlen **never surrenders** on this route, because the fence did not give you the address in talk.
 
 ### Step 5: The hideout, Gantolandan's House
 
@@ -181,13 +181,13 @@ Isolde adds a quiet line of her own as the fight starts: "Corlen, was it? I'll r
 
 **The fight.** It is a fair fight for Chapter 5. They all fight to the end, except Corlen:
 
-- **Surrender.** If the fence gave up the address in talk (any of the four routes), Corlen yields when his health falls below a quarter. He cries "Stop! Stop! I yield!" and stops fighting. The rest of the gang keeps fighting; once it is over, he talks to you. Once he yields, hold everything: his yield clears his own queued actions, but area spells, summons and ongoing effects (fire, poison and the like) can still kill him, and then the "died" ending plays.
+- **Surrender.** If the fence gave up the address in talk (any of the four routes), Corlen yields when his health falls below a quarter. He cries "Stop! Stop! I yield!" and stops fighting. The rest of the gang keeps fighting; once it is over, he talks to you. Stop or pause the party as soon as he yields. His yield clears only his own actions: attack orders you already gave your party members still run, and so do area spells, summons and ongoing effects (fire, poison and the like). Any of them can still kill him, and then the "died" ending plays.
 - If you took the note instead, or he dies before he can yield, he fights to the death.
 - You cannot lose by a "wrong choice" here. If Corlen dies in the fight, you go straight on to Step 6.
 
 **If Corlen surrenders.** He hands over the ledger whatever you decide. You choose his fate:
 
-- **"You'll answer to the Flaming Fist."** (Chapter 6 or earlier.) Two Flaming Fist soldiers march him out. In the end talk Isolde says he will hang and that she wants someone to have asked him questions.
+- **"You'll answer to the Flaming Fist."** (Chapter 6 or earlier.) Two Flaming Fist soldiers march him out. In the end talk Isolde says he will hang and that she wants someone to have asked him questions. He drops his gear on the floor where he stood, so pick it up if you want it.
 - **"You robbed the dead. You don't get to walk away from that."** You kill him. Isolde says later that she knows the difference between a death and an execution.
 - **"The Flaming Fist are hunting us right now, not you. We'll leave you tied up for them to find."** (Chapter 7 or later, when the Fist are hunting you; it replaces the first option.) He stays bound among his merchandise.
 
@@ -198,8 +198,8 @@ None of these changes the quest's outcome, only Isolde's words afterwards. The s
 **What triggers it.** The gang is beaten, and Corlen is either dead or dealt with. The ledger talk starts by itself (usual conditions), but it needs the ledger (**Corlen's Ledger**, `IS#LEDG`) in the party.
 
 - **You have it.** A surrendering Corlen hands it over. If he died in the fight, it is on his body: pick it up. Isolde then reads it.
-- **The Fist took him and the ledger is not with you.** If you gave Corlen to the Flaming Fist and the book is not in the party (he passed it on, or it was lost with him), Isolde does not send you looking. She says Corlen must have passed the book to the Fist sergeant and that she asked for it back, the ledger appears in the party, and the ledger talk goes on at once. The quest never stalls on this path.
-- **You do not have it.** If Corlen died or was killed or tied up and you have not picked it up, Isolde says "We've won, and we still don't have what we came for... Search him, or search where he fell." The ledger is on Corlen's body, or, if he dropped it, on the floor near where he fell. Pick it up and the ledger talk plays at once. The journal entry for this case is:
+- **Corlen handed it over, but it is not in your party.** This covers every way his surrender ended: the Fist took him, you killed him after he yielded, or you left him tied up. If the book is no longer with you (lost, dropped or sold), Isolde does not send you looking. She says the book went astray in the confusion, that she went back and found it, and gives it to you; the ledger talk goes on at once. The quest never stalls on these paths.
+- **Corlen died in the fight and you have not picked up the ledger.** Only here does the book stay on his body. Isolde says "We've won, and we still don't have what we came for... Search him, or search where he fell." The ledger is on Corlen's body, or, if he dropped it, on the floor near where he fell. Pick it up and the ledger talk plays at once. The journal entry for this case is:
 
 > **The Body Trade.** The gang in Gantolandan's House is beaten, but we don't have Corlen's ledger. Isolde saw him writing in it when we came in, and says a man who ships goods keeps accounts. We should go back to Gantolandan's House, in the district east of the Docks of Baldur's Gate, and search Corlen, or his body, for the ledger. If he dropped it, it will be on the floor near where he fell.
 
@@ -232,7 +232,7 @@ Either way, the quest now waits for the timer.
 - you killed him after he yielded: "I know the difference between a death and an execution..."
 - you left him tied: "I hope he gets thirsty. It's not very priestly of me..."
 
-Next she speaks about the dead: that the rite was said with your help, or that she went back for them later, when no one was watching. (The end talk can start on the timer without any rest, so the line does not say you slept.) Then she says she will keep the ledger (it leaves your inventory when she says so: it is a critical item, so you cannot have sold it, and it is removed once at the end of this talk), and that when your road is done and you no longer need her, she will go home to Athkatla, to the old cemetery, to find out who "H." is and what was done with Father Aldren. She gives you a **Pewter Holy Symbol of Jergal** (`IS#JERG`), taken from one of the dead in Corlen's house: an amulet that gives +1 to saves against death while worn. It is deliberately weaker than any magical amulet in the game. The party also gets **2500 XP**.
+Next she speaks about the dead: that the rite was said with your help, or that she went back for them later, when no one was watching. Then she says she will keep the ledger (it leaves your inventory when she says so, along with any spare copy), and that when your road is done and you no longer need her, she will go home to Athkatla, to the old cemetery, to find out who "H." is and what was done with Father Aldren. She gives you a **Pewter Holy Symbol of Jergal** (`IS#JERG`), taken from one of the dead in Corlen's house: an amulet that gives +1 to saves against death while worn. It is deliberately weaker than any magical amulet in the game. The party also gets **2500 XP**.
 
 You have two replies, "Thank you, Isolde. I hope you find him." and "When you go to Athkatla, I'd like to hear what you find." Both give the same result: her last line differs ("So do I." / "I'll write. My handwriting is excellent.").
 
@@ -260,7 +260,7 @@ If you installed the Elara Dawnshield mod before Isolde, and she is in the party
 | Corlen: Fist, kill, tie up | Isolde's closing lines; the Fist is not offered from Chapter 7, tie-up only then |
 | Bodies: bury, refuse | 500 XP and her thanks, or no XP and a cold look |
 
-The end reward is the same for everyone: 2500 XP and the pewter holy symbol. You also earn the usual experience for the fence and the gang if you kill them in combat. If Corlen yields and you have him killed through his dialogue ("You robbed the dead..."), the game gives no kill experience for him.
+The end reward is the same for everyone: 2500 XP and the pewter holy symbol. You also earn the usual experience for the fence and the gang if you kill them in combat. If Corlen yields and you have him killed through his dialogue ("You robbed the dead..."), the game may give no kill experience for him.
 
 ### If a step does not trigger (Part 0)
 
@@ -269,11 +269,11 @@ The end reward is the same for everyone: 2500 XP and the pewter holy symbol. You
 - **The grave scene does not start.** Walk Isolde up to the sexton at the grave, at the south-west corner of the west plot, with no enemy in sight. If he is dead, just stay in Nashkel with no enemy near.
 - **No carter.** He appears when you enter Beregost with Isolde **after** the grave scene. Look on the north road, towards the exit to the Friendly Arm Inn. Click him; he never starts the talk himself.
 - **The fence is dead and you lost his note.** Leave the Docks with Isolde and come back. She will have asked around and gives you the address (Step 4).
-- **The fence lives and has not talked.** If you only wounded him, he may turn hostile and still holds the note. This is not verified: you may still be able to talk to him, or you can finish him or pick his pocket for the note.
+- **The fence lives and has not talked.** If you only wounded him, he may turn hostile and still holds the note. Try talking to him again, or finish him or pick his pocket for the note.
 - **No fence.** He appears only in Chapter 5 or later, in the Docks of Baldur's Gate, and only once you know the trail (the carter's story or the dead carter's purse). He is in the open street south-west of the eastern warehouse. Click him.
 - **The house is empty.** Go in only after you have the address (the fence's talk, or his note), through the unlocked street door of Gantolandan's House, with Isolde. You may need to leave and enter again after getting the address.
 - **Corlen does not talk.** He talks when he sees the party and the gang is still neutral. If you attacked first, the fight is on and he does not talk.
-- **Corlen died after yielding.** Once he cries that he yields, hold your area spells, summons and anything that keeps burning or poisoning him. Those can still kill him after he yields, and then the "died" ending plays. Pause and re-order the party before the last blow.
+- **Corlen died after yielding.** Stop or pause the party as soon as he cries that he yields. Attack orders already given, area spells, summons and anything that keeps burning or poisoning him still run and can kill him, and then the "died" ending plays. Clear the party's orders and pull back before the last blow.
 - **Corlen does not surrender.** He surrenders only if the fence gave you the address in talk. With the note, or if he dies first, he fights on.
 - **No ledger talk.** The ledger must be in the party. Search Corlen's body, or the floor near it, and make sure all the gang's fighting has stopped.
 - **The end talk has not come.** It waits for the 45-minute timer or a rest, and for no combat and no enemy in sight. Rest somewhere safe.

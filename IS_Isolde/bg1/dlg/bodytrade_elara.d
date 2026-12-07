@@ -1,5 +1,6 @@
 // "The Body Trade": two lines for Elara Dawnshield (the ED_Elara mod).
-// Compiled with EVALUATE_BUFFER only if ED#ELARB.DLG exists (lib/bodytrade.tpa),
+// Compiled with EVALUATE_BUFFER only if both ED#ELARB.DLG and ED#ELARJ.DLG exist
+// (lib/bodytrade.tpa),
 // after bg1/dlg/bodytrade.d. Her lines go into her joined file ED#ELARJ; her
 // script name is ED#ELARA. The two states are passed in by number
 // (%is_bt_ldr_talk%, %is_bt_bury_thanks%), found by lib/bodytrade.tpa. Each
