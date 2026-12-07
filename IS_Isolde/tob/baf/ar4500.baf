@@ -8,8 +8,8 @@ IF
   Global("IS#I2TobFix","GLOBAL",0)
 THEN
   RESPONSE #100
-    SetGlobal("IS#I2TobFix","GLOBAL",1)
     ActionOverride("IS#I2",SetDialogue("IS#I25J"))
+    ActionOverride("IS#I2",SetGlobal("IS#I2TobFix","GLOBAL",1))
     ActionOverride("IS#I2",ChangeAIScript("IS#I225",OVERRIDE))
 END
 

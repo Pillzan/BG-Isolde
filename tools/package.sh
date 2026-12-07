@@ -7,6 +7,10 @@
 set -eu
 
 REPO_DIR=$(cd "$(dirname "$0")/.." && pwd)
+if [ -n "$(git -C "$REPO_DIR" status --porcelain --untracked-files=no)" ]; then
+  echo "package.sh: commit your changes first (the zip is built from HEAD)" >&2
+  exit 1
+fi
 VERSION=$(sed -n 's/^VERSION ~\(.*\)~/\1/p' "$REPO_DIR/IS_Isolde/IS_Isolde.tp2")
 STAGE=$(mktemp -d)
 trap 'rm -rf "$STAGE"' EXIT

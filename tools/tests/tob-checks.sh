@@ -231,7 +231,7 @@ has "$WORK/out/AR4500.baf" 'SetGlobal("IS#I2SpawnPlane","GLOBAL",1)' "AR4500 nev
 has "$WORK/out/IS#I2.baf" 'SetDialogue("IS#I25J")' "IS#I2's ToB switch does not set her ToB joined dialogue"
 has "$WORK/out/AR4500.baf" 'ActionOverride("IS#I2",SetDialogue("IS#I25J"))' "AR4500 does not give a carried-over Isolde her ToB dialogue"
 has "$WORK/out/AR4500.baf" 'ActionOverride("IS#I2",ChangeAIScript("IS#I225",OVERRIDE))' "AR4500 does not give a carried-over Isolde her ToB script"
-has "$WORK/out/AR4500.baf" 'SetGlobal("IS#I2TobFix","GLOBAL",1)' "AR4500's ToB fix is not guarded by IS#I2TobFix"
+has "$WORK/out/AR4500.baf" 'ActionOverride("IS#I2",SetGlobal("IS#I2TobFix","GLOBAL",1))' "AR4500's ToB fix is not guarded by IS#I2TobFix"
 
 # SoA script: a carried-over Isolde switches to the ToB script in Chapter 8+.
 has "$WORK/out/IS#I2.baf" 'ChangeAIScript("IS#I225",OVERRIDE)' "IS#I2.BCS does not switch to IS#I225"
