@@ -5,7 +5,8 @@
 //   IS#BTTalk  Isolde's quest talk ready: 1 grave (sexton alive or dead),
 //              2 the city still closed (once), 3 the ledger, 4 the bodies,
 //              5 the end, 6 waiting for the ledger (no talk), 7 the carter
-//              dead, 8 the fence's note (or his body, without it)
+//              dead, 8 the fence's note (or his body, without it), 9 the
+//              dockhands' answer (the fence dead, his note lost)
 //
 // Every transition that changes IS#BT writes a journal entry that says where
 // to go next. Quest talks never touch IS#Talk or IS#TalkTimer (the friendship
@@ -321,6 +322,15 @@ END
 IF ~Global("IS#BTTalk","GLOBAL",8) !PartyHasItem("IS#BTNOT") !Dead("IS#BTFEN")~ THEN BEGIN bt_fen_alive
   SAY @6902
   IF ~~ THEN DO ~SetGlobal("IS#BTTalk","GLOBAL",0)~ UNSOLVED_JOURNAL @6904 EXIT
+END
+
+// --- The Docks: the dockhands' answer (IS#BTTalk 9) ------------------------
+// Raised on a return to AR1200 with the fence dead, IS#BT still 4 and no note
+// in the party (bg1/baf/bodytrade.baf). IS#BTTalked stays 0, as on the note
+// path: Corlen does not yield.
+IF ~Global("IS#BTTalk","GLOBAL",9)~ THEN BEGIN bt_fen_asked
+  SAY @6922
+  IF ~~ THEN DO ~SetGlobal("IS#BT","GLOBAL",5) SetGlobal("IS#BTTalk","GLOBAL",0)~ UNSOLVED_JOURNAL @6923 EXIT
 END
 
 // --- The ledger (IS#BTTalk 3) -------------------------------------------------

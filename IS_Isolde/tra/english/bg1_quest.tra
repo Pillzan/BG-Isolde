@@ -11,7 +11,8 @@
 //   @6880-@6899  the end talk (IS#ISOLJ) and the items
 //   @6900-@6919  review fixes: the first journal entry, the Fist ledger
 //                fallback, the fence's neutral lines
-//   @6920-@6929  Elara Dawnshield's lines (bg1/dlg/bodytrade_elara.d)
+//   @6920-@6921  Elara Dawnshield's lines (bg1/dlg/bodytrade_elara.d)
+//   @6922-@6929  the dead fence's address fallback (IS#ISOLJ, bt_fen_asked)
 
 // --- Journal ---
 @6700 = ~The Body Trade~
@@ -251,3 +252,7 @@ The fence's note is no longer in our pack, and the fence himself is alive in the
 // --- Elara Dawnshield (bg1/dlg/bodytrade_elara.d) ---
 @6920 = ~Torm forgive me, I want to hurt him. Look at them, all along the wall, wrapped up like sacks of grain. Somebody's mother. Somebody's son.~
 @6921 = ~I've never heard the rite of Jergal before. I thought it would be sad. It isn't, quite. It's careful, like tucking someone in for the night.~
+@6922 = ~I asked the dockhands about the dead man's friends while we were still here. Most of them remembered urgent errands. One, for a coin, and I suspect a little for the way I stood, named the house east of the Docks where his "porters" came and went: Gantolandan's House, by the street door. The note would have been tidier. The address is the same.~
+@6923 = ~The Body Trade
+
+The fence in the Docks of Baldur's Gate is dead and we never found his note, but Isolde asked the dockhands about his friends. One of them named the house where the fence's "porters" came and went: Gantolandan's House, a house in the district east of the Docks, marked on the map there. We should go in with Isolde by its street door and find the gang's leader, a man called Corlen.~

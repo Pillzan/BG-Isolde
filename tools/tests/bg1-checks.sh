@@ -189,6 +189,13 @@ else:
     if not re.search(r'createQuest\s*\(\s*%d\s*\)' % title, t):
         bad.append("BGEE.LUA has no createQuest for 'The Body Trade' (strref %d)" % title)
     lua_e = {int(r) for r in re.findall(r'createEntry\s*\(\s*%d\s*,\s*-?\d+\s*,\s*(\d+)' % title, t)}
+    isolj_t = open(os.path.join(out, "IS#ISOLJ.d"), encoding="latin1").read()
+    m9 = re.search(r'^IF ~[^~]*Global\("IS#BTTalk","GLOBAL",9\)[^~]*~ THEN BEGIN \d+.*?^END', isolj_t, re.S | re.M)
+    j9 = {int(r) for r in re.findall(r'SOLVED_JOURNAL #(\d+)', m9.group(0))} if m9 else set()
+    if not j9:
+        bad.append("IS#ISOLJ's IS#BTTalk 9 state writes no journal entry")
+    elif not j9 <= lua_e:
+        bad.append("the IS#BTTalk 9 journal strref %s is not registered under 'The Body Trade' in BGEE.LUA" % sorted(j9))
     if not dlg:
         bad.append("no quest dialogue transition writes a journal entry")
     elif lua_e != dlg:
@@ -641,11 +648,48 @@ for f, item in (("IS#BTFEN.CRE", "IS#BTNOT"), ("IS#BTLDR.CRE", "IS#LEDG")):
     if item not in it: fail("%s does not carry %s" % (f, item))
     elif it[item] & 0x8: fail("%s carries %s undroppable" % (f, item))
 
+# Fence address fallback (the dead fence, his note lost): one block marks that
+# the party left the Docks since the search prompt (IS#BTFenDead 2); a second,
+# on the return, raises IS#BTTalk 9 once; IS#ISOLJ's state for it moves the
+# quest to 5 with a journal entry. The start-talk block takes any IS#BTTalk
+# above 0 but 6, which the check of that block above already covers.
+lb = [(t, a) for t, a in blocks if 'SetGlobal("IS#BTFenDead","GLOBAL",2)' in a]
+rb = [(t, a) for t, a in blocks if 'SetGlobal("IS#BTFenDead","GLOBAL",3)' in a]
+if len(lb) != 1: fail("IS#ISOL.BCS needs exactly one block marking that the party left the Docks (IS#BTFenDead 2) (found %d)" % len(lb))
+else:
+    t, a = lb[0]
+    for need in ('InParty(Myself)', 'Global("IS#BTFenDead","GLOBAL",1)', '!AreaCheck("AR1200")', 'Global("IS#BT","GLOBAL",4)'):
+        if not has(t, need): fail("the left-the-Docks block lacks the trigger %s" % need)
+if len(rb) != 1: fail("IS#ISOL.BCS needs exactly one dead-fence address fallback block (IS#BTFenDead 3) (found %d)" % len(rb))
+else:
+    t, a = rb[0]
+    for need in ('InParty(Myself)', 'AreaCheck("AR1200")', 'Dead("IS#BTFEN")', 'Global("IS#BT","GLOBAL",4)',
+                 'Global("IS#BTTalk","GLOBAL",0)', '!PartyHasItem("IS#BTNOT")', 'Global("IS#BTFenDead","GLOBAL",2)'):
+        if not has(t, need): fail("the address fallback block lacks the trigger %s" % need)
+    if 'SetGlobal("IS#BTFenDead","GLOBAL",3)' not in a: fail("the address fallback block does not set IS#BTFenDead 3")
+    v = re.search(r'SetGlobal\("IS#BTTalk","GLOBAL",(\d+)\)', a)
+    if not v or v.group(1) in ("0", "8"):
+        fail("the address fallback block does not raise its own Isolde talk (IS#BTTalk, not 0 or 8)")
+    else:
+        fs = entries("IS#ISOLJ", r'(?<!!)Global\("IS#BTTalk","GLOBAL",%s\)' % v.group(1))
+        if len(fs) != 1: fail("IS#ISOLJ needs exactly one state for IS#BTTalk %s (the address fallback), found %d" % (v.group(1), len(fs)))
+        def addr5(x):
+            "IS#BT 5 + IS#BTTalk 0 + a journal naming the house east of the Docks, its street door and Corlen"
+            j = journal(x) or ""
+            return ('SetGlobal("IS#BT","GLOBAL",5)' in x and 'SetGlobal("IS#BTTalk","GLOBAL",0)' in x
+                    and "a house in the district east of the Docks" in j and "street door" in j and "Corlen" in j
+                    and "Hollis" not in j and "Venn" not in j and "Aldren" not in j)
+        for node in fs: walk(node, addr5, "address fallback talk")
+        # The talk never says IS#BTTalked 1: Corlen still does not yield.
+        for node in fs:
+            for x in graph[node][1]:
+                if 'IS#BTTalked' in x: fail("the address fallback talk touches IS#BTTalked (Corlen must not surrender)")
+
 # Fence fallback: the note in the party's hands (anywhere), or the fence dead
 # in AR1200, raises an Isolde talk; the note moves the quest to 5 with a
 # journal entry, the body without a note points the party to search it.
 nb = [(t, a) for t, a in blocks if 'PartyHasItem("IS#BTNOT")' in t and not re.search(r'!\s*PartyHasItem\("IS#BTNOT"\)', t)]
-db = [(t, a) for t, a in blocks if re.search(r'(?<!!)Dead\("IS#BTFEN"\)', t)]
+db = [(t, a) for t, a in blocks if re.search(r'(?<!!)Dead\("IS#BTFEN"\)', t) and not has(t, 'Global("IS#BTFenDead","GLOBAL",2)')]
 if len(nb) != 1: fail("IS#ISOL.BCS needs exactly one block raising a talk when the party has the fence's note (found %d)" % len(nb))
 if len(db) != 1: fail("IS#ISOL.BCS needs exactly one dead-fence block (found %d)" % len(db))
 nv = dv = None

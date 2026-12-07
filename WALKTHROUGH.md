@@ -150,6 +150,12 @@ If you had the note but no longer have it in the party (sold, dropped or lost) w
 
 > **The Body Trade.** The fence's note is no longer in our pack, and the fence himself is alive in the Docks of Baldur's Gate. If we still need the address of the house where his goods come from, we should ask him for it.
 
+If the fence is dead and the note never reaches your pack (left on the ground, sold or lost), leave the Docks and come back with Isolde. On your return she says she has asked the dockhands about his friends, and one of them gave the house. The quest moves on to the hideout, and the journal reads:
+
+> **The Body Trade.** The fence in the Docks of Baldur's Gate is dead and we never found his note, but Isolde asked the dockhands about his friends. One of them named the house where the fence's "porters" came and went: Gantolandan's House, a house in the district east of the Docks, marked on the map there. We should go in with Isolde by its street door and find the gang's leader, a man called Corlen.
+
+Corlen does not surrender on this route either.
+
 When you take the note, the entry above ("We never had his story from him...") follows. Corlen **never surrenders** on this route, because the fence did not give you the address in talk.
 
 ### Step 5: The hideout, Gantolandan's House
@@ -262,6 +268,7 @@ The end reward is the same for everyone: 2500 XP and the pewter holy symbol. You
 - **The sexton is not there.** She must have finished her **fourth talk** and you must be in Chapter 3 or later. Walk into Nashkel (the town) with her; if you were already there, leave and return. He stands by the graveyard.
 - **The grave scene does not start.** Walk Isolde up to the sexton at the grave, at the south-west corner of the west plot, with no enemy in sight. If he is dead, just stay in Nashkel with no enemy near.
 - **No carter.** He appears when you enter Beregost with Isolde **after** the grave scene. Look on the north road, towards the exit to the Friendly Arm Inn. Click him; he never starts the talk himself.
+- **The fence is dead and you lost his note.** Leave the Docks with Isolde and come back. She will have asked around and gives you the address (Step 4).
 - **The fence lives and has not talked.** If you only wounded him, he may turn hostile and still holds the note. This is not verified: you may still be able to talk to him, or you can finish him or pick his pocket for the note.
 - **No fence.** He appears only in Chapter 5 or later, in the Docks of Baldur's Gate, and only once you know the trail (the carter's story or the dead carter's purse). He is in the open street south-west of the eastern warehouse. Click him.
 - **The house is empty.** Go in only after you have the address (the fence's talk, or his note), through the unlocked street door of Gantolandan's House, with Isolde. You may need to leave and enter again after getting the address.

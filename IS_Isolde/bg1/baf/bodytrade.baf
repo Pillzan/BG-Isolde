@@ -174,6 +174,37 @@ THEN
     SetGlobal("IS#BTTalk","GLOBAL",8)
 END
 
+// The search prompt was given (IS#BTFenDead 1) and the party has since left
+// the Docks with the quest still at 4: mark it (2), so that the next visit
+// can fall back on the dockhands if the note never turned up.
+IF
+  InParty(Myself)
+  Global("IS#BTFenDead","GLOBAL",1)
+  !AreaCheck("AR1200")
+  Global("IS#BT","GLOBAL",4)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#BTFenDead","GLOBAL",2)
+END
+
+// Back in the Docks, the fence still dead, the quest still at 4 and the note
+// still not in the party (left on the ground, sold, lost): once, she gives
+// the address she asked the dockhands for (IS#ISOLJ, bt_fen_asked, IS#BTTalk
+// 9), so the quest never stalls. IS#BTTalked stays 0: Corlen does not yield.
+IF
+  InParty(Myself)
+  AreaCheck("AR1200")
+  Dead("IS#BTFEN")
+  Global("IS#BT","GLOBAL",4)
+  Global("IS#BTTalk","GLOBAL",0)
+  !PartyHasItem("IS#BTNOT")
+  Global("IS#BTFenDead","GLOBAL",2)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#BTFenDead","GLOBAL",3)
+    SetGlobal("IS#BTTalk","GLOBAL",9)
+END
+
 // The hideout, AR1312 (Gantolandan's House, through Door1312 in AR1300), the
 // address known (IS#BT 5): Corlen and his three men, neutral until his talk
 // (bg1/baf/IS#BTLDR.baf). AR1312 has no area script of its own.
