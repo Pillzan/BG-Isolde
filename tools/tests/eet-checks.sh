@@ -264,6 +264,10 @@ sod_banters "$O" "$ELARA" eet
 # transfer into her join files points into IS#I2J.
 sod_dangling "$O"
 
+# --- SoA remembers the BG1 flirt ------------------------------------------------
+python3 -I "$REPO_DIR/tools/tests/soa-flirt-gate.py" talk1 "$O/IS#I2J.d" || FAILED=1
+python3 -I "$REPO_DIR/tools/tests/soa-flirt-gate.py" reunion "$O/IS#I2.d" || FAILED=1
+
 # --- SoD to SoA (lib/eet.tpa): AR0800 spawn, arrest, K#TELBGT, reunion ----------
 python3 -I "$REPO_DIR/tools/tests/eet-soa-gate.py" "$O" || FAILED=1
 

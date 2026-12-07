@@ -32,6 +32,10 @@
 // replies, raises IS#I2Friend and restarts the timer. Her reaction, state
 // is_f1_rom, is the start of the romance (text in bg2_romance.tra; the romance
 // itself is bg2/dlg/romance.d).
+//
+// With IS#FlirtEnd 1 (EET: BG1 talk 9) another reply takes its place, with the
+// same actions and her own answer, is_f1_rom_bg1 (bg1_flirt.tra); on BG2:EE the
+// BG1 global is always 0. The flirt never starts the romance by itself.
 
 APPEND ~IS#I2J~
 
@@ -41,7 +45,8 @@ IF ~Global("IS#I2Friend","GLOBAL",1)~ THEN BEGIN is_f1
   IF ~~ THEN REPLY @1301 DO ~%is_i2_friend_next% IncrementGlobal("IS#WishRest","GLOBAL",1)~ GOTO is_f1_rest
   IF ~~ THEN REPLY @1302 DO ~%is_i2_friend_next% IncrementGlobal("IS#WishLife","GLOBAL",1)~ GOTO is_f1_life
   IF ~~ THEN REPLY @1303 DO ~%is_i2_friend_next%~ GOTO is_f1_other
-  IF ~Global("IS#I2RomActive","GLOBAL",0)~ THEN REPLY @1650 DO ~%is_i2_friend_next% SetGlobal("IS#I2RomActive","GLOBAL",1) SetGlobal("IS#I2Rom","GLOBAL",0)~ GOTO is_f1_rom
+  IF ~Global("IS#I2RomActive","GLOBAL",0) !Global("IS#FlirtEnd","GLOBAL",1)~ THEN REPLY @1650 DO ~%is_i2_friend_next% SetGlobal("IS#I2RomActive","GLOBAL",1) SetGlobal("IS#I2Rom","GLOBAL",0)~ GOTO is_f1_rom
+  IF ~Global("IS#I2RomActive","GLOBAL",0) Global("IS#FlirtEnd","GLOBAL",1)~ THEN REPLY @4310 DO ~%is_i2_friend_next% SetGlobal("IS#I2RomActive","GLOBAL",1) SetGlobal("IS#I2Rom","GLOBAL",0)~ GOTO is_f1_rom_bg1
 END
 
 IF ~~ THEN BEGIN is_f1_rest
@@ -56,6 +61,12 @@ END
 
 IF ~~ THEN BEGIN is_f1_other
   SAY @1306 = @1307
+  IF ~~ THEN EXIT
+END
+
+// Romance start after the BG1 flirt (bg1_flirt.tra).
+IF ~~ THEN BEGIN is_f1_rom_bg1
+  SAY @4311
   IF ~~ THEN EXIT
 END
 

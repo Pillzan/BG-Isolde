@@ -211,9 +211,10 @@ for i, v in enumerate(ready["IS#I2Friend"], 1):
     if i == 1:
         rom = [tr for t, body in entry for tr in re.findall(r'^  IF ~.*?(?=^  IF ~|\Z)', body, re.S | re.M)
                if 'SetGlobal("IS#I2RomActive","GLOBAL",1)' in tr]
-        if len(rom) != 1 or not re.match(r'\s*IF ~\s*Global\("IS#I2RomActive","GLOBAL",0\)\s*~', rom[0]):
-            fail("talk 1 needs one romance-start reply, offered only while IS#I2RomActive is 0")
-        elif re.search(r'Gender|Race\(|Sex', rom[0]):
+        # Two replies that exclude each other (soa-flirt-gate.py).
+        if len(rom) != 2 or not all(re.match(r'\s*IF ~\s*Global\("IS#I2RomActive","GLOBAL",0\)\s', r) for r in rom):
+            fail("talk 1 needs two romance-start replies, offered only while IS#I2RomActive is 0")
+        elif any(re.search(r'Gender|Race\(|Sex', r) for r in rom):
             fail("the romance-start reply is gated on gender or race")
 # Talks 6-10 react to the quest (IS#I2Quest 10/11/12/13), to IS#Faith and,
 # with a cold note, to an outcome against her wish that is not yet reconciled
@@ -238,6 +239,7 @@ for b in bad:
     print("check: " + b)
 sys.exit(1 if bad else 0)
 PY
+python3 -I "$REPO_DIR/tools/tests/soa-flirt-gate.py" talk1 "$WORK/out/IS#I2J.d" || FAILED=1
 
 # The Unquiet Dead (bg2/dlg/quest.d, bg2/baf/*.baf). Scheduler blocks in
 # IS#I2.BCS, the clue, reconciliation and aftermath talks in IS#I2J, the
@@ -560,10 +562,10 @@ pos = lambda name, val, t: re.search(r'(?<![!tT])Global\("%s","GLOBAL",%d\)' % (
 # Romance start (friendship talk 1): open to every player character.
 f1 = [s for s in entries if pos("IS#I2Friend", 1, s['trig'])]
 rs = [tr for s in f1 for tr in s['tr'] if 'SetGlobal("%s","GLOBAL",1)' % ACT in tr['act']]
-if len(rs) != 1:
-    fail("friendship talk 1 needs exactly one romance-start reply")
-else:
-    tr = rs[0]
+# Two replies, one for each value of IS#FlirtEnd (soa-flirt-gate.py).
+if len(rs) != 2:
+    fail("friendship talk 1 needs exactly two romance-start replies")
+for tr in rs:
     if re.search(r'Gender|Race|Sex|RomanceActive|ED#E2|%s|IS#I2Inv|Class|Kit|Alignment' % OTHER, tr['trig']):
         fail("the romance-start reply checks gender, race, class or another romance")
     if 'SetGlobal("%s","GLOBAL",0)' % ROM not in tr['act'] or TIMER not in tr['act']:

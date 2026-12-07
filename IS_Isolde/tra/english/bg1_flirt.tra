@@ -1,6 +1,7 @@
 // Isolde's BG1 flirt track: the flirt replies (bg1/dlg/talks.d) and talk 9
 // (bg1/dlg/talk9.d), and what Siege of Dragonspear remembers of it
-// (bg1/dlg/sod.d, sod_flirt.d). Range @4200-@4399.
+// (bg1/dlg/sod.d, sod_flirt.d) and Shadows of Amn (bg2/dlg/eet_reunion.d,
+// friendship.d). Range @4200-@4399.
 
 // --- Flirt replies in talks 1, 3, 7 and 8 ---
 @4200 = ~Is that what you ask everyone you're fond of?~
@@ -41,3 +42,13 @@
 @4284 = ~One war at a time, Isolde.~
 @4285 = ~(Her fingers find yours, briefly, below the side of a supply wagon.) Then I shall hold you to it. You know how I am about records.~
 @4286 = ~Very sensible. One war at a time. I will keep the page open.~
+
+// --- Shadows of Amn: the reunion (EET) ---
+// Variant 1, parted after BG1
+@4300 = ~(Quieter.) And I have not struck out what I said to you in Baldur's Gate. I tried, once or twice. The ink holds.~
+// Variants 2 and 3, after Siege of Dragonspear
+@4301 = ~(For your ears only.) We kept saying "after". I have begun to suspect it will not arrive on its own, and that we shall have to take it where we find it.~
+
+// --- Shadows of Amn: friendship talk 1, the romance reply that remembers BG1 ---
+@4310 = ~You promised me an after, back in Baldur's Gate. Is this it?~
+@4311 = ~(She stops walking. Her eyes go very bright, and she keeps them very dry.) It is rather shabbier than I pictured. (She takes your hand, as she did then.) Yes. I believe it is. Let us begin it slowly; I do everything slowly, and I have waited for this longer than for most things.~
