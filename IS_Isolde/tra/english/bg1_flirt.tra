@@ -10,3 +10,22 @@
 @4221 = ~(Her mouth opens and then shuts.) Close enough to hear you breathe. That would be... thorough. I do like to be thorough.~
 @4230 = ~Then stay close. I'd welcome it, whatever follows me.~
 @4231 = ~(She does not answer at once. When she does, it is to the fire rather than to you.) Be careful what you welcome. I am very difficult to be rid of. Ask any of the ghosts.~
+
+// --- Talk 9 (Chapter 7): the Bhaal reveal and the peak ---
+@4250 = ~<CHARNAME>. Sit a moment. I have heard what is said about your father, and I have been composing something wise to say. This is the third draft. The first two were worse.~
+@4251 = ~The Lord of Murder. My order is older than his reign and outlasted it; we filed his papers. I know what that name weighs. I want you to hear what I make of it before you decide for yourself what I must be thinking.~
+@4252 = ~Are you afraid of me now?~
+@4253 = ~You should leave, while you still can.~
+@4254 = ~What does your god say about me?~
+@4255 = ~Afraid of you? I have sat up with murderers on their last night, and with the people they made widows. You resemble neither. Afraid for you, yes. Blood like yours is a thing others will try to spend.~
+@4256 = ~Leave? I count you every night. Did you suppose I would stop because the sum came out strange?~
+@4257 = ~Very little. Jergal does not ask who fathered you. His book has no column for it.~
+@4258 = ~It records what you did. I have been there for a good deal of it. If I had to close your page tonight, it would not trouble me to sign it.~
+@4259 = ~And you said you would come to Athkatla with me. I have not struck that line out. A god's child may keep an appointment like anyone else.~
+@4260 = ~Whatever waits for us under this city, I will be there. Someone has to keep the record straight.~
+@4261 = ~(She takes your hand as she might lift something from a grave: carefully, half expecting it to come apart.) I have buried everyone I let myself need. I made a rule about it afterwards. It was a very good rule.~
+@4262 = ~I would like to break it, if you are willing. When this is done. When there is an after.~
+@4263 = ~(Hold her hand.) Break it. I'm not going anywhere.~
+@4264 = ~You are dear to me, Isolde, but as a friend.~
+@4265 = ~(She holds on, and for once finds nothing dry to say.) ...Good. Good. Then you will oblige me by not dying. I mean to be very strict about it.~
+@4266 = ~(She lets go gently.) Thank you for saying it plainly. The rule stands, then, with one friend inside it, which is already more than it allowed. Come. We have a city to keep alive.~

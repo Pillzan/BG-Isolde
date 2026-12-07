@@ -176,3 +176,99 @@ for b in bad:
 sys.exit(1 if bad else 0)
 EOF2
 }
+
+# gate_talk9 BAF FILE: talk 9, on the Bhaal reveal (bg1/dlg/talk9.d). Every
+# block of IS#ISOL.BCS that names IS#Talk9 (its timer, the block that makes it
+# ready and the start block) is for chapter 7 only: CHAPTER above 6 and below
+# 8, SOD_fromimport 0. The talk's opening state in the join file FILE carries
+# the last two and is evaluated before every other talk state (the DLG next to
+# FILE), so it goes before a ready ordinary or quest talk. IS#FlirtEnd is set
+# in one state only (the peak, 1 or 2), and that state is reached only with
+# IS#Flirt above 1.
+gate_talk9() {
+  [ -f "$1" ] && [ -f "$2" ] || { fail "BG1 talk 9: $1 or $2 was not decompiled"; return; }
+  python3 -I - "$1" "$2" <<'EOF2' || fail "BG1 talk 9 in $(basename "$1") and $(basename "$2")"
+import os, re, struct, sys
+baf = open(sys.argv[1], encoding="latin-1").read()
+t = open(sys.argv[2], encoding="latin-1").read()
+bad = []
+gt6 = 'GlobalGT("CHAPTER","GLOBAL",6)'
+ch8 = 'GlobalLT("CHAPTER","GLOBAL",8)'
+sod0 = 'Global("SOD_fromimport","GLOBAL",0)'
+def lacks(trig, conds):
+    return [c for c in conds if not re.search(r"(?<!!)" + re.escape(c), trig)]
+
+blocks = [b for b in re.findall(r"^IF\n(.*?)^END", baf, re.M | re.S) if "IS#Talk9" in b]
+if not any('SetGlobal("IS#Talk9","GLOBAL",1)' in b for b in blocks):
+    bad.append("no script block makes talk 9 ready")
+if not any("StartDialog" in b for b in blocks):
+    bad.append("no script block starts talk 9")
+for b in blocks:
+    miss = lacks(b.split("THEN")[0], (gt6, ch8, sod0))
+    if miss:
+        bad.append("a talk 9 script block lacks %s" % ", ".join(miss))
+if "IS#FlirtEnd" in baf:
+    bad.append("the override script names IS#FlirtEnd")
+
+# label -> (state trigger, [transitions]); a state without a trigger has "".
+states = {}
+for st, label, body in re.findall(r"^IF (?:WEIGHT #-?\d+ [^~]*)?~([^~]*)~ THEN BEGIN (\S+)[^\n]*\n(.*?)^END$", t, re.M | re.S):
+    states[label] = (st.strip(), [x.strip() for x in re.split(r"(?m)^\s+(?=IF ~)", body) if x.strip().startswith("IF ~")])
+opening = [l for l, (st, _) in states.items() if re.search(r'(?<!!)Global\("IS#Talk9","GLOBAL",1\)', st)]
+if len(opening) != 1:
+    bad.append("%d states open with IS#Talk9 1, expected 1" % len(opening))
+else:
+    miss = lacks(states[opening[0]][0], (ch8, sod0))
+    if miss:
+        bad.append("state talk9 lacks %s" % ", ".join(miss))
+
+setters = [l for l, (_, trs) in states.items() if any('SetGlobal("IS#FlirtEnd"' in x for x in trs)]
+if len(setters) != 1:
+    bad.append("IS#FlirtEnd is set in %d states, expected 1 (talk9_peak)" % len(setters))
+else:
+    peak = setters[0]
+    vals = sorted(v for x in states[peak][1] for v in re.findall(r'SetGlobal\("IS#FlirtEnd","GLOBAL",(\d+)\)', x))
+    if vals != ["1", "2"]:
+        bad.append("talk9_peak sets IS#FlirtEnd to %s, expected 1 and 2" % vals)
+    def into(label):
+        return [(l, x) for l, (_, trs) in states.items() for x in trs if re.search(r"GOTO %s(?!\w)" % re.escape(label), x)]
+    head = peak
+    # A multi-line SAY decompiles to a chain of plain "IF ~~ THEN GOTO" states.
+    while True:
+        e = into(head)
+        if len(e) == 1 and not states[e[0][0]][0] and len(states[e[0][0]][1]) == 1 and re.match(r"IF ~~ THEN GOTO ", e[0][1]):
+            head = e[0][0]
+            continue
+        break
+    if states[head][0]:
+        bad.append("talk9_peak has a state trigger: it can be opened directly")
+    if not e:
+        bad.append("nothing leads to talk9_peak")
+    for l, x in e:
+        trig = re.match(r"IF ~([^~]*)~", x).group(1)
+        if lacks(trig, ('GlobalGT("IS#Flirt","GLOBAL",1)',)):
+            bad.append("state %s reaches talk9_peak without IS#Flirt above 1" % l)
+
+# Evaluation order of the entry states, from the DLG: lower trigger index first.
+dlg = os.path.splitext(sys.argv[2])[0] + ".DLG"
+d = open(dlg, "rb").read()
+n, off = struct.unpack_from("<II", d, 8)
+trig_off, trig_n = struct.unpack_from("<II", d, 0x18)
+def text(i):
+    o, l = struct.unpack_from("<II", d, trig_off + i * 8)
+    return d[o:o + l].decode("latin-1")
+order = []
+for k in range(n):
+    ti = struct.unpack_from("<i", d, off + k * 16 + 12)[0]
+    if ti >= 0:
+        order.append((ti, text(ti)))
+order.sort()
+first9 = next((ti for ti, s in order if 'Global("IS#Talk9","GLOBAL",1)' in s), None)
+others = [ti for ti, s in order if re.search(r'(?<!!)Global\("IS#(Talk|BTTalk)","GLOBAL",', s)]
+if first9 is None or not others or first9 > min(others):
+    bad.append("state talk9 is not evaluated before the other talks (WEIGHT)")
+for b in bad:
+    print("check: " + b)
+sys.exit(1 if bad else 0)
+EOF2
+}

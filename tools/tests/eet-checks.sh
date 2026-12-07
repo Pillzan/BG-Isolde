@@ -223,6 +223,7 @@ gate_all "$O" "$O/$SPAWN_SCRIPT.baf" "$O/BASSIL.d" "$O/BRAGE.d" "$O/MULAHE.d" "$
 # Her BG1 talk states: in IS#ISOLJ, which EET_end merges into IS#I2J.
 gate_talk_states "$O/$J1.d"
 gate_flirt "$O/$J1.d"
+gate_talk9 "$O/IS#ISOL.baf" "$O/$J1.d"
 gate_destroy "$O/IS#ISOL.baf"
 gate_banters 12 "$O/IS#ISOLB.d" "$O/BIMOEN.d" "$O/BXZAR.d" "$O/BJAHEI.d" "$O/BVICON.d" "$O/ED#ELARB.d"
 gate_elara_bt "$O/IS#BTLDR.d" "$O/$J1.d"

@@ -35,6 +35,11 @@ OUTER_SPRINT is_voice        ~FEMALE7~
 // 2700 = 45 minutes of play.
 OUTER_SET    is_talk_delay   = 2700
 
+// Real-time seconds from her first moment in the party in Chapter 7 until
+// talk 9 (bg1/dlg/talk9.d, her answer to the Bhaal reveal) is ready. Chapter 7
+// is short, so this is much shorter than is_talk_delay. 600 = 10 minutes.
+OUTER_SET    is_talk9_delay  = 600
+
 // Real-time seconds between her banters with Elara Dawnshield. 1800 = 30 min.
 OUTER_SET    is_banter_delay = 1800
 
