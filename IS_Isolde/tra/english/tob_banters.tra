@@ -14,22 +14,27 @@
 // --- Elara banter 2 (Elara opens): Aldren ---
 @6130 = ~Isolde, may I ask about Aldren? You have not spoken of him for a while, and I did not like to ask while there was a fight to be had.~
 @6131 = ~You are kind to wait. Ask.~
-// at peace (IS#I25End 1 or 3)
+// at peace (IS#I25End 1 or 3; End 0 and quest 10)
 @6132 = ~He is at rest now, is he not?~
 @6133 = ~He is. I expected to feel empty afterwards, like a house after a funeral. Instead there is room in it.~
 @6134 = ~Room is a good thing to find at the end of a long grief. I hope you fill it with something kind.~
 @6135 = ~I am working on it. You are on the list.~
-// died a mortal man (IS#I25End 2)
+// died a mortal man (IS#I25End 2 with quest 12; End 0 with the letter)
 @6136 = ~He died a man, then, and not a thing on a chain.~
-@6137 = ~He did, and I held his hand through it. He was frightened, and he was himself. I will take that over any miracle I could have asked for.~
+@6137 = ~He did. Old, in a bed, with his spectacles on. He was frightened, and he was himself. I will take that over any miracle I could have asked for.~
 @6138 = ~Then you gave him the best thing anyone can give. A death that was his own.~
 @6139 = ~Yes. The god of the dead ought to be pleased, if gods are the pleased sort. I am not sure it matters. It matters to me.~
-// spared again (IS#I25End 4)
+// alive: the vision's Mortality, or the wish granted (IS#I25End 2 without quest 12; End 0, quest 12)
+@6171 = ~He lives, then. A mortal man again, with a walking stick and an opinion on everything.~
+@6172 = ~He lives. He is complaining about his knees in a temple garden somewhere, and I have never been so glad to be complained at.~
+@6173 = ~Then you have given him the most ordinary thing in the world, and that is a kind of miracle.~
+@6174 = ~The ordinary kind is the only kind I trust.~
+// spared again (IS#I25End 4, or End 0 and quest 13)
 @6140 = ~You spared him again, I hear. You must tell me whether it was mercy, or only that you could not do the other thing.~
 @6141 = ~Both. I have stopped trying to separate them. He knows who I am now, and that is more than the crypt ever let him have. I can live beside an answer that is not finished.~
 @6142 = ~I will not call that faith in front of a priest of the dead. But I will think it.~
 @6143 = ~Think it quietly. I have a reputation.~
-// not ended yet (IS#I25End 0)
+// not ended yet (IS#I25End 0, quest unresolved)
 @6144 = ~You have not found your peace with him yet. I did not ask because I thought you would tell me when you had something to tell.~
 @6145 = ~I have nothing yet. Only the same question with different dust on it. I may not get an answer before the end.~
 @6146 = ~Then whatever the end brings, you will not face it with the question unanswered and no one beside you. That is not an answer, I know. It is only company.~
@@ -37,7 +42,7 @@
 
 // --- Elara banter 3 (Isolde opens): the day after ---
 @6150 = ~I have been thinking about the day after. The one that comes if this goes well. Do you let yourself think about it?~
-@6151 = ~Only in small pieces. A bed. A bath. A morning when nobody is trying to kill me before breakfast. The order hardly comes into it any more. They may take me back or not, and I find I am less afraid of the answer than I was.~
+@6151 = ~Only in small pieces. A bed. A bath. A morning when nobody is trying to kill me before breakfast. The order hardly comes into it any more. Whatever it decides about me, I find I am less afraid of the answer than I was.~
 @6152 = ~That sounds like the answer to a different question. What would you build, if the order let you build anything?~
 @6153 = ~A house. Plain, and open at all hours, for anyone who needed a sword or a meal or a prayer and did not mind which came first. Torm would approve, I think.~
 @6154 = ~Then it will need someone to tend the ones it cannot help. A chaplain for the quiet end of the day. I would work cheaply. I eat little, and I have my own shovel.~

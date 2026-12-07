@@ -1072,14 +1072,14 @@ has "$TPA" 'COMPILE ~IS_Isolde/tob/dlg/banters.d~' "tob.tpa does not compile tob
 has "$TPA" 'PRINT @6100' "tob.tpa has no PRINT @6100 when ED#E25B.DLG is missing"
 has "$TPA" 'IS#I25BElaraTimer' "tob.tpa does not define the Elara banter timer"
 mkdir -p "$WORK/van"
-for f in IS#I25B ED#E25B BSAREV25 BIMOEN25 BVICON25; do
+for f in IS#I25B ED#E25B BSAREV25 BIMOEN25 BVICON25 BJAHEI25; do
   cp "$OVR/$f.DLG" "$WORK/out/" 2>/dev/null || { echo "check: override/$f.DLG missing"; FAILED=1; continue; }
   (cd "$WORK" && "$WEIDU" --use-lang en_US --out out --no-exit-pause "out/$f.DLG" >/dev/null 2>&1 </dev/null)
   [ -s "$WORK/out/$f.d" ] || { echo "check: could not decompile $f.DLG"; FAILED=1; }
 done
 # The patched vanilla banter files only gain states and transitions: with
 # comments dropped, every line of the vanilla decompilation is still there.
-for f in BSAREV25 BIMOEN25 BVICON25; do
+for f in BSAREV25 BIMOEN25 BVICON25 BJAHEI25; do
   (cd "$WORK" && "$WEIDU" --use-lang en_US --out van --no-exit-pause --biff-get "$f.DLG" >/dev/null 2>&1 </dev/null)
   (cd "$WORK" && "$WEIDU" --use-lang en_US --out van --no-exit-pause "van/$f.DLG" >/dev/null 2>&1 </dev/null)
   if [ -s "$WORK/van/$f.d" ] && [ -s "$WORK/out/$f.d" ]; then
@@ -1093,6 +1093,13 @@ for f in BSAREV25 BIMOEN25 BVICON25; do
     echo "check: could not compare $f.DLG with the vanilla file"; FAILED=1
   fi
 done
+# Elara banter 2 tells how Aldren's story ended from IS#I25End and, while that
+# is still 0, from IS#I2Quest, as friendship talk 5 does; "died" needs quest 12.
+ELD="$REPO_DIR/IS_Isolde/tob/dlg/elara.d"
+has "$ELD" 'Global("IS#I2Quest","GLOBAL",13)' "elara.d banter 2 does not read IS#I2Quest 13 while IS#I25End is 0"
+has "$ELD" 'Global("IS#I2Quest","GLOBAL",10)' "elara.d banter 2 does not read IS#I2Quest 10 while IS#I25End is 0"
+has "$ELD" '!Global("IS#I2Quest","GLOBAL",12)' "elara.d banter 2 does not tell a living Aldren from a dead one by IS#I2Quest 12"
+hasnot "$REPO_DIR/IS_Isolde/tra/english/tob_banters.tra" 'They may take me back or not' "Elara banter 3 assumes her order has not yet decided"
 python3 -I - "$WORK/out" <<'PY' || FAILED=1
 import os, re, sys
 out = sys.argv[1]
@@ -1109,7 +1116,7 @@ def text(name):
     p = os.path.join(out, name + ".d")
     return open(p, encoding="latin-1").read() if os.path.exists(p) else ""
 
-FILES = "IS#I25B ED#E25B BSAREV25 BIMOEN25 BVICON25".split()
+FILES = "IS#I25B ED#E25B BSAREV25 BIMOEN25 BVICON25 BJAHEI25".split()
 alltext = "".join(text(n) for n in FILES)
 # Vanilla banters: (global suffix, opener's file, partner's script name). Each
 # plays once: the opening state needs the partner in the party, able to talk
