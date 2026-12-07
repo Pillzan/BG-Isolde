@@ -25,9 +25,9 @@
 // of all the other tracks, spliced in with EVALUATE_BUFFER
 // (tools/tests/tob-checks.sh checks this). The lists below cover the
 // ToB reconciliation (IS#I25Recon 1), Aldren's follow-up (IS#I25Ald odd), the
-// friendship track and the SoA counters the one-time carry-over block makes
-// even (IS#I2Friend, IS#I2Rom, IS#I2After). Later tracks add their own lists
-// here and carry these.
+// friendship track, the other-romance talk (IS#I2RomOther 1), the ToB romance
+// (IS#I25Rom odd) and the SoA counters the one-time carry-over block makes
+// even (IS#I2Friend, IS#I2Rom, IS#I2After).
 //
 // is_i25_soa_rom_last is the highest odd IS#I2Rom value of the SoA romance
 // (59, as is_i2_rom_last_ready in lib/bg2.tpa).
@@ -52,6 +52,16 @@ END
 OUTER_FOR (v = 1; v <= 5; v += 2) BEGIN
   OUTER_SPRINT is_i25_no_soa ~%is_i25_no_soa%  !Global("IS#I2After","GLOBAL",%v%)%LNL%~
 END
+// The ToB romance (tob/dlg/talks.d): IS#I25Rom odd = an item ready, up to
+// is_i25_rom_last; is_i25_rom_done = the romance's items are over. The other-
+// romance talk is ready at IS#I2RomOther 1.
+OUTER_SET is_i25_rom_last = 21
+OUTER_SET is_i25_rom_done = 22
+OUTER_SPRINT is_i25_no_rom ~~
+OUTER_FOR (v = 1; v <= is_i25_rom_last; v += 2) BEGIN
+  OUTER_SPRINT is_i25_no_rom ~%is_i25_no_rom%  !Global("IS#I25Rom","GLOBAL",%v%)%LNL%~
+END
+OUTER_SPRINT is_i25_no_romother ~  !Global("IS#I2RomOther","GLOBAL",1)%LNL%~
 // The carry-over block's "SoA counter left odd" lists (OR over every odd
 // value), one per counter.
 OUTER_SPRINT is_i25_soa_friend_odd ~  OR(10)%LNL%~
@@ -68,6 +78,20 @@ END
 // IS#I25Friend becomes even again, the timer restarts, and the romance may
 // take the next turn (IS#I2RomTurn 0, as in SoA).
 OUTER_SPRINT is_i25_friend_next ~IncrementGlobal("IS#I25Friend","GLOBAL",1) RealSetGlobalTimer("IS#I25Timer","GLOBAL",%is_tob_talk_delay%) SetGlobal("IS#I2RomTurn","GLOBAL",0)~
+// The ToB romance (tob/dlg/talks.d, romance part).
+// - The romance-opening reply of friendship talk 1 (IS#I2RomActive 0): the
+//   romance starts at its first talk, and the SoA invitations, never offered,
+//   are skipped (4). No gender, race or other-romance check.
+OUTER_SPRINT is_i25_rom_start ~SetGlobal("IS#I2RomActive","GLOBAL",1) SetGlobal("IS#I25Rom","GLOBAL",0) SetGlobal("IS#I2Inv1","GLOBAL",4) SetGlobal("IS#I2Inv2","GLOBAL",4) SetGlobal("IS#I2Inv3","GLOBAL",4) SetGlobal("IS#I2Inv4","GLOBAL",4)~
+// - Every reply of a romance talk's or invitation's opening state: IS#I25Rom
+//   becomes even again, the timer restarts, the next turn goes to friendship
+//   (IS#I2RomTurn 1) and the night latch is cleared, as in SoA.
+OUTER_SPRINT is_i25_rom_next ~IncrementGlobal("IS#I25Rom","GLOBAL",1) RealSetGlobalTimer("IS#I25Timer","GLOBAL",%is_tob_talk_delay%) SetGlobal("IS#I2RomTurn","GLOBAL",1) SetGlobal("IS#I2RomNight","GLOBAL",0)~
+// - A re-offer of an SoA invitation goes back to IS#I25Rom 4, where the script
+//   raises the next pending re-offer, or moves on to invitation 5.
+OUTER_SPRINT is_i25_reoffer_next ~SetGlobal("IS#I25Rom","GLOBAL",4) RealSetGlobalTimer("IS#I25Timer","GLOBAL",%is_tob_talk_delay%) SetGlobal("IS#I2RomTurn","GLOBAL",1)~
+// - The other-romance talk: said, once.
+OUTER_SPRINT is_i25_romother_done ~SetGlobal("IS#I2RomOther","GLOBAL",2) RealSetGlobalTimer("IS#I25Timer","GLOBAL",%is_tob_talk_delay%)~
 
 // Final Mercy +5 (tob/dlg/aldren.d, tob/baf/aldt.baf). Whichever mace she
 // carries, +1 (IS#MERC2) or +3 (IS#MERC3), equipped or in her pack or in a

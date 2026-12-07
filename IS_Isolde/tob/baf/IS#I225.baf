@@ -14,7 +14,14 @@
 //   IS#I25TimerOn     1 once the first ToB timer has been started
 //   IS#I25Friend      friendship talks: even = waiting, odd = ready
 //                     (1,3,...,13), 14 = done
-//   IS#I25Rom         romance talks: even = waiting, odd = ready
+//   IS#I25Rom         romance items (talks, re-offers, invitations 5-6):
+//                     even = waiting, odd = ready (1-21), 22 = done; value
+//                     map in the ROMANCE section below
+//   IS#I2RomActive    (SoA) 0 not started, 1 active, 2 ended (only the ending
+//                     block below sets it), 4 dormant in SoA (woken here)
+//   IS#I2Inv1-4       (SoA) invitations, plus 4 = skipped in ToB
+//   IS#I2RomNight     (SoA) 1 while the night invitation is being started
+//   IS#I2RomOther     (SoA) other-romance talk: 1 ready, 2 said, once a game
 //   IS#I2Inv5         ToB invitations, values as IS#I2Inv1-4 (0 not offered,
 //   IS#I2Inv6         1 accepted, 2 declined once, 3 declined twice), plus
 //                     4 = skipped (never offered)
@@ -40,10 +47,11 @@
 //
 // Layout, top to bottom (the first true block wins, so order is priority):
 //   1. safety blocks (Continue) and the summoned creature's greeting
-//   2. the rest record (PartyRested is an event, so it sits high)
+//   2. the night invitation and the rest record (PartyRested is an event, so
+//      they sit high)
 //   3. the one-time carry-over from SoA (IS#I2TobStart 0 -> 1)
-//   4. the first timer, the romance freeze and the romance turn-taking hook
-//      (IS#I2RomTurn)
+//   4. the first timer, the romance freeze, the romance ending, the romance
+//      turn-taking hook (IS#I2RomTurn) and the romance routing
 //   5. raise blocks, highest priority first: ToB reconciliation
 //      (IS#I25Recon 2 -> 1), Aldren's follow-up (IS#I25Ald even -> odd),
 //      other romance (IS#I2RomOther 1), romance (IS#I25Rom), friendship
@@ -97,6 +105,35 @@ THEN
 END
 
 // =============================================================================
+// THE NIGHT INVITATION (invitation 6, IS#I25Rom 17, or 19 for its second
+// offer): raised like any other romance item, then it waits, ready, for the
+// next completed rest outside the final battle's area (AR6200). The general
+// romance start block leaves 17 and 19 out, and their dialogue states need
+// IS#I2RomNight 1, so clicking on her does not start them either. As in SoA.
+// PartyRested() is an event and only the first true block of a pass runs, so
+// this sits above the rest record (the dream script IS#I2D records the rest
+// too).
+// =============================================================================
+IF
+  PartyRested()
+  InParty(Myself)
+  Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#I2RomFreeze","GLOBAL",0)
+  OR(2)
+    Global("IS#I25Rom","GLOBAL",17)
+    Global("IS#I25Rom","GLOBAL",19)
+  !AreaCheck("AR6200")
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  CombatCounter(0)
+  !See([ENEMY])
+THEN
+  RESPONSE #100
+    SetGlobal("IS#I2RomNight","GLOBAL",1)
+    StartDialogueNoSet(Player1)
+END
+
+// =============================================================================
 // REST RECORD. In ToB every rest is recorded (IS#I2Rested 1): the ToB
 // reconciliation, Rest's sign and the unresolved vision wait for it, and
 // whatever waits for a fresh rest sets it to 0 first (a choice against her
@@ -124,7 +161,14 @@ END
 //   reconciliation (IS#I25Recon 1), whether or not the romance is frozen.
 // - A rest recorded in SoA (IS#I2Rested 1) is cleared: what waits for a rest
 //   in ToB waits for a ToB rest.
-// - IS#I2RomOther stays as it is.
+// - The romance: SoA invitations never offered (0) are skipped (4); one
+//   declined once (2) keeps its second offer, as a re-offer before
+//   invitation 5; a dormant romance (IS#I2RomActive 4) becomes active again
+//   at the re-offers (IS#I25Rom 4), so the ToB invitations can be offered. A
+//   night latch left over from SoA is cleared.
+// - An SoA other-romance talk left ready and unsaid (IS#I2RomOther 1) goes
+//   back to 0: the ToB block raises it again while another romance is
+//   committed. One said in SoA (2) never plays again.
 // =============================================================================
 IF
   Global("IS#I2TobStart","GLOBAL",0)
@@ -172,6 +216,63 @@ END
 
 IF
   Global("IS#I2TobStart","GLOBAL",0)
+  Global("IS#I2Inv1","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#I2Inv1","GLOBAL",4)
+END
+
+IF
+  Global("IS#I2TobStart","GLOBAL",0)
+  Global("IS#I2Inv2","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#I2Inv2","GLOBAL",4)
+END
+
+IF
+  Global("IS#I2TobStart","GLOBAL",0)
+  Global("IS#I2Inv3","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#I2Inv3","GLOBAL",4)
+END
+
+IF
+  Global("IS#I2TobStart","GLOBAL",0)
+  Global("IS#I2Inv4","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#I2Inv4","GLOBAL",4)
+END
+
+IF
+  Global("IS#I2TobStart","GLOBAL",0)
+  Global("IS#I2RomActive","GLOBAL",4)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#I2RomActive","GLOBAL",1)
+    SetGlobal("IS#I25Rom","GLOBAL",4)
+END
+
+IF
+  Global("IS#I2TobStart","GLOBAL",0)
+  Global("IS#I2RomNight","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#I2RomNight","GLOBAL",0)
+END
+
+IF
+  Global("IS#I2TobStart","GLOBAL",0)
+  Global("IS#I2RomOther","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#I2RomOther","GLOBAL",0)
+END
+
+IF
+  Global("IS#I2TobStart","GLOBAL",0)
 THEN
   RESPONSE #100
     SetGlobal("IS#I2TobStart","GLOBAL",1)
@@ -203,6 +304,65 @@ IF
 THEN
   RESPONSE #100
     SetGlobal("IS#I2RomFreeze","GLOBAL",1)
+END
+
+// Freeze safety, as in SoA: a romance item that was ready when the freeze came
+// goes back to waiting (odd - 1). The freeze then holds every romance item and
+// invitation until the warm reconciliation (IS#I25Recon 3) clears it, and the
+// same item is raised again.
+IF
+  Global("IS#I2RomFreeze","GLOBAL",1)
+  OR(11)
+    Global("IS#I25Rom","GLOBAL",1)
+    Global("IS#I25Rom","GLOBAL",3)
+    Global("IS#I25Rom","GLOBAL",5)
+    Global("IS#I25Rom","GLOBAL",7)
+    Global("IS#I25Rom","GLOBAL",9)
+    Global("IS#I25Rom","GLOBAL",11)
+    Global("IS#I25Rom","GLOBAL",13)
+    Global("IS#I25Rom","GLOBAL",15)
+    Global("IS#I25Rom","GLOBAL",17)
+    Global("IS#I25Rom","GLOBAL",19)
+    Global("IS#I25Rom","GLOBAL",21)
+THEN
+  RESPONSE #100
+    IncrementGlobal("IS#I25Rom","GLOBAL",-1)
+END
+
+// The ending. The only place IS#I2RomActive becomes 2: no invitation was ever
+// accepted (none is 1) and every one was declined twice or skipped (3 or 4).
+// An accepted invitation, at any point, means the romance never ends.
+// Another romance never ends it.
+IF
+  Global("IS#I2RomActive","GLOBAL",1)
+  !Global("IS#I2Inv1","GLOBAL",1)
+  OR(2)
+    Global("IS#I2Inv1","GLOBAL",3)
+    Global("IS#I2Inv1","GLOBAL",4)
+  !Global("IS#I2Inv2","GLOBAL",1)
+  OR(2)
+    Global("IS#I2Inv2","GLOBAL",3)
+    Global("IS#I2Inv2","GLOBAL",4)
+  !Global("IS#I2Inv3","GLOBAL",1)
+  OR(2)
+    Global("IS#I2Inv3","GLOBAL",3)
+    Global("IS#I2Inv3","GLOBAL",4)
+  !Global("IS#I2Inv4","GLOBAL",1)
+  OR(2)
+    Global("IS#I2Inv4","GLOBAL",3)
+    Global("IS#I2Inv4","GLOBAL",4)
+  !Global("IS#I2Inv5","GLOBAL",1)
+  OR(2)
+    Global("IS#I2Inv5","GLOBAL",3)
+    Global("IS#I2Inv5","GLOBAL",4)
+  !Global("IS#I2Inv6","GLOBAL",1)
+  OR(2)
+    Global("IS#I2Inv6","GLOBAL",3)
+    Global("IS#I2Inv6","GLOBAL",4)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#I2RomActive","GLOBAL",2)
+    SetGlobal("IS#I25Rom","GLOBAL",%is_i25_rom_done%)
 END
 
 // Acceptance: "Aldren" was killed before his own script could end the
@@ -256,12 +416,131 @@ THEN
 END
 
 // =============================================================================
+// ROMANCE (tob/dlg/talks.d, romance part). Everything here needs
+// IS#I2RomActive 1 and IS#I2RomFreeze 0. IS#I25Rom value map (even = waiting
+// or a junction the routing below moves on from, odd = ready):
+//    0/1, 2/3      talks 1-2: the Throne, a long life
+//    4 -> 5        re-offer of an SoA invitation still declined once (2), one
+//                  talk each, the lowest first; each reply goes back to 4
+//    6 -> 7        invitation 5 (a promise to stay), first offer
+//    8 -> 9        its second offer, if declined once
+//   10/11, 12/13   talks 3-4 (only after invitation 5 accepted): happiness,
+//                  making room (Chapter 9+)
+//   14/15          talk 5: the last road (Chapter 10+)
+//   16 -> 17       invitation 6 (the night before the final battle, Chapter
+//                  10+), after a rest, never in AR6200
+//   18 -> 19       its second offer, if declined once, after another rest
+//   20/21          talk 6: the morning after (only after invitation 6
+//                  accepted)
+//   22             done
+// A dormant SoA romance is woken at 4 (carry-over); a romance begun in ToB
+// starts at 0 with the SoA invitations skipped.
+// Turns: a romance item is raised only on the romance's turn (IS#I2RomTurn 0);
+// its replies give the turn to friendship.
+// =============================================================================
+
+// Routing (no talk, no timer): from a junction to the next place in the map.
+// Each block's conditions exclude every other block's at the same value, and
+// the raise blocks further down.
+IF
+  InParty(Myself)
+  Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#I2RomFreeze","GLOBAL",0)
+  Global("IS#I25Rom","GLOBAL",4)
+  !Global("IS#I2Inv1","GLOBAL",2)
+  !Global("IS#I2Inv2","GLOBAL",2)
+  !Global("IS#I2Inv3","GLOBAL",2)
+  !Global("IS#I2Inv4","GLOBAL",2)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#I25Rom","GLOBAL",6)
+END
+
+IF
+  InParty(Myself)
+  Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#I2RomFreeze","GLOBAL",0)
+  Global("IS#I25Rom","GLOBAL",6)
+  !Global("IS#I2Inv5","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#I25Rom","GLOBAL",8)
+END
+
+IF
+  InParty(Myself)
+  Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#I2RomFreeze","GLOBAL",0)
+  Global("IS#I25Rom","GLOBAL",8)
+  Global("IS#I2Inv5","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#I25Rom","GLOBAL",10)
+END
+
+IF
+  InParty(Myself)
+  Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#I2RomFreeze","GLOBAL",0)
+  Global("IS#I25Rom","GLOBAL",8)
+  !Global("IS#I2Inv5","GLOBAL",1)
+  !Global("IS#I2Inv5","GLOBAL",2)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#I25Rom","GLOBAL",14)
+END
+
+IF
+  InParty(Myself)
+  Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#I2RomFreeze","GLOBAL",0)
+  Global("IS#I25Rom","GLOBAL",10)
+  !Global("IS#I2Inv5","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#I25Rom","GLOBAL",14)
+END
+
+IF
+  InParty(Myself)
+  Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#I2RomFreeze","GLOBAL",0)
+  Global("IS#I25Rom","GLOBAL",16)
+  !Global("IS#I2Inv6","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#I25Rom","GLOBAL",18)
+END
+
+IF
+  InParty(Myself)
+  Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#I2RomFreeze","GLOBAL",0)
+  Global("IS#I25Rom","GLOBAL",18)
+  !Global("IS#I2Inv6","GLOBAL",2)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#I25Rom","GLOBAL",20)
+END
+
+IF
+  InParty(Myself)
+  Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#I2RomFreeze","GLOBAL",0)
+  Global("IS#I25Rom","GLOBAL",20)
+  !Global("IS#I2Inv6","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#I25Rom","GLOBAL",%is_i25_rom_done%)
+END
+
+// =============================================================================
 // RAISE BLOCKS, highest priority first:
 //   1. ToB reconciliation  (IS#I25Recon 2 -> 1)
 //   2. Aldren's follow-up  (IS#I25Ald even -> odd)
-//   3. other romance       (IS#I2RomOther 0 -> 1)        Task 4
+//   3. other romance       (IS#I2RomOther 0 -> 1)
 //   4. romance             (IS#I25Rom even -> odd, only while IS#I2RomActive 1,
-//                           IS#I2RomFreeze 0 and IS#I2RomTurn 0)   Task 4
+//                           IS#I2RomFreeze 0 and IS#I2RomTurn 0)
 //   5. friendship          (IS#I25Friend even -> odd)
 // Every one of them needs InParty(Myself) and
 // RealGlobalTimerExpired("IS#I25Timer","GLOBAL"), and the "no talk ready"
@@ -280,7 +559,7 @@ IF
   RealGlobalTimerExpired("IS#I25Timer","GLOBAL")
   Global("IS#I25Recon","GLOBAL",2)
   Global("IS#I2Rested","GLOBAL",1)
-%is_i25_no_ald%%is_i25_no_friend%%is_i25_no_soa%THEN
+%is_i25_no_ald%%is_i25_no_romother%%is_i25_no_rom%%is_i25_no_friend%%is_i25_no_soa%THEN
   RESPONSE #100
     SetGlobal("IS#I25Recon","GLOBAL",1)
 END
@@ -301,7 +580,7 @@ IF
   Global("IS#I2Quest","GLOBAL",10)
   GlobalGT("IS#I25Friend","GLOBAL",3)
   Global("IS#I2Rested","GLOBAL",1)
-%is_i25_no_recon%%is_i25_no_friend%%is_i25_no_soa%THEN
+%is_i25_no_recon%%is_i25_no_romother%%is_i25_no_rom%%is_i25_no_friend%%is_i25_no_soa%THEN
   RESPONSE #100
     SetGlobal("IS#I25Ald","GLOBAL",1)
 END
@@ -312,7 +591,7 @@ IF
   Global("IS#I25Ald","GLOBAL",0)
   Global("IS#I2Quest","GLOBAL",12)
   GlobalGT("IS#I25Friend","GLOBAL",3)
-%is_i25_no_recon%%is_i25_no_friend%%is_i25_no_soa%THEN
+%is_i25_no_recon%%is_i25_no_romother%%is_i25_no_rom%%is_i25_no_friend%%is_i25_no_soa%THEN
   RESPONSE #100
     SetGlobal("IS#I25Ald","GLOBAL",1)
 END
@@ -322,7 +601,7 @@ IF
   RealGlobalTimerExpired("IS#I25Timer","GLOBAL")
   Global("IS#I25Ald","GLOBAL",2)
   Global("IS#I2Quest","GLOBAL",12)
-%is_i25_no_recon%%is_i25_no_friend%%is_i25_no_soa%THEN
+%is_i25_no_recon%%is_i25_no_romother%%is_i25_no_rom%%is_i25_no_friend%%is_i25_no_soa%THEN
   RESPONSE #100
     SetGlobal("IS#I25Ald","GLOBAL",3)
 END
@@ -334,7 +613,7 @@ IF
   Global("IS#I2Quest","GLOBAL",13)
   GlobalGT("IS#I25Friend","GLOBAL",3)
   AreaCheck("AR4500")
-%is_i25_no_recon%%is_i25_no_friend%%is_i25_no_soa%THEN
+%is_i25_no_recon%%is_i25_no_romother%%is_i25_no_rom%%is_i25_no_friend%%is_i25_no_soa%THEN
   RESPONSE #100
     SetGlobal("IS#I25Ald","GLOBAL",1)
 END
@@ -348,9 +627,186 @@ IF
     Global("IS#I2Quest","GLOBAL",11)
   GlobalGT("IS#I25Friend","GLOBAL",3)
   Global("IS#I2Rested","GLOBAL",1)
-%is_i25_no_recon%%is_i25_no_friend%%is_i25_no_soa%THEN
+%is_i25_no_recon%%is_i25_no_romother%%is_i25_no_rom%%is_i25_no_friend%%is_i25_no_soa%THEN
   RESPONSE #100
     SetGlobal("IS#I25Ald","GLOBAL",1)
+END
+
+// =============================================================================
+// OTHER ROMANCE (tob/dlg/talks.d), copied from the SoA script: once, when the
+// player has committed to a vanilla romance (its RomanceActive global 2) or to
+// Elara's (ED#E2RomActive 1). Her talk only says so and sets IS#I2RomOther 2;
+// it never ends or holds anything. It plays at most once in the whole game:
+// one said in SoA (2) never comes back. This is the only block that reads
+// another romance's global.
+// =============================================================================
+IF
+  InParty(Myself)
+  RealGlobalTimerExpired("IS#I25Timer","GLOBAL")
+  Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#I2RomFreeze","GLOBAL",0)
+  Global("IS#I2RomOther","GLOBAL",0)
+  OR(9)
+    Global("AerieRomanceActive","GLOBAL",2)
+    Global("AnomenRomanceActive","GLOBAL",2)
+    Global("JaheiraRomanceActive","GLOBAL",2)
+    Global("ViconiaRomanceActive","GLOBAL",2)
+    Global("NeeraRomanceActive","GLOBAL",2)
+    Global("DornRomanceActive","GLOBAL",2)
+    Global("RasaadRomanceActive","GLOBAL",2)
+    Global("HexxatRomanceActive","GLOBAL",2)
+    Global("ED#E2RomActive","GLOBAL",1)
+%is_i25_no_recon%%is_i25_no_ald%%is_i25_no_rom%%is_i25_no_friend%%is_i25_no_soa%THEN
+  RESPONSE #100
+    SetGlobal("IS#I2RomOther","GLOBAL",1)
+END
+
+// =============================================================================
+// ROMANCE: raise (the timer has expired, the romance's turn, no other talk
+// ready). Value map above.
+// =============================================================================
+// Talks 1-2.
+IF
+  InParty(Myself)
+  RealGlobalTimerExpired("IS#I25Timer","GLOBAL")
+  Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#I2RomFreeze","GLOBAL",0)
+  Global("IS#I2RomTurn","GLOBAL",0)
+  OR(2)
+    Global("IS#I25Rom","GLOBAL",0)
+    Global("IS#I25Rom","GLOBAL",2)
+%is_i25_no_recon%%is_i25_no_ald%%is_i25_no_romother%%is_i25_no_friend%%is_i25_no_soa%THEN
+  RESPONSE #100
+    IncrementGlobal("IS#I25Rom","GLOBAL",1)
+END
+
+// A re-offer of an SoA invitation still declined once.
+IF
+  InParty(Myself)
+  RealGlobalTimerExpired("IS#I25Timer","GLOBAL")
+  Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#I2RomFreeze","GLOBAL",0)
+  Global("IS#I2RomTurn","GLOBAL",0)
+  Global("IS#I25Rom","GLOBAL",4)
+  OR(4)
+    Global("IS#I2Inv1","GLOBAL",2)
+    Global("IS#I2Inv2","GLOBAL",2)
+    Global("IS#I2Inv3","GLOBAL",2)
+    Global("IS#I2Inv4","GLOBAL",2)
+%is_i25_no_recon%%is_i25_no_ald%%is_i25_no_romother%%is_i25_no_friend%%is_i25_no_soa%THEN
+  RESPONSE #100
+    IncrementGlobal("IS#I25Rom","GLOBAL",1)
+END
+
+// Invitation 5: first offer, then its second offer.
+IF
+  InParty(Myself)
+  RealGlobalTimerExpired("IS#I25Timer","GLOBAL")
+  Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#I2RomFreeze","GLOBAL",0)
+  Global("IS#I2RomTurn","GLOBAL",0)
+  Global("IS#I25Rom","GLOBAL",6)
+  Global("IS#I2Inv5","GLOBAL",0)
+%is_i25_no_recon%%is_i25_no_ald%%is_i25_no_romother%%is_i25_no_friend%%is_i25_no_soa%THEN
+  RESPONSE #100
+    IncrementGlobal("IS#I25Rom","GLOBAL",1)
+END
+
+IF
+  InParty(Myself)
+  RealGlobalTimerExpired("IS#I25Timer","GLOBAL")
+  Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#I2RomFreeze","GLOBAL",0)
+  Global("IS#I2RomTurn","GLOBAL",0)
+  Global("IS#I25Rom","GLOBAL",8)
+  Global("IS#I2Inv5","GLOBAL",2)
+%is_i25_no_recon%%is_i25_no_ald%%is_i25_no_romother%%is_i25_no_friend%%is_i25_no_soa%THEN
+  RESPONSE #100
+    IncrementGlobal("IS#I25Rom","GLOBAL",1)
+END
+
+// Talk 3 (after invitation 5 accepted), talk 4 (Chapter 9+), talk 5
+// (Chapter 10+).
+IF
+  InParty(Myself)
+  RealGlobalTimerExpired("IS#I25Timer","GLOBAL")
+  Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#I2RomFreeze","GLOBAL",0)
+  Global("IS#I2RomTurn","GLOBAL",0)
+  Global("IS#I25Rom","GLOBAL",10)
+  Global("IS#I2Inv5","GLOBAL",1)
+%is_i25_no_recon%%is_i25_no_ald%%is_i25_no_romother%%is_i25_no_friend%%is_i25_no_soa%THEN
+  RESPONSE #100
+    IncrementGlobal("IS#I25Rom","GLOBAL",1)
+END
+
+IF
+  InParty(Myself)
+  RealGlobalTimerExpired("IS#I25Timer","GLOBAL")
+  Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#I2RomFreeze","GLOBAL",0)
+  Global("IS#I2RomTurn","GLOBAL",0)
+  Global("IS#I25Rom","GLOBAL",12)
+  GlobalGT("Chapter","GLOBAL",8)
+%is_i25_no_recon%%is_i25_no_ald%%is_i25_no_romother%%is_i25_no_friend%%is_i25_no_soa%THEN
+  RESPONSE #100
+    IncrementGlobal("IS#I25Rom","GLOBAL",1)
+END
+
+IF
+  InParty(Myself)
+  RealGlobalTimerExpired("IS#I25Timer","GLOBAL")
+  Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#I2RomFreeze","GLOBAL",0)
+  Global("IS#I2RomTurn","GLOBAL",0)
+  Global("IS#I25Rom","GLOBAL",14)
+  GlobalGT("Chapter","GLOBAL",9)
+%is_i25_no_recon%%is_i25_no_ald%%is_i25_no_romother%%is_i25_no_friend%%is_i25_no_soa%THEN
+  RESPONSE #100
+    IncrementGlobal("IS#I25Rom","GLOBAL",1)
+END
+
+// Invitation 6 (Chapter 10+): first offer, then its second offer. Both then
+// wait for a rest (the night block near the top).
+IF
+  InParty(Myself)
+  RealGlobalTimerExpired("IS#I25Timer","GLOBAL")
+  Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#I2RomFreeze","GLOBAL",0)
+  Global("IS#I2RomTurn","GLOBAL",0)
+  Global("IS#I25Rom","GLOBAL",16)
+  GlobalGT("Chapter","GLOBAL",9)
+  Global("IS#I2Inv6","GLOBAL",0)
+%is_i25_no_recon%%is_i25_no_ald%%is_i25_no_romother%%is_i25_no_friend%%is_i25_no_soa%THEN
+  RESPONSE #100
+    IncrementGlobal("IS#I25Rom","GLOBAL",1)
+END
+
+IF
+  InParty(Myself)
+  RealGlobalTimerExpired("IS#I25Timer","GLOBAL")
+  Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#I2RomFreeze","GLOBAL",0)
+  Global("IS#I2RomTurn","GLOBAL",0)
+  Global("IS#I25Rom","GLOBAL",18)
+  Global("IS#I2Inv6","GLOBAL",2)
+%is_i25_no_recon%%is_i25_no_ald%%is_i25_no_romother%%is_i25_no_friend%%is_i25_no_soa%THEN
+  RESPONSE #100
+    IncrementGlobal("IS#I25Rom","GLOBAL",1)
+END
+
+// Talk 6 (after invitation 6 accepted).
+IF
+  InParty(Myself)
+  RealGlobalTimerExpired("IS#I25Timer","GLOBAL")
+  Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#I2RomFreeze","GLOBAL",0)
+  Global("IS#I2RomTurn","GLOBAL",0)
+  Global("IS#I25Rom","GLOBAL",20)
+  Global("IS#I2Inv6","GLOBAL",1)
+%is_i25_no_recon%%is_i25_no_ald%%is_i25_no_romother%%is_i25_no_friend%%is_i25_no_soa%THEN
+  RESPONSE #100
+    IncrementGlobal("IS#I25Rom","GLOBAL",1)
 END
 
 // =============================================================================
@@ -366,7 +822,7 @@ IF
     Global("IS#I25Friend","GLOBAL",0)
     Global("IS#I25Friend","GLOBAL",2)
     Global("IS#I25Friend","GLOBAL",4)
-%is_i25_no_recon%%is_i25_no_ald%%is_i25_no_soa%THEN
+%is_i25_no_recon%%is_i25_no_ald%%is_i25_no_romother%%is_i25_no_rom%%is_i25_no_soa%THEN
   RESPONSE #100
     IncrementGlobal("IS#I25Friend","GLOBAL",1)
 END
@@ -379,7 +835,7 @@ IF
   OR(2)
     Global("IS#I25Friend","GLOBAL",6)
     Global("IS#I25Friend","GLOBAL",8)
-%is_i25_no_recon%%is_i25_no_ald%%is_i25_no_soa%THEN
+%is_i25_no_recon%%is_i25_no_ald%%is_i25_no_romother%%is_i25_no_rom%%is_i25_no_soa%THEN
   RESPONSE #100
     IncrementGlobal("IS#I25Friend","GLOBAL",1)
 END
@@ -392,7 +848,7 @@ IF
   OR(2)
     Global("IS#I25Friend","GLOBAL",10)
     Global("IS#I25Friend","GLOBAL",12)
-%is_i25_no_recon%%is_i25_no_ald%%is_i25_no_soa%THEN
+%is_i25_no_recon%%is_i25_no_ald%%is_i25_no_romother%%is_i25_no_rom%%is_i25_no_soa%THEN
   RESPONSE #100
     IncrementGlobal("IS#I25Friend","GLOBAL",1)
 END
@@ -466,4 +922,42 @@ THEN
     SetGlobal("IS#I25AldT","GLOBAL",1)
     CreateVisualEffectObject("SPDIMNDR",Myself)
     CreateCreatureObject("IS#ALDT",Myself,0,0,0)
+END
+
+// The other-romance talk is ready.
+IF
+  InParty(Myself)
+  Global("IS#I2RomOther","GLOBAL",1)
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  CombatCounter(0)
+  !See([ENEMY])
+THEN
+  RESPONSE #100
+    StartDialogueNoSet(Player1)
+END
+
+// A romance item is ready (all but the night invitation, 17 and 19, which the
+// night block starts after a rest).
+IF
+  InParty(Myself)
+  Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#I2RomFreeze","GLOBAL",0)
+  OR(9)
+    Global("IS#I25Rom","GLOBAL",1)
+    Global("IS#I25Rom","GLOBAL",3)
+    Global("IS#I25Rom","GLOBAL",5)
+    Global("IS#I25Rom","GLOBAL",7)
+    Global("IS#I25Rom","GLOBAL",9)
+    Global("IS#I25Rom","GLOBAL",11)
+    Global("IS#I25Rom","GLOBAL",13)
+    Global("IS#I25Rom","GLOBAL",15)
+    Global("IS#I25Rom","GLOBAL",21)
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  CombatCounter(0)
+  !See([ENEMY])
+THEN
+  RESPONSE #100
+    StartDialogueNoSet(Player1)
 END

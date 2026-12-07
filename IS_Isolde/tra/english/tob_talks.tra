@@ -110,3 +110,145 @@ You have spent this whole journey surrounded by death: your father's, your sibli
 @5445 = ~You could have. You would have done it worse, with fewer funerals properly conducted. (She bumps your shoulder with hers.) But I am glad you didn't have to.~
 @5446 = ~(She laughs, properly, for the first time in days.) No. And I mean to keep it that way. That was not a eulogy; it was a receipt.~
 @5447 = ~Whatever waits at the end, I will be beside you when we get there. After that, we will see who has to bury whom.~
+
+// --- The romance in Throne of Bhaal (tob/dlg/talks.d), @5500-@5799 ---
+
+// Talk 1 (IS#I25Rom 1): the Throne
+@5500 = ~You talk about the Throne the way other people talk about the weather: something that will happen whether or not anyone approves. I have been trying to do the same. I am failing.
+
+I have spent my life making peace with the dead. I am good at it. What I have never learned is how to make peace with someone who is still here, and who might become something that does not need me, or anyone, ever again.~
+@5501 = ~I'm not going anywhere I can't take you.~
+@5502 = ~You're afraid I'll take it.~
+@5503 = ~I could just as easily die before we get there.~
+@5504 = ~(She snorts, softly.) Gods do not keep chaplains, <CHARNAME>. But it is a kind thing to say, and I am going to pretend I believe it for at least a day.~
+@5505 = ~I am afraid of anything that takes you somewhere I cannot follow. The Throne is only the grandest version. I would be just as cross with a cliff.~
+@5506 = ~Yes. Thank you for that. (A short, unwilling laugh.) That is precisely the comfort I came for: the reminder that there are two ways to lose you instead of one.~
+@5507 = ~Ignore me. I am out of practice at wanting things. It makes me morbid, which in my profession is saying something.~
+
+// Talk 2 (IS#I25Rom 3): what a priest of the dead wants from a long life
+@5510 = ~Half-elves get three hundred years, give or take a plague. When I took my vows I thought that was a great deal of time for keeping graves. Lately I have been wondering what else a priest of the dead is allowed to want from a long life.~
+@5511 = ~What would you want, if nobody were keeping score?~
+@5512 = ~Someone to spend it with, I'd hope.~
+@5513 = ~Three hundred years of my jokes. Think about it.~
+@5514 = ~Somebody is always keeping score; I ought to know, I keep it. (She thinks.) Breakfast that nobody interrupts. A garden I do not have to bury anybody in. A reason to come home.~
+@5515 = ~(She glances at you, then away, as if the thought were a coin she had dropped in public.) Yes. That was the answer I kept arriving at, and then pretending I had not.~
+@5516 = ~I have. It is the strongest argument for a short life I have heard yet. (But she is smiling, and does not stop.) Also, I find I do not mind as much as I should.~
+@5517 = ~Jergal taught me that every ending is kept and none is wasted. I used to think that meant the endings mattered most. I am beginning to suspect he meant the middles.~
+@5518 = ~Kelemvor says a fair death is owed to everyone. I have started to think a fair life is owed to the people who wait for it. I would like mine to have you in it.~
+@5519 = ~I do not know who is listening to my prayers these days. But if anyone is, I have stopped asking for strength and started asking for time. That should tell you something.~
+
+// Re-offers (IS#I25Rom 5): SoA invitations declined once
+@5530 = ~Once, in Amn, I told you that I liked your company more than I should, and you asked me to wait. I have waited. The world is ending in instalments, so I will ask once more and never again: is there room for me in this, or should I stop hoping?~
+@5531 = ~There's room. There always was.~
+@5532 = ~I'm sorry, Isolde. Stop hoping.~
+@5533 = ~(She lets out a breath she seems to have been holding since Athkatla.) Good. Then I shall stop being sensible about it, which will be a relief to us both.~
+@5534 = ~(A small nod. She does not look away.) Thank you for answering plainly. I will not ask again, and I will not be strange about it. I am still here, as your friend.~
+@5535 = ~You once stopped me before I kissed you, and you were right to; it was a terrible moment. This is a slightly better one. Not much. (She glances at the sky, which is on fire somewhere to the east.) May I?~
+@5536 = ~(Lean in.) You may.~
+@5537 = ~No. I'm sorry.~
+@5538 = ~(It is brief, and careful, and when it ends she rests her forehead against yours for a moment.) There. I have been owing you that since Amn. I always pay my debts, eventually.~
+@5539 = ~(She steps back at once and nods.) Understood. I asked twice; I will not make you refuse a third time. That is a promise, not a sulk.~
+@5540 = ~Once, after a rest, I asked whether I might stay the night, and you said "not tonight". I listened. There are not many nights left before all this ends, one way or another. I am asking one last time.~
+@5541 = ~Stay with me tonight.~
+@5542 = ~No, Isolde. Not tonight, and not later.~
+@5543 = ~(Her hand finds yours.) Then tonight. (When the camp is asleep, she comes to your bedroll without a word. What follows belongs to the two of you, and the night keeps it.)~
+@5544 = ~(She closes her eyes for a moment, then opens them and nods.) Then that is settled, and I am glad to know. Sleep well, <CHARNAME>. I mean it.~
+@5545 = ~In Amn I offered you a promise and you did not take it. I am not offering it again because I have forgotten; I am offering it because I meant it, and gods are dying, and I would rather be refused than leave it unsaid. Will you have it?~
+@5546 = ~I'll have it. And you'll have mine.~
+@5547 = ~I can't, Isolde. I'm sorry.~
+@5548 = ~(She takes your hand and holds it as if to fix the moment in place.) Then it is kept. I do not make promises lightly, and I have never broken one to the living.~
+@5549 = ~(She nods slowly.) Then I will keep it to myself. It was still true. That is enough.~
+
+// Invitation 5 (IS#I25Rom 7, second offer 9): a promise to stay
+@5550 = ~I have been doing a dangerous thing: planning. Not for the Throne. For after. And every plan I make has you in it, which is very bad discipline for someone who buries people for a living.
+
+So I will ask, plainly, before I lose my nerve. When this is over, whatever is left of us, will you stay? Not forever. Gods take forever. Just... for the rest of it.~
+@5551 = ~I'll stay. For the rest of it, and longer if they let us.~
+@5552 = ~(Take her hand.) Plan away. I'm not going anywhere.~
+@5553 = ~I can't promise anything about after. Not yet.~
+@5554 = ~(For a moment she says nothing at all. Then she laughs, quietly, as if she has caught herself being happy and decided not to stop.) Longer. You are greedy. I approve.~
+@5555 = ~(She looks down at your hands and turns yours over, as if reading it.) Then I shall plan. Badly, and in great detail. You have been warned.~
+@5556 = ~(She nods, slowly.) No. That is fair. You have a god's inheritance pulling at your sleeve; I can hardly ask you to sign for a cottage. I will wait. I am good at waiting.~
+@5560 = ~I asked you once about afterwards, and you said "not yet". I am asking again, because "yet" gets shorter every day. Will you stay with me when this is done?~
+@5561 = ~Yes. I've thought about it. I'll stay.~
+@5562 = ~No. I'm sorry, Isolde.~
+@5563 = ~(She closes her eyes, briefly, like someone hearing a bell they had stopped expecting.) Good. Then I will stop rehearsing the other answer.~
+@5564 = ~(She takes that without flinching, which costs her something you can see.) Then I will not ask again. I would still rather know. Thank you for telling me, and not letting me hope at you.~
+
+// Talk 3 (IS#I25Rom 11): accepting happiness
+@5570 = ~I caught myself humming this morning. Humming. A grave-song, to be fair, but in a major key. Anyone sensible would call it a symptom.
+
+I keep waiting for the moment when I am punished for this. Happiness, I mean. It feels like borrowing against a debt I have not seen the size of.~
+@5571 = ~Nobody's collecting. Let yourself have it.~
+@5572 = ~Hum louder. I like it.~
+@5573 = ~If the bill comes, I'll pay half.~
+@5574 = ~(She considers that with the gravity of a priest reviewing doctrine.) Heresy. Very attractive heresy. I may convert.~
+@5575 = ~You would. You have no taste. (She hums anyway, a little louder, and very badly, and does not stop when she sees you grinning.)~
+@5576 = ~Half? That is the most romantic thing anyone has ever said to me, and I say that as a woman who has been courted with a funeral wreath.~
+@5577 = ~All right. I will try. If I start whistling, you are to stop me at once; there are limits.~
+
+// Talk 4 (IS#I25Rom 13): making room (IS#I25End)
+@5580 = ~I used to keep a space in my life for Aldren. Not for the man, exactly; for the unfinished business of him. A chair nobody sat in. I think I have been asking you to stand in the doorway because the chair was taken.~
+@5581 = ~I don't mind standing.~
+@5582 = ~Is the chair still taken?~
+@5583 = ~You don't owe me any room you don't have.~
+@5584 = ~I know. That is what makes it unbearable. You would stand there for years, being polite about it.~
+@5585 = ~That is what I have been asking myself.~
+@5586 = ~(A dry look.) Do not be gracious at me. I am trying to make a declaration and you keep holding the door.~
+@5587 = ~He is still there, his story unfinished, and I suspect I will have to finish it before this is over. But I have decided he does not get the whole house. Come in. Sit. Mind the ledgers.~
+@5588 = ~He is at rest now. The chair is empty, and I find I am not sad about it the way I expected. Grief has turned into something like gratitude, and gratitude takes up much less room. Come in.~
+@5589 = ~He has his mortal ending now, or will have it, the plain kind he wanted. That was the last thing I owed him. Whatever room is left in me is not owed to anyone. I would like to give it to you.~
+@5590 = ~He is still down there in the dark, keeping his promise, and I have stopped pretending that I can wait for him to finish. Some doors you leave open. Others you walk through. Come here.~
+
+// Talk 5 (IS#I25Rom 15): the last road
+@5600 = ~Nearly there. I can feel the end of the road the way you feel stairs in the dark.
+
+I want to tell you something, and I want you not to make it lighter. If you die up there, I will say every rite for you, properly, and I will hate every word. If you become a god, I will pray to you, and I will be very rude about it.~
+@5601 = ~And if I come back mortal?~
+@5602 = ~I'm not going to make it lighter. I'm frightened too.~
+@5603 = ~I'd expect nothing less than rude prayers.~
+@5604 = ~Then I will make you breakfast and complain about your snoring for three hundred years. Choose that one. Please.~
+@5605 = ~(She takes your hand, without ceremony, and holds it.) Good. Then we are frightened together. That is better. It is still frightening, but it is better.~
+@5606 = ~Very rude. Itemised. With footnotes. (Her voice catches, just once, and she does not pretend it didn't.)~
+@5607 = ~Whatever you choose, choose it with your eyes open. I will be beside you either way.~
+
+// Invitation 6 (IS#I25Rom 17, second offer 19): the night before the battle
+@5610 = ~(The camp is asleep. She sits beside your bedroll with her armour off and her hair down, and for once she does not have a book.)
+
+Tomorrow, or the day after, it ends. I have prayed, and I have checked the bandages twice, and I have counted everyone. There is nothing left to do except the thing I came here to do. Would you let me stay with you tonight?~
+@5611 = ~(Lift the blanket.) Stay.~
+@5612 = ~I was hoping you'd ask.~
+@5613 = ~Not tonight. I need to be alone with this.~
+@5614 = ~(She lies down beside you without another word. Her hands are cold, and then they are not. At some point she laughs, very softly, into your shoulder, at a joke she declines to share.)~
+@5615 = ~(She smiles, the slow, private one.) I was hoping you were hoping. It saves a great deal of theology. (She leans down to you.)~
+@5616 = ~(She nods, and touches your hair once.) Of course. Nobody should be crowded on a night like this. I will be close by. Call, and I will hear.~
+@5617 = ~(The fire burns down. What follows belongs to the two of you, and the night keeps it.)~
+@5620 = ~(She sits down by your bedroll again as the camp goes quiet.) One more night, perhaps. I said I would not crowd you, and I will not. But I am asking one last time: may I stay?~
+@5621 = ~Stay. Please.~
+@5622 = ~No, Isolde. Not tonight.~
+@5623 = ~(She lets out a long breath and lies down beside you, and her hand finds yours in the dark as if it already knew the way.)~
+@5624 = ~(She nods, and stays sitting there a while longer anyway, keeping watch, until you fall asleep.) Sleep well, <CHARNAME>. I mean it.~
+
+// Talk 6 (IS#I25Rom 21): the morning after
+@5630 = ~(She is awake before you, and has been watching the light come up rather than you, mostly.)
+
+I have decided something. Whatever happens today, last night was not borrowed against anything. It was ours, and nobody gets to collect it. Not a god, not a throne, not me in some later sad mood.~
+@5631 = ~Ours. Agreed.~
+@5632 = ~You snore, by the way.~
+@5633 = ~Come back with me after. Whatever I am.~
+@5634 = ~(She kisses your knuckles, briskly, like signing a document.) Then it is entered in the ledger, in ink. No crossings-out.~
+@5635 = ~I do not. That was you. (She is laughing, and so are you.) I will deny it at every temple in Faerûn.~
+@5636 = ~(Her eyes are bright, and she does not look away.) Whatever you are. Yes. I will learn new prayers if I must.~
+@5637 = ~Now get up. The world is ending, and you have a shirt on inside out.~
+
+// The other-romance talk (IS#I2RomOther 1)
+@5650 = ~I am going to say this once, and then we need not say it again.
+
+I have seen how things are between you and someone else in this company. (She raises a hand before you can answer.) I am not asking you to choose. Half-elves learn early that people love more than one thing at once. But I would rather know where I stand than guess, especially now, with so little time left to guess in.~
+@5651 = ~You're not a footnote, Isolde. What we have is real.~
+@5652 = ~I care about you both. I won't pretend otherwise.~
+@5653 = ~It's complicated. I'm still working it out.~
+@5654 = ~(She studies you, then nods once.) Good. Then that is all I needed. I do not keep score, <CHARNAME>. Only the ledger, and you are in it either way.~
+@5655 = ~(A dry smile.) Honest. I can live with honest. I am not going anywhere, and neither, it seems, are they. We shall manage it like grown people.~
+@5656 = ~Most things worth having are. Work it out, then. I am patient; it is my profession. I only wanted you to know I had noticed, and that I am still here.~
+@5657 = ~That is all. We need not speak of it again unless you want to.~
