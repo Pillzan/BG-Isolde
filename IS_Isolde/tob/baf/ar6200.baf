@@ -1,0 +1,140 @@
+// Epilogue (AR6200, the Throne of Bhaal), added on top of the area script so it
+// runs before the vanilla EndCredits block. Each block continues to the vanilla
+// epilogues; IS#I2Bio makes sure only one of hers is shown. The blocks are
+// mutually exclusive, and exactly one applies while she is in the party:
+//   no romance (IS#I2RomActive not 1; 2 and 4 count as none), by IS#Faith:
+//     IS#EP1 faith 0 or 1   IS#EP2 faith 2   IS#EP3 faith 3
+//   romance (IS#I2RomActive 1), by faith (A = 0 or 1, B = 2, C = 3) and
+//   PlayerChoseEssence (not 1 = stayed mortal = IS#EP4x, 1 = ascended = IS#EP5x)
+
+IF
+  Global("StartEndBios","AR6200",1)
+  InParty("IS#I2")
+  Global("IS#I2Bio","GLOBAL",0)
+  !Global("IS#I2RomActive","GLOBAL",1)
+  GlobalLT("IS#Faith","GLOBAL",2)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#I2Bio","GLOBAL",1)
+    TextScreen("IS#EP1")
+    SmallWait(1)
+    Continue()
+END
+
+IF
+  Global("StartEndBios","AR6200",1)
+  InParty("IS#I2")
+  Global("IS#I2Bio","GLOBAL",0)
+  !Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#Faith","GLOBAL",2)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#I2Bio","GLOBAL",1)
+    TextScreen("IS#EP2")
+    SmallWait(1)
+    Continue()
+END
+
+IF
+  Global("StartEndBios","AR6200",1)
+  InParty("IS#I2")
+  Global("IS#I2Bio","GLOBAL",0)
+  !Global("IS#I2RomActive","GLOBAL",1)
+  GlobalGT("IS#Faith","GLOBAL",2)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#I2Bio","GLOBAL",1)
+    TextScreen("IS#EP3")
+    SmallWait(1)
+    Continue()
+END
+
+IF
+  Global("StartEndBios","AR6200",1)
+  InParty("IS#I2")
+  Global("IS#I2Bio","GLOBAL",0)
+  Global("IS#I2RomActive","GLOBAL",1)
+  GlobalLT("IS#Faith","GLOBAL",2)
+  !Global("PlayerChoseEssence","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#I2Bio","GLOBAL",1)
+    TextScreen("IS#EP4A")
+    SmallWait(1)
+    Continue()
+END
+
+IF
+  Global("StartEndBios","AR6200",1)
+  InParty("IS#I2")
+  Global("IS#I2Bio","GLOBAL",0)
+  Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#Faith","GLOBAL",2)
+  !Global("PlayerChoseEssence","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#I2Bio","GLOBAL",1)
+    TextScreen("IS#EP4B")
+    SmallWait(1)
+    Continue()
+END
+
+IF
+  Global("StartEndBios","AR6200",1)
+  InParty("IS#I2")
+  Global("IS#I2Bio","GLOBAL",0)
+  Global("IS#I2RomActive","GLOBAL",1)
+  GlobalGT("IS#Faith","GLOBAL",2)
+  !Global("PlayerChoseEssence","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#I2Bio","GLOBAL",1)
+    TextScreen("IS#EP4C")
+    SmallWait(1)
+    Continue()
+END
+
+IF
+  Global("StartEndBios","AR6200",1)
+  InParty("IS#I2")
+  Global("IS#I2Bio","GLOBAL",0)
+  Global("IS#I2RomActive","GLOBAL",1)
+  GlobalLT("IS#Faith","GLOBAL",2)
+  Global("PlayerChoseEssence","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#I2Bio","GLOBAL",1)
+    TextScreen("IS#EP5A")
+    SmallWait(1)
+    Continue()
+END
+
+IF
+  Global("StartEndBios","AR6200",1)
+  InParty("IS#I2")
+  Global("IS#I2Bio","GLOBAL",0)
+  Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#Faith","GLOBAL",2)
+  Global("PlayerChoseEssence","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#I2Bio","GLOBAL",1)
+    TextScreen("IS#EP5B")
+    SmallWait(1)
+    Continue()
+END
+
+IF
+  Global("StartEndBios","AR6200",1)
+  InParty("IS#I2")
+  Global("IS#I2Bio","GLOBAL",0)
+  Global("IS#I2RomActive","GLOBAL",1)
+  GlobalGT("IS#Faith","GLOBAL",2)
+  Global("PlayerChoseEssence","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#I2Bio","GLOBAL",1)
+    TextScreen("IS#EP5C")
+    SmallWait(1)
+    Continue()
+END

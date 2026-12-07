@@ -288,3 +288,34 @@ COPY_EXISTING ~IS#ALDR.CRE~ ~override/IS#ALDT.CRE~
   WRITE_ASCII 0x2cc ~IS#ALDT~ #8   // dialogue (tob/dlg/aldren.d)
   LPF DELETE_CRE_EFFECT INT_VAR opcode_to_delete = 208 END   // no minimum HP
   BUT_ONLY
+
+// -----------------------------------------------------------------------------
+// Epilogues: TextScreen 2DAs like the vanilla ones (KELDORND.2DA): her large
+// portrait as background, vanilla title strref 71020, then the text. The text
+// (tob_epilogue.tra) names Aldren's fate in one sentence true for every way it
+// can be reached. Without a romance (IS#I2RomActive other than 1):
+//   IS#EP1 faith 1 or 0 (Jergal)   IS#EP2 faith 2 (Kelemvor)   IS#EP3 faith 3 (doubt)
+// With the romance, by faith (A = 1 or 0, B = 2, C = 3) and by the end the
+// player chose (IS#EP4x mortal, IS#EP5x ascended). tob/baf/ar6200.baf picks one.
+// -----------------------------------------------------------------------------
+COPY ~IS_Isolde/tob/epilogue.2da~ ~override/IS#EP1.2DA~
+  REPLACE ~IS_TEXT~ @6500
+COPY ~IS_Isolde/tob/epilogue.2da~ ~override/IS#EP2.2DA~
+  REPLACE ~IS_TEXT~ @6501
+COPY ~IS_Isolde/tob/epilogue.2da~ ~override/IS#EP3.2DA~
+  REPLACE ~IS_TEXT~ @6502
+COPY ~IS_Isolde/tob/epilogue.2da~ ~override/IS#EP4A.2DA~
+  REPLACE ~IS_TEXT~ @6503
+COPY ~IS_Isolde/tob/epilogue.2da~ ~override/IS#EP5A.2DA~
+  REPLACE ~IS_TEXT~ @6504
+COPY ~IS_Isolde/tob/epilogue.2da~ ~override/IS#EP4B.2DA~
+  REPLACE ~IS_TEXT~ @6505
+COPY ~IS_Isolde/tob/epilogue.2da~ ~override/IS#EP5B.2DA~
+  REPLACE ~IS_TEXT~ @6506
+COPY ~IS_Isolde/tob/epilogue.2da~ ~override/IS#EP4C.2DA~
+  REPLACE ~IS_TEXT~ @6507
+COPY ~IS_Isolde/tob/epilogue.2da~ ~override/IS#EP5C.2DA~
+  REPLACE ~IS_TEXT~ @6508
+
+// Epilogue blocks: on top, so the vanilla EndCredits block cannot run first.
+EXTEND_TOP ~AR6200.BCS~ ~IS_Isolde/tob/baf/ar6200.baf~

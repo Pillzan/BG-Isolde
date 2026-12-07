@@ -1173,4 +1173,114 @@ for b in bad: print("check: " + b)
 sys.exit(1 if bad else 0)
 PY
 
+# --- Epilogues (AR6200) -------------------------------------------------------
+# Nine TextScreen 2DAs, each in her large portrait IS#ISOLL, and blocks added on
+# top of AR6200.BCS that are mutually exclusive and, with her in the party,
+# exhaustive: no romance goes by IS#Faith (0 and 1 = EP1, 2 = EP2, 3 = EP3), an
+# active romance by IS#Faith (A = 0 or 1, B = 2, C = 3) and PlayerChoseEssence
+# (0 = EP4x, 1 = EP5x). IS#I2RomActive 2 and 4 count as no romance. IS#EP4 and
+# IS#EP5 without a suffix must not exist.
+for n in IS#EP1 IS#EP2 IS#EP3 IS#EP4A IS#EP4B IS#EP4C IS#EP5A IS#EP5B IS#EP5C; do
+  f="$OVR/$n.2DA"
+  [ -f "$f" ] || { echo "check: override/$n.2DA missing"; FAILED=1; continue; }
+  [ "$(sed -n 2p "$f" | tr -d '\r ')" = '*IS#ISOLL' ] || { echo "check: $n.2DA does not use IS#ISOLL as background"; FAILED=1; }
+  /usr/bin/grep -qE '^DEFAULT[[:space:]]+71020[[:space:]]+[0-9]+[[:space:]]*$' "$f" ||
+    { echo "check: $n.2DA DEFAULT row is not the vanilla title 71020 plus a text strref"; FAILED=1; }
+done
+for n in IS#EP4 IS#EP5; do
+  [ ! -e "$OVR/$n.2DA" ] || { echo "check: override/$n.2DA must not exist (romance epilogues carry a suffix)"; FAILED=1; }
+done
+if [ -f "$OVR/AR6200.BCS" ]; then
+  cp "$OVR/AR6200.BCS" "$WORK/out/"
+  (cd "$WORK" && "$WEIDU" --use-lang en_US --out out --no-exit-pause "out/AR6200.BCS" >/dev/null 2>&1 </dev/null)
+else
+  echo "check: override/AR6200.BCS missing"; FAILED=1
+fi
+python3 -I - "$WORK/out/AR6200.baf" "$OVR" <<'PY' || FAILED=1
+import re, sys, os, itertools
+path, ovr = sys.argv[1], sys.argv[2]
+bad = []
+def fail(m):
+    if m not in bad: bad.append(m)
+if not os.path.exists(path):
+    print("check: AR6200.BCS could not be decompiled"); sys.exit(1)
+raw = re.sub(r"//[^\n]*", "", open(path, encoding="latin-1").read())  # WeiDU adds // comments
+blocks = [b for b in re.split(r'\nEND\s*\n?', raw + "\n") if "IF" in b]
+mine = []
+for b in blocks:
+    m = re.search(r'TextScreen\("(IS#EP\w+)"\)', b)
+    if m: mine.append((m.group(1), b))
+if not mine: fail("AR6200.BCS has no block that shows an IS#EP epilogue")
+if [n for n, _ in mine] != sorted(set(n for n, _ in mine), key=[n for n, _ in mine].index):
+    fail("an epilogue is shown by two blocks")
+if sorted(n for n, _ in mine) != sorted(["IS#EP1", "IS#EP2", "IS#EP3"] + ["IS#EP%d%s" % (a, c) for a in (4, 5) for c in "ABC"]):
+    fail("AR6200.BCS shows %s, expected the nine epilogues" % sorted(n for n, _ in mine))
+# Every block: top of the script, the end-bios trigger, her in the party, Bio 0,
+# sets Bio 1, then TextScreen, SmallWait(1), Continue().
+if not raw.lstrip().startswith("IF"): fail("AR6200.BCS does not start with an IS# block")
+def parse(b):
+    head, resp = b.split("THEN", 1)
+    conds = []; lines = [l.strip() for l in head.split("\n") if l.strip() and l.strip() != "IF"]
+    i = 0
+    def one(l):
+        neg = l.startswith("!")
+        m = re.match(r'!?(Global|GlobalGT|GlobalLT|InParty)\((.*)\)$', l)
+        if not m: fail("unparsed trigger %s" % l); return None
+        a = [x.strip().strip('"') for x in m.group(2).split(",")]
+        return (neg, m.group(1), a)
+    out = []
+    while i < len(lines):
+        l = lines[i]
+        mo = re.match(r'OR\((\d+)\)$', l)
+        if mo:
+            n = int(mo.group(1)); grp = [one(x) for x in lines[i + 1:i + 1 + n]]; i += n + 1
+            out.append(("or", grp))
+        else:
+            out.append(("and", [one(l)])); i += 1
+    return out, resp
+def ev(c, st):
+    neg, kind, a = c
+    if kind == "InParty": v = st["party"] and a[0] == "IS#I2"
+    else:
+        cur = st.get((a[0], a[1]), 0); n = int(a[2])
+        v = cur == n if kind == "Global" else cur > n if kind == "GlobalGT" else cur < n
+    return (not v) if neg else v
+def holds(conds, st):
+    for k, g in conds:
+        if k == "and":
+            if not ev(g[0], st): return False
+        elif not any(ev(c, st) for c in g): return False
+    return True
+parsed = {}
+for n, b in mine:
+    conds, resp = parse(b)
+    parsed[n] = conds
+    for need in ('Global("StartEndBios","AR6200",1)', 'InParty("IS#I2")', 'Global("IS#I2Bio","GLOBAL",0)'):
+        if need not in b: fail("%s block lacks %s" % (n, need))
+    if 'SetGlobal("IS#I2Bio","GLOBAL",1)' not in resp: fail("%s block does not set IS#I2Bio to 1" % n)
+    rl = [l.strip() for l in resp.split("\n") if l.strip() and not l.strip().startswith("RESPONSE")]
+    tail = [l for l in rl if not l.startswith("SetGlobal")]
+    if tail != ['TextScreen("%s")' % n, "SmallWait(1)", "Continue()"]:
+        fail("%s block does not end with TextScreen, SmallWait(1), Continue(): %s" % (n, tail))
+def expected(faith, rom, ess):
+    if rom == 1:
+        return "IS#EP%d%s" % (5 if ess == 1 else 4, "A" if faith < 2 else "B" if faith == 2 else "C")
+    return "IS#EP%d" % (1 if faith < 2 else faith)
+count = 0
+for faith, rom, ess, party, bio in itertools.product(range(4), (0, 1, 2, 4), (0, 1), (True, False), (0, 1)):
+    st = {("StartEndBios", "AR6200"): 1, ("IS#I2Bio", "GLOBAL"): bio, ("IS#Faith", "GLOBAL"): faith,
+          ("IS#I2RomActive", "GLOBAL"): rom, ("PlayerChoseEssence", "GLOBAL"): ess, "party": party}
+    hit = [n for n, c in parsed.items() if holds(c, st)]
+    want = [expected(faith, rom, ess)] if party and bio == 0 else []
+    count += 1
+    if hit != want:
+        fail("epilogue blocks at Faith %d RomActive %d Essence %d party %s Bio %d: %s, expected %s" % (faith, rom, ess, party, bio, hit, want))
+# Each 2DA shows a text of the right range (6500-6599 in tob_epilogue.tra).
+for n in parsed:
+    t = open(os.path.join(ovr, n + ".2DA"), encoding="latin-1").read() if os.path.exists(os.path.join(ovr, n + ".2DA")) else ""
+    if not re.search(r'^DEFAULT\s+71020\s+\d+', t, re.M): fail("%s.2DA has no DEFAULT row with a text" % n)
+for b in bad: print("check: " + b)
+sys.exit(1 if bad else 0)
+PY
+
 exit $FAILED

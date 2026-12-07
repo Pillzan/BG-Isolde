@@ -1,1 +1,40 @@
-// Isolde's epilogues (IS#EP1-IS#EP5.2DA). Range @6500-@6599. Text only.
+// Isolde's epilogues (IS#EP1-3, IS#EP4A-C and IS#EP5A-C.2DA). Range @6500-@6599.
+// Each text names Aldren's fate in one sentence that is true for every way the
+// text can be reached: faith 1 (Jergal, also 0) = whatever became of him she
+// gave into Jergal's keeping; faith 2 (Kelemvor) = he died a mortal man; faith
+// 3 (doubt) = he was spared.
+
+// --- No romance: IS#EP1 (Jergal), IS#EP2 (Kelemvor), IS#EP3 (doubt) ---
+@6500 = ~Isolde Ashveil left the Throne of Bhaal as she had entered every other place in her life, quietly and a little late. She returned to Athkatla and took up her old duties among the priests of Jergal, tending the dying in the hospices of the Graveyard District and sitting with those who had no one to sit with them.
+
+Whatever had become of Aldren Vane, she had given it into Jergal's keeping, and she did not take it back. The half-elf who had once been afraid of every lost thing grew old among the quiet dead, and was thought dry, kind and impossible to rush. Pilgrims to the Lord of the End's small shrine remembered a grey woman who handed them tea and said only that death was a door, and that the Wall of the Faithless was never the end of the road. She was buried with the black mace of her order, and nobody was surprised.~
+@6501 = ~Isolde Ashveil laid down the holy symbol of Jergal on the steps of the Throne of Bhaal. She had not ceased to believe in death, only in the one who kept the ledger of it. She knelt instead before the shrine of Kelemvor in Athkatla, and asked the Lord of the Dead for a place in his service, and was given the humblest one he had: a bed in the hospice where the poor were laid out.
+
+Aldren Vane died a mortal man, as a mortal man should, and she wept for him only once, in front of the priests. Afterwards she kept her accounts in the new way, one soul at a time, and she met each of them at the door with the same dry kindness. The half-elf who had once feared losing everyone lived long enough to bury most of the people she had loved, and found that Kelemvor's scales were lighter than she had thought.~
+@6502 = ~Isolde Ashveil never settled into one faith after the Throne of Bhaal. She kept Jergal's mace and Kelemvor's prayers and said that a priest who was certain was a priest who had stopped listening. She travelled the Sword Coast on foot, sitting at the bedsides of strangers, and left each of them with something kind and a little dry to remember her by.
+
+Aldren Vane was spared, and she never stopped wondering whether that had been mercy or only a postponement. She turned the question over on long roads and in the evenings by small fires, and never reached an answer she could put into words. Those who met her said she was calm, a little sad and very good company, and that she looked at the dead with the patience of someone who was still reading.~
+
+// --- Romance, faith 1 or 0 (Jergal): IS#EP4A mortal, IS#EP5A ascended ---
+@6503 = ~<CHARNAME> chose to remain a mortal, and Isolde Ashveil never had to learn what it was to lose them. They left the Throne of Bhaal together, slowly and in no particular direction, and the road eventually brought them back to Athkatla, where she took up her duties among the priests of Jergal and <CHARNAME> took up the harder work of staying home.
+
+Whatever had become of Aldren Vane, she had given it into Jergal's keeping, and she did not take it back. Their house stood near the Graveyard District, and its door was open to the dying, the grieving and the lost. She remained dry, warm and reserved to the end, and only <CHARNAME> ever saw how often she stood in the doorway at night just to see whether anyone was still there. They grew old, and she thanked Jergal for that, quietly and without ceremony.~
+@6504 = ~When <CHARNAME> took up the essence of Bhaal and ascended, Isolde Ashveil said nothing for a long while. She had spent her whole life learning to let go of what death took, and she had not expected to be asked to let go of someone who would never die. She returned to Athkatla and her duties among the priests of Jergal, because it was the only thing she knew how to do with grief.
+
+Whatever had become of Aldren Vane, she had given it into Jergal's keeping, and she did not take it back. She was never bitter, and she did not pretend to be. She kept a candle in the window of the hospice every night for the rest of her life, and those who asked were told it was for a friend who was very far away and very much alive. In the end she was laid to rest among the quiet dead.~
+
+// --- Romance, faith 2 (Kelemvor): IS#EP4B mortal, IS#EP5B ascended ---
+@6505 = ~<CHARNAME> chose to remain a mortal, and Isolde Ashveil counted every day of it as a gift she had no right to expect. She left Jergal's service quietly at the Throne of Bhaal, and the two of them walked back to Athkatla, where she took a bed in the hospice of Kelemvor and <CHARNAME> took the one next to it.
+
+Aldren Vane died a mortal man, as a mortal man should, and she mourned him without looking away. The half-elf who had once feared losing someone she loved again learned to love in the knowledge that the scales would be weighed, and that this was not a threat but a mercy. They grew old together, and she held <CHARNAME>'s hand at the end, dry and warm and reserved to the last, and said only that she was in no hurry and that Kelemvor kept a good door.~
+@6506 = ~When <CHARNAME> took up the essence of Bhaal and ascended, Isolde Ashveil put away Jergal's symbol on the steps of the Throne and went to the shrine of Kelemvor in Athkatla. <CHARNAME> would never come to the Lord of the Dead's scales, and she found she could not forgive herself for being relieved by it.
+
+Aldren Vane died a mortal man, as a mortal man should, and she wept for him in the hospice with more freedom than she had ever allowed herself. She served Kelemvor for the rest of her long life, dry, kind and unhurried, and sat with the dying so that none of them went alone. Those who knew her well said that she spoke sometimes to the empty chair by the window, and that she seemed content with the answers.~
+
+// --- Romance, faith 3 (doubt): IS#EP4C mortal, IS#EP5C ascended ---
+@6507 = ~<CHARNAME> chose to remain a mortal, and Isolde Ashveil spent the rest of her life unable to decide whether to thank anyone for it. She held Jergal's mace and Kelemvor's prayers in the same hand and followed <CHARNAME> down the road from the Throne of Bhaal, through Athkatla, and on to wherever the next bed of the dying happened to be.
+
+Aldren Vane was spared, and she never stopped wondering whether that had been mercy or only a postponement. She carried the question like a stone in her pocket, a little worn by touch, and shared it with no one but <CHARNAME>. They grew old together on the roads of the Sword Coast, and she said once, dry as ever, that she had finally learned to love something without needing to be sure of it.~
+@6508 = ~When <CHARNAME> took up the essence of Bhaal and ascended, Isolde Ashveil did not return to either of her gods. She walked the Sword Coast alone with Jergal's mace on her back, sitting at the bedsides of strangers and refusing to say what she believed, and she was a better priest for it than she had ever been when she was sure.
+
+Aldren Vane was spared, and she never stopped wondering whether that had been mercy or only a postponement. Some nights she set out two cups of tea and drank one of them, and in the morning found the other cold and was not sorry. She was thought calm, a little sad and very good company, and when she died the hospice of Athkatla found a note in her hand: that she had loved someone who would never die, and that it had been well worth the doubt.~
