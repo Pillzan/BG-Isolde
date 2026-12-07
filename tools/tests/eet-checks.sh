@@ -181,6 +181,8 @@ for f in "$O"/*.baf "$O"/*.d; do
   done
 done
 
+. "$REPO_DIR/tools/tests/chapter-gate.sh"
+
 # --- BG1 paths ------------------------------------------------------------------
 has() { /usr/bin/grep -qiF "$2" "$1" 2>/dev/null || fail "$3"; }
 hasnot() { ! /usr/bin/grep -qiF "$2" "$1" 2>/dev/null || fail "$3"; }
@@ -202,6 +204,19 @@ hasnot "$O/IS#ISOLB.d" "IsValidForPartyDialogue(\"Imoen\")" "IS#ISOLB.DLG still 
 cat "$O"/IS#ISOL*.d > "$WORK/isol.d"
 has "$WORK/isol.d" "AreaCheck(\"BG2600\")" "IS#ISOL*.DLG have no BG2600 (Candlekeep) check"
 hasnot "$WORK/isol.d" "AreaCheck(\"AR26" "IS#ISOL*.DLG check AR26xx instead of BG26xx"
+
+# --- BG1 content closes after chapter 7 (the party can return to BG1 areas) ----
+gate_all "$O" "$O/$SPAWN_SCRIPT.baf" "$O/BASSIL.d" "$O/BRAGE.d" "$O/MULAHE.d" "$O/KORAX.d" "$O/ULCAST.d" "$O/DAVAEO.d" "$O/NEB_.d" "$O/SAREVO.d"
+# Her BG1 talk states: in IS#ISOLJ, which EET_end merges into IS#I2J.
+gate_talk_states "$O/$J1.d"
+gate_destroy "$O/IS#ISOL.baf"
+gate_banters 12 "$O/IS#ISOLB.d" "$O/BIMOEN.d" "$O/BXZAR.d" "$O/BJAHEI.d" "$O/BVICON.d" "$O/ED#ELARB.d"
+gate_elara_bt "$O/IS#BTLDR.d" "$O/$J1.d"
+# The Candlekeep relocation (relocate.baf) exists only when she starts in
+# Candlekeep: check its source.
+for g in "$CH8" "$SOD0"; do
+  grep -qF "$g" "$REPO_DIR/IS_Isolde/bg1/baf/relocate.baf" || fail "bg1/baf/relocate.baf lacks $g"
+done
 
 # --- ToB chapters: vanilla 9 is 21 on EET -----------------------------------------
 has "$O/IS#I225.baf" "GlobalGT(\"Chapter\",\"GLOBAL\",21)" "IS#I225.BCS has no chapter 21 check"

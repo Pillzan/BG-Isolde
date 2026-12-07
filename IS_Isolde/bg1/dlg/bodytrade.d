@@ -241,14 +241,14 @@ APPEND ~IS#ISOLJ~
 // finds the grave herself and reads the way north from the ruts; that journal
 // entry (@6705) also carries the sexton's news, since his talk may never have
 // happened.
-IF ~Global("IS#BTTalk","GLOBAL",1) !Dead("IS#BTSEX")~ THEN BEGIN bt_grave
+IF ~Global("IS#BTTalk","GLOBAL",1) !Dead("IS#BTSEX") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN BEGIN bt_grave
   SAY @6740 = @6741 = @6742
   IF ~~ THEN REPLY @6743 DO ~SetGlobal("IS#BT","GLOBAL",3) SetGlobal("IS#BTTalk","GLOBAL",0)~ UNSOLVED_JOURNAL @6702 GOTO bt_grave_aldren
   IF ~~ THEN REPLY @6744 DO ~SetGlobal("IS#BT","GLOBAL",3) SetGlobal("IS#BTTalk","GLOBAL",0)~ UNSOLVED_JOURNAL @6702 GOTO bt_grave_sure
   IF ~~ THEN REPLY @6745 DO ~SetGlobal("IS#BT","GLOBAL",3) SetGlobal("IS#BTTalk","GLOBAL",0)~ UNSOLVED_JOURNAL @6702 GOTO bt_grave_well
 END
 
-IF ~Global("IS#BTTalk","GLOBAL",1) Dead("IS#BTSEX")~ THEN BEGIN bt_grave_alone
+IF ~Global("IS#BTTalk","GLOBAL",1) Dead("IS#BTSEX") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN BEGIN bt_grave_alone
   SAY @6750 = @6741 = @6742
   IF ~~ THEN REPLY @6743 DO ~SetGlobal("IS#BT","GLOBAL",3) SetGlobal("IS#BTTalk","GLOBAL",0)~ UNSOLVED_JOURNAL @6705 GOTO bt_grave_aldren
   IF ~~ THEN REPLY @6744 DO ~SetGlobal("IS#BT","GLOBAL",3) SetGlobal("IS#BTTalk","GLOBAL",0)~ UNSOLVED_JOURNAL @6705 GOTO bt_grave_sure
@@ -288,7 +288,7 @@ END
 // --- Beregost: the carter dead before he talked (IS#BTTalk 7) ---------------
 // Raised in AR3300 by bg1/baf/bodytrade.baf. She reads his purse instead and
 // reasons out the same pointer: Baldur's Gate, a buyer, the Docks.
-IF ~Global("IS#BTTalk","GLOBAL",7)~ THEN BEGIN bt_car_dead
+IF ~Global("IS#BTTalk","GLOBAL",7) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN BEGIN bt_car_dead
   SAY @6778 = @6779
   IF ~GlobalLT("Chapter","GLOBAL",5)~ THEN DO ~SetGlobal("IS#BT","GLOBAL",4) SetGlobal("IS#BTTalk","GLOBAL",0)~ UNSOLVED_JOURNAL @6708 EXIT
   IF ~GlobalGT("Chapter","GLOBAL",4)~ THEN DO ~SetGlobal("IS#BT","GLOBAL",4) SetGlobal("IS#BTTalk","GLOBAL",0)~ UNSOLVED_JOURNAL @6709 EXIT
@@ -297,7 +297,7 @@ END
 // --- The city still closed (IS#BTTalk 2) -------------------------------------
 // One line, played once (IS#BTWait), after the party leaves Beregost with the
 // trail pointing to a city that opens only in Chapter 5.
-IF ~Global("IS#BTTalk","GLOBAL",2)~ THEN BEGIN bt_wait
+IF ~Global("IS#BTTalk","GLOBAL",2) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN BEGIN bt_wait
   SAY @6780
   IF ~~ THEN DO ~SetGlobal("IS#BTWait","GLOBAL",1) SetGlobal("IS#BTTalk","GLOBAL",0)~ EXIT
 END
@@ -306,12 +306,12 @@ END
 // --- The Docks: the fence's note, or his body without it (IS#BTTalk 8) ------
 // Raised when the party has the note (any area), or once in AR1200 when the
 // fence is dead and the note not yet taken (bg1/baf/bodytrade.baf).
-IF ~Global("IS#BTTalk","GLOBAL",8) PartyHasItem("IS#BTNOT")~ THEN BEGIN bt_note
+IF ~Global("IS#BTTalk","GLOBAL",8) PartyHasItem("IS#BTNOT") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN BEGIN bt_note
   SAY @6820 = @6821
   IF ~~ THEN DO ~SetGlobal("IS#BT","GLOBAL",5) SetGlobal("IS#BTTalk","GLOBAL",0)~ UNSOLVED_JOURNAL @6791 EXIT
 END
 
-IF ~Global("IS#BTTalk","GLOBAL",8) !PartyHasItem("IS#BTNOT") Dead("IS#BTFEN")~ THEN BEGIN bt_fen_dead
+IF ~Global("IS#BTTalk","GLOBAL",8) !PartyHasItem("IS#BTNOT") Dead("IS#BTFEN") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN BEGIN bt_fen_dead
   SAY @6822
   IF ~~ THEN DO ~SetGlobal("IS#BTFenDead","GLOBAL",1) SetGlobal("IS#BTTalk","GLOBAL",0)~ UNSOLVED_JOURNAL @6792 EXIT
 END
@@ -319,7 +319,7 @@ END
 // The note was in the party's hands when the talk was raised, but the party no
 // longer has it, and the fence is alive: IS#BT stays 4, so he still gives the
 // address through his own talk.
-IF ~Global("IS#BTTalk","GLOBAL",8) !PartyHasItem("IS#BTNOT") !Dead("IS#BTFEN")~ THEN BEGIN bt_fen_alive
+IF ~Global("IS#BTTalk","GLOBAL",8) !PartyHasItem("IS#BTNOT") !Dead("IS#BTFEN") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN BEGIN bt_fen_alive
   SAY @6902
   IF ~~ THEN DO ~SetGlobal("IS#BTTalk","GLOBAL",0)~ UNSOLVED_JOURNAL @6904 EXIT
 END
@@ -328,7 +328,7 @@ END
 // Raised on a return to AR1200 with the fence dead, IS#BT still 4 and no note
 // in the party (bg1/baf/bodytrade.baf). IS#BTTalked stays 0, as on the note
 // path: Corlen does not yield.
-IF ~Global("IS#BTTalk","GLOBAL",9)~ THEN BEGIN bt_fen_asked
+IF ~Global("IS#BTTalk","GLOBAL",9) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN BEGIN bt_fen_asked
   SAY @6922
   IF ~~ THEN DO ~SetGlobal("IS#BT","GLOBAL",5) SetGlobal("IS#BTTalk","GLOBAL",0)~ UNSOLVED_JOURNAL @6923 EXIT
 END
@@ -337,14 +337,14 @@ END
 // Raised once the gang is beaten and Corlen is dead or dealt with. Without the
 // ledger she sends the party to search for it (IS#BTTalk 6, no talk; her
 // script raises 3 again once the party has it).
-IF ~Global("IS#BTTalk","GLOBAL",3) PartyHasItem("IS#LEDG")~ THEN BEGIN bt_ledger
+IF ~Global("IS#BTTalk","GLOBAL",3) PartyHasItem("IS#LEDG") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN BEGIN bt_ledger
   SAY @6860 = @6861 = @6862 = @6863
   IF ~~ THEN REPLY @6864 GOTO bt_ledger_him
   IF ~~ THEN REPLY @6865 GOTO bt_ledger_quiet
   IF ~~ THEN REPLY @6866 GOTO bt_ledger_sorry
 END
 
-IF ~Global("IS#BTTalk","GLOBAL",3) !PartyHasItem("IS#LEDG") Global("IS#BTLeader","GLOBAL",0)~ THEN BEGIN bt_ledger_none
+IF ~Global("IS#BTTalk","GLOBAL",3) !PartyHasItem("IS#LEDG") Global("IS#BTLeader","GLOBAL",0) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN BEGIN bt_ledger_none
   SAY @6877
   IF ~~ THEN DO ~SetGlobal("IS#BTTalk","GLOBAL",6)~ UNSOLVED_JOURNAL @6794 EXIT
 END
@@ -354,7 +354,7 @@ END
 // tied up), and the book is not in the party (lost, dropped, sold): she finds
 // it again herself, so the quest never ends at IS#BTTalk 6 on these paths. Only
 // when Corlen died in the fight (IS#BTLeader 0) is the ledger on his body.
-IF ~Global("IS#BTTalk","GLOBAL",3) !PartyHasItem("IS#LEDG") GlobalGT("IS#BTLeader","GLOBAL",0)~ THEN BEGIN bt_ledger_handed
+IF ~Global("IS#BTTalk","GLOBAL",3) !PartyHasItem("IS#LEDG") GlobalGT("IS#BTLeader","GLOBAL",0) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN BEGIN bt_ledger_handed
   SAY @6900
   IF ~~ THEN DO ~GiveItemCreate("IS#LEDG",Player1,0,0,0)~ GOTO bt_ledger
 END
@@ -383,7 +383,7 @@ END
 // --- The bodies (IS#BTTalk 4) -------------------------------------------------
 // Bury them with her (a fade, 500 XP) or refuse (she does it alone, later).
 // Both set IS#BT 8 and start the quest's own timer for the end talk.
-IF ~Global("IS#BTTalk","GLOBAL",4)~ THEN BEGIN bt_bodies
+IF ~Global("IS#BTTalk","GLOBAL",4) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN BEGIN bt_bodies
   SAY @6871
   IF ~~ THEN REPLY @6872 GOTO bt_bury
   IF ~~ THEN REPLY @6873 GOTO bt_bury_no
@@ -409,7 +409,7 @@ END
 // Raised by her script when IS#BTTimer runs out or the party rests (IS#BT 9).
 // A line for what became of Corlen (IS#BTLeader), one for the dead
 // (IS#BTBury), then the way home to Athkatla and the reward.
-IF ~Global("IS#BTTalk","GLOBAL",5)~ THEN BEGIN bt_end
+IF ~Global("IS#BTTalk","GLOBAL",5) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN BEGIN bt_end
   SAY @6880
   IF ~Global("IS#BTLeader","GLOBAL",0)~ THEN GOTO bt_end_dead
   IF ~Global("IS#BTLeader","GLOBAL",1)~ THEN GOTO bt_end_fist

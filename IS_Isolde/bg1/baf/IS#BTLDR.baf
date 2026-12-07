@@ -9,6 +9,10 @@
 //   IS#BTTalked  1 if the fence gave the hideout up through talk: only then
 //                does Corlen surrender
 //   IS#BTLeader  0 until the party decides what to do with him
+//
+// His two blocks that start a talk also need CHAPTER below 8 and
+// SOD_fromimport 0 (see bg1/baf/IS#ISOL.baf): on EET the party can return to
+// AR1312 in SoD, SoA and ToB. The fighting blocks are not gated.
 
 // Surrender below a quarter of his hit points, if the fence talked: he stops
 // fighting and calls out; the next block opens his surrender talk. First, so
@@ -33,6 +37,8 @@ IF
   !Allegiance(Myself,ENEMY)
   See([PC])
   CombatCounter(0)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
 THEN
   RESPONSE #100
     StartDialogueNoSet([PC])
@@ -64,6 +70,8 @@ IF
   Global("IS#BT","GLOBAL",6)
   Global("IS#BTHostile","GLOBAL",0)
   !Allegiance(Myself,ENEMY)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
 THEN
   RESPONSE #100
     StartDialogueNoSet([PC])

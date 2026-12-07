@@ -5,6 +5,12 @@
 // dialogue; every opening reply below makes it even again and restarts the
 // timer (%is_talk_next%, lib/bg1.tpa). Compiled with EVALUATE_BUFFER.
 //
+// Every talk state also needs CHAPTER below 8 and SOD_fromimport 0 (see
+// bg1/baf/IS#ISOL.baf): the script blocks that start a talk are gated, but a
+// player who clicks her uses this file directly, and a talk left ready (odd)
+// at the end of BG1 must not play in SoD, nor later on EET, where EET_end
+// merges IS#ISOLJ into IS#I2J (the join file of SoD, SoA and ToB).
+//
 // Seeds for the planned BG2 romance (read nowhere in BG1):
 //   IS#Warmth   +1 for each warm or tender reply (talks 3, 6, 7, 8)
 //   IS#Promise  1 if the player promised to go to Athkatla with her (talk 8)
@@ -12,7 +18,7 @@
 APPEND ~IS#ISOLJ~
 
 // --- Talk 1: fear of dying --------------------------------------------------
-IF ~Global("IS#Talk","GLOBAL",1)~ THEN BEGIN talk1
+IF ~Global("IS#Talk","GLOBAL",1) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN BEGIN talk1
   SAY @200
   IF ~~ THEN REPLY @201 DO ~%is_talk_next%~ GOTO talk1_everyone
   IF ~~ THEN REPLY @202 DO ~%is_talk_next%~ GOTO talk1_before
@@ -35,7 +41,7 @@ IF ~~ THEN BEGIN talk1_later
 END
 
 // --- Talk 2: the gravedigger's daughter --------------------------------------
-IF ~Global("IS#Talk","GLOBAL",3)~ THEN BEGIN talk2
+IF ~Global("IS#Talk","GLOBAL",3) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN BEGIN talk2
   SAY @210
   IF ~~ THEN REPLY @211 DO ~%is_talk_next%~ GOTO talk2_grim
   IF ~~ THEN REPLY @212 DO ~%is_talk_next%~ GOTO talk2_father
@@ -58,7 +64,7 @@ IF ~~ THEN BEGIN talk2_mother
 END
 
 // --- Talk 3: rain -------------------------------------------------------------
-IF ~Global("IS#Talk","GLOBAL",5)~ THEN BEGIN talk3
+IF ~Global("IS#Talk","GLOBAL",5) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN BEGIN talk3
   SAY @220
   IF ~~ THEN REPLY @221 DO ~%is_talk_next%~ GOTO talk3_leave
   IF ~~ THEN REPLY @222 DO ~%is_talk_next% IncrementGlobal("IS#Warmth","GLOBAL",1)~ GOTO talk3_warm
@@ -81,7 +87,7 @@ IF ~~ THEN BEGIN talk3_boots
 END
 
 // --- Talk 4 (Chapter 3+): Father Aldren -------------------------------------
-IF ~Global("IS#Talk","GLOBAL",7)~ THEN BEGIN talk4
+IF ~Global("IS#Talk","GLOBAL",7) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN BEGIN talk4
   SAY @230
   IF ~~ THEN REPLY @231 DO ~%is_talk_next%~ GOTO talk4_who
   IF ~~ THEN REPLY @232 DO ~%is_talk_next%~ GOTO talk4_family
@@ -104,7 +110,7 @@ IF ~~ THEN BEGIN talk4_later
 END
 
 // --- Talk 5 (Chapter 3+): Gorion's rite ---------------------------------------
-IF ~Global("IS#Talk","GLOBAL",9)~ THEN BEGIN talk5
+IF ~Global("IS#Talk","GLOBAL",9) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN BEGIN talk5
   SAY @240
   IF ~~ THEN REPLY @241 DO ~%is_talk_next%~ GOTO talk5_ran
   IF ~~ THEN REPLY @242 DO ~%is_talk_next%~ GOTO talk5_buried
@@ -139,7 +145,7 @@ IF ~~ THEN BEGIN talk5_no
 END
 
 // --- Talk 6 (Chapter 3+): the crypt -------------------------------------------
-IF ~Global("IS#Talk","GLOBAL",11)~ THEN BEGIN talk6
+IF ~Global("IS#Talk","GLOBAL",11) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN BEGIN talk6
   SAY @260
   IF ~~ THEN REPLY @261 DO ~%is_talk_next%~ GOTO talk6_tell
   IF ~~ THEN REPLY @262 DO ~%is_talk_next% IncrementGlobal("IS#Warmth","GLOBAL",1)~ GOTO talk6_sit
@@ -162,7 +168,7 @@ IF ~~ THEN BEGIN talk6_rest
 END
 
 // --- Talk 7 (Chapter 5+): counting ----------------------------------------------
-IF ~Global("IS#Talk","GLOBAL",13)~ THEN BEGIN talk7
+IF ~Global("IS#Talk","GLOBAL",13) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN BEGIN talk7
   SAY @270
   IF ~~ THEN REPLY @271 DO ~%is_talk_next%~ GOTO talk7_sweet
   IF ~~ THEN REPLY @272 DO ~%is_talk_next%~ GOTO talk7_aldren
@@ -185,7 +191,7 @@ IF ~~ THEN BEGIN talk7_me
 END
 
 // --- Talk 8 (Chapter 5+): what follows you -----------------------------------
-IF ~Global("IS#Talk","GLOBAL",15)~ THEN BEGIN talk8
+IF ~Global("IS#Talk","GLOBAL",15) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN BEGIN talk8
   SAY @280
   IF ~~ THEN REPLY @281 DO ~%is_talk_next%~ GOTO talk8_afraid
   IF ~~ THEN REPLY @282 DO ~%is_talk_next%~ GOTO talk8_leave

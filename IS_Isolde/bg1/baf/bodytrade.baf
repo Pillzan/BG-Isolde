@@ -7,11 +7,18 @@
 // creation is guarded by its own global, set in the same response, so a
 // dismissed and re-recruited Isolde never creates them twice. Nothing here
 // touches IS#Talk or IS#TalkTimer (the friendship talks).
+//
+// Every block also needs CHAPTER below 8 and SOD_fromimport 0 (see
+// bg1/baf/IS#ISOL.baf): on EET the party can return to BG1 areas in SoD, SoA
+// and ToB, and the quest closes with BG1. A quest left open at the end of BG1
+// is dropped: nothing creates a creature or raises a talk after chapter 7.
 
 // The closed-city line (IS#BTTalk 2) is pending but the city has opened
 // (Chapter 5): drop it unplayed, so she never says the gates are shut when
 // they are not. Before the start block, so it wins.
 IF
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
   Global("IS#BTTalk","GLOBAL",2)
   GlobalGT("Chapter","GLOBAL",4)
 THEN
@@ -24,6 +31,8 @@ END
 // the same conditions as the friendship talks. IS#BTTalk 6 (waiting for the
 // party to pick up the ledger) has no talk, so it never starts one.
 IF
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
   InParty(Myself)
   GlobalGT("IS#BTTalk","GLOBAL",0)
   !Global("IS#BTTalk","GLOBAL",6)
@@ -41,6 +50,8 @@ END
 // journal entry (written here, since no dialogue has run yet); every later
 // path (his talk, or his death) goes on from it.
 IF
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
   AreaCheck("%is_ar%4800")
   InParty(Myself)
   GlobalGT("IS#Talk","GLOBAL",7)
@@ -57,6 +68,8 @@ END
 // Nashkel, quest taken: the sexton waits at the robbed grave. When she
 // reaches him there, she reads it (IS#ISOLJ, bt_grave).
 IF
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
   AreaCheck("%is_ar%4800")
   InParty(Myself)
   Global("IS#BT","GLOBAL",2)
@@ -72,6 +85,8 @@ END
 // herself, so the quest never stalls. From stage 1 this also moves the quest
 // to 2; her grave talk then writes an entry that carries his news too.
 IF
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
   InParty(Myself)
   AreaCheck("%is_ar%4800")
   Dead("IS#BTSEX")
@@ -89,6 +104,8 @@ END
 // He has no script; the player clicks him to talk (IS#BTCAR.DLG), and his
 // story moves the quest to 4.
 IF
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
   AreaCheck("%is_ar%3300")
   InParty(Myself)
   Global("IS#BT","GLOBAL",3)
@@ -103,6 +120,8 @@ END
 // Beregost, the carter dead before he talked: she reads what he carried
 // instead (IS#ISOLJ, bt_car_dead, IS#BTTalk 7), so the quest never stalls.
 IF
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
   InParty(Myself)
   AreaCheck("%is_ar%3300")
   Dead("IS#BTCAR")
@@ -117,6 +136,8 @@ END
 // (Chapter < 5): one short line about waiting, played once, once the party
 // has left Beregost. Only when no other quest talk is pending.
 IF
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
   InParty(Myself)
   !AreaCheck("%is_ar%3300")
   Global("IS#BT","GLOBAL",4)
@@ -132,6 +153,8 @@ END
 // fence stands in the street. He has no script; the player clicks him to
 // talk (IS#BTFEN.DLG), and every way through his talk moves the quest to 5.
 IF
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
   AreaCheck("%is_ar%1200")
   InParty(Myself)
   GlobalGT("Chapter","GLOBAL",4)
@@ -148,6 +171,8 @@ END
 // from his pocket) before he talked: she reads it (IS#ISOLJ, bt_note), which
 // moves the quest to 5 with a journal entry. Any area.
 IF
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
   InParty(Myself)
   Global("IS#BT","GLOBAL",4)
   Global("IS#BTTalk","GLOBAL",0)
@@ -161,6 +186,8 @@ END
 // tells the party to search him (IS#ISOLJ, bt_fen_dead), with a journal entry.
 // The block above takes over when the note is picked up.
 IF
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
   InParty(Myself)
   AreaCheck("%is_ar%1200")
   Dead("IS#BTFEN")
@@ -178,6 +205,8 @@ END
 // the Docks with the quest still at 4: mark it (2), so that the next visit
 // can fall back on the dockhands if the note never turned up.
 IF
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
   InParty(Myself)
   Global("IS#BTFenDead","GLOBAL",1)
   !AreaCheck("%is_ar%1200")
@@ -192,6 +221,8 @@ END
 // the address she asked the dockhands for (IS#ISOLJ, bt_fen_asked, IS#BTTalk
 // 9), so the quest never stalls. IS#BTTalked stays 0: Corlen does not yield.
 IF
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
   InParty(Myself)
   AreaCheck("%is_ar%1200")
   Dead("IS#BTFEN")
@@ -209,6 +240,8 @@ END
 // address known (IS#BT 5): Corlen and his three men, neutral until his talk
 // (bg1/baf/IS#BTLDR.baf). AR1312 has no area script of its own.
 IF
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
   AreaCheck("%is_ar%1312")
   InParty(Myself)
   Global("IS#BT","GLOBAL",5)
@@ -227,6 +260,8 @@ END
 // Corlen dead in the fight (before or without surrendering): the gang is
 // beaten.
 IF
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
   InParty(Myself)
   Dead("IS#BTLDR")
   Global("IS#BT","GLOBAL",6)
@@ -240,6 +275,8 @@ END
 // surrender talk): the ledger talk (IS#ISOLJ, bt_ledger). Without the ledger
 // in the party it sends the party to search for it (IS#BTTalk 6).
 IF
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
   InParty(Myself)
   Global("IS#BT","GLOBAL",7)
   Global("IS#BTTalk","GLOBAL",0)
@@ -253,6 +290,8 @@ END
 
 // The ledger found after all: back to the ledger talk.
 IF
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
   InParty(Myself)
   Global("IS#BTTalk","GLOBAL",6)
   PartyHasItem("IS#LEDG")
@@ -265,6 +304,8 @@ END
 // (IS#BTTimer, %is_talk_delay% s, started by the bodies talk) has run out, or
 // after a rest.
 IF
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
   InParty(Myself)
   Global("IS#BT","GLOBAL",8)
   Global("IS#BTTalk","GLOBAL",0)

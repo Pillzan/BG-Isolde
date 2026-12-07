@@ -8,6 +8,43 @@
 //   IS#TalkTimer  real-time delay between talks (%is_talk_delay% s)
 //
 // Talks 1-3 can happen any time, talks 4-6 need CHAPTER 3+, 7-8 CHAPTER 5+.
+//
+// Every block that raises or starts a talk (here and in The Body Trade,
+// bg1/baf/bodytrade.baf) also needs CHAPTER below 8: on EET the party can
+// return to BG1 areas in SoD, SoA and ToB, and BG1 content closes after
+// chapter 7. Without SoD the chapter never passes 7 and the gate changes
+// nothing. They also need SOD_fromimport 0: SoD begins in chapter 7 (Korlasz's
+// tomb, the Ducal Palace), and the BG1 to SoD transition (BDSODTRN, on BG:EE
+// with SoD and on EET) sets SOD_fromimport 1. She has no talks in SoD.
+
+// A BG1 Isolde who never joined the party leaves once BG1 is over (CHAPTER 8
+// on: SoD, and on EET also SoA and ToB). On EET the party can walk back into
+// BG1 areas, and SoA creates an Isolde of its own (bg2/baf/spawn.baf) with the
+// same script name: without this block the one left waiting in the spawn area
+// would be a second copy. An Isolde who was ever in the party is never
+// touched: that one is the Isolde SoD and SoA move on.
+// "Never joined" is IS#Joined 0. Her dialogue sets it in the same action list
+// as JoinParty() on every path that recruits her (first meeting in Candlekeep
+// or at the waiting place, the meeting after Candlekeep, the re-recruitment
+// after a dismissal), so it is set the moment she joins, also for the copy
+// that relocate.baf creates. IS#TalkTimerStarted is set only on her first pass
+// in the party, one script round later: IS#Joined cannot be missed by a quick
+// change of chapter or area. BeenInParty cannot be used: it takes a script
+// name, not an object (BeenInParty(Myself) would test a creature named
+// "Myself"), and BeenInParty("IS#ISOL") is also true when the SoA Isolde of
+// that name has joined.
+// On BG:EE without SoD the chapter never passes 7; with SoD the BG1 areas
+// cannot be reached after chapter 7 and nothing moves a never-recruited
+// Isolde. The Body Trade's blocks are put on top of this script
+// (lib/bodytrade.tpa); the gates keep them apart from this block.
+IF
+  !InPartyAllowDead(Myself)
+  Global("IS#Joined","GLOBAL",0)
+  GlobalGT("CHAPTER","GLOBAL",7)
+THEN
+  RESPONSE #100
+    DestroySelf()
+END
 
 // The copy left behind in Candlekeep after the party met her again outside
 // (relocate.baf) removes itself when the party returns. Never in the party:
@@ -36,6 +73,8 @@ END
 IF
   InParty(Myself)
   RealGlobalTimerExpired("IS#TalkTimer","GLOBAL")
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
   OR(3)
     Global("IS#Talk","GLOBAL",0)
     Global("IS#Talk","GLOBAL",2)
@@ -48,6 +87,8 @@ END
 IF
   InParty(Myself)
   RealGlobalTimerExpired("IS#TalkTimer","GLOBAL")
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
   GlobalGT("CHAPTER","GLOBAL",2)
   OR(3)
     Global("IS#Talk","GLOBAL",6)
@@ -61,6 +102,8 @@ END
 IF
   InParty(Myself)
   RealGlobalTimerExpired("IS#TalkTimer","GLOBAL")
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
   GlobalGT("CHAPTER","GLOBAL",4)
   OR(2)
     Global("IS#Talk","GLOBAL",12)
@@ -84,6 +127,8 @@ IF
     Global("IS#Talk","GLOBAL",15)
   IsValidForPartyDialogue(Myself)
   IsValidForPartyDialogue(Player1)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
   CombatCounter(0)
   !See([ENEMY])
 THEN

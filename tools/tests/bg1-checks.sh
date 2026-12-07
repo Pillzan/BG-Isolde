@@ -24,6 +24,7 @@ for x in chitin.key data lang; do ln -s "$GAME_DIR/$x" "$WORK/$x"; done
 mkdir "$WORK/out"
 
 FAILED=0
+fail() { echo "check: $1"; FAILED=1; }
 
 # Repo-side checks first: they need no install.
 # Mid-game install: the quest adds no area file and patches no area script
@@ -140,6 +141,47 @@ for f in IS#ISOL.BCS IS#ISOLJ.DLG IS#BTSEX.DLG IS#BTCAR.DLG IS#BTFEN.DLG IS#BTLD
 done
 for f in IS#ISOL.baf IS#ISOLJ.d IS#BTSEX.d IS#BTCAR.d IS#BTFEN.d IS#BTLDR.d IS#BTLDR.baf IS#BTTHG.baf; do
   [ -s "$WORK/out/$f" ] || : > "$WORK/out/$f"
+done
+# BG1-only content closes after chapter 7 (chapter-gate.sh): the spawn script
+# (named in BG4800.ARE's header), the interjected dialogues, her banter file
+# and the companions' banter files, and Elara's (if her mod is installed).
+. "$REPO_DIR/tools/tests/chapter-gate.sh"
+copy_up() { # SOURCE-PATH -> out/NAME in upper case
+  cp "$1" "$WORK/out/$(basename "$1" | tr '[:lower:]' '[:upper:]')"
+}
+mkdir "$WORK/are"
+(cd "$WORK" && "$WEIDU" --game . --out are --biff-get BG4800.ARE >/dev/null 2>&1; "$WEIDU" --game . --out are --biff-get AR4800.ARE >/dev/null 2>&1)
+A=$(find "$WORK/are" "$GAME_DIR/override" -maxdepth 1 -type f \( -iname 'BG4800.ARE' -o -iname 'AR4800.ARE' \) | head -1)
+SPAWN_SCRIPT=$(python3 -I -c '
+import sys; d = open(sys.argv[1], "rb").read()
+print(d[0x94:0x9c].split(b"\0", 1)[0].decode("latin-1").upper())' "$A" 2>/dev/null)
+[ -n "$SPAWN_SCRIPT" ] || fail "could not read the area script name of Nashkel's ARE"
+GATE_FILES="$SPAWN_SCRIPT.BCS IS#ISOLB.DLG IS#ISOLJ.DLG BIMOEN.DLG BXZAR.DLG BJAHEI.DLG BVICON.DLG BASSIL.DLG BRAGE.DLG MULAHE.DLG KORAX.DLG ULCAST.DLG DAVAEO.DLG NEB.DLG SAREVO.DLG"
+HAVE_ELARA=0
+find "$GAME_DIR/override" -maxdepth 1 -type f -iname 'ED#ELARB.DLG' | grep -q . && HAVE_ELARA=1
+[ "$HAVE_ELARA" = 1 ] && GATE_FILES="$GATE_FILES ED#ELARB.DLG"
+for f in $GATE_FILES; do
+  g=$(find "$GAME_DIR/override" -maxdepth 1 -type f -iname "$f" | head -1)
+  [ -n "$g" ] && copy_up "$g" || fail "override/$f missing"
+done
+(cd "$WORK" && ls out | grep -E '\.(BCS|DLG)$' | sed 's|^|out/|' | tr '\n' '\0' |
+  xargs -0 "$WEIDU" --game . --use-lang en_US --noautoupdate --nofrom --out out >"$WORK/decompile.log" 2>&1)
+O="$WORK/out"
+[ -f "$O/$SPAWN_SCRIPT.baf" ] || fail "could not decompile $SPAWN_SCRIPT.BCS"
+gate_all "$O" "$O/$SPAWN_SCRIPT.baf" "$O/BASSIL.d" "$O/BRAGE.d" "$O/MULAHE.d" "$O/KORAX.d" "$O/ULCAST.d" "$O/DAVAEO.d" "$O/NEB.d" "$O/SAREVO.d"
+gate_talk_states "$O/IS#ISOLJ.d"
+gate_destroy "$O/IS#ISOL.baf"
+if [ "$HAVE_ELARA" = 1 ]; then
+  gate_banters 12 "$O/IS#ISOLB.d" "$O/BIMOEN.d" "$O/BXZAR.d" "$O/BJAHEI.d" "$O/BVICON.d" "$O/ED#ELARB.d"
+  # Her two lines in The Body Trade exist only if ED#ELARJ.DLG was there too.
+  if grep -q 'IS#BTElaraLdr' "$O/IS#BTLDR.d" 2>/dev/null; then gate_elara_bt "$O/IS#BTLDR.d" "$O/IS#ISOLJ.d"; fi
+else
+  gate_banters 4 "$O/IS#ISOLB.d" "$O/BIMOEN.d" "$O/BXZAR.d" "$O/BJAHEI.d" "$O/BVICON.d"
+fi
+# The Candlekeep relocation (relocate.baf) exists only when she starts in
+# Candlekeep: check its source.
+for g in "$CH8" "$SOD0"; do
+  grep -qF "$g" "$REPO_DIR/IS_Isolde/bg1/baf/relocate.baf" || fail "bg1/baf/relocate.baf lacks $g"
 done
 # Debugging: BG1_CHECKS_DUMP=DIR keeps a copy of the decompiled files.
 [ -n "${BG1_CHECKS_DUMP:-}" ] && mkdir -p "$BG1_CHECKS_DUMP" && cp "$WORK/out/"*.d "$WORK/out/"*.baf "$BG1_CHECKS_DUMP/"
@@ -491,7 +533,8 @@ if len(cl) != 1 or (qs and cl[0] > qs[0]):
 for v in sorted(set(re.findall(r'SetGlobal\("IS#BTTalk","GLOBAL",(\d+)\)', baf)) - {"0"}):
     term = 'Global("IS#BTTalk","GLOBAL",%s)' % v
     # IS#BTLeader is never negative, so GlobalGT(..,0) is the complement of Global(..,0).
-    extra = [re.sub(r'\s+', ' ', t.replace(term, '').replace('GlobalGT("IS#BTLeader","GLOBAL",0)', '!Global("IS#BTLeader","GLOBAL",0)')).strip()
+    # The BG1 gates (chapter 8 and SoD) are on every state alike: left out.
+    extra = [re.sub(r'\s+', ' ', t.replace(term, '').replace('GlobalLT("CHAPTER","GLOBAL",8)', '').replace('Global("SOD_fromimport","GLOBAL",0)', '').replace('GlobalGT("IS#BTLeader","GLOBAL",0)', '!Global("IS#BTLeader","GLOBAL",0)')).strip()
              for t, n, b in states(isolj) if term in t]
     if not extra:
         fail("IS#ISOLJ has no state for IS#BTTalk %s" % v)

@@ -12,9 +12,16 @@
 //
 // Banters 1-4 can happen any time, 5-8 need CHAPTER 3+. Elara's script name
 // is ED#ELARA.
+//
+// Every banter opening also needs CHAPTER below 8 and SOD_fromimport 0: on
+// EET the party can return to BG1 areas in SoD, SoA and ToB, and BG1 content
+// closes after chapter 7. SoD begins in chapter 7, and BDSODTRN sets
+// SOD_fromimport 1 (BG:EE with SoD and on EET). IS#ISOLB is her banter file in
+// SoD too (BDBANTER.2DA), and Imoen is in the party in SoD's prologue.
 
 // --- 1 (Isolde opens): what Elara prays for ---------------------------------
-CHAIN IF ~IsValidForPartyDialogue("%is_elara_dv%")
+CHAIN IF ~GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)
+IsValidForPartyDialogue("%is_elara_dv%")
 See("%is_elara_dv%")
 Global("IS#BElara","GLOBAL",0)
 RealGlobalTimerExpired("IS#BElaraTimer","GLOBAL")~ THEN ~IS#ISOLB~ is_elara1
@@ -28,7 +35,8 @@ RealGlobalTimerExpired("IS#BElaraTimer","GLOBAL")~ THEN ~IS#ISOLB~ is_elara1
 EXIT
 
 // --- 2 (Elara opens): the black wardrobe ---------------------------------------
-CHAIN IF ~IsValidForPartyDialogue("IS#ISOL")
+CHAIN IF ~GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)
+IsValidForPartyDialogue("IS#ISOL")
 See("IS#ISOL")
 Global("IS#BElara","GLOBAL",1)
 RealGlobalTimerExpired("IS#BElaraTimer","GLOBAL")~ THEN ~ED#ELARB~ is_elara2
@@ -43,7 +51,8 @@ RealGlobalTimerExpired("IS#BElaraTimer","GLOBAL")~ THEN ~ED#ELARB~ is_elara2
 EXIT
 
 // --- 3 (Isolde opens): courage ----------------------------------------------
-CHAIN IF ~IsValidForPartyDialogue("%is_elara_dv%")
+CHAIN IF ~GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)
+IsValidForPartyDialogue("%is_elara_dv%")
 See("%is_elara_dv%")
 Global("IS#BElara","GLOBAL",2)
 RealGlobalTimerExpired("IS#BElaraTimer","GLOBAL")~ THEN ~IS#ISOLB~ is_elara3
@@ -58,7 +67,8 @@ RealGlobalTimerExpired("IS#BElaraTimer","GLOBAL")~ THEN ~IS#ISOLB~ is_elara3
 EXIT
 
 // --- 4 (Elara opens): prayers for enemies -------------------------------------
-CHAIN IF ~IsValidForPartyDialogue("IS#ISOL")
+CHAIN IF ~GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)
+IsValidForPartyDialogue("IS#ISOL")
 See("IS#ISOL")
 Global("IS#BElara","GLOBAL",3)
 RealGlobalTimerExpired("IS#BElaraTimer","GLOBAL")~ THEN ~ED#ELARB~ is_elara4
@@ -73,7 +83,8 @@ RealGlobalTimerExpired("IS#BElaraTimer","GLOBAL")~ THEN ~ED#ELARB~ is_elara4
 EXIT
 
 // --- 5 (Isolde opens, Chapter 3+): fathers ----------------------------------
-CHAIN IF ~IsValidForPartyDialogue("%is_elara_dv%")
+CHAIN IF ~GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)
+IsValidForPartyDialogue("%is_elara_dv%")
 See("%is_elara_dv%")
 GlobalGT("CHAPTER","GLOBAL",2)
 Global("IS#BElara","GLOBAL",4)
@@ -89,7 +100,8 @@ RealGlobalTimerExpired("IS#BElaraTimer","GLOBAL")~ THEN ~IS#ISOLB~ is_elara5
 EXIT
 
 // --- 6 (Elara opens, Chapter 3+): fear ----------------------------------------
-CHAIN IF ~IsValidForPartyDialogue("IS#ISOL")
+CHAIN IF ~GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)
+IsValidForPartyDialogue("IS#ISOL")
 See("IS#ISOL")
 GlobalGT("CHAPTER","GLOBAL",2)
 Global("IS#BElara","GLOBAL",5)
@@ -105,7 +117,8 @@ RealGlobalTimerExpired("IS#BElaraTimer","GLOBAL")~ THEN ~ED#ELARB~ is_elara6
 EXIT
 
 // --- 7 (Isolde opens, Chapter 3+): Athkatla ---------------------------------
-CHAIN IF ~IsValidForPartyDialogue("%is_elara_dv%")
+CHAIN IF ~GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)
+IsValidForPartyDialogue("%is_elara_dv%")
 See("%is_elara_dv%")
 GlobalGT("CHAPTER","GLOBAL",2)
 Global("IS#BElara","GLOBAL",6)
@@ -120,7 +133,8 @@ RealGlobalTimerExpired("IS#BElaraTimer","GLOBAL")~ THEN ~IS#ISOLB~ is_elara7
 EXIT
 
 // --- 8 (Elara opens, Chapter 3+): the stew -------------------------------------
-CHAIN IF ~IsValidForPartyDialogue("IS#ISOL")
+CHAIN IF ~GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)
+IsValidForPartyDialogue("IS#ISOL")
 See("IS#ISOL")
 GlobalGT("CHAPTER","GLOBAL",2)
 Global("IS#BElara","GLOBAL",7)
