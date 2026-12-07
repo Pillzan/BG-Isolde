@@ -13,6 +13,7 @@ When bodies began to vanish from Athkatla's graves, she and her mentor, Father A
 ## Features
 
 - **A Fighter/Cleric from level 1.** Lawful Neutral, with strong STR, WIS and CON. She fights on the front line, casts priest spells and turns undead.
+- **A quest of her own: "The Body Trade".** A detective story that starts in Nashkel, when robbed graves remind her of Athkatla, and ends in the city of Baldur's Gate with a ledger that answers part of her question. It needs Chapter 3 or later for the start and Chapter 5 or later for the end.
 - **Her mentor's mace.** Final Mercy +1 hits undead harder and casts Remove Fear once per day. Only she can wield it.
 - **Ready to fight.** She comes with chain mail, a shield, a war hammer, a sling with bullets and a few potions.
 - **Eight personal conversations.** As you travel, she talks about death, her father, rainy evenings, Father Aldren and the night in the crypt. These talks unfold across the whole game.
@@ -45,7 +46,7 @@ The second component brings Isolde to Baldur's Gate II: Enhanced Edition. She ha
 - **Elara Dawnshield.** If you have the Elara Dawnshield mod for Shadows of Amn, the two friends meet again and talk.
 - **Banters and interjections.** She trades words with several of the other companions, and she speaks up at key moments of the story.
 
-**Walkthrough.** Stuck, or want to know every route? The [quest walkthrough](WALKTHROUGH.md) covers *The Unquiet Dead* and its ending in Throne of Bhaal step by step. **It contains spoilers** for the whole quest, all its outcomes and her epilogue.
+**Walkthrough.** Stuck, or want to know every route? The [quest walkthrough](WALKTHROUGH.md) covers the Baldur's Gate quest *The Body Trade*, then *The Unquiet Dead* and its ending in Throne of Bhaal, step by step. **It contains spoilers** for the quests, all their outcomes and her epilogue. Its first part is safe if you have not played the later games; stop reading after it.
 
 **Installing it.** Run the installer in your Baldur's Gate II: Enhanced Edition folder and choose the component *Isolde Ashveil NPC for BG2:EE (Shadows of Amn)*. Start a new game or load a Shadows of Amn save.
 
@@ -93,6 +94,7 @@ It is a +1 mace that deals an extra 1d4 damage to undead and can cast Remove Fea
 Isolde has a lot to say once she trusts you.
 
 - **Conversations with you.** She asks whether you fear dying. She tells you about her father, who kept a tally of every grave he dug, about why she loves the sound of rain, and about Father Aldren and the night in the crypt. She offers to speak the rites for Gorion. Later in the journey, she confesses that she counts the party every night before she sleeps, and she asks what kind of death follows you.
+- **A quest on the road: The Body Trade.** In Nashkel, robbed graves look like the work she followed in Athkatla. A sexton, a carter, a fence in the Docks of Baldur's Gate and a gang with a ledger lead her to the first answer about what happened to Father Aldren's body. You can play it from Chapter 3, and it finishes in Chapter 5 or later, once the city is open.
 - **A friendship with Elara.** A paladin of Torm and a priest of the dead do not see the world the same way. Over eight banters they argue about prayer, courage and enemies, talk about their fathers and their fears, and end up the kind of friends who tell each other the stew has died.
 - **Banters with companions.** She teases Imoen, warns Xzar, finds common ground with Jaheira and keeps her distance from Viconia.
 - **Comments in key moments.** She speaks up when the dead are not allowed to rest: Mulahey and his skeletons, Bassilus and his undead "family", Korax the talking ghoul and the ghost of Ulcaster. She also has words for Brage, the mage Davaeorn, the child-murderer Neb, and Sarevok, when he boasts of killing Gorion.
@@ -103,7 +105,7 @@ All of her dialogue is written text in the style of the original game. She speak
 
 You need Baldur's Gate: Enhanced Edition for the first component, and Baldur's Gate II: Enhanced Edition for the second and third. The Throne of Bhaal component needs the Shadows of Amn component. Each is installed into its own game folder. If you own Siege of Dragonspear on Steam or GOG, merge it into Baldur's Gate first with [DLC Merger](https://github.com/Argent77/A7-DlcMerger). WeiDU mods need this.
 
-1. Download `IS_Isolde-v0.2.1.zip` from the [latest release](../../releases/latest).
+1. Download `IS_Isolde-v0.3.0.zip` from the [latest release](../../releases/latest).
 2. Unzip it into your game folder, the one that contains `chitin.key`.
 3. Run the installer:
    - On macOS, double-click `setup-IS_Isolde.command`. If macOS blocks it, run this first in Terminal inside the game folder:
@@ -112,7 +114,7 @@ You need Baldur's Gate: Enhanced Edition for the first component, and Baldur's G
      ```
    - On Windows or Linux, get [WeiDU](https://github.com/WeiDUorg/weidu/releases) and rename it to `setup-IS_Isolde.exe` (Windows) or `setup-IS_Isolde` (Linux). Then run it.
 4. Choose English and install.
-5. Start a new game, or load a save from before your first visit to Nashkel. In Baldur's Gate II, see "Isolde in Shadows of Amn" and "Isolde in Throne of Bhaal" above.
+5. Start a new game, or load a save from before your first visit to Nashkel. If Isolde is already in your party in a game under way, run the installer again and carry on: *The Body Trade* starts in Nashkel once she has finished her fourth talk, in Chapter 3 or later. In Baldur's Gate II, see "Isolde in Shadows of Amn" and "Isolde in Throne of Bhaal" above.
 
 **With Elara Dawnshield:** install Elara first, then Isolde. If Isolde is installed first, their banters are left out. To add them, reinstall Isolde. This holds for each component, including Throne of Bhaal, and also if you uninstall Elara and install her again later.
 
@@ -120,6 +122,6 @@ To uninstall, run the installer again and choose Uninstall. Don't load saves tha
 
 ## About this version
 
-Version 0.2.1 adds a spoiler walkthrough of her quest ([WALKTHROUGH.md](WALKTHROUGH.md)), also included in the download. Version 0.2.0 added the Throne of Bhaal component: her summoning by the Fate Spirit, seven friendship conversations, the end of her quest, her romance talks and invitations, banters, Final Mercy +5 and her epilogues. Version 0.1.0 had the Baldur's Gate: Enhanced Edition component and the Baldur's Gate II: Enhanced Edition component for Shadows of Amn. The Enhanced Edition Trilogy (EET) is not supported yet, and there is no custom voice acting.
+Version 0.3.0 adds her first quest, *The Body Trade*, to the Baldur's Gate component. It also rewords three lines in her first meeting in Shadows of Amn so that they fit players who did the quest and players who did not. The walkthrough ([WALKTHROUGH.md](WALKTHROUGH.md)) now covers it too. Version 0.2.1 added the spoiler walkthrough of her Shadows of Amn quest, also included in the download. Version 0.2.0 added the Throne of Bhaal component: her summoning by the Fate Spirit, seven friendship conversations, the end of her quest, her romance talks and invitations, banters, Final Mercy +5 and her epilogues. Version 0.1.0 had the Baldur's Gate: Enhanced Edition component and the Baldur's Gate II: Enhanced Edition component for Shadows of Amn. The Enhanced Edition Trilogy (EET) is not supported yet, and there is no custom voice acting.
 
 The installer is [WeiDU](https://github.com/WeiDUorg/weidu), released under the GPL.
