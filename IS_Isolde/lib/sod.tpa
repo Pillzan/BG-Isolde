@@ -13,10 +13,31 @@
 // she refuses to leave. She has no quests or talks in SoD. Nothing brings her
 // back after the arrest (chapter 13). Points: lib/config.tpa (is_sod_*).
 //
+// In the party she has five banters with SoD's companions (Rasaad, Baeloth,
+// Minsc, Dorn, Neera), two with Elara Dawnshield (only if ED#ELARB exists) and
+// six interjections in SoD scenes the party cannot miss (bg1/dlg/sod_banters.d,
+// sod_elara.d, sod_interjections.d; text in tra/english/sod.tra). No talks or
+// quests. Included after bg1.tpa (IS#ISOLB), and on EET after bg2.tpa and
+// tob.tpa (IS#I2J, her SoD join file there), so the interjections can name
+// %is_sod_join%.
+//
 // Files:
 //   BD0101.BCS, BD7100.BCS, BD3000.BCS  the areas' own scripts (named in the
 //                           ARE header), extended with bg1/baf/sod_move.baf
 //   IS#ISOLP.DLG            reunion and SoD dismissal states (bg1/dlg/sod.d)
+//   IS#ISOLB.DLG            banters she opens in SoD (bg1/dlg/sod_banters.d,
+//                           sod_elara.d)
+//   IS#ISOLJ.DLG            her SoD interjection lines (BG:EE; on EET they go
+//                           into IS#I2J, her SoD join file there)
+//   ED#ELARB.DLG            Elara's side of her SoD banter with Elara (if the
+//                           mod is installed)
+//   BDDORNB.DLG, BDNEERAB.DLG  Dorn's and Neera's banter files: created empty
+//                           when missing (no SoD game ships them), then given
+//                           the banters they open
+//   BDRASAAJ, BDBAELOJ, BDMINSCJ, BDDORNJ, BDNEERAJ.DLG  the companions'
+//                           lines in her banters (EET: RASAADJ, BAELOTHJ,
+//                           MINSCJ, DORNJ, NEERAJ; is_sod_j_<NAME>)
+//   BDLIIA, BDBENCE, BDCAELAR, BDHEPHER.DLG  the interjections
 //   BDDIALOG.2DA            her SoD row (BG:EE; lib/eet.tpa writes it on EET)
 //   BDBANTER.2DA            her SoD banter row; created on BG:EE, which names
 //                           the table in CAMPAIGN.2DA but ships none
@@ -71,6 +92,27 @@ END
 COMPILE EVALUATE_BUFFER ~IS_Isolde/bg1/dlg/sod.d~
 
 // -----------------------------------------------------------------------------
+// Banters and interjections in SoD
+// -----------------------------------------------------------------------------
+// BDBANTER.2DA names BDDORNB and BDNEERAB as Dorn's and Neera's banter files,
+// but SoD's banters are scripted and no game ships these DLGs. An empty one is
+// created where missing, so the banters these two open can be CHAINed into it,
+// and the engine plays them when it picks Dorn or Neera for a banter (the
+// BDBANTER rows: EET's own; added below on BG:EE).
+ACTION_FOR_EACH is_sod_bfile IN BDDORNB BDNEERAB BEGIN
+  ACTION_IF NOT (FILE_EXISTS_IN_GAME ~%is_sod_bfile%.DLG~) BEGIN
+    COMPILE EVALUATE_BUFFER ~IS_Isolde/bg1/dlg/sod_banter_file.d~
+  END
+END
+COMPILE EVALUATE_BUFFER ~IS_Isolde/bg1/dlg/sod_banters.d~
+// With Elara Dawnshield (ED_Elara) installed first, as for the BG1 banters
+// (lib/bg1.tpa; on EET her component 3 is installed before this one).
+ACTION_IF (FILE_EXISTS_IN_GAME ~ED#ELARB.DLG~) BEGIN
+  COMPILE EVALUATE_BUFFER ~IS_Isolde/bg1/dlg/sod_elara.d~
+END
+COMPILE EVALUATE_BUFFER ~IS_Isolde/bg1/dlg/sod_interjections.d~
+
+// -----------------------------------------------------------------------------
 // SoD NPC tables (BG:EE; lib/eet.tpa writes every table row on EET). The
 // tables are the ones CAMPAIGN.2DA names for the SOD campaign (PDIALOG and
 // INTERDIA columns): BDDIALOG and BDBANTER in BG:EE. BG:EE ships no
@@ -111,4 +153,16 @@ ACTION_IF NOT is_eet BEGIN
   END
   APPEND ~%is_sod_interdia%.2DA~ ~IS#ISOL  IS#ISOLB~
     UNLESS ~^IS#ISOL[ %TAB%]~
+  // Dorn's and Neera's banter files (see above), as EET's BDBANTER.2DA has
+  // them, so the banters they open with her are played on BG:EE too.
+  APPEND ~%is_sod_interdia%.2DA~ ~DORN      BDDORNB~
+    UNLESS ~^DORN[ %TAB%]~
+  APPEND ~%is_sod_interdia%.2DA~ ~NEERA     BDNEERAB~
+    UNLESS ~^NEERA[ %TAB%]~
+  // Elara's banter file, for the banter she opens (her own SoD part adds the
+  // same row, and does not add it twice).
+  ACTION_IF (FILE_EXISTS_IN_GAME ~ED#ELARB.DLG~) BEGIN
+    APPEND ~%is_sod_interdia%.2DA~ ~ED#ELARA  ED#ELARB~
+      UNLESS ~^ED#ELARA[ %TAB%]~
+  END
 END

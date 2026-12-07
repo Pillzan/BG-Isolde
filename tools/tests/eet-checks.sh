@@ -156,6 +156,12 @@ SPAWN_SCRIPT=$(python3 -I -c '
 import sys; d = open(sys.argv[1], "rb").read()
 print(d[0x94:0x9c].split(b"\0", 1)[0].decode("latin-1").upper())' "$OV/BG4800.ARE" 2>/dev/null)
 [ -n "$SPAWN_SCRIPT" ] || fail "could not read the area script name of override/BG4800.ARE (or the ARE is not in override)"
+# Companion files her SoD banters CHAIN into (where they exist): the SoD names,
+# EET_end's merged BG1 names, and the banter files of Dorn and Neera.
+for n in BDDORNB BDNEERAB BDRASAAJ BDBAELOJ BDMINSCJ BDDORNJ BDNEERAJ DORNJ NEERAJ RASAADJ BAELOTHJ MINSCJ BDORN_ BNEERA_; do
+  g=$(find "$OV" -maxdepth 1 -type f -iname "$n.DLG" | head -1)
+  [ -n "$g" ] && copy_up "$g"
+done
 (cd "$WORK" && ls out | sed 's|^|out/|' | tr '\n' '\0' |
   xargs -0 "$WEIDU" --game . --use-lang en_US --noautoupdate --nofrom --out out >"$WORK/decompile.log" 2>&1)
 for f in "$WORK"/out/*.BCS "$WORK"/out/*.DLG; do
@@ -230,22 +236,21 @@ sod_dialogue "$O/IS#ISOLP.d"
 has "$O/IS#I225.baf" "GlobalGT(\"Chapter\",\"GLOBAL\",21)" "IS#I225.BCS has no chapter 21 check"
 hasnot "$O/IS#I225.baf" "GlobalGT(\"Chapter\",\"GLOBAL\",9)" "IS#I225.BCS still uses chapter 9"
 
-# --- Transfers into her join files resolve (EET_end merges them into IS#I2J) --
-# Every EXTERN into IS#I2J, IS#ISOLJ or IS#I25J, in her own DLGs and the
-# vanilla DLGs she patches, must name a state that exists in the target. With
-# EET_end installed every one of them points into IS#I2J.
-perl -e '
-  my %n; my $bad = 0; my $seen = 0;
-  for my $f (@ARGV) { open my $h, "<", $f or next; local $/; my $t = <$h>;
-    (my $b = $f) =~ s{.*/}{}; $b =~ s/\.d$//i; $n{uc $b} = () = $t =~ /^IF .*?THEN BEGIN \d+/msg; }
-  for my $f (@ARGV) { open my $h, "<", $f or next; local $/; my $t = <$h>;
-    while ($t =~ /EXTERN ~(IS#I2J|IS#ISOLJ|IS#I25J)~ (\d+)/gi) {
-      my ($to, $s) = (uc $1, $2); $seen++;
-      if (!exists $n{$to} || $s >= $n{$to}) {
-        (my $b = $f) =~ s{.*/}{}; 
-        print "check: $b: EXTERN ~$to~ $s, but $to has ", ($n{$to} // "no"), " states\n"; $bad = 1; } } }
-  print "check: no EXTERN into her join files found\n" and $bad = 1 unless $seen;
-  exit $bad' "$O"/*.d || FAILED=1
+# --- SoD banters and interjections (lib/sod.tpa) ---------------------------------
+# Her SoD join file is IS#I2J before and after EET_end (lib/eet.tpa). The
+# companions' own files differ with EET_end: before it BDDORNJ, after it
+# EET_end has merged them into DORNJ, so both names are decompiled where they
+# exist (the checks look for the lines by their text, wherever they ended up).
+sod_interjections "$O" IS#I2J
+ELARA=0; [ -f "$O/ED#ELARB.d" ] && ELARA=1
+sod_banters "$O" "$ELARA" eet
+
+# --- Every transfer in the decompiled dialogues resolves -------------------------
+# EXTERN ~FILE~ STATE (also the "+ cond + @n EXTERN" form) and GOTO STATE must
+# name a state of the decompiled FILE; the states are collected into a set, so
+# gaps in the numbering do not hide a missing one. With EET_end installed every
+# transfer into her join files points into IS#I2J.
+sod_dangling "$O"
 
 [ "$FAILED" = 0 ] && echo "eet-checks: all checks passed"
 exit $FAILED

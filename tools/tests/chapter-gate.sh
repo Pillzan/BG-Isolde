@@ -74,7 +74,8 @@ gate_elara_bt() {
 }
 
 # gate_banters N FILE...: her BG1 banters (globals IS#BImoen, IS#BXzar,
-# IS#BJaheira, IS#BViconia and IS#BElara 0-7, in IS#ISOLB, the companions'
+# IS#BJaheira, IS#BViconia and IS#BElara 0-7 (8 and 9 are the SoD banters with
+# Elara, which need the opposite: SoD), in IS#ISOLB, the companions'
 # banter files and ED#ELARB) must stop in SoD, as her talks do: each opening
 # state carries both gates. IS#ISOLB is her banter file in SoD too
 # (BDBANTER.2DA), and Imoen is in the party in SoD's prologue. N is 12 with
@@ -85,7 +86,7 @@ gate_banters() {
     for my $f (@ARGV) { open my $h, "<", $f or next; local $/; my $x = <$h>;
       while ($x =~ /^IF (?:WEIGHT #-?\d+ [^~]*)?~([^~]*)~ THEN BEGIN/mg) {
         my $t = $1;
-        next unless $t =~ /(?<!!)Global\("IS#B(Imoen|Xzar|Jaheira|Viconia|Elara)","GLOBAL",(\d+)\)/i;
+        next unless $t =~ /(?<!!)Global\("IS#B(Imoen|Xzar|Jaheira|Viconia|Elara)","GLOBAL",([0-7])\)/i;
         my $g = lc "$1$2"; $seen{$g} = 1;
         $bad{$g} = 1 unless $t =~ /GlobalLT\("CHAPTER","GLOBAL",8\)/i && $t =~ /Global\("SOD_fromimport","GLOBAL",0\)/i;
       } }
