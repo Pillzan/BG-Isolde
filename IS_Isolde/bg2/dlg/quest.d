@@ -297,8 +297,8 @@ CHAIN ~IS#ALDR~ is_al_rest
   == ~IS#I2J~ @1792
   == ~IS#ALDR~ @1793
 END
-  IF ~Global("IS#I2Wish","GLOBAL",2)~ THEN DO ~SetGlobal("IS#I2Quest","GLOBAL",10) SetGlobal("IS#Faith","GLOBAL",1) SetGlobal("IS#I2Against","GLOBAL",1) SetGlobal("IS#I2Rested","GLOBAL",0) SetGlobal("IS#I2Recon","GLOBAL",0) RealSetGlobalTimer("IS#I2TalkTimer","GLOBAL",%is_bg2_talk_delay%) TakePartyItem("IS#MERC2") DestroyItem("IS#MERC2") GiveItemCreate("IS#MERC3","IS#I2",0,0,0)~ SOLVED_JOURNAL @1707 EXIT
-  IF ~!Global("IS#I2Wish","GLOBAL",2)~ THEN DO ~SetGlobal("IS#I2Quest","GLOBAL",10) SetGlobal("IS#Faith","GLOBAL",1) SetGlobal("IS#I2Against","GLOBAL",0) SetGlobal("IS#I2RomFreeze","GLOBAL",0) SetGlobal("IS#I2Recon","GLOBAL",0) RealSetGlobalTimer("IS#I2TalkTimer","GLOBAL",%is_bg2_talk_delay%) TakePartyItem("IS#MERC2") DestroyItem("IS#MERC2") GiveItemCreate("IS#MERC3","IS#I2",0,0,0)~ SOLVED_JOURNAL @1707 EXIT
+  IF ~Global("IS#I2Wish","GLOBAL",2)~ THEN DO ~SetGlobal("IS#I2Quest","GLOBAL",10) SetGlobal("IS#Faith","GLOBAL",1) SetGlobal("IS#I2Against","GLOBAL",1) SetGlobal("IS#I2Rested","GLOBAL",0) SetGlobal("IS#I2Recon","GLOBAL",0) RealSetGlobalTimer("IS#I2TalkTimer","GLOBAL",%is_bg2_talk_delay%) TakePartyItem("IS#MERC2") DestroyItem("IS#MERC2") GiveItemCreate("IS#MERC3","IS#I2",0,0,0) ActionOverride("IS#I2",EquipMostDamagingMelee())~ SOLVED_JOURNAL @1707 EXIT
+  IF ~!Global("IS#I2Wish","GLOBAL",2)~ THEN DO ~SetGlobal("IS#I2Quest","GLOBAL",10) SetGlobal("IS#Faith","GLOBAL",1) SetGlobal("IS#I2Against","GLOBAL",0) SetGlobal("IS#I2RomFreeze","GLOBAL",0) SetGlobal("IS#I2Recon","GLOBAL",0) RealSetGlobalTimer("IS#I2TalkTimer","GLOBAL",%is_bg2_talk_delay%) TakePartyItem("IS#MERC2") DestroyItem("IS#MERC2") GiveItemCreate("IS#MERC3","IS#I2",0,0,0) ActionOverride("IS#I2",EquipMostDamagingMelee())~ SOLVED_JOURNAL @1707 EXIT
 
 // --- Mortality: to the Dawnmaster of Lathander. Against her wish if she -------
 // hoped for Rest. Final Mercy and IS#Faith change at the temple (DAWNMAS).
@@ -318,7 +318,7 @@ CHAIN ~IS#ALDR~ is_al_acc
   == ~IS#I2J~ @1800
   == ~IS#ALDR~ @1801
 END
-  IF ~~ THEN DO ~SetGlobal("IS#I2Quest","GLOBAL",13) SetGlobal("IS#Faith","GLOBAL",3) SetGlobal("IS#I2Against","GLOBAL",1) SetGlobal("IS#I2Rested","GLOBAL",0) SetGlobal("IS#I2Recon","GLOBAL",0) RealSetGlobalTimer("IS#I2TalkTimer","GLOBAL",%is_bg2_talk_delay%) TakePartyItem("IS#MERC2") DestroyItem("IS#MERC2") GiveItemCreate("IS#MERC3","IS#I2",0,0,0)~ SOLVED_JOURNAL @1709 EXIT
+  IF ~~ THEN DO ~SetGlobal("IS#I2Quest","GLOBAL",13) SetGlobal("IS#Faith","GLOBAL",3) SetGlobal("IS#I2Against","GLOBAL",1) SetGlobal("IS#I2Rested","GLOBAL",0) SetGlobal("IS#I2Recon","GLOBAL",0) RealSetGlobalTimer("IS#I2TalkTimer","GLOBAL",%is_bg2_talk_delay%) TakePartyItem("IS#MERC2") DestroyItem("IS#MERC2") GiveItemCreate("IS#MERC3","IS#I2",0,0,0) ActionOverride("IS#I2",EquipMostDamagingMelee())~ SOLVED_JOURNAL @1709 EXIT
 
 // --- Mortality done: a living man says goodbye and leaves the crypt. ---------
 // Started by aldr.baf when the party next sees him (IS#I2Quest 12).
@@ -378,7 +378,7 @@ CHAIN ~DAWNMAS~ is_dm_done
   == ~IS#I2J~ @1821
   == ~DAWNMAS~ @1822
 END
-  IF ~~ THEN DO ~SetGlobal("IS#I2Quest","GLOBAL",12) SetGlobal("IS#Faith","GLOBAL",2) RealSetGlobalTimer("IS#I2TalkTimer","GLOBAL",%is_bg2_talk_delay%) TakePartyItem("IS#MERC2") DestroyItem("IS#MERC2") GiveItemCreate("IS#MERC3","IS#I2",0,0,0)~ SOLVED_JOURNAL @1708 EXIT
+  IF ~~ THEN DO ~SetGlobal("IS#I2Quest","GLOBAL",12) SetGlobal("IS#Faith","GLOBAL",2) RealSetGlobalTimer("IS#I2TalkTimer","GLOBAL",%is_bg2_talk_delay%) TakePartyItem("IS#MERC2") DestroyItem("IS#MERC2") GiveItemCreate("IS#MERC3","IS#I2",0,0,0) ActionOverride("IS#I2",EquipMostDamagingMelee())~ SOLVED_JOURNAL @1708 EXIT
 
 // =============================================================================
 // Reconciliation (IS#I2J, IS#I2Recon 1). Readied by IS#I2.BCS once the outcome

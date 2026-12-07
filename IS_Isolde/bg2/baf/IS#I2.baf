@@ -118,6 +118,8 @@ IF
     Global("IS#I2Quest","GLOBAL",12)
     Global("IS#I2Quest","GLOBAL",13)
   PartyHasItem("IS#MERC2")
+  CombatCounter(0)
+  !See([ENEMY])
   RealGlobalTimerExpired("IS#I2MercTimer","GLOBAL")
 THEN
   RESPONSE #100
@@ -285,7 +287,7 @@ IF
   AreaCheck("AR0800")
   OR(2)
     RealGlobalTimerExpired("IS#I2TalkTimer","GLOBAL")
-    NearLocation(Myself,2190,1085,20)
+    NearLocation(Myself,2211,1163,20)
 %is_i2_no_recon%%is_i2_no_romother%%is_i2_no_after%%is_i2_no_rom%%is_i2_no_friend%THEN
   RESPONSE #100
     SetGlobal("IS#I2Clue","GLOBAL",3)
