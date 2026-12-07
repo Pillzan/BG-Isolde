@@ -14,8 +14,10 @@
 //   IS#ALDT.BCS   script tob/baf/aldt.baf
 //
 // Patched in place and restored on uninstall: PDIALOG.2DA and INTERDIA.2DA
-// (her rows, added by component 1), FATESP.DLG, AR4500.BCS, and component 1's
-// IS#I2.BCS and IS#I2D.BCS.
+// (her rows, added by component 1), FATESP.DLG, AR4500.BCS, AR6200.BCS, the
+// ToB banter files BSAREV25, BIMOEN25, BVICON25 and BJAHEI25 (and ED#E25B if
+// Elara's ToB component is installed), and component 1's IS#I2.BCS and
+// IS#I2D.BCS.
 
 // -----------------------------------------------------------------------------
 // Scripts and dialogue
@@ -40,7 +42,9 @@ OUTER_FOR (v = 1; v <= 13; v += 2) BEGIN
 END
 OUTER_SPRINT is_i25_no_recon ~  !Global("IS#I25Recon","GLOBAL",1)%LNL%~
 OUTER_SPRINT is_i25_no_ald ~~
-OUTER_FOR (v = 1; v <= 5; v += 2) BEGIN
+// Aldren's follow-up is ready at 1 or 3 (Mortality's second step); it never
+// reaches another odd value.
+OUTER_FOR (v = 1; v <= 3; v += 2) BEGIN
   OUTER_SPRINT is_i25_no_ald ~%is_i25_no_ald%  !Global("IS#I25Ald","GLOBAL",%v%)%LNL%~
 END
 OUTER_SPRINT is_i25_no_soa ~~
@@ -79,6 +83,16 @@ END
 // IS#I25Friend becomes even again, the timer restarts, and the romance may
 // take the next turn (IS#I2RomTurn 0, as in SoA).
 OUTER_SPRINT is_i25_friend_next ~IncrementGlobal("IS#I25Friend","GLOBAL",1) RealSetGlobalTimer("IS#I25Timer","GLOBAL",%is_tob_talk_delay%) SetGlobal("IS#I2RomTurn","GLOBAL",0)~
+// The cold note of friendship talks 5-7: a choice against her wish (IS#I2Against
+// 1) still waiting for the ToB reconciliation (IS#I25Recon 1 or 2), and its
+// exact complement.
+OUTER_SPRINT is_i25_cold ~Global("IS#I2Against","GLOBAL",1)
+GlobalGT("IS#I25Recon","GLOBAL",0)
+GlobalLT("IS#I25Recon","GLOBAL",3)~
+OUTER_SPRINT is_i25_not_cold ~OR(3)
+!Global("IS#I2Against","GLOBAL",1)
+Global("IS#I25Recon","GLOBAL",0)
+GlobalGT("IS#I25Recon","GLOBAL",2)~
 // The ToB romance (tob/dlg/talks.d, romance part).
 // - The romance-opening reply of friendship talk 1 (IS#I2RomActive 0): the
 //   romance starts at its first talk, and the SoA invitations, never offered,
@@ -241,6 +255,9 @@ COPY_EXISTING ~INTERDIA.2DA~ ~override~
 // 4 x 2.5 = 10. 60 + 7 + 10 = 77.
 // CLABFI01 and CLABPR01 give no innates up to level 13. Same script name and
 // death variable (IS#I2), so every global and Dead() check carries on.
+// Proficiencies: a multiclass Fighter gains a slot every 3 levels, so levels
+// 9 and 12 add two pips to IS#I2's Mace 3, War Hammer 1, Sword and Shield
+// Style 2 (lib/bg2.tpa): War Hammer 2 and Sword and Shield Style 3.
 // -----------------------------------------------------------------------------
 COPY_EXISTING ~IS#I2.CRE~ ~override/IS#I2T.CRE~
   WRITE_LONG  0x18 2500000      // current XP (Fighter 13 / Cleric 13)
@@ -274,13 +291,16 @@ COPY_EXISTING ~IS#I2.CRE~ ~override/IS#I2T.CRE~
   ADD_MEMORIZED_SPELL ~SPPR515~ #4 ~priest~     // Repulse Undead
   ADD_MEMORIZED_SPELL ~SPPR607~ #5 ~priest~     // Heal
   ADD_MEMORIZED_SPELL ~SPPR609~ #5 ~priest~     // False Dawn
+  LPF ALTER_EFFECT INT_VAR match_opcode = 233 match_parameter2 = 97  parameter1 = 2 END // War Hammer
+  LPF ALTER_EFFECT INT_VAR match_opcode = 233 match_parameter2 = 112 parameter1 = 3 END // Sword and Shield Style
   BUT_ONLY
 
 // -----------------------------------------------------------------------------
 // Final Mercy +5: component 1's IS#MERC3 with enchantment 5, melee THAC0 +5 and
-// damage +6 (1d6+6: the mod's maces keep the vanilla mace's inherent +1, as the
-// +1 deals 1d6+2 and the +3 deals 1d6+4). The once-a-day Negative Plane Protection, the bonus damage
-// against undead and the restriction to IS#I2 (opcode 319) are kept.
+// damage +6 (1d6+6: the mod's maces keep the vanilla mace's inherent +1, as
+// the +1 deals 1d6+2 and the +3 deals 1d6+4). The once-a-day Negative Plane
+// Protection, the bonus damage against undead and the restriction to IS#I2
+// (opcode 319) are kept.
 // -----------------------------------------------------------------------------
 COPY_EXISTING ~IS#MERC3.ITM~ ~override/IS#MERC5.ITM~
   SAY NAME2 @5000

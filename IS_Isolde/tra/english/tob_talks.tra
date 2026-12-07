@@ -4,24 +4,24 @@
 // --- Friendship talks (tob/dlg/talks.d), @5300-@5499 ---
 
 // --- Talk 1: Bhaal's children and death ---
-@5300 = ~Saradush. I keep counting the ones the hunters left in the streets, and the count will not come out even. Every one of them a child of Bhaal, and every one of them somebody's child first.
+@5300 = ~The hunters again. I keep counting the ones they leave by the roadside, and the count will not come out even. Every one of them a child of Bhaal, and every one of them somebody's child first.
 
 Death I understand, <CHARNAME>. This is not death. This is a harvest, and someone out there is sharpening the scythe with your name on it.~
-@5301 = ~Saradush. I keep counting the ones the hunters left in the streets, and the count will not come out even. Every one of them a child of Bhaal, and every one of them somebody's child first.
+@5301 = ~The hunters again. I keep counting the ones they leave by the roadside, and the count will not come out even. Every one of them a child of Bhaal, and every one of them somebody's child first.
 
 Death I understand, <CHARNAME>. This is not death. This is a harvest, and someone out there is sharpening the scythe with your name on it.
 
-(She is quiet for a moment.) And Aldren is still waiting in Athkatla for me to finish what I started. I cannot go back now, not with this hunting you. He has waited years. I tell myself he will forgive me a few more months. I am less sure I will forgive myself.~
+(She is quiet for a moment.) And Aldren. I left Athkatla with his story unfinished, and I cannot go back now, not with this hunting you. I tell myself he will forgive me a few more months. I am less sure I will forgive myself.~
 @5302 = ~They were Bhaalspawn. Perhaps the world is better off.~
 @5303 = ~I won't let them harvest me. Or you.~
 @5304 = ~What happens to us when we die? To the ones with his blood?~
-@5305 = ~Better off without frightened people hiding in a town under siege? (A long, level look.) They were not their father. Neither are you. If I start counting the dead by their blood, I shall have to start with you, and I refuse to do my arithmetic that way.~
+@5305 = ~Better off without frightened people running from the hunters? (A long, level look.) They were not their father. Neither are you. If I start counting the dead by their blood, I shall have to start with you, and I refuse to do my arithmetic that way.~
 @5306 = ~Good. I am a priest of the dead; I would rather not have to be one of yours. Keep breathing, <CHARNAME>. It is the one thing I have never been able to do for anybody.~
 @5307 = ~Their souls go where every soul goes. Their essence... that is something else, and it goes to whoever holds the knife. I do not like a death with a profit in it. It is the first thing I have ever seen that makes me angry at dying itself.~
 @5308 = ~I will keep counting. Someone ought to, while the hunters are busy.~
 // Romance opening (the reply) and its stub; the romance component fills the stub.
 @5310 = ~Let the dead wait a moment. I would rather talk about you.~
-@5311 = ~(She looks at you, and a slow, surprised smile reaches her eyes.) That is the least dutiful thing anyone has said to me since Saradush. Hold that thought, <CHARNAME>. I mean to come back to it.~
+@5311 = ~(She looks at you, and a slow, surprised smile reaches her eyes.) That is the least dutiful thing anyone has said to me in months. Hold that thought, <CHARNAME>. I mean to come back to it.~
 
 // --- Talk 2: what she wants afterwards ---
 @5320 = ~A question, since you are the one with a god's inheritance on offer. Afterwards. When the last of your siblings is dead or crowned. What do you want?
@@ -32,7 +32,7 @@ I ask because I realised last night that I have never once asked it of myself.~
 @5323 = ~I'll think about afterwards when there is one.~
 @5324 = ~Cheating. But fair. (She thinks about it honestly, which takes a while.) A small temple somewhere with bad roads, so nobody important visits. A graveyard I can keep straight. A bakery within walking distance. And people to come home to. That last one surprised me.~
 @5325 = ~It exists. I have buried a great many people who had one, and most of them only noticed at the end. I would like you to notice it while it is happening.~
-@5326 = ~Spoken like a soldier. Aldren used to say a soldier's plan for the future is to have one. (A dry smile.) I will hold you to the "when", then. Not "if".~
+@5326 = ~Spoken like a soldier, whatever your trade. Aldren used to say a soldier's plan for the future is to have one. (A dry smile.) I will hold you to the "when", then. Not "if".~
 @5327 = ~Whatever you choose, I would like a say in the guest list. That is all I ask.~
 
 // --- Talk 3: her god (reacts to her faith) ---
@@ -43,7 +43,7 @@ A priest notices when her god starts paying attention to someone else.~
 @5342 = ~Do you ever doubt?~
 @5343 = ~What do you actually pray for?~
 @5344 = ~Gods rarely tell their priests their opinions. We are expected to have the decency to guess.~
-@5345 = ~(A sharp look, then a rueful one.) You have been paying attention.~
+@5345 = ~(A sharp look, then a rueful one.) Every priest doubts. The honest ones admit it and pray anyway. Here is where I have got to, for now.~
 @5346 = ~Mostly that the dead are counted correctly. Lately, that the living stay that way.~
 @5347 = ~Jergal keeps the ledger, and he does not care for drama. A dead god's child, a throne going spare... to him it is one more account to close properly. I find that steadying. When everything around you is a prophecy, it helps to serve the one god who only wants the paperwork right.~
 @5348 = ~Jergal. Still Jergal, after everything in Athkatla. He never answered me there, not in words, but he kept the pen steady when my hand was shaking, and I have decided that counts as an answer. Whatever happens at that throne, someone will write it down truthfully. I find I need that.~
@@ -73,7 +73,7 @@ I woke up and for a moment I did not know which of us was the ghost.~
 @5394 = ~He was the most patient man I ever knew, and the most stubborn, which is the same thing pointed in different directions.~
 @5395 = ~Regret is a ledger with only one column. I try not to keep it. I fail.~
 @5396 = ~So people say. Then they spend the whole morning thinking about them.~
-@5397 = ~I never found him, you know. Somewhere under Athkatla an old priest is wearing a stranger's will, and I left the city without him. I tell myself the gods' business came first. Jergal would agree. Aldren would agree. I am the only one who doesn't.~
+@5397 = ~I never found him, you know. Somewhere a necromancer is still wearing an old priest's body, and I walked away from the search to follow you. I tell myself the gods' business came first. Jergal would agree. Aldren would agree. I am the only one who doesn't.~
 @5398 = ~I found him, and I did not finish it. He is still in the dark under the Graveyard District, still himself, still waiting for me to decide what he is. And here I am, a world away, deciding the fate of the world instead. It is easier. That is what shames me.~
 @5399 = ~He is at rest. I said the rite with his own words and he corrected my pronunciation. Some nights I am still angry that it was the right thing to do. Then I sleep, and he is there with the spade, and I think he forgives me for being angry.~
 @5400 = ~The temple has not finished with him. He is waiting, alive in all but the last step, and I am not there. If I die out here before he takes his first honest breath, I want you to go and tell him I meant to be.~
@@ -86,6 +86,8 @@ I woke up and for a moment I did not know which of us was the ghost.~
 @5406 = ~He is at rest. It came late, and not in any way I ever imagined, a world away from the tomb where I left him. But the ledger is closed, and his name is in the right column. Some nights that is enough. Most nights.~
 @5407 = ~He is dead. An old man's death, in a bed, the way he wanted. I have his letter, and it asks me to say the rite for him, and I have not said it yet. I keep telling myself I am waiting for a quiet night. I am waiting until I can bear to close the book.~
 @5408 = ~He is still down there in the dark, keeping his promise, because that was the answer we gave him. Out here, with gods dying around us, it seems a small thing to have let one old man stay. Some nights it seems the largest thing I have ever done.~
+// Cold note after a choice against her wish, until the ToB reconciliation (talks 5-7)
+@5409 = ~(Then, more quietly.) And you and I have still not finished talking about what was chosen for him. I have not forgotten. I am only waiting until I can say it kindly.~
 
 // --- Talk 6: her own death, and yours ---
 @5420 = ~Half-elves live long enough to bury nearly everyone and not long enough to stop minding. I made my peace with that years ago. Then I met you, and now I find I am doing the sums again.
@@ -98,6 +100,7 @@ If you become a god, you outlive me. If you stay mortal, you might not outlive n
 @5425 = ~(A small, real smile.) That is the oldest prayer there is, and the only one I am sure is answered.~
 @5426 = ~Mortality. Every time. Not because it is noble. Because the whole of my faith is that endings give the middle its meaning, and I would hate to find out I was wrong by becoming the exception.~
 @5427 = ~Whatever you choose, I will count you. Even gods can be counted. They simply dislike it.~
+@5428 = ~(She looks away.) I meant all of that. I am also still angry with you about Aldren, and I would rather you heard it from me than guessed it. Both are true at once. I am used to that.~
 
 // --- Talk 7: before the Throne ---
 @5440 = ~We are close now. I can feel it like weather. Before we go any further, I want to say something while there is still a "further" to go.
@@ -110,6 +113,7 @@ You have spent this whole journey surrounded by death: your father's, your sibli
 @5445 = ~You could have. You would have done it worse, with fewer funerals properly conducted. (She bumps your shoulder with hers.) But I am glad you didn't have to.~
 @5446 = ~(She laughs, properly, for the first time in days.) No. And I mean to keep it that way. That was not a eulogy; it was a receipt.~
 @5447 = ~Whatever waits at the end, I will be beside you when we get there. After that, we will see who has to bury whom.~
+@5448 = ~(A pause.) We still owe each other a conversation about Father Aldren. Not tonight. But before the end, if there is time, and I would like there to be time.~
 
 // --- The romance in Throne of Bhaal (tob/dlg/talks.d), @5500-@5799 ---
 
@@ -152,7 +156,7 @@ I have spent my life making peace with the dead. I am good at it. What I have ne
 @5541 = ~Stay with me tonight.~
 @5542 = ~No, Isolde. Not tonight, and not later.~
 @5543 = ~(Her hand finds yours.) Then tonight. (When the camp is asleep, she comes to your bedroll without a word. What follows belongs to the two of you, and the night keeps it.)~
-@5544 = ~(She closes her eyes for a moment, then opens them and nods.) Then that is settled, and I am glad to know. Sleep well, <CHARNAME>. I mean it.~
+@5544 = ~(She closes her eyes for a moment, then opens them and nods.) Then that is settled, and I am glad to know. Thank you for saying it plainly, <CHARNAME>. I mean that.~
 @5545 = ~In Amn I offered you a promise and you did not take it. I am not offering it again because I have forgotten; I am offering it because I meant it, and gods are dying, and I would rather be refused than leave it unsaid. Will you have it?~
 @5546 = ~I'll have it. And you'll have mine.~
 @5547 = ~I can't, Isolde. I'm sorry.~
@@ -244,11 +248,11 @@ I have decided something. Whatever happens today, last night was not borrowed ag
 // The other-romance talk (IS#I2RomOther 1)
 @5650 = ~I am going to say this once, and then we need not say it again.
 
-I have seen how things are between you and someone else in this company. (She raises a hand before you can answer.) I am not asking you to choose. Half-elves learn early that people love more than one thing at once. But I would rather know where I stand than guess, especially now, with so little time left to guess in.~
+I have seen how things are between you and someone else. (She raises a hand before you can answer.) I am not asking you to choose. Half-elves learn early that people love more than one thing at once. But I would rather know where I stand than guess, especially now, with so little time left to guess in.~
 @5651 = ~You're not a footnote, Isolde. What we have is real.~
 @5652 = ~I care about you both. I won't pretend otherwise.~
 @5653 = ~It's complicated. I'm still working it out.~
-@5654 = ~(She studies you, then nods once.) Good. Then that is all I needed. I do not keep score, <CHARNAME>. Only the ledger, and you are in it either way.~
+@5654 = ~(She studies you, then nods once.) Good. Then that is all I needed. I keep a ledger, <CHARNAME>, not a tally of rivals, and you are in it either way.~
 @5655 = ~(A dry smile.) Honest. I can live with honest. I am not going anywhere, and neither, it seems, are they. We shall manage it like grown people.~
 @5656 = ~Most things worth having are. Work it out, then. I am patient; it is my profession. I only wanted you to know I had noticed, and that I am still here.~
 @5657 = ~That is all. We need not speak of it again unless you want to.~

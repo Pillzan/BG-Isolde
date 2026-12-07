@@ -53,8 +53,10 @@ The third component follows her into the last act of the story. It needs the Sha
 
 **How she joins.** If Isolde is in your party at the end of Shadows of Amn, she comes along. If she is not, ask the Fate Spirit in the pocket plane to bring her. She greets old friends as friends and strangers as strangers.
 
-- **Her story.** In seven new conversations she talks about being a child of Bhaal, her faith and what she wants afterwards. The loose end of her quest from Athkatla is tied up, in a way that depends on how you left it.
-- **Romance.** If your romance with her is active, it carries on, with two more invitations. If you never began one, it can still begin in Throne of Bhaal, and nothing she feels ends because of someone else.
+**In the party.** If she comes along from Shadows of Amn, she keeps her own level and gear. If the Fate Spirit brings her, she is a Fighter 13 / Cleric 13 with her Athkatla equipment, a full set of priest spells and Final Mercy (+3 if her quest in Athkatla was settled, +1 if not).
+
+- **Her story.** In seven new friendship conversations she talks about the hunted children of Bhaal, her faith, the Throne and what she wants afterwards. The loose end of her quest from Athkatla is tied up, in a way that depends on how you left it.
+- **Romance.** If your romance with her is active, it carries on, with six new romance talks and two more invitations. If you never began one, it can still begin in Throne of Bhaal, and nothing she feels ends because of someone else.
 - **Final Mercy +5.** Her mentor's mace reaches its last form.
 - **Banters.** She trades words with Elara, Imoen, Jaheira, Viconia and Sarevok.
 - **Epilogues.** One short epilogue closes her story at the end of the game, shaped by her faith and, if you are together, by how your own story ends. The original epilogues follow.
@@ -110,12 +112,12 @@ You need Baldur's Gate: Enhanced Edition for the first component, and Baldur's G
 4. Choose English and install.
 5. Start a new game, or load a save from before your first visit to Nashkel. In Baldur's Gate II, see "Isolde in Shadows of Amn" and "Isolde in Throne of Bhaal" above.
 
-**With Elara Dawnshield:** install Elara first, then Isolde. If Isolde is installed first, their banters are left out. To add them, reinstall Isolde. This holds for each component, including Throne of Bhaal.
+**With Elara Dawnshield:** install Elara first, then Isolde. If Isolde is installed first, their banters are left out. To add them, reinstall Isolde. This holds for each component, including Throne of Bhaal, and also if you uninstall Elara and install her again later.
 
 To uninstall, run the installer again and choose Uninstall. Don't load saves that contain Isolde after you uninstall.
 
 ## About this version
 
-Version 0.2.0 adds the Throne of Bhaal component: her summoning by the Fate Spirit, seven conversations, the end of her quest, her romance, banters, Final Mercy +5 and her epilogues. Version 0.1.0 had the Baldur's Gate: Enhanced Edition component and the Baldur's Gate II: Enhanced Edition component for Shadows of Amn. The Enhanced Edition Trilogy (EET) is not supported yet, and there is no custom voice acting.
+Version 0.2.0 adds the Throne of Bhaal component: her summoning by the Fate Spirit, seven friendship conversations, the end of her quest, her romance talks and invitations, banters, Final Mercy +5 and her epilogues. Version 0.1.0 had the Baldur's Gate: Enhanced Edition component and the Baldur's Gate II: Enhanced Edition component for Shadows of Amn. The Enhanced Edition Trilogy (EET) is not supported yet, and there is no custom voice acting.
 
 The installer is [WeiDU](https://github.com/WeiDUorg/weidu), released under the GPL.

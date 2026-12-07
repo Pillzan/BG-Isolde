@@ -19,8 +19,8 @@
 //
 // Talk 1 has two openings. While the SoA quest is unresolved (IS#I2Quest
 // below 10, or 11: the rite never done; also when she was first met in ToB)
-// her opening (@5301) adds that Aldren still waits in Athkatla and she cannot
-// go back now.
+// her opening (@5301) adds that she left Aldren's story unfinished in Athkatla
+// and cannot go back now.
 // Each opening also holds the ToB romance-opening reply, offered only while
 // IS#I2RomActive is 0, with no gender, race or other-romance check. It starts
 // the ToB romance (is_i25_rom_start in lib/tob.tpa: IS#I2RomActive 1, the SoA
@@ -32,6 +32,10 @@
 // alive), or the time between Mortality's letter and rite (IS#I25Ald 2/3).
 // Only while nothing has happened in ToB (IS#I25End 0) does it fall back to
 // the SoA outcome (lib/tob.tpa builds the transitions).
+//
+// Talks 5-7 end with a cold note (@5409, @5428, @5448) while a choice against
+// her wish waits for the ToB reconciliation (IS#I2Against 1 and IS#I25Recon
+// 1 or 2: is_i25_cold in lib/tob.tpa), as the SoA friendship talks do.
 //
 // Talk 3 reacts to IS#Faith (0 Jergal, as she was before SoA or when met in
 // ToB; 1 Jergal; 2 Kelemvor; 3 doubt). Talk 5 reacts to IS#I2Quest (below 3
@@ -204,57 +208,74 @@ IF ~~ THEN BEGIN is_t5_c
 
 IF ~~ THEN BEGIN is_t5_lost
   SAY @5397 = @5403
-  IF ~~ THEN EXIT
+  IF ~%is_i25_cold%~ THEN GOTO is_t5_cold
+  IF ~%is_i25_not_cold%~ THEN EXIT
 END
 
 IF ~~ THEN BEGIN is_t5_open
   SAY @5398 = @5403
-  IF ~~ THEN EXIT
+  IF ~%is_i25_cold%~ THEN GOTO is_t5_cold
+  IF ~%is_i25_not_cold%~ THEN EXIT
 END
 
 IF ~~ THEN BEGIN is_t5_rest
   SAY @5399 = @5403
-  IF ~~ THEN EXIT
+  IF ~%is_i25_cold%~ THEN GOTO is_t5_cold
+  IF ~%is_i25_not_cold%~ THEN EXIT
 END
 
 IF ~~ THEN BEGIN is_t5_pending
   SAY @5400 = @5403
-  IF ~~ THEN EXIT
+  IF ~%is_i25_cold%~ THEN GOTO is_t5_cold
+  IF ~%is_i25_not_cold%~ THEN EXIT
 END
 
 IF ~~ THEN BEGIN is_t5_mortal
   SAY @5401 = @5403
-  IF ~~ THEN EXIT
+  IF ~%is_i25_cold%~ THEN GOTO is_t5_cold
+  IF ~%is_i25_not_cold%~ THEN EXIT
 END
 
 IF ~~ THEN BEGIN is_t5_accept
   SAY @5402 = @5403
-  IF ~~ THEN EXIT
+  IF ~%is_i25_cold%~ THEN GOTO is_t5_cold
+  IF ~%is_i25_not_cold%~ THEN EXIT
 END
 
 // After Aldren's follow-up in ToB (tob/dlg/aldren.d), by how it ended.
 IF ~~ THEN BEGIN is_t5_died
   SAY @5404 = @5403
-  IF ~~ THEN EXIT
+  IF ~%is_i25_cold%~ THEN GOTO is_t5_cold
+  IF ~%is_i25_not_cold%~ THEN EXIT
 END
 
 IF ~~ THEN BEGIN is_t5_lives
   SAY @5405 = @5403
-  IF ~~ THEN EXIT
+  IF ~%is_i25_cold%~ THEN GOTO is_t5_cold
+  IF ~%is_i25_not_cold%~ THEN EXIT
 END
 
 IF ~~ THEN BEGIN is_t5_laid
   SAY @5406 = @5403
-  IF ~~ THEN EXIT
+  IF ~%is_i25_cold%~ THEN GOTO is_t5_cold
+  IF ~%is_i25_not_cold%~ THEN EXIT
 END
 
 IF ~~ THEN BEGIN is_t5_letter
   SAY @5407 = @5403
-  IF ~~ THEN EXIT
+  IF ~%is_i25_cold%~ THEN GOTO is_t5_cold
+  IF ~%is_i25_not_cold%~ THEN EXIT
 END
 
 IF ~~ THEN BEGIN is_t5_spared
   SAY @5408 = @5403
+  IF ~%is_i25_cold%~ THEN GOTO is_t5_cold
+  IF ~%is_i25_not_cold%~ THEN EXIT
+END
+
+// Cold note: a choice against her wish not yet reconciled in ToB.
+IF ~~ THEN BEGIN is_t5_cold
+  SAY @5409
   IF ~~ THEN EXIT
 END
 
@@ -268,16 +289,24 @@ END
 
 IF ~~ THEN BEGIN is_t6_a
   SAY @5424 = @5427
-  IF ~~ THEN EXIT
+  IF ~%is_i25_cold%~ THEN GOTO is_t6_cold
+  IF ~%is_i25_not_cold%~ THEN EXIT
 END
 
 IF ~~ THEN BEGIN is_t6_b
   SAY @5425 = @5427
-  IF ~~ THEN EXIT
+  IF ~%is_i25_cold%~ THEN GOTO is_t6_cold
+  IF ~%is_i25_not_cold%~ THEN EXIT
 END
 
 IF ~~ THEN BEGIN is_t6_c
   SAY @5426 = @5427
+  IF ~%is_i25_cold%~ THEN GOTO is_t6_cold
+  IF ~%is_i25_not_cold%~ THEN EXIT
+END
+
+IF ~~ THEN BEGIN is_t6_cold
+  SAY @5428
   IF ~~ THEN EXIT
 END
 
@@ -291,16 +320,24 @@ END
 
 IF ~~ THEN BEGIN is_t7_a
   SAY @5444 = @5447
-  IF ~~ THEN EXIT
+  IF ~%is_i25_cold%~ THEN GOTO is_t7_cold
+  IF ~%is_i25_not_cold%~ THEN EXIT
 END
 
 IF ~~ THEN BEGIN is_t7_b
   SAY @5445 = @5447
-  IF ~~ THEN EXIT
+  IF ~%is_i25_cold%~ THEN GOTO is_t7_cold
+  IF ~%is_i25_not_cold%~ THEN EXIT
 END
 
 IF ~~ THEN BEGIN is_t7_c
   SAY @5446 = @5447
+  IF ~%is_i25_cold%~ THEN GOTO is_t7_cold
+  IF ~%is_i25_not_cold%~ THEN EXIT
+END
+
+IF ~~ THEN BEGIN is_t7_cold
+  SAY @5448
   IF ~~ THEN EXIT
 END
 

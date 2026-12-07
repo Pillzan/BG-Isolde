@@ -42,6 +42,7 @@ Global("IS#I25BJaheira","GLOBAL",0)~ THEN ~IS#I25B~ is_i25_jaheira
 EXIT
 
 // --- 3. Viconia: keeping and letting go (Viconia opens) -------------------------
+// Her answer follows her faith: settled (IS#Faith below 3) or in doubt (3).
 CHAIN IF ~InParty("IS#I2")
 IsValidForPartyDialogue("IS#I2")
 See("IS#I2")
@@ -49,7 +50,8 @@ Global("IS#I25BViconia","GLOBAL",0)~ THEN ~BVICON25~ is_i25_viconia
   @6240 DO ~SetGlobal("IS#I25BViconia","GLOBAL",1)~
   == ~IS#I25B~ @6241
   == ~BVICON25~ @6242
-  == ~IS#I25B~ @6243
+  == ~IS#I25B~ IF ~GlobalLT("IS#Faith","GLOBAL",3)~ THEN @6243
+  == ~IS#I25B~ IF ~GlobalGT("IS#Faith","GLOBAL",2)~ THEN @6247
   == ~BVICON25~ @6244
   == ~IS#I25B~ @6245
   == ~BVICON25~ @6246

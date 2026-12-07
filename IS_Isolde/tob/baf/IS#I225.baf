@@ -22,17 +22,20 @@
 //   IS#I2Inv1-4       (SoA) invitations, plus 4 = skipped in ToB
 //   IS#I2RomNight     (SoA) 1 while the night invitation is being started
 //   IS#I2RomOther     (SoA) other-romance talk: 1 ready, 2 said, once a game
-//   IS#I2Inv5         ToB invitations, values as IS#I2Inv1-4 (0 not offered,
-//   IS#I2Inv6         1 accepted, 2 declined once, 3 declined twice), plus
-//                     4 = skipped (never offered)
-//   IS#I25Ald         Aldren's follow-up: 0 not started, odd = a step is ready,
-//                     even = waiting, 20 = done
+//   IS#I2Inv5         ToB invitations: 0 not offered, 1 accepted, 2 declined
+//   IS#I2Inv6         once, 3 declined twice. Never set to 4 (only the SoA
+//                     invitations are skipped); the ending block accepts 4
+//                     for every invitation alike
+//   IS#I25Ald         Aldren's follow-up: 0 not started, 1 or 3 = a step is
+//                     ready, 2 = waiting (Mortality), 20 = done
 //   IS#I25End         how Aldren's story ended: 1 at peace (Rest), 2 died a
 //                     mortal man, 3 laid to rest in ToB, 4 spared again
 //   IS#I25Recon       ToB reconciliation talk: 1 ready, 2 waiting (after a
 //                     choice against her wish or a cold answer), 3 reconciled
 //   IS#I25AldT        1 once the pocket plane has created "Aldren",
 //                     IS#ALDT (Acceptance follow-up), so never twice
+//   IS#I2RomFreeze    (SoA) 1 while a choice against her wish freezes the
+//                     romance; the warm reconciliation answers clear it
 //   IS#I2Bio          1 once one of her epilogues has been shown
 //   IS#I25B<Name>     a ToB banter played
 //   IS#I2TMerc        LOCALS: 1 once Final Mercy +1 has been swapped for +3
@@ -873,7 +876,7 @@ END
 
 // =============================================================================
 // START A READY TALK once it is safe to talk. The talks are states of IS#I25J,
-// her joined dialogue in ToB. Later tracks add their own start blocks here.
+// her joined dialogue in ToB; one start block per track.
 // =============================================================================
 
 // A friendship talk is ready.
@@ -912,10 +915,9 @@ END
 // A step of Aldren's follow-up is ready (Acceptance excepted: see below).
 IF
   InParty(Myself)
-  OR(3)
+  OR(2)
     Global("IS#I25Ald","GLOBAL",1)
     Global("IS#I25Ald","GLOBAL",3)
-    Global("IS#I25Ald","GLOBAL",5)
   !Global("IS#I2Quest","GLOBAL",13)
   IsValidForPartyDialogue(Myself)
   IsValidForPartyDialogue(Player1)
@@ -926,15 +928,19 @@ THEN
     StartDialogueNoSet(Player1)
 END
 
-// Acceptance: "Aldren" appears beside her in the pocket plane, once. The
+// Acceptance: "Aldren" appears beside her in the pocket plane, once, and never
+// during a fight: a party area spell that hits him would turn him hostile and
+// settle the follow-up before the player could choose (tob/baf/aldt.baf). The
 // guard IS#I25AldT is a global, so a save and reload never makes a second one;
-// if the party leaves before his scene, he waits there (tob/baf/aldt.baf).
+// if the party leaves before his scene, he waits there.
 IF
   InParty(Myself)
   AreaCheck("AR4500")
   Global("IS#I25Ald","GLOBAL",1)
   Global("IS#I2Quest","GLOBAL",13)
   Global("IS#I25AldT","GLOBAL",0)
+  CombatCounter(0)
+  !See([ENEMY])
 THEN
   RESPONSE #100
     SetGlobal("IS#I25AldT","GLOBAL",1)

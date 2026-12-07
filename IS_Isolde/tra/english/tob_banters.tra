@@ -46,18 +46,18 @@
 @6152 = ~That sounds like the answer to a different question. What would you build, if the order let you build anything?~
 @6153 = ~A house. Plain, and open at all hours, for anyone who needed a sword or a meal or a prayer and did not mind which came first. Torm would approve, I think.~
 @6154 = ~Then it will need someone to tend the ones it cannot help. A chaplain for the quiet end of the day. I would work cheaply. I eat little, and I have my own shovel.~
-@6155 = ~(Elara laughs.) The post is yours. I shall not ask about the shovel.~
+@6155 = ~(She laughs.) The post is yours. I shall not ask about the shovel.~
 @6156 = ~Wise.~
 
 // --- Elara banter 4 (Elara opens): before the end ---
 @6160 = ~Isolde. Before the end, if there is an end and we are standing at it, I want to say something while I can still say it plainly.~
 @6161 = ~That sounds ominous. Go on.~
 // both romances with <CHARNAME> active (IS#I2RomActive 1 and ED#E2RomActive 1)
-@6162 = ~We both love the same person, and we have been so careful of each other that I fear we have made a strange silence of it. I wanted you to know that I am not afraid of it. You are my friend before and after anything else.~
-@6163 = ~I have been dry about it for months, which is how I hide. So I will be plain: I am glad it is you. If I had to share, I would pick someone who does not count the hours.~
-@6164 = ~I do not count them. I only try to spend mine honestly.~
-@6165 = ~Then we will both do all right. And if <CHARNAME> ever asks which of us hums over a book, we say nothing.~
-@6166 = ~(Elara laughs.) Agreed.~
+@6162 = ~We settled the hard part in Athkatla, you and I. But the end is close now, and I keep thinking about after. If <CHARNAME> walks away from that throne, there will be one life to share between the three of us, and I am not sure any of us knows how that is done.~
+@6163 = ~Nobody does. Nobody knows how anything is done the first time. (A dry look.) We will make it up as we go and write it down afterwards, so that it looks as if we planned it.~
+@6164 = ~And if <PRO_HESHE> does not walk away?~
+@6165 = ~Then we will have each other to be angry with, which is better than being angry alone. I will say the rites, you will hold the candles, and neither of us will cry until the other has gone to bed.~
+@6166 = ~(She laughs, a little unsteadily.) Agreed.~
 // otherwise
 @6167 = ~Whatever happens at the end, I want you to write to me. Not the tidy letters. The ones with the ink blots.~
 @6168 = ~I send ink blots to everyone I like. You are the first to ask for them.~
@@ -85,6 +85,7 @@
 @6241 = ~I tire constantly. Tired is a good state for a gravedigger; it keeps you honest. What does your Lady of Loss ask of you, if she asks anything?~
 @6242 = ~To remember. A loss is only a loss if someone carries the weight of it. Your gods let the dead go. Mine keeps them in the dark, and the dark remembers them.~
 @6243 = ~Mine is a faith of letting go; yours, of keeping. Between us we should manage one adequate funeral.~
+@6247 = ~Mine was a faith of letting go. These days I am less sure what it is, but it still lets go, and yours still keeps. Between us we should manage one adequate funeral.~
 @6244 = ~Hah. I would not hold your hand at it, but I would stand at the back.~
 @6245 = ~That is more than most people offer. Thank you, Viconia.~
 @6246 = ~Do not make it a thing, priest.~

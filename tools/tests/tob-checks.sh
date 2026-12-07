@@ -56,6 +56,35 @@ python3 -I "$REPO_DIR/tools/tests/cre.py" "$OVR/IS#I2T.CRE" xp=2500000 class=8 l
   default_script= || { echo "check: IS#I2T.CRE fields wrong"; FAILED=1; }
 [ "$(od -An -tu1 -j $((0x235)) -N1 "$OVR/IS#I2T.CRE" | tr -d ' ')" = 13 ] ||
   { echo "check: IS#I2T.CRE Cleric level is not 13"; FAILED=1; }
+# Proficiencies (opcode 233, parameter 2 = WEAPPROF.2DA id): a multiclass
+# Fighter gains a slot at levels 9 and 12, so the copy has two pips more than
+# IS#I2.CRE (Mace 3, War Hammer 1, Sword and Shield Style 2).
+python3 -I - "$OVR/IS#I2T.CRE" "$OVR/IS#I2.CRE" <<'PY' || FAILED=1
+import struct, sys
+def profs(path):
+    d = open(path, "rb").read()
+    off, n = struct.unpack_from("<II", d, 0x2c4)
+    v2 = d[0x33] == 1
+    out = {}
+    for i in range(n):
+        if v2:
+            b = off + i * 0x108
+            op = struct.unpack_from("<I", d, b + 0x8)[0]
+            p1, p2 = struct.unpack_from("<II", d, b + 0x14)
+        else:
+            b = off + i * 0x30
+            op = struct.unpack_from("<H", d, b)[0]
+            p1, p2 = struct.unpack_from("<II", d, b + 0x4)
+        if op == 233: out[p2] = out.get(p2, 0) + p1
+    return out
+t, base = profs(sys.argv[1]), profs(sys.argv[2])
+want = {101: 3, 97: 2, 112: 3}
+bad = []
+if t != want: bad.append("IS#I2T.CRE proficiencies %s, expected Mace 3, War Hammer 2, Sword and Shield 3 %s" % (t, want))
+if sum(t.values()) - sum(base.values()) != 2: bad.append("IS#I2T.CRE does not have two proficiency pips more than IS#I2.CRE (%s vs %s)" % (t, base))
+for b in bad: print("check: " + b)
+sys.exit(1 if bad else 0)
+PY
 
 # --- Final Mercy +5 ----------------------------------------------------------
 # Enchantment 5, melee THAC0 bonus 5 and damage bonus 6 (1d6+6), the once-a-day ability kept,
@@ -106,6 +135,22 @@ hasnot "$REPO_DIR/IS_Isolde/tra/english/tob_talks.tra" "hundred years" \
   "tob_talks.tra gives her a lifespan in hundreds of years (SoA @2520 says a century past you)"
 hasnot "$REPO_DIR/IS_Isolde/tra/english/tob_epilogue.tra" "never had to learn what it was to lose them" \
   "tob_epilogue.tra @6503 says she never loses a mortal partner"
+# Text continuity (review minors): talk 1 can play before Saradush; the rest
+# latch means "a rest since", not "last night"; a re-offer can play at midday;
+# the other romance need not be in the party; she keeps a ledger, not a score;
+# Elara's own lines say "She", not "Elara"; banter 4 does not repeat SoA
+# banter 6; EP5B does not make her relieved that <CHARNAME> escapes death.
+TT="$REPO_DIR/IS_Isolde/tra/english"
+hasnot "$TT/tob_talks.tra" "Saradush" "tob_talks.tra names Saradush, which talk 1 can precede"
+hasnot "$TT/tob_aldren.tra" "of him last night" "@5800 claims Rest's sign was dreamed last night"
+hasnot "$TT/tob_aldren.tra" "Father Aldren last night" "@5860/@5861 claim the vision came last night"
+hasnot "$TT/tob_talks.tra" "glad to know. Sleep well" "@5544 (a re-offer, any time of day) says good night"
+hasnot "$TT/tob_talks.tra" "in this company" "@5650 assumes the other romance is in the party"
+hasnot "$TT/tob_talks.tra" "I do not keep score" "@5654 contradicts @5514 (she keeps score)"
+hasnot "$TT/tob_banters.tra" "(Elara laughs.)" "Elara's own lines call her Elara"
+hasnot "$TT/tob_banters.tra" "hums over a book" "@6165 refers to something never set up"
+hasnot "$TT/tob_banters.tra" "We both love the same person" "Elara banter 4 repeats SoA banter 6"
+hasnot "$TT/tob_epilogue.tra" "relieved by it" "@6506 makes her relieved that the one she loves escapes death"
 
 # --- Scripts and dialogues ---------------------------------------------------
 for f in IS#I25P.DLG IS#I25J.DLG FATESP.DLG IS#I225.BCS AR4500.BCS IS#I2.BCS IS#I2D.BCS IS#ALDT.DLG IS#ALDT.BCS; do
@@ -274,7 +319,7 @@ SAFE = ['InParty(Myself)', 'IsValidForPartyDialogue(Myself)', 'IsValidForPartyDi
 # their "talk ready" values. Task 4 adds the romance tracks here.
 READY = {
     RC: [1],
-    ALD: [1, 3, 5],
+    ALD: [1, 3],
     FR: list(range(1, 14, 2)),
     "IS#I2Friend": list(range(1, 20, 2)),
     "IS#I2Rom": list(range(1, 60, 2)),
@@ -402,7 +447,7 @@ rs = [s for s in t1 if all(x in s['trig'] for x in RES)]
 if len(t1) != 2 or len(un) != 1 or len(rs) != 1:
     fail("talk 1 needs two openings: one for an unresolved quest (IS#I2Quest < 10 or 11), one for a resolved one")
 elif 'Athkatla' not in RAW[un[0]['n']] or 'Athkatla' in RAW[rs[0]['n']]:
-    fail("only the unresolved opening of talk 1 has her line that Aldren still waits in Athkatla")
+    fail("only the unresolved opening of talk 1 has her line that she left Aldren's story unfinished in Athkatla")
 # Talk 1: the romance-opening reply, only while IS#I2RomActive 0, with no
 # gender, race or other-romance check anywhere on its path. It starts the ToB
 # romance: IS#I2RomActive 1, and SoA invitations 1-4 skipped (4).
@@ -487,7 +532,8 @@ if len(mk) != 1:
     fail("IS#I225.BCS has %d blocks creating IS#ALDT, expected 1" % len(mk))
 else:
     t, a = mk[0]
-    for need in ('AreaCheck("AR4500")', 'Global("IS#I25AldT","GLOBAL",0)', 'Global("IS#I2Quest","GLOBAL",13)', 'Global("%s","GLOBAL",1)' % ALD):
+    for need in ('AreaCheck("AR4500")', 'Global("IS#I25AldT","GLOBAL",0)', 'Global("IS#I2Quest","GLOBAL",13)', 'Global("%s","GLOBAL",1)' % ALD,
+                 'CombatCounter(0)', '!See([ENEMY])'):
         if need not in t: fail("the block creating IS#ALDT is not guarded by " + need)
     if 'SetGlobal("IS#I25AldT","GLOBAL",1)' not in a: fail("the block creating IS#ALDT does not set IS#I25AldT 1")
 if re.search(r'CreateCreature\w*\("IS#ALDT"', rd("AR4500.baf") + abaf):
@@ -619,13 +665,111 @@ for a, where in acts:
         if int(w) not in (1, 2): fail("%s sets IS#I2Wish %s: she only ever wishes for Rest (1) or Mortality (2)" % (where, w))
 if ends < 4:
     fail("only %d places end Aldren's follow-up (IS#I25Ald 20); every branch needs one" % ends)
-# The ToB reconciliation: one opening for every outcome and wish, warm answers
+# The ToB reconciliation: one opening for every quest, outcome and wish, and
+# its first line true to how the story got there (see aldren.d); warm answers
 # (IS#I25Recon 3, the freeze ends) and cold ones (IS#I25Recon 2, a new rest).
-for e_ in range(5):
-    for w in range(3):
-        m = [s for s in entries if ev(s['t'], {RC: 1, END_: e_, "IS#I2Wish": w}, {}, {})]
-        if len(m) != 1:
-            fail("IS#I25End %d, IS#I2Wish %d: %d reconciliation openings (IS#I25Recon 1), expected 1" % (e_, w, len(m)))
+for q in range(14):
+    for e_ in range(5):
+        for w in range(3):
+            m = [s for s in entries if ev(s['t'], {RC: 1, END_: e_, "IS#I2Wish": w, "IS#I2Quest": q}, {}, {})]
+            if len(m) != 1:
+                fail("IS#I2Quest %d, IS#I25End %d, IS#I2Wish %d: %d reconciliation openings (IS#I25Recon 1), expected 1" % (q, e_, w, len(m)))
+                continue
+            if e_ == 4:
+                want = 'you left him as he is' if (w == 2 and q != 13) else 'or something with his face is'
+            elif e_ in (1, 3) and w == 2 and q != 13:
+                want = 'gave him the ledger instead'
+            elif e_ == 2 and w == 1:
+                want = 'one more winter' if q == 12 else 'He has a heartbeat'
+            else:
+                want = 'We never finished talking about Father Aldren'
+            if want not in RAW.get(m[0]['n'], ""):
+                fail("reconciliation opening for IS#I2Quest %d, IS#I25End %d, IS#I2Wish %d does not say %r" % (q, e_, w, want))
+# IS#I25Ald: every value a script or dialogue tests is one that something
+# sets (no dead triggers), and the ready values are exactly the odd ones set.
+ald_set, ald_tested = {0}, set()
+for t, p, a in blocks + ablocks:
+    ald_tested |= {int(x) for x in re.findall(r'Global\("%s","GLOBAL",(\d+)\)' % ALD, t)}
+    ald_set |= {int(x) for x in re.findall(r'SetGlobal\("%s","GLOBAL",(\d+)\)' % ALD, a)}
+for s in S.values():
+    ald_tested |= {int(x) for x in re.findall(r'Global\("%s","GLOBAL",(\d+)\)' % ALD, s['trig'] + "".join(tr['trig'] for tr in s['tr']))}
+    for tr in s['tr']:
+        ald_set |= {int(x) for x in re.findall(r'SetGlobal\("%s","GLOBAL",(\d+)\)' % ALD, tr['act'])}
+if re.search(r'IncrementGlobal\("%s"' % ALD, baf + abaf + dlg_raw + adlg_raw):
+    fail("IS#I25Ald is incremented somewhere; the value check below assumes SetGlobal only")
+if ald_tested - ald_set:
+    fail("IS#I25Ald %s is tested but never set (dead trigger)" % sorted(ald_tested - ald_set))
+if sorted(v for v in ald_set if v % 2) != READY[ALD]:
+    fail("IS#I25Ald ready values set %s, but the scheduler lists %s" % (sorted(v for v in ald_set if v % 2), READY[ALD]))
+# Friendship talks walked through every reply: each state without replies has
+# exactly one true transition, and talks 5-7 end with her cold note exactly
+# while a choice against her wish waits for the reconciliation (IS#I2Against
+# 1, IS#I25Recon 1 or 2), as in SoA. Talks 1-4 never have it.
+COLD = {9: 'what was chosen for him', 11: 'still angry with you about Aldren', 13: 'We still owe each other a conversation'}
+def walk1(st, V, r):
+    out = ""
+    for _ in range(30):
+        out += RAW.get(st['n'], "") if st['file'] == 'IS#I25J' else ""
+        reps = [tr for tr in st['tr'] if tr['reply'] and ev(tr['t'], V, {}, {})]
+        tt = reps or [tr for tr in st['tr'] if ev(tr['t'], V, {}, {})]
+        if not reps and len(tt) != 1: return out, "state %d has %d true transitions" % (st['n'], len(tt))
+        tr = tt[r % len(tt)] if reps else tt[0]
+        if tr['goto'] is None: return out, None
+        st = S[tr['goto']]
+    return out, "loops"
+for v in READY[FR]:
+    extra = [{}]
+    if v == 9: extra = [{"IS#I2Quest": q, END_: e, ALD: a} for q in (0, 5, 10, 11, 12, 13) for e in range(5) for a in (0, 2, 20)]
+    if v == 5: extra = [{"IS#Faith": f} for f in range(4)]
+    if v == 1: extra = [{"IS#I2Quest": q} for q in (0, 10, 11)]
+    for x in extra:
+        for ag in (0, 1):
+            for rc in range(4):
+                V = dict(x, **{FR: v, "IS#I2Against": ag, RC: rc})
+                es = [s for s in talk_entries.get(v, []) if ev(s['t'], V, {}, {})]
+                if len(es) != 1:
+                    fail("friendship talk %d (%s): %d opening states" % ((v + 1) // 2, V, len(es))); continue
+                for r in range(4):
+                    txt, err = walk1(es[0], V, r)
+                    if err: fail("friendship talk %d (%s): %s" % ((v + 1) // 2, V, err)); continue
+                    cold = v in COLD and ag == 1 and rc in (1, 2)
+                    said = any(c in txt for c in COLD.values())
+                    if said != cold:
+                        fail("friendship talk %d with IS#I2Against %d, IS#I25Recon %d %s the cold note" % ((v + 1) // 2, ag, rc, "has" if said else "lacks"))
+                    elif cold and COLD[v] not in txt:
+                        fail("friendship talk %d ends with another talk's cold note" % ((v + 1) // 2))
+# The vision: her wish is only ever Rest (1) or Mortality (2), fixed from
+# IS#WishRest and IS#WishLife when still 0 (ties to Rest), and she says that
+# wish; the choice matching it is not against her wish, the other two (and
+# Acceptance always) are. She never asks for Acceptance.
+WISH_TEXT = {1: 'I knew it the moment I saw his face: rest', 2: 'I want him alive'}
+for q in (0, 5, 11):
+    for w0 in (0, 1, 2):
+        for wr, wl in ((0, 0), (1, 2), (3, 1)):
+            for r in range(3):
+                V = {ALD: 1, "IS#I2Quest": q, "IS#I2Wish": w0, "IS#WishRest": wr, "IS#WishLife": wl}
+                es = [s for s in entries if ev(s['t'], V, {}, {})]
+                if len(es) != 1: fail("the vision (quest %d) has %d opening states" % (q, len(es))); continue
+                st, txt, L_ = es[0], "", {'IS#I2': {}, 'IS#ALDT': {}}
+                eff_, A_ = {'merc5': 0, 'aldt': 0}, {'exists': False}
+                for _ in range(30):
+                    txt += RAW.get(st['n'], "")
+                    reps = [tr for tr in st['tr'] if tr['reply'] and ev(tr['t'], V, {}, {})]
+                    tt = reps or [tr for tr in st['tr'] if ev(tr['t'], V, {}, {})]
+                    if not reps and len(tt) != 1: fail("vision state %d has %d true transitions" % (st['n'], len(tt))); break
+                    tr = tt[r % len(tt)] if reps else tt[0]
+                    run_actions(tr['act'], V, L_, 'IS#I2', eff_, A_)
+                    if tr['goto'] is None: break
+                    st = S[tr['goto']]
+                w = V.get("IS#I2Wish", 0)
+                ww = w0 if w0 in (1, 2) else (1 if wr >= wl else 2)
+                name = "the vision (quest %d, wish %d, rest %d, life %d, reply %d)" % (q, w0, wr, wl, r)
+                if w != ww: fail("%s: IS#I2Wish %d, expected %d" % (name, w, ww)); continue
+                if WISH_TEXT[w] not in txt or WISH_TEXT[3 - w] in txt: fail("%s: she does not say her wish (%d)" % (name, w))
+                e = V.get(END_, 0)
+                against = e == 4 or (e == 3 and w == 2) or (e == 2 and w == 1)
+                if bool(V.get('_set_IS#I2Against')) != against:
+                    fail("%s: IS#I25End %d %s IS#I2Against" % (name, e, "does not set" if against else "sets"))
 rec = [s for s in entries if pos(RC, 1, s['trig'])]
 for s in rec:
     reps = [tr for tr in s['tr'] if tr['reply']]
@@ -1246,6 +1390,91 @@ for k in ('SetGlobal("IS#I2RomActive"', 'SetGlobal("ED#E2RomActive"', 'SetGlobal
     for f in ("IS#I25B", "ED#E25B"):
         if k in text(f): fail("%s touches %s" % (f, k))
 
+# Branches walked through the compiled CHAINs. A CHAIN line with a condition
+# becomes a transition; the engine takes the last true one, so every state
+# lists the later lines bottom-up. Exclusivity: at every state all true
+# conditional transitions belong to one branch (they carry one condition), and
+# each walk says exactly its branch's lines.
+ST = {}
+for f in FILES:
+    for m in re.finditer(r'^IF (?:WEIGHT #-?\d+ )?~(.*?)~ THEN BEGIN (\d+)[^\n]*\n(.*?)^END$', text(f), re.S | re.M):
+        body = m.group(3)
+        say = re.search(r'SAY #\d+ /\* ~(.*?)~ \*/', body, re.S)
+        tb = re.sub(r'/\*.*?\*/', '', body, flags=re.S)
+        trs = []
+        for tt, rest in re.findall(r'^  IF ~(.*?)~ THEN(.*?)(?=^  IF ~|\Z)', tb, re.S | re.M):
+            g = re.search(r'GOTO (\d+)', rest); x = re.search(r'EXTERN ~([^~]+)~ (\d+)', rest)
+            nxt = (f, int(g.group(1))) if g else ((x.group(1).upper(), int(x.group(2))) if x else None)
+            trs.append((" ".join(tt.split()), nxt))
+        ST[(f, int(m.group(2)))] = (m.group(1), say.group(1) if say else "", trs)
+def tv(t, V):
+    def one(neg, fn, a):
+        a = [x.strip().strip('"') for x in a.split(',')]
+        cur = V.get(a[0], 0) if fn.startswith('Global') else None
+        r = {'Global': lambda: cur == int(a[2]), 'GlobalGT': lambda: cur > int(a[2]),
+             'GlobalLT': lambda: cur < int(a[2])}.get(fn, lambda: True)()
+        return r != (neg == '!')
+    ts = re.findall(r'(!?)(\w+)\(([^()]*)\)', t)
+    i = 0
+    while i < len(ts):
+        if ts[i][1] == 'OR':
+            n = int(ts[i][2])
+            if not any(one(*x) for x in ts[i + 1:i + 1 + n]): return False
+            i += 1 + n
+        else:
+            if not one(*ts[i]): return False
+            i += 1
+    return True
+def walk(start, V, what):
+    k, said = start, ""
+    for _ in range(40):
+        trig, say, trs = ST[k]
+        said += say + "\n"
+        true = [(t, n) for t, n in trs if tv(t, V)]
+        conds = {t for t, n in true if t}
+        if len(conds) > 1: fail("%s %s: two branches are true at %s state %d" % (what, V, k[0], k[1])); return said
+        if not true: fail("%s %s: no true transition at %s state %d" % (what, V, k[0], k[1])); return said
+        t, n = true[-1]
+        if n is None: return said
+        k = n
+    fail("%s %s: loops" % (what, V)); return said
+def opening(f, g):
+    st = [k for k, v in ST.items() if k[0] == f and g in v[0]]
+    return st[0] if len(st) == 1 else None
+B2 = {'rest': 'Instead there is room in it', 'died': 'with his spectacles on', 'lives': 'in a temple garden somewhere',
+      'spared': 'I have stopped trying to separate them', 'open': 'I have nothing yet'}
+s2 = opening("ED#E25B", 'Global("IS#I25BElara","GLOBAL",1)')
+if s2:
+    for q in range(14):
+        for e in range(5):
+            for a in ((0, 2, 3) if e == 0 else (0, 20)):
+                if e in (1, 3) or (e == 0 and q == 10): want = 'rest'
+                elif (e == 2 and q == 12) or (e == 0 and q == 12 and a in (2, 3)): want = 'died'
+                elif e == 2 or (e == 0 and q == 12): want = 'lives'
+                elif e == 4 or (e == 0 and q == 13): want = 'spared'
+                else: want = 'open'
+                V = {"IS#I2Quest": q, "IS#I25End": e, "IS#I25Ald": a}
+                said = walk(s2, V, "Elara banter 2")
+                got = [b for b, m in B2.items() if m in said]
+                if got != [want]: fail("Elara banter 2 %s says %s, expected %s" % (V, got, want))
+else: fail("Elara banter 2: no single opening state in ED#E25B")
+s4 = opening("ED#E25B", 'Global("IS#I25BElara","GLOBAL",3)')
+if s4:
+    for ia in (0, 1, 2, 4):
+        for ea in (0, 1, 2):
+            V = {"IS#I2RomActive": ia, "ED#E2RomActive": ea}
+            said = walk(s4, V, "Elara banter 4")
+            both = ia == 1 and ea == 1
+            got = ('Nobody knows how anything is done the first time' in said, 'I send ink blots to everyone' in said)
+            if got != (both, not both): fail("Elara banter 4 %s: shared-romance lines %s, letters %s" % (V, got[0], got[1]))
+else: fail("Elara banter 4: no single opening state in ED#E25B")
+sv = opening("BVICON25", 'Global("IS#I25BViconia","GLOBAL",0)')
+if sv:
+    for fa in range(4):
+        said = walk(sv, {"IS#Faith": fa}, "Viconia banter")
+        got = ('Mine is a faith of letting go; yours' in said, 'These days I am less sure what it is' in said)
+        if got != (fa < 3, fa == 3): fail("Viconia banter with IS#Faith %d: settled %s, doubt %s" % (fa, got[0], got[1]))
+
 for b in bad: print("check: " + b)
 sys.exit(1 if bad else 0)
 PY
@@ -1273,7 +1502,7 @@ if [ -f "$OVR/AR6200.BCS" ]; then
 else
   echo "check: override/AR6200.BCS missing"; FAILED=1
 fi
-python3 -I - "$WORK/out/AR6200.baf" "$OVR" <<'PY' || FAILED=1
+cat > "$WORK/epilogue-check.py" <<'PY'
 import re, sys, os, itertools
 path, ovr = sys.argv[1], sys.argv[2]
 bad = []
@@ -1359,5 +1588,35 @@ for n in parsed:
 for b in bad: print("check: " + b)
 sys.exit(1 if bad else 0)
 PY
+python3 -I "$WORK/epilogue-check.py" "$WORK/out/AR6200.baf" "$OVR" || FAILED=1
+# Mutation run: the checker above mirrors the BAF's own logic, so prove it
+# catches mistakes. Each mutant of the decompiled AR6200 (two epilogues
+# swapped, a faith value off by one, an IS#I2Bio guard dropped, a block's
+# romance test inverted) must fail it.
+if [ -f "$WORK/out/AR6200.baf" ]; then
+  python3 -I - "$WORK/out/AR6200.baf" "$WORK/mut" <<'PY' || FAILED=1
+import os, re, sys
+src, outd = sys.argv[1], sys.argv[2]
+os.makedirs(outd, exist_ok=True)
+t = open(src, encoding="latin-1").read()
+def once(s, old, new):
+    i = s.find(old)
+    return None if i < 0 else s[:i] + new + s[i + len(old):]
+muts = {
+    "swap": t.replace('TextScreen("IS#EP4B")', '@@').replace('TextScreen("IS#EP4C")', 'TextScreen("IS#EP4B")').replace('@@', 'TextScreen("IS#EP4C")'),
+    "faith": once(t, 'Global("IS#Faith","GLOBAL",2)', 'Global("IS#Faith","GLOBAL",3)'),
+    "bio": once(t, 'Global("IS#I2Bio","GLOBAL",0)\n', ''),
+    "romance": once(t, '!Global("IS#I2RomActive","GLOBAL",1)', 'Global("IS#I2RomActive","GLOBAL",1)'),
+}
+for k, v in muts.items():
+    if v is None or v == t: print("check: epilogue mutant %s could not be made" % k); sys.exit(1)
+    open(os.path.join(outd, k + ".baf"), "w", encoding="latin-1").write(v)
+PY
+  for m in swap faith bio romance; do
+    if [ -f "$WORK/mut/$m.baf" ] && python3 -I "$WORK/epilogue-check.py" "$WORK/mut/$m.baf" "$OVR" >/dev/null 2>&1; then
+      echo "check: the epilogue checker passes the $m mutant of AR6200"; FAILED=1
+    fi
+  done
+fi
 
 exit $FAILED

@@ -183,18 +183,37 @@ END
 
 // =============================================================================
 // The ToB reconciliation (IS#I25Recon 1). One opening per outcome, with
-// exclusive triggers: spared again or Acceptance (IS#I25End 4); Rest against
-// her wish (IS#I25End 1 or 3 with IS#I2Wish 2); Mortality against her wish
-// (IS#I25End 2 with IS#I2Wish 1); anything else, such as a reconciliation
-// carried over from SoA, gets the general opening. The same four replies.
+// exclusive triggers, each true to how the story reached it:
+//   spared again (IS#I25End 4): after Aldren's scene (IS#I2Quest 13, where she
+//     argued for rest) or the vision with a wish for Rest: @5983; the vision
+//     with a wish for Mortality (IS#I2Wish 2): @5995
+//   Rest against her wish (IS#I25End 1 or 3, IS#I2Wish 2), except after
+//     Aldren's scene, where rest was what she argued for: @5981
+//   Mortality against her wish (IS#I25End 2, IS#I2Wish 1): alive after the
+//     vision @5982; dead after the SoA outcome, the letter and the rite
+//     (IS#I2Quest 12) @5994
+//   anything else, such as a reconciliation carried over from SoA: the
+//     general opening @5980.
+// The same four replies.
 // =============================================================================
 IF ~Global("IS#I25Recon","GLOBAL",1)
-Global("IS#I25End","GLOBAL",4)~ THEN BEGIN is_rc_acc
+Global("IS#I25End","GLOBAL",4)
+OR(2)
+  Global("IS#I2Quest","GLOBAL",13)
+  !Global("IS#I2Wish","GLOBAL",2)~ THEN BEGIN is_rc_acc
   SAY @5983
 %is_i25_recon_replies%END
 
 IF ~Global("IS#I25Recon","GLOBAL",1)
+Global("IS#I25End","GLOBAL",4)
+!Global("IS#I2Quest","GLOBAL",13)
+Global("IS#I2Wish","GLOBAL",2)~ THEN BEGIN is_rc_acc_life
+  SAY @5995
+%is_i25_recon_replies%END
+
+IF ~Global("IS#I25Recon","GLOBAL",1)
 Global("IS#I2Wish","GLOBAL",2)
+!Global("IS#I2Quest","GLOBAL",13)
 OR(2)
   Global("IS#I25End","GLOBAL",1)
   Global("IS#I25End","GLOBAL",3)~ THEN BEGIN is_rc_rest
@@ -203,8 +222,16 @@ OR(2)
 
 IF ~Global("IS#I25Recon","GLOBAL",1)
 Global("IS#I2Wish","GLOBAL",1)
-Global("IS#I25End","GLOBAL",2)~ THEN BEGIN is_rc_mort
+Global("IS#I25End","GLOBAL",2)
+!Global("IS#I2Quest","GLOBAL",12)~ THEN BEGIN is_rc_mort
   SAY @5982
+%is_i25_recon_replies%END
+
+IF ~Global("IS#I25Recon","GLOBAL",1)
+Global("IS#I2Wish","GLOBAL",1)
+Global("IS#I25End","GLOBAL",2)
+Global("IS#I2Quest","GLOBAL",12)~ THEN BEGIN is_rc_mort_dead
+  SAY @5994
 %is_i25_recon_replies%END
 
 IF ~Global("IS#I25Recon","GLOBAL",1)
@@ -213,7 +240,9 @@ Global("IS#I25End","GLOBAL",0)~ THEN BEGIN is_rc_any0
 %is_i25_recon_replies%END
 
 IF ~Global("IS#I25Recon","GLOBAL",1)
-!Global("IS#I2Wish","GLOBAL",2)
+OR(2)
+  !Global("IS#I2Wish","GLOBAL",2)
+  Global("IS#I2Quest","GLOBAL",13)
 OR(2)
   Global("IS#I25End","GLOBAL",1)
   Global("IS#I25End","GLOBAL",3)~ THEN BEGIN is_rc_any1

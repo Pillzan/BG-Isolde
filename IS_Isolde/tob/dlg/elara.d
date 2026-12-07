@@ -106,8 +106,9 @@ EXIT
 
 // --- 4 (Elara opens): before the end --------------------------------------------
 // If both romance the player (IS#I2RomActive 1 and ED#E2RomActive 1) they talk
-// about sharing: warm and dry, never a rivalry, and nothing ends. Otherwise
-// Elara asks for letters. No global changes but the counter.
+// about what comes after the Throne for the three of them (SoA banter 6 already
+// settled the sharing): warm and dry, never a rivalry, and nothing ends.
+// Otherwise Elara asks for letters. No global changes but the counter.
 CHAIN IF ~IsValidForPartyDialogue("IS#I2")
 See("IS#I2")
 Global("IS#I25BElara","GLOBAL",3)

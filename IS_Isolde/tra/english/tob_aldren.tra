@@ -2,14 +2,14 @@
 // @5800-@6099. Text only.
 
 // --- Rest (IS#I2Quest 10): a sign that he is at peace, after a rest ---
-@5800 = ~<CHARNAME>. I dreamed of him last night. Not the crypt. A long, plain room with a table, and a ledger open on it, and Father Aldren sitting there with his sleeves rolled up, correcting somebody else's handwriting.
+@5800 = ~<CHARNAME>. I dreamed of him the other night, and I have been turning it over since. Not the crypt. A long, plain room with a table, and a ledger open on it, and Father Aldren sitting there with his sleeves rolled up, correcting somebody else's handwriting.
 
 He looked up when I came in. He said, "Third verse, little lamp," and laughed, and turned the page. (She is quiet a moment.) Priests of Jergal do not get visions. We get ledgers. But I know a closed one when I see it. His name is in the right column.~
 @5801 = ~It sounds like he's at peace.~
 @5802 = ~You did right by him, Isolde.~
 @5803 = ~Are you sure it was more than a dream?~
 @5804 = ~He is. (A small, real smile.) I have spent my whole life telling the grieving that the ledger is kind. It is very strange, and very good, to be told so myself.~
-@5805 = ~I did what he taught me. That is not always the same as doing right by someone. (She laughs softly.) But last night he told me it was, and he never could let me have the last word.~
+@5805 = ~I did what he taught me. That is not always the same as doing right by someone. (She laughs softly.) But in that dream he told me it was, and he never could let me have the last word.~
 @5806 = ~No. I am not sure of anything that happens while I sleep. (She lifts one shoulder.) But I woke up with this.~
 @5807 = ~(She rests her hand on Final Mercy, frowns, and draws it from her belt. The words engraved on the haft, the ones he made her copy out forty times, are cut deep and clean, as if a mason had gone over them in the night, and the metal is warm.)
 
@@ -51,10 +51,10 @@ Kelemvor keep you. Jergal count you. I'll mind the stairs.~
 He was listening. Of course he was listening. (She wipes her eyes with the heel of her hand, briskly, the way she does everything.) Thank you, <CHARNAME>. I am ready to go on.~
 
 // --- Unresolved (IS#I2Quest below 10, or 11): the vision ---
-@5860 = ~<CHARNAME>. I dreamed of Father Aldren last night, and it was not a dream. (She is pale, and very steady.)
+@5860 = ~<CHARNAME>. I dreamed of Father Aldren the other night, and it was not a dream. I have been trying to find the words since. (She is pale, and very steady.)
 
 He was sitting in a tomb under Athkatla, in his grey robe, with a book on his knee and skin the colour of old candle wax. He is risen. A necromancer woke him, and he would not serve, and he has been sitting there in the dark ever since, waiting for someone to come. I buried an empty patch of ground and called it his grave. I never came.~
-@5861 = ~<CHARNAME>. I dreamed of Father Aldren last night, and it was not a dream. (She is pale, and very steady.)
+@5861 = ~<CHARNAME>. I dreamed of Father Aldren the other night, and it was not a dream. I have been trying to find the words since. (She is pale, and very steady.)
 
 He was in his alcove under Athkatla, exactly as we left him, with his book on his knee. Still waiting. We walked away from that tomb with nothing settled, and then the world caught fire, and I let it burn the question out of my head. He has not had that luxury.~
 @5862 = ~He spoke to me. He said the Lord of the Dead has let him reach me once, through sleep, because I cannot walk back to Amn while Bhaal's children are being hunted. Tonight, when I sleep, I go back to him with an answer, and whatever we answer, the gods will see it done.~
@@ -127,6 +127,12 @@ I would like to stop. I don't know how.~
 
 I would like to stop. I don't know how.~
 @5983 = ~<CHARNAME>. Sit with me a moment. (She does not look at you.) He is still down there in the dark, or something with his face is. I asked you to let me give him rest, and you would not. I know why. I know it was meant kindly. I have been angry with you ever since, and I am tired of it.
+
+I would like to stop. I don't know how.~
+@5994 = ~<CHARNAME>. Sit with me a moment. (She does not look at you.) He died an old man, in a bed, and I have said the rite for him. I asked you for his rest, and you gave him a heartbeat and one more winter instead. It was a good winter. I have been angry with you for it ever since, and I know how little sense that makes.
+
+I would like to stop. I don't know how.~
+@5995 = ~<CHARNAME>. Sit with me a moment. (She does not look at you.) He is still down there in the dark, as he was. I asked you for his life, a heartbeat and bad knees and an honest end, and you left him as he is. I know why. I know it was meant kindly. I have been angry with you ever since, and I am tired of it.
 
 I would like to stop. I don't know how.~
 @5984 = ~I chose what I thought was right. I never wanted it to cost me you. I'm sorry it hurt you, Isolde.~
