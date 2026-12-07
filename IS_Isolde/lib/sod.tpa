@@ -10,14 +10,15 @@
 // party reaches them, and greets the party once. Dismissed in SoD she can be
 // sent to the Ducal Palace (chapter 7) or to the current camp, as the vanilla
 // SoD companions are. In chapter 12, in the areas that close behind the party,
-// she refuses to leave. She has no quests or talks in SoD. Nothing brings her
+// she refuses to leave. She has no quests in SoD, and one talk: the follow-up to
+// the BG1 flirt (IS#FlirtEnd 1), as a warmer reunion or, for an Isolde already
+// in the party, on the march (bg1/dlg/sod.d, sod_flirt.d). Nothing brings her
 // back after the arrest (chapter 13). Points: lib/config.tpa (is_sod_*).
 //
 // In the party she has five banters with SoD's companions (Rasaad, Baeloth,
 // Minsc, Dorn, Neera), two with Elara Dawnshield (only if ED#ELARB exists) and
 // six interjections in SoD scenes the party cannot miss (bg1/dlg/sod_banters.d,
-// sod_elara.d, sod_interjections.d; text in tra/english/sod.tra). No talks or
-// quests. Included after bg1.tpa (IS#ISOLB), and on EET after bg2.tpa and
+// sod_elara.d, sod_interjections.d; text in tra/english/sod.tra). Included after bg1.tpa (IS#ISOLB), and on EET after bg2.tpa and
 // tob.tpa (IS#I2J, her SoD join file there), so the interjections can name
 // %is_sod_join%.
 //
@@ -25,6 +26,8 @@
 //   BD0101.BCS, BD7100.BCS, BD3000.BCS  the areas' own scripts (named in the
 //                           ARE header), extended with bg1/baf/sod_move.baf
 //   IS#ISOLP.DLG            reunion and SoD dismissal states (bg1/dlg/sod.d)
+//   IS#ISOLJ.DLG            the talk on the march (bg1/dlg/sod_flirt.d; on EET
+//                           in IS#I2J)
 //   IS#ISOLB.DLG            banters she opens in SoD (bg1/dlg/sod_banters.d,
 //                           sod_elara.d)
 //   IS#ISOLJ.DLG            her SoD interjection lines (BG:EE; on EET they go
@@ -90,6 +93,8 @@ END
 // Reunion and dismissal in SoD
 // -----------------------------------------------------------------------------
 COMPILE EVALUATE_BUFFER ~IS_Isolde/bg1/dlg/sod.d~
+// The follow-up to the BG1 flirt, for an Isolde in the party.
+COMPILE EVALUATE_BUFFER ~IS_Isolde/bg1/dlg/sod_flirt.d~
 
 // -----------------------------------------------------------------------------
 // Banters and interjections in SoD

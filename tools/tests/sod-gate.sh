@@ -279,3 +279,132 @@ sod_dangling() {
   [ "${n:-0}" -gt 100 ] || fail "dangling-transfer check examined only ${n:-0} transfers"
   echo "sod_dangling: $n transfers checked"
 }
+
+# --- The BG1 flirt in SoD (bg1/dlg/sod_flirt.d, sod.d is_sod_reunion_flirt) ----
+
+# sod_flirt POST.d JOIN.d BAF: with IS#FlirtEnd 1 and IS#SoDFlirt 0
+#  - IS#ISOLP (POST) has one variant of the reunion: the plain reunion's trigger
+#    plus those two conditions, evaluated before it (so the plain one cannot be
+#    reached while the variant applies) and after the chapter 13 state; it says
+#    its own line and then the plain one, and has the plain replies, which also
+#    set IS#SoDFlirt 1;
+#  - her SoD join file JOIN has one talk for chapters 8-12 whose two replies set
+#    IS#SoDFlirt 1;
+#  - one block of IS#ISOL.BCS starts it when it is safe to talk.
+sod_flirt() {
+  [ -f "$1" ] && [ -f "$2" ] && [ -f "$3" ] || { fail "SoD flirt: $1, $2 or $3 was not decompiled"; return; }
+  python3 -I - "$1" "$2" "$3" <<'EOF2' || fail "SoD follow-up to the BG1 flirt"
+import os, re, struct, sys
+post_d, join_d, baf_d = sys.argv[1:4]
+bad = []
+END1 = 'Global("IS#FlirtEnd","GLOBAL",1)'
+SEEN0 = 'Global("IS#SoDFlirt","GLOBAL",0)'
+SEEN1 = 'SetGlobal("IS#SoDFlirt","GLOBAL",1)'
+def conds(trig):
+    return {l.strip() for l in trig.splitlines() if l.strip()}
+def parse(path):
+    t = open(path, encoding="latin-1").read()
+    st = {}
+    for trig, label, say, body in re.findall(
+            r"^IF (?:WEIGHT #-?\d+ [^~]*)?~([^~]*)~ THEN BEGIN (\d+)[^\n]*\n\s*SAY ([^\n]*(?:\n(?!\s*IF ~)[^\n]*)*)\n(.*?)^END$", t, re.M | re.S):
+        trs = [" ".join(x.split()) for x in re.split(r"(?m)^\s+(?=IF ~)", body) if x.strip().startswith("IF ~")]
+        st[label] = {"trig": conds(trig), "say": " ".join(say.split()), "trs": trs, "n": label}
+    return st
+def chain(st, label):
+    """The states of a multi-line SAY from LABEL, up to the one with replies."""
+    out = [st[label]]
+    while len(out[-1]["trs"]) == 1:
+        m = re.fullmatch(r"IF ~~ THEN GOTO (\d+)", out[-1]["trs"][0])
+        if not m or m.group(1) not in st:
+            break
+        out.append(st[m.group(1)])
+    return out
+def replies(state):
+    out = []
+    for x in state["trs"]:
+        m = re.match(r"IF ~([^~]*)~ THEN REPLY (#\d+) (?:/\*.*?\*/ )?(?:DO ~([^~]*)~ )?(GOTO \d+|EXIT)", x)
+        if not m:
+            bad.append("state %s: not a plain reply: %s" % (state["n"], x)); continue
+        acts = re.findall(r"\w+\([^()]*\)", m.group(3) or "")
+        out.append((m.group(1).strip(), m.group(2), acts, m.group(4)))
+    return out
+def order(path):
+    """state number -> evaluation rank (trigger index) from the DLG."""
+    d = open(os.path.splitext(path)[0] + ".DLG", "rb").read()
+    n, off = struct.unpack_from("<II", d, 8)
+    return {str(k): struct.unpack_from("<i", d, off + k * 16 + 12)[0] for k in range(n)}
+
+# --- the reunion variant ---
+st = parse(post_d)
+met0 = 'Global("IS#SoDMet","GLOBAL",0)'
+reunions = [s for s in st.values() if met0 in s["trig"] and 'Global("IS#KickedOut","GLOBAL",1)' in s["trig"]]
+plain = [s for s in reunions if END1 not in s["trig"]]
+variant = [s for s in reunions if END1 in s["trig"]]
+if len(plain) != 1 or len(variant) != 1:
+    bad.append("IS#ISOLP: want one plain reunion and one flirt variant, found %d and %d" % (len(plain), len(variant)))
+else:
+    plain, variant = plain[0], variant[0]
+    if variant["trig"] != plain["trig"] | {END1, SEEN0}:
+        bad.append("IS#ISOLP: the variant's trigger is not the plain reunion's plus IS#FlirtEnd 1 and IS#SoDFlirt 0")
+    rank = order(post_d)
+    if not rank[variant["n"]] < rank[plain["n"]]:
+        bad.append("IS#ISOLP: the plain reunion is evaluated before the variant")
+    closed = [s for s in st.values() if s["trig"] == {'GlobalGT("CHAPTER","GLOBAL",12)'}]
+    if len(closed) != 1 or not rank[closed[0]["n"]] < rank[variant["n"]]:
+        bad.append("IS#ISOLP: the variant is evaluated before the chapter 13 state")
+    vc, pc = chain(st, variant["n"]), chain(st, plain["n"])
+    says = [s["say"] for s in vc]
+    if not (len(says) == 2 and "I broke a rule for you" in says[0] and says[1] == pc[-1]["say"]):
+        bad.append("IS#ISOLP: the variant does not say its line and then the plain greeting")
+    vr, pr = replies(vc[-1]), replies(pc[-1])
+    if len(vr) != 2 or len(pr) != 2:
+        bad.append("IS#ISOLP: reunion replies: %d plain, %d in the variant, want 2 each" % (len(pr), len(vr)))
+    for v, p in zip(vr, pr):
+        if (v[0], v[1], v[3]) != (p[0], p[1], p[3]):
+            bad.append("IS#ISOLP: a variant reply differs from the plain one: %s / %s" % (v, p))
+        if sorted(v[2]) != sorted(p[2] + [SEEN1]):
+            bad.append("IS#ISOLP: variant reply actions %s, want the plain ones plus %s" % (v[2], SEEN1))
+
+# --- the talk on the march ---
+js = parse(join_d)
+march = [s for s in js.values() if END1 in s["trig"] and SEEN0 in s["trig"]]
+if len(march) != 1:
+    bad.append("%s: want one state with IS#FlirtEnd 1 and IS#SoDFlirt 0, found %d" % (os.path.basename(join_d), len(march)))
+else:
+    m = march[0]
+    want = {END1, SEEN0, 'GlobalGT("CHAPTER","GLOBAL",7)', 'GlobalLT("CHAPTER","GLOBAL",13)'}
+    if m["trig"] != want:
+        bad.append("the march talk's trigger is %s, want %s" % (sorted(m["trig"]), sorted(want)))
+    c = chain(js, m["n"])
+    if "We spoke of an after" not in c[0]["say"]:
+        bad.append("the march talk does not open with @4281")
+    r = replies(c[-1])
+    if len(r) != 2:
+        bad.append("the march talk has %d replies, want 2" % len(r))
+    for (trig, ref, acts, to), phrase in zip(r, ("Then I shall hold you to it", "Very sensible")):
+        if trig or acts != [SEEN1]:
+            bad.append("march reply %s: trigger '%s', actions %s, want only %s" % (ref, trig, acts, SEEN1))
+        s = js.get(to.split()[-1])
+        if not s or phrase not in s["say"] or s["trs"] != ["IF ~~ THEN EXIT"]:
+            bad.append("march reply %s is not answered with '%s' and EXIT" % (ref, phrase))
+
+# --- the script block ---
+t = open(baf_d, encoding="latin-1").read()
+blocks = [b for b in re.findall(r"^IF\n(.*?)^END", t, re.M | re.S) if "IS#SoDFlirt" in b]
+if len(blocks) != 1:
+    bad.append("IS#ISOL.BCS: want one block naming IS#SoDFlirt, found %d" % len(blocks))
+else:
+    trig, acts = blocks[0].split("THEN", 1)
+    want = ["InParty(Myself)", 'GlobalGT("CHAPTER","GLOBAL",7)', 'GlobalLT("CHAPTER","GLOBAL",13)', END1, SEEN0,
+            "IsValidForPartyDialogue(Myself)", "IsValidForPartyDialogue(Player1)", "CombatCounter(0)", "!See([ENEMY])"]
+    got = [l.strip() for l in trig.splitlines() if l.strip()]
+    if sorted(x.lower() for x in got) != sorted(x.lower() for x in want):
+        bad.append("IS#ISOL.BCS: the SoD flirt block's triggers are %s" % got)
+    ac = [l.strip().lower() for l in acts.splitlines() if l.strip() and not l.strip().startswith("RESPONSE")]
+    if ac not in (["startdialognoset(player1)"], ["startdialoguenoset(player1)"]):
+        bad.append("IS#ISOL.BCS: the SoD flirt block's actions are %s" % ac)
+for b in bad:
+    print("check: " + b)
+sys.exit(1 if bad else 0)
+EOF2
+}

@@ -239,6 +239,7 @@ sod_move_block "$O/BD0101.baf" BD0101 'Global("IS#SoDMoved","GLOBAL",0)' 1
 sod_move_block "$O/BD7100.baf" BD7100 'GlobalLT("IS#SoDMoved","GLOBAL",3)' 3
 sod_move_block "$O/BD3000.baf" BD3000 'GlobalLT("IS#SoDMoved","GLOBAL",4)' 4
 sod_dialogue "$O/IS#ISOLP.d"
+sod_flirt "$O/IS#ISOLP.d" "$O/IS#I2J.d" "$O/IS#ISOL.baf"
 
 # --- ToB on EET (lib/tob.tpa, lib/eet.tpa): Fate Spirit, AR4500, IS#I225 -------
 python3 -I "$REPO_DIR/tools/tests/eet-tob-gate.py" "$O" "$EETEND_AFTER" || FAILED=1

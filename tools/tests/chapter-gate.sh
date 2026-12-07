@@ -16,11 +16,15 @@ SOD0='Global("SOD_fromimport","GLOBAL",0)'
 
 # gate_blocks FILE.baf TEXT LABEL: every IF..END block of FILE that contains
 # TEXT (case-insensitive) must contain both gates; at least one must match.
+# The one SoD block of IS#ISOL.BCS, the follow-up to the BG1 flirt (IS#SoDFlirt
+# with CHAPTER above 7), is not BG1 content; sod-gate.sh sod_flirt checks it.
+SOD_TALK='Global("IS#SoDFlirt","GLOBAL",0)'
 gate_blocks() {
   [ -f "$1" ] || { fail "$3: $1 was not decompiled"; return; }
-  r=$(/usr/bin/awk -v re="$2" -v g1="$CH8" -v g2="$SOD0" '
+  r=$(/usr/bin/awk -v re="$2" -v g1="$CH8" -v g2="$SOD0" -v sod="$SOD_TALK" '
     function done_block() {
-      if (inblk && index(tolower(blk), tolower(re)) > 0) {
+      if (inblk && index(tolower(blk), tolower(re)) > 0 &&
+          !(index(blk, sod) > 0 && index(blk, "GlobalGT(\"CHAPTER\",\"GLOBAL\",7)") > 0)) {
         n++
         if (index(tolower(blk), tolower(g1)) == 0 || index(tolower(blk), tolower(g2)) == 0) bad++
       }
@@ -255,8 +259,10 @@ for b in blocks:
     miss = lacks(b.split("THEN")[0], (gt6, ch8, sod0))
     if miss:
         bad.append("a talk 9 script block lacks %s" % ", ".join(miss))
-if "IS#FlirtEnd" in baf:
-    bad.append("the override script names IS#FlirtEnd")
+# Only the SoD follow-up block (CHAPTER above 7) reads IS#FlirtEnd.
+if any("IS#FlirtEnd" in b and 'GlobalGT("CHAPTER","GLOBAL",7)' not in b
+       for b in re.findall(r"^IF\n(.*?)^END", baf, re.M | re.S)) or 'SetGlobal("IS#FlirtEnd"' in baf:
+    bad.append("a BG1 block of the override script names IS#FlirtEnd")
 
 # label -> (state trigger, [transitions]); a state without a trigger has "".
 states = {}

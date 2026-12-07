@@ -12,6 +12,7 @@
 // Globals:
 //   IS#SoDMet    1 after the SoD reunion greeting (or if she was in the party
 //                when SoD reached Baldur's Gate, bg1/baf/sod_move.baf)
+//   IS#SoDFlirt  1 once the SoD follow-up to the BG1 flirt was seen
 //   IS#SoDMoved  where she has been placed for SoD (bg1/baf/sod_move.baf)
 //   bd_joined    SoD's own LOCALS flag of a dismissed companion; set back to 0
 //                when she stays out of the party, as the vanilla SoD
@@ -95,6 +96,28 @@ Global("SOD_fromimport","GLOBAL",1)~ THEN BEGIN is_sod_dismissed_city
   SAY @139
   IF ~~ THEN REPLY @141 GOTO is_sod_stay
   IF ~~ THEN REPLY @710 GOTO is_sod_go_to_palace
+END
+
+// The BG1 flirt track: with IS#FlirtEnd 1 (talk 9) the reunion opens with a
+// line of its own before the plain greeting. Its replies are the plain ones and
+// also set IS#SoDFlirt 1, so a rejoined Isolde does not also play the in-party
+// talk (bg1/dlg/sod_flirt.d). WEIGHT #-6 puts it before the plain reunion and
+// after is_sod_closed. Text in bg1_flirt.tra and sod.tra.
+IF WEIGHT #-6 ~Global("IS#KickedOut","GLOBAL",1)
+Global("IS#SoDMet","GLOBAL",0)
+Global("IS#FlirtEnd","GLOBAL",1)
+Global("IS#SoDFlirt","GLOBAL",0)
+OR(2)
+  GlobalGT("CHAPTER","GLOBAL",7)
+  Global("SOD_fromimport","GLOBAL",1)~ THEN BEGIN is_sod_reunion_flirt
+  SAY @4280 = @700
+  IF ~~ THEN REPLY @701 DO ~SetGlobal("IS#SoDMet","GLOBAL",1)
+SetGlobal("IS#SoDFlirt","GLOBAL",1)
+SetGlobal("IS#KickedOut","GLOBAL",0)
+JoinParty()~ EXIT
+  IF ~~ THEN REPLY @702 DO ~SetGlobal("IS#SoDMet","GLOBAL",1)
+SetGlobal("IS#SoDFlirt","GLOBAL",1)
+SetGlobal("bd_joined","LOCALS",0)~ GOTO is_sod_reunion_wait
 END
 
 // First talk in SoD after she was moved to a rejoin point.

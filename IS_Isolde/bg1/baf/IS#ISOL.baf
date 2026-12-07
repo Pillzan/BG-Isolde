@@ -16,7 +16,8 @@
 // chapter 7. Without SoD the chapter never passes 7 and the gate changes
 // nothing. They also need SOD_fromimport 0: SoD begins in chapter 7 (Korlasz's
 // tomb, the Ducal Palace), and the BG1 to SoD transition (BDSODTRN, on BG:EE
-// with SoD and on EET) sets SOD_fromimport 1. She has no talks in SoD.
+// with SoD and on EET) sets SOD_fromimport 1. In SoD she has one talk only, the
+// follow-up to the BG1 flirt (the last block).
 
 // A BG1 Isolde who never joined the party leaves once BG1 is over (CHAPTER 8
 // on: SoD, and on EET also SoA and ToB). On EET the party can walk back into
@@ -178,6 +179,26 @@ IF
   IsValidForPartyDialogue(Player1)
   GlobalLT("CHAPTER","GLOBAL",8)
   Global("SOD_fromimport","GLOBAL",0)
+  CombatCounter(0)
+  !See([ENEMY])
+THEN
+  RESPONSE #100
+    StartDialogueNoSet(Player1)
+END
+
+// Siege of Dragonspear (bg1/dlg/sod_flirt.d): with IS#FlirtEnd 1 and her in the
+// party, one short talk on the march (chapter 8 on, before the arrest in 13; on
+// EET the SoA chapters start at 14). Once (IS#SoDFlirt), and never after the
+// reunion variant in IS#ISOLP, which sets the same global. She runs this script
+// in SoD on EET too: the switch to IS#I2 comes in SoA (bg2/baf/eet_spawn.baf).
+IF
+  InParty(Myself)
+  GlobalGT("CHAPTER","GLOBAL",7)
+  GlobalLT("CHAPTER","GLOBAL",13)
+  Global("IS#FlirtEnd","GLOBAL",1)
+  Global("IS#SoDFlirt","GLOBAL",0)
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
   CombatCounter(0)
   !See([ENEMY])
 THEN

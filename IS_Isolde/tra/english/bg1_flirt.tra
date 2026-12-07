@@ -1,5 +1,6 @@
 // Isolde's BG1 flirt track: the flirt replies (bg1/dlg/talks.d) and talk 9
-// (bg1/dlg/talk9.d). Range @4200-@4399.
+// (bg1/dlg/talk9.d), and what Siege of Dragonspear remembers of it
+// (bg1/dlg/sod.d, sod_flirt.d). Range @4200-@4399.
 
 // --- Flirt replies in talks 1, 3, 7 and 8 ---
 @4200 = ~Is that what you ask everyone you're fond of?~
@@ -29,3 +30,14 @@
 @4264 = ~You are dear to me, Isolde, but as a friend.~
 @4265 = ~(She holds on, and for once finds nothing dry to say.) ...Good. Good. Then you will oblige me by not dying. I mean to be very strict about it.~
 @4266 = ~(She lets go gently.) Thank you for saying it plainly. The rule stands, then, with one friend inside it, which is already more than it allowed. Come. We have a city to keep alive.~
+
+// --- Siege of Dragonspear: the warmer reunion ---
+@4280 = ~(She sees you, and for a moment forgets to arrange her face.) <CHARNAME>. I broke a rule for you, before Sarevok. I have had time to reconsider. I find that I decline to.~
+
+// --- Siege of Dragonspear: on the march ---
+@4281 = ~(Isolde falls into step beside you, a little apart from the others.) We spoke of an after. I did not expect it to have quite so many soldiers in it.~
+@4282 = ~I am not complaining. I only want it written down that I remember. I count you first now, and then the others. It is shamefully unprofessional.~
+@4283 = ~I remember too. We'll have our after.~
+@4284 = ~One war at a time, Isolde.~
+@4285 = ~(Her fingers find yours, briefly, below the side of a supply wagon.) Then I shall hold you to it. You know how I am about records.~
+@4286 = ~Very sensible. One war at a time. I will keep the page open.~
