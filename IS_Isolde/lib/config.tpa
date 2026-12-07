@@ -39,6 +39,60 @@ OUTER_SET    is_talk_delay   = 2700
 OUTER_SET    is_banter_delay = 1800
 
 // -----------------------------------------------------------------------------
+// BG:EE prequest: "The Body Trade" (lib/bodytrade.tpa)
+// -----------------------------------------------------------------------------
+// Every point was checked against the area's search map (<WED>SR.BMP; walkable
+// indices only, 0/8/10/12/13 impassable and 14 avoided), its actors, doors,
+// entrances, containers and travel regions; "3x3 ok" means the point's cell
+// and its eight neighbours are all walkable. The areas are named in the
+// quest's script blocks (bg1/baf/bodytrade.baf). None of these areas' files or
+// scripts is patched: Isolde's own script creates the quest creatures.
+//
+// The sexton: AR4800 (Nashkel), cell (135,107), grass, 3x3 ok, 82 px from
+// the nearest blocked cell. 175 px from the commoner MTOWNA_B, 206 px from
+// Berrun Ghastkill, 202 px from the tombstone InfoJohnW; no door, entrance or
+// travel region within 300 px; about 490 px from Isolde's spawn point.
+OUTER_SET    is_bt_sexton_x    = 2160
+OUTER_SET    is_bt_sexton_y    = 1290
+OUTER_SET    is_bt_sexton_face = 7      // NNW, towards the west grave plot
+// The robbed grave: AR4800, the south-west edge of the west grave plot (the
+// plots are fenced and not walkable). Cell (132,100), 3x3 ok, 34 px from the
+// plot edge; no actor within 250 px, no door, entrance or container nearby;
+// 98 px from the sexton's point. The sexton walks here after his talk.
+OUTER_SET    is_bt_grave_x     = 2120
+OUTER_SET    is_bt_grave_y     = 1200
+// The carter: AR3300 (Beregost), the north road between the north exit
+// (Exit2800 at [1788.168], 453 px) and the first houses. Cell (110,51), 3x3
+// ok, 100 px from the nearest blocked cell; the nearest actor (a cow) is
+// 268 px away, Door3339 362 px; no info point, container or reputation trap
+// nearby.
+OUTER_SET    is_bt_carter_x    = 1760
+OUTER_SET    is_bt_carter_y    = 620
+OUTER_SET    is_bt_carter_face = 8      // N, looking up the road
+// The fence: AR1200 (the Docks of Baldur's Gate, Chapter 5+), the open street
+// south-west of the eastern warehouse. Cell (212,137), 3x3 ok, 97 px from the
+// nearest blocked cell; Door1208 138 px, Exit1208 161 px, the sewer trigger
+// 170 px, the commoner MTOWBA_E 176 px, Container 10 182 px.
+OUTER_SET    is_bt_fence_x     = 3400
+OUTER_SET    is_bt_fence_y     = 1650
+OUTER_SET    is_bt_fence_face  = 0      // S, towards the street
+// The hideout: AR1312, the ground floor of Gantolandan's House, through
+// Door1312 in AR1300 (unlocked). No actors and no area script; checked against
+// the search map of WED AR0155. Arrival at Exit1300 [490.452].
+//   leader [152.444], back room, 47 px clearance, 123 px from Door1313
+//   thug 1 [456.348], 47 px clearance, 96 px from the nearest door/entrance
+//   thug 2 [376.508], 43 px clearance, 97 px
+//   thug 3 [280.540], 36 px clearance, 184 px
+OUTER_SET    is_bt_ldr_x       = 152
+OUTER_SET    is_bt_ldr_y       = 444
+OUTER_SET    is_bt_thug1_x     = 456
+OUTER_SET    is_bt_thug1_y     = 348
+OUTER_SET    is_bt_thug2_x     = 376
+OUTER_SET    is_bt_thug2_y     = 508
+OUTER_SET    is_bt_thug3_x     = 280
+OUTER_SET    is_bt_thug3_y     = 540
+
+// -----------------------------------------------------------------------------
 // BG2:EE (Shadows of Amn)
 // -----------------------------------------------------------------------------
 // Where the player meets her: the Graveyard District (AR0800), on the path

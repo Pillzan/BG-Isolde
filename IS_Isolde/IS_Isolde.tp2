@@ -13,10 +13,13 @@
 //   IS#ISOLD.BCS  dream script (empty)
 //   IS#MERCY.ITM  Final Mercy +1   IS#MERCY.EFF  +1d4 crushing vs. undead
 //   IS#ISOLL/M/S.BMP  portraits (210x330, 169x266, 54x84), from Isolde.png
+//   "The Body Trade" (lib/bodytrade.tpa): IS#BTSEX.CRE/.DLG  the sexton of
+//                 Nashkel; quest blocks at the top of IS#ISOL.BCS; journal
+//                 entries grouped in BGEE.LUA (ADD_JOURNAL)
 //
 // Patched vanilla resources, all in place and restored on uninstall:
-//   PDIALOG.2DA, INTERDIA.2DA and the spawn area's script (AR4800.BCS, the
-//   Nashkel graveyard). If the spawn point is moved into Candlekeep, that
+//   PDIALOG.2DA, INTERDIA.2DA, BGEE.LUA (journal) and the spawn area's
+//   script (AR4800.BCS, the Nashkel graveyard). If the spawn point is moved into Candlekeep, that
 //   area's script is patched too (see lib/config.tpa).
 //   With Elara Dawnshield (ED_Elara) installed first: ED#ELARB.DLG.
 //   BASSIL, BRAGE, DAVAEO, KORAX, MULAHE, NEB, SAREVO and ULCAST.DLG: one
@@ -66,7 +69,7 @@
 
 BACKUP ~weidu_external/backup/IS_Isolde~
 SUPPORT ~See README.md~
-VERSION ~v0.2.1~
+VERSION ~v0.3.0~
 
 AUTO_TRA ~IS_Isolde/tra/%s~
 
@@ -76,6 +79,7 @@ LANGUAGE ~English~ ~english~
   ~IS_Isolde/tra/english/bg1_talks.tra~
   ~IS_Isolde/tra/english/bg1_banters.tra~
   ~IS_Isolde/tra/english/bg1_interjections.tra~
+  ~IS_Isolde/tra/english/bg1_quest.tra~
   ~IS_Isolde/tra/english/bg2_isolde.tra~
   ~IS_Isolde/tra/english/bg2_friendship.tra~
   ~IS_Isolde/tra/english/bg2_quest.tra~

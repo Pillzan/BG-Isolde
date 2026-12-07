@@ -1,0 +1,52 @@
+// "The Body Trade": quest blocks of Isolde's override script. Added to the top
+// of IS#ISOL.BCS (EXTEND_TOP, EVALUATE_BUFFER, lib/bodytrade.tpa), so they run
+// before the friendship-talk start block of bg1/baf/IS#ISOL.baf.
+//
+// Quest creatures come only from here, never from an area file or area
+// script, so the quest also works in areas visited before the install. Each
+// creation is guarded by its own global, set in the same response, so a
+// dismissed and re-recruited Isolde never creates them twice. Nothing here
+// touches IS#Talk or IS#TalkTimer (the friendship talks).
+
+// Quest talk ready (IS#BTTalk > 0): start it once it is safe to talk, under
+// the same conditions as the friendship talks.
+IF
+  InParty(Myself)
+  GlobalGT("IS#BTTalk","GLOBAL",0)
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  CombatCounter(0)
+  !See([ENEMY])
+THEN
+  RESPONSE #100
+    StartDialogueNoSet(Player1)
+END
+
+// Nashkel, after her talk 4 (Father Aldren) and from Chapter 3: the sexton
+// appears by the graveyard and she remarks on him.
+IF
+  AreaCheck("AR4800")
+  InParty(Myself)
+  GlobalGT("IS#Talk","GLOBAL",7)
+  GlobalGT("Chapter","GLOBAL",2)
+  Global("IS#BT","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#BT","GLOBAL",1)
+    CreateCreature("IS#BTSEX",[%is_bt_sexton_x%.%is_bt_sexton_y%],%is_bt_sexton_face%)
+    DisplayStringHead(Myself,@6703)
+END
+
+// Nashkel, quest taken: the sexton waits at the robbed grave. When she
+// reaches him there, she reads it (IS#ISOLJ, bt_grave).
+IF
+  AreaCheck("AR4800")
+  InParty(Myself)
+  Global("IS#BT","GLOBAL",2)
+  Global("IS#BTTalk","GLOBAL",0)
+  See("IS#BTSEX")
+  Range("IS#BTSEX",15)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#BTTalk","GLOBAL",1)
+END

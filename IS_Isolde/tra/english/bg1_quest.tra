@@ -1,0 +1,44 @@
+// "The Body Trade", Isolde's BG:EE prequest (lib/bodytrade.tpa,
+// bg1/dlg/bodytrade.d, bg1/baf/bodytrade.baf). Range @6700-@6999.
+//   @6700-@6709  journal (title and entries)
+//   @6710-@6739  Nashkel: the sexton
+//   @6740-@6759  Nashkel: the grave talk
+
+// --- Journal ---
+@6700 = ~The Body Trade~
+@6701 = ~The Body Trade
+
+The sexton of Nashkel says three fresh graves have been opened in the last month. The bodies were taken whole and the shrouds left behind in the holes. The town blames the mines and the restless dead; he blames the living. He went to stand by the last grave that was robbed, on the west side of the Nashkel graveyard, near the Temple of Helm. Isolde wants to look at it, so we should go there with her.~
+@6702 = ~The Body Trade
+
+Isolde read the robbed grave in Nashkel: one straight cut made with a proper spade, the soil put back to hide the work, and cart ruts by the fence. She has seen that cut before, in Athkatla, where Father Aldren's body was taken. The sexton spoke of a carter who saw a covered cart going north at night. We should look for a carter on the north road out of Beregost, where the road leaves town towards the Friendly Arm Inn.~
+
+// --- Nashkel: Isolde notices the sexton (her script) ---
+@6703 = ~That man is arguing with a grave. Either he is mad or he is the sexton. Possibly both.~
+
+// --- Nashkel: the sexton ---
+@6704 = ~Sexton~
+@6710 = ~(A stooped man leans on his spade among the graves, scowling at the ground.) Three. Three in one month, and every one of them dug up fresh. Not one had been a tenday in the ground.~
+@6711 = ~And they took them whole. Not a ring pulled, not a tooth. Left the shrouds behind in the hole, too, like a coat you don't need any more.~
+@6712 = ~Who would want a body?~
+@6713 = ~Robbers who leave the rings? That's odd.~
+@6714 = ~That isn't our problem, old man.~
+@6715 = ~Folk keep saying that. It's always somebody else's mother in the hole, until it isn't.~
+@6716 = ~It is mine. I am a priest of Jergal, and someone is taking the dead out of their beds. Go on, sexton.~
+@6717 = ~The town says it's the mine. Says whatever's wrong down there has got the dead restless, and they're getting up and walking off. I've buried folk in Nashkel for thirty years. The dead don't walk off with a spade, and they don't fill their own holes in after. It's the living.~
+@6718 = ~He's right. The dead are very bad at tidying up after themselves. Was anything left by the graves, sexton? Tracks, a tool, anything at all?~
+@6719 = ~Wheel ruts by the fence, and even those were half swept over. And there was a carter came through from Beregost last tenday. Said he'd passed a covered cart on the north road at night, going hard, no lantern. I didn't think much of it then. I do now.~
+@6720 = ~Come and see the last one for yourselves. It's just over here.~
+@6721 = ~That's the one, by the fence. Your priestess knows more about holes than I do, and I dig them for a living.~
+
+// --- Nashkel: the grave talk (IS#ISOLJ) ---
+@6740 = ~(Isolde crouches by the grave the sexton points out and runs her fingers along the edge of the loose soil.) Look here. One straight cut, down and across, with a square spade. Not a farmer's shovel. They knew how deep he lay before they started.~
+@6741 = ~Then they put the soil back and trod it flat, so nobody would notice for a day or two. And these ruts by the fence: a narrow cart, heavy going out, lighter coming in.~
+@6742 = ~(She is quiet for a moment.) I've seen this cut before. In Athkatla.~
+@6743 = ~The people who took Father Aldren?~
+@6744 = ~Are you sure?~
+@6745 = ~Isolde, are you all right?~
+@6746 = ~The same trade, at least. Perhaps the same hands. Grave robbers have habits, the way masons do, and I spent a long month learning theirs after he was gone.~
+@6747 = ~As sure as I am of my own handwriting. I followed tracks like these to a crypt once. I would rather not do it twice, but it seems I will.~
+@6748 = ~No. Ask me again when we have found them.~
+@6749 = ~The sexton spoke of a carter from Beregost who saw a covered cart on the north road at night. Carters notice other carts. Let's find him.~

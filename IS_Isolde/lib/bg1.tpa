@@ -54,6 +54,9 @@ END ELSE BEGIN
   PRINT @3
 END
 
+// "The Body Trade", her BG1 prequest: needs IS#ISOLJ and IS#ISOL.BCS above.
+INCLUDE ~IS_Isolde/lib/bodytrade.tpa~
+
 // -----------------------------------------------------------------------------
 // Voice: look up the column of %is_voice% in CHARSND.2DA, which maps each
 // player voice to its vanilla strrefs by soundset slot (row label = slot).
