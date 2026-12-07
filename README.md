@@ -4,7 +4,7 @@
 
 <img src="Isolde.png" alt="Isolde Ashveil" width="300">
 
-Isolde Ashveil is a joinable companion for Baldur's Gate: Enhanced Edition and, as a separate component, for Baldur's Gate II: Enhanced Edition (Shadows of Amn). She is 27 years old, a half-elf from Athkatla, the daughter of a gravedigger and a priest of Jergal, the Scribe of the Dead.
+Isolde Ashveil is a joinable companion for Baldur's Gate: Enhanced Edition and, as separate components, for Baldur's Gate II: Enhanced Edition (Shadows of Amn and Throne of Bhaal). She is 27 years old, a half-elf from Athkatla, the daughter of a gravedigger and a priest of Jergal, the Scribe of the Dead.
 
 She is calm, clever and dry-humored, and much warmer than her black clothes suggest. To her, death is not an enemy. It is a natural end that every living thing is owed. What she cannot forgive is anyone who robs the dead of their rest.
 
@@ -47,6 +47,20 @@ The second component brings Isolde to Baldur's Gate II: Enhanced Edition. She ha
 
 **Installing it.** Run the installer in your Baldur's Gate II: Enhanced Edition folder and choose the component *Isolde Ashveil NPC for BG2:EE (Shadows of Amn)*. Start a new game, or load a save from before Chapter 2.
 
+## Isolde in Throne of Bhaal
+
+The third component follows her into the last act of the story. It needs the Shadows of Amn component.
+
+**How she joins.** If Isolde is in your party at the end of Shadows of Amn, she comes along. If she is not, ask the Fate Spirit in the pocket plane to bring her. She greets old friends as friends and strangers as strangers.
+
+- **Her story.** In seven new conversations she talks about being a child of Bhaal, her faith and what she wants afterwards. The loose end of her quest from Athkatla is tied up, in a way that depends on how you left it.
+- **Romance.** If your romance with her is active, it carries on, with two more invitations. If you never began one, it can still begin in Throne of Bhaal, and nothing she feels ends because of someone else.
+- **Final Mercy +5.** Her mentor's mace reaches its last form.
+- **Banters.** She trades words with Elara, Imoen, Jaheira, Viconia and Sarevok.
+- **Epilogues.** One short epilogue closes her story at the end of the game, shaped by her faith and, if you are together, by how your own story ends. The original epilogues follow.
+
+**Installing it.** Install the Shadows of Amn component first, then choose *Isolde Ashveil NPC for BG2:EE (Throne of Bhaal)*. A save from Shadows of Amn carries over. With Elara Dawnshield, install her mod first and Isolde's afterwards.
+
 ## In the party (Baldur's Gate)
 
 | | |
@@ -83,9 +97,9 @@ All of her dialogue is written text in the style of the original game. She speak
 
 ## Installation
 
-You need Baldur's Gate: Enhanced Edition for the first component, and Baldur's Gate II: Enhanced Edition for the second. Each is installed into its own game folder. If you own Siege of Dragonspear on Steam or GOG, merge it into Baldur's Gate first with [DLC Merger](https://github.com/Argent77/A7-DlcMerger). WeiDU mods need this.
+You need Baldur's Gate: Enhanced Edition for the first component, and Baldur's Gate II: Enhanced Edition for the second and third. The Throne of Bhaal component needs the Shadows of Amn component. Each is installed into its own game folder. If you own Siege of Dragonspear on Steam or GOG, merge it into Baldur's Gate first with [DLC Merger](https://github.com/Argent77/A7-DlcMerger). WeiDU mods need this.
 
-1. Download `IS_Isolde-v0.1.0.zip` from the [latest release](../../releases/latest).
+1. Download `IS_Isolde-v0.2.0.zip` from the [latest release](../../releases/latest).
 2. Unzip it into your game folder, the one that contains `chitin.key`.
 3. Run the installer:
    - On macOS, double-click `setup-IS_Isolde.command`. If macOS blocks it, run this first in Terminal inside the game folder:
@@ -94,14 +108,14 @@ You need Baldur's Gate: Enhanced Edition for the first component, and Baldur's G
      ```
    - On Windows or Linux, get [WeiDU](https://github.com/WeiDUorg/weidu/releases) and rename it to `setup-IS_Isolde.exe` (Windows) or `setup-IS_Isolde` (Linux). Then run it.
 4. Choose English and install.
-5. Start a new game, or load a save from before your first visit to Nashkel. In Baldur's Gate II, see "Isolde in Shadows of Amn" above.
+5. Start a new game, or load a save from before your first visit to Nashkel. In Baldur's Gate II, see "Isolde in Shadows of Amn" and "Isolde in Throne of Bhaal" above.
 
-**With Elara Dawnshield:** install Elara first, then Isolde. If Isolde is installed first, their banters are left out. To add them, reinstall Isolde.
+**With Elara Dawnshield:** install Elara first, then Isolde. If Isolde is installed first, their banters are left out. To add them, reinstall Isolde. This holds for each component, including Throne of Bhaal.
 
 To uninstall, run the installer again and choose Uninstall. Don't load saves that contain Isolde after you uninstall.
 
 ## About this version
 
-Version 0.1.0 is the first release. It contains the Baldur's Gate: Enhanced Edition component and the Baldur's Gate II: Enhanced Edition component for Shadows of Amn, with her personal quest, her friendship and her romance. A Throne of Bhaal component is planned. The Enhanced Edition Trilogy (EET) is not supported yet, and there is no custom voice acting.
+Version 0.2.0 adds the Throne of Bhaal component: her summoning by the Fate Spirit, seven conversations, the end of her quest, her romance, banters, Final Mercy +5 and her epilogues. Version 0.1.0 had the Baldur's Gate: Enhanced Edition component and the Baldur's Gate II: Enhanced Edition component for Shadows of Amn. The Enhanced Edition Trilogy (EET) is not supported yet, and there is no custom voice acting.
 
 The installer is [WeiDU](https://github.com/WeiDUorg/weidu), released under the GPL.
