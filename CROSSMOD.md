@@ -1,0 +1,68 @@
+# Isolde Ashveil: notes for other mods (crossmod)
+
+This file is for modders who want to write content that involves Isolde, for example a banter, a romance or an interjection from another companion. It describes the names you can rely on. The names are stable: a later version of Isolde will not rename them.
+
+## Which names exist where
+
+Isolde has one script name per game, and on EET one script name in every campaign. Her dialogue files differ per game. The table lists them as they are on disk **before `EET_end` runs**.
+
+| | BG:EE (component 0) | BG2:EE (components 1, 2) | EET (component 3) |
+|---|---|---|---|
+| Script name | `IS#ISOL` | `IS#I2` | `IS#ISOL` in every campaign |
+| First meeting, reunion | `IS#ISOL` | `IS#I2` | `IS#ISOL` (BG1), `IS#I2` (SoA) |
+| Post (dismissed) | `IS#ISOLP` | `IS#I2P` (SoA), `IS#I25P` (ToB) | all of these |
+| Joined (talks, interjections) | `IS#ISOLJ` | `IS#I2J` (SoA), `IS#I25J` (ToB) | all of these |
+| Banter | `IS#ISOLB` | `IS#I2B` (SoA), `IS#I25B` (ToB) | all of these |
+
+On BG:EE with Siege of Dragonspear merged, her SoD interjection states are in `IS#ISOLJ`. Her SoD banters open from `IS#ISOLB` (Rasaad, Baeloth, Minsc, Elara) or from the companion's own file (`BDDORNB`, `BDNEERAB`). On EET the SoD interjection states are states of `IS#I2J` (her SoD join file there), added only on EET; they are not part of the names you can rely on, and nothing outside this mod should refer to them.
+
+The creature resources are `IS#ISOL.CRE` (BG1), `IS#I2.CRE` (SoA) and `IS#I2T.CRE` (ToB, if she is summoned for the first time). On EET the script name of all of them is `IS#ISOL`, so `InParty("IS#ISOL")`, `Dead("IS#ISOL")` and `ActionOverride("IS#ISOL", ...)` work in every campaign. On BG2:EE (not EET) her script name is `IS#I2`.
+
+## What `EET_end` does to the dialogue names
+
+`EET_end` reads `CAMPAIGN.2DA` and merges the join dialogues that share a script name into the first one it finds, which for Isolde is `IS#I2J`:
+
+- `IS#ISOLJ` and `IS#I25J` are appended to `IS#I2J`, each once.
+- The join column of the dialogue tables (`BGDIALOG`, `BDDIALOG`, `PDIALOG`, `25DIALOG`) and every transfer into the merged files are rewritten to point at `IS#I2J`.
+- The banter tables (`BGBANTER`, `BDBANTER`, `INTERDIA`, `25BANTER`) are not rewritten: `EET_end` only adds a row for a script name that a table lacks, copied from another table. Isolde has her own row in each (`IS#ISOLB`, `IS#ISOLB`, `IS#I2B`, `IS#I25B`), so her banter files keep their names.
+
+So the names in the table are valid before `EET_end` runs, and only then. Your mod must install **before `EET_end`**. Then your `EXTERN`, `I_C_T`, `CHAIN` and `ADD_TRANS_TARGET` references to `IS#ISOLJ` and `IS#I25J` are rewritten together with ours. Reach BG1 content through `IS#ISOLJ`, never through `IS#I2J`: after the merge, its states sit in `IS#I2J` under other numbers. The state numbers of `IS#I2J`'s own SoA states stay as they are, so references to those are stable.
+
+Isolde's own component 3 refuses to install if `EET_end` is already installed.
+
+## Globals you can read
+
+All globals use the `GLOBAL` scope. Read them, do not write them.
+
+| Global | Game | Meaning |
+|---|---|---|
+| `IS#Spawned` | BG1 | 1 once she has been created in BG1 |
+| `IS#Met` | BG1 | 1 after the first conversation |
+| `IS#Joined` | BG1 | 1 once she has joined the party at least once |
+| `IS#KickedOut` | BG1, SoD | 1 while she is dismissed and waiting |
+| `IS#Talk` | BG1 | Friendship talk counter: even = waiting, odd = a talk is ready, 16 = all done |
+| `IS#Warmth` | BG1 | Warm replies the player picked in her talks: 0-4 |
+| `IS#Promise` | BG1 | 1 if the player promised to go to Athkatla with her |
+| `IS#BT` | BG1 | "The Body Trade": 0 no quest, 1-9 the stages, 10 done (see `DEVELOPMENT.md`) |
+| `IS#BTLeader` | BG1 | Outcome: 0 the gang leader died in the fight, 1 handed to the Flaming Fist, 2 killed after surrender, 3 left tied |
+| `IS#SoDMet` | SoD | 1 after the reunion in SoD, or if she was in the party when SoD began |
+| `IS#SoDMoved` | SoD | 0 not placed, 1 Ducal Palace, 2-4 the camp where she was sent or waits |
+| `IS#EETParting` | EET | How she left the BG1/SoD party: 1 parted after BG1, 2 left behind in SoD, 3 with the party when SoD ended |
+| `IS#I2Spawned` | SoA | 1 once `AR0800` has dealt with her: created, moved there, or found dead. On EET also set when ToB's pocket plane brings the Isolde who exists |
+| `IS#I2Reunion` | SoA, EET | 1 if she knows the player from before: on BG2:EE the player said they travelled with her in BG1; on EET it is also set when she was met in BG1/SoD |
+| `IS#I2Met` | SoA | 1 after the first conversation in SoA |
+| `IS#I2KickedOut` | SoA | 1 while she is dismissed |
+| `IS#I2Friend` | SoA | Friendship counter: even = waiting, odd = talk ready, 20 = all done |
+| `IS#I2Rom` | SoA | Romance counter: even = waiting, odd = talk ready, 62 = SoA romance over |
+| `IS#I2RomActive` | SoA | 0 not started, 1 active, 4 dormant (every SoA invitation declined twice) |
+| `IS#I2Quest` | SoA | "The Unquiet Dead": 0 none, 1 clues heard, 2 crypt located, 3 Aldren met, 10 Rest, 11 Mortality pending, 12 Mortality done, 13 Acceptance |
+| `IS#Faith` | SoA | 1 Jergal, 2 Kelemvor, 3 doubt |
+| `IS#I2Summoned` | ToB | 0 never, 1 once the Fate Spirit has been asked to bring her, 2 met in ToB or in a ToB party (she can no longer be summoned) |
+| `IS#I25Friend` | ToB | ToB friendship talk counter: even = waiting, odd = ready, 14 = done |
+| `IS#I25Rom` | ToB | ToB romance counter: even = waiting, odd = ready, 22 = done |
+| `IS#I25Ald` | ToB | Aldren's follow-up: 0 not started, 20 = done |
+| `IS#I25End` | ToB | How Aldren's story ended: 1 at peace, 2 died a mortal man, 3 laid to rest, 4 spared again |
+
+Global names of one-time banters and interjections follow `IS#B<Name>` / `IS#I<Name>` (BG1), `IS#SoDB<Name>` (SoD), `IS#I2B<Name>` / `IS#I2I<n>` (SoA) and `IS#I25B<Name>` (ToB). The Elara banters are counted by `IS#BElara` (BG1 and SoD) and `IS#I25BElara` (ToB).
+
+For the full list and what each value means, read the source: the `.d` and `.baf` files under `IS_Isolde/bg1`, `bg2` and `tob`.
