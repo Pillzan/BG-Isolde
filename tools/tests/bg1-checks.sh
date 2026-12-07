@@ -170,6 +170,7 @@ O="$WORK/out"
 [ -f "$O/$SPAWN_SCRIPT.baf" ] || fail "could not decompile $SPAWN_SCRIPT.BCS"
 gate_all "$O" "$O/$SPAWN_SCRIPT.baf" "$O/BASSIL.d" "$O/BRAGE.d" "$O/MULAHE.d" "$O/KORAX.d" "$O/ULCAST.d" "$O/DAVAEO.d" "$O/NEB.d" "$O/SAREVO.d"
 gate_talk_states "$O/IS#ISOLJ.d"
+gate_flirt "$O/IS#ISOLJ.d"
 gate_destroy "$O/IS#ISOL.baf"
 if [ "$HAVE_ELARA" = 1 ]; then
   gate_banters 12 "$O/IS#ISOLB.d" "$O/BIMOEN.d" "$O/BXZAR.d" "$O/BJAHEI.d" "$O/BVICON.d" "$O/ED#ELARB.d"

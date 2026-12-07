@@ -14,6 +14,10 @@
 // Seeds for the planned BG2 romance (read nowhere in BG1):
 //   IS#Warmth   +1 for each warm or tender reply (talks 3, 6, 7, 8)
 //   IS#Promise  1 if the player promised to go to Athkatla with her (talk 8)
+//
+// Flirt track (text in bg1_flirt.tra): talks 1, 3, 7 and 8 have a fourth reply
+// that adds 1 to IS#Flirt. It is hidden once the peak was answered
+// (IS#FlirtEnd) or talk 9 has played (bg1/dlg/talk9.d).
 
 APPEND ~IS#ISOLJ~
 
@@ -23,6 +27,7 @@ IF ~Global("IS#Talk","GLOBAL",1) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_from
   IF ~~ THEN REPLY @201 DO ~%is_talk_next%~ GOTO talk1_everyone
   IF ~~ THEN REPLY @202 DO ~%is_talk_next%~ GOTO talk1_before
   IF ~~ THEN REPLY @203 DO ~%is_talk_next%~ GOTO talk1_later
+  IF ~Global("IS#FlirtEnd","GLOBAL",0) GlobalLT("IS#Talk9","GLOBAL",2)~ THEN REPLY @4200 DO ~%is_talk_next% IncrementGlobal("IS#Flirt","GLOBAL",1)~ GOTO talk1_flirt
 END
 
 IF ~~ THEN BEGIN talk1_everyone
@@ -37,6 +42,11 @@ END
 
 IF ~~ THEN BEGIN talk1_later
   SAY @207
+  IF ~~ THEN EXIT
+END
+
+IF ~~ THEN BEGIN talk1_flirt
+  SAY @4201 = @208
   IF ~~ THEN EXIT
 END
 
@@ -69,6 +79,7 @@ IF ~Global("IS#Talk","GLOBAL",5) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_from
   IF ~~ THEN REPLY @221 DO ~%is_talk_next%~ GOTO talk3_leave
   IF ~~ THEN REPLY @222 DO ~%is_talk_next% IncrementGlobal("IS#Warmth","GLOBAL",1)~ GOTO talk3_warm
   IF ~~ THEN REPLY @223 DO ~%is_talk_next%~ GOTO talk3_boots
+  IF ~Global("IS#FlirtEnd","GLOBAL",0) GlobalLT("IS#Talk9","GLOBAL",2)~ THEN REPLY @4210 DO ~%is_talk_next% IncrementGlobal("IS#Flirt","GLOBAL",1)~ GOTO talk3_flirt
 END
 
 IF ~~ THEN BEGIN talk3_leave
@@ -83,6 +94,11 @@ END
 
 IF ~~ THEN BEGIN talk3_boots
   SAY @226
+  IF ~~ THEN EXIT
+END
+
+IF ~~ THEN BEGIN talk3_flirt
+  SAY @4211 = @227
   IF ~~ THEN EXIT
 END
 
@@ -173,6 +189,7 @@ IF ~Global("IS#Talk","GLOBAL",13) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fro
   IF ~~ THEN REPLY @271 DO ~%is_talk_next%~ GOTO talk7_sweet
   IF ~~ THEN REPLY @272 DO ~%is_talk_next%~ GOTO talk7_aldren
   IF ~~ THEN REPLY @273 DO ~%is_talk_next% IncrementGlobal("IS#Warmth","GLOBAL",1)~ GOTO talk7_me
+  IF ~Global("IS#FlirtEnd","GLOBAL",0) GlobalLT("IS#Talk9","GLOBAL",2)~ THEN REPLY @4220 DO ~%is_talk_next% IncrementGlobal("IS#Flirt","GLOBAL",1)~ GOTO talk7_flirt
 END
 
 IF ~~ THEN BEGIN talk7_sweet
@@ -190,12 +207,18 @@ IF ~~ THEN BEGIN talk7_me
   IF ~~ THEN EXIT
 END
 
+IF ~~ THEN BEGIN talk7_flirt
+  SAY @4221 = @277
+  IF ~~ THEN EXIT
+END
+
 // --- Talk 8 (Chapter 5+): what follows you -----------------------------------
 IF ~Global("IS#Talk","GLOBAL",15) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN BEGIN talk8
   SAY @280
   IF ~~ THEN REPLY @281 DO ~%is_talk_next%~ GOTO talk8_afraid
   IF ~~ THEN REPLY @282 DO ~%is_talk_next%~ GOTO talk8_leave
   IF ~~ THEN REPLY @283 DO ~%is_talk_next%~ GOTO talk8_mean
+  IF ~Global("IS#FlirtEnd","GLOBAL",0) GlobalLT("IS#Talk9","GLOBAL",2)~ THEN REPLY @4230 DO ~%is_talk_next% IncrementGlobal("IS#Flirt","GLOBAL",1)~ GOTO talk8_flirt
 END
 
 IF ~~ THEN BEGIN talk8_afraid
@@ -210,6 +233,11 @@ END
 
 IF ~~ THEN BEGIN talk8_mean
   SAY @286
+  IF ~~ THEN GOTO talk8_athkatla
+END
+
+IF ~~ THEN BEGIN talk8_flirt
+  SAY @4231
   IF ~~ THEN GOTO talk8_athkatla
 END
 

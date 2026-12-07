@@ -222,6 +222,7 @@ hasnot "$WORK/isol.d" "AreaCheck(\"AR26" "IS#ISOL*.DLG check AR26xx instead of B
 gate_all "$O" "$O/$SPAWN_SCRIPT.baf" "$O/BASSIL.d" "$O/BRAGE.d" "$O/MULAHE.d" "$O/KORAX.d" "$O/ULCAST.d" "$O/DAVAEO.d" "$O/NEB_.d" "$O/SAREVO.d"
 # Her BG1 talk states: in IS#ISOLJ, which EET_end merges into IS#I2J.
 gate_talk_states "$O/$J1.d"
+gate_flirt "$O/$J1.d"
 gate_destroy "$O/IS#ISOL.baf"
 gate_banters 12 "$O/IS#ISOLB.d" "$O/BIMOEN.d" "$O/BXZAR.d" "$O/BJAHEI.d" "$O/BVICON.d" "$O/ED#ELARB.d"
 gate_elara_bt "$O/IS#BTLDR.d" "$O/$J1.d"

@@ -1,0 +1,12 @@
+// Isolde's BG1 flirt track: the flirt replies (bg1/dlg/talks.d) and talk 9
+// (bg1/dlg/talk9.d). Range @4200-@4399.
+
+// --- Flirt replies in talks 1, 3, 7 and 8 ---
+@4200 = ~Is that what you ask everyone you're fond of?~
+@4201 = ~(She considers this with great seriousness.) I have not been fond of enough people to have a method. ...You assume a great deal, <CHARNAME>. I have not said you are wrong.~
+@4210 = ~Then stay where you are. I like the view from here.~
+@4211 = ~(She turns to see what view you mean, finds that you are looking at her, and turns back rather quickly.) The view is a wet half-elf and a great deal of canvas. Your standards are alarming.~
+@4220 = ~Next time you count, come close enough to be sure.~
+@4221 = ~(Her mouth opens and then shuts.) Close enough to hear you breathe. That would be... thorough. I do like to be thorough.~
+@4230 = ~Then stay close. I'd welcome it, whatever follows me.~
+@4231 = ~(She does not answer at once. When she does, it is to the fire rather than to you.) Be careful what you welcome. I am very difficult to be rid of. Ask any of the ghosts.~

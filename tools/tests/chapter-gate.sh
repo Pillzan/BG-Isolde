@@ -137,3 +137,42 @@ for m in re.finditer(r"^IF\n(.*?)^THEN\n(.*?)^END", t, re.M | re.S):
 sys.exit(0 if ok else 1)
 EOF2
 }
+
+# gate_flirt FILE: the BG1 flirt replies. Talks 1, 3, 7 and 8 (IS#Talk 1, 5,
+# 13, 15) each have exactly one reply that increments IS#Flirt, with the
+# counter and timer actions of its sibling replies, shown only while IS#FlirtEnd
+# is 0 and talk 9 has not played (IS#Talk9 below 2). No other transition of the
+# join file increments IS#Flirt. FILE is the join file that holds the talks.
+gate_flirt() {
+  [ -f "$1" ] || { fail "BG1 flirt replies: $1 was not decompiled"; return; }
+  python3 -I - "$1" <<'EOF2' || fail "BG1 flirt replies in $(basename "$1")"
+import re, sys
+t = open(sys.argv[1], encoding="latin-1").read()
+want = {1: "talk 1", 5: "talk 3", 13: "talk 7", 15: "talk 8"}
+found = dict.fromkeys(want, 0)
+bad = []
+for st, label, body in re.findall(r"^IF (?:WEIGHT #-?\d+ [^~]*)?~([^~]*)~ THEN BEGIN (\S+)[^\n]*\n(.*?)^END$", t, re.M | re.S):
+    m = re.search(r'(?<!!)Global\("IS#Talk","GLOBAL",(\d+)\)', st)
+    talk = int(m.group(1)) if m else None
+    for tr in re.split(r"(?m)^\s+(?=IF ~)", body):
+        if 'IncrementGlobal("IS#Flirt","GLOBAL",1)' not in tr:
+            continue
+        if talk not in want:
+            bad.append("state %s increments IS#Flirt and is not talk 1, 3, 7 or 8" % label)
+            continue
+        found[talk] += 1
+        trig = re.match(r"IF ~([^~]*)~", tr).group(1)
+        for c in ('Global("IS#FlirtEnd","GLOBAL",0)', 'GlobalLT("IS#Talk9","GLOBAL",2)'):
+            if not re.search(r"(?<!!)" + re.escape(c), trig):
+                bad.append("%s flirt reply lacks %s" % (want[talk], c))
+        for a in ('IncrementGlobal("IS#Talk","GLOBAL",1)', 'RealSetGlobalTimer("IS#TalkTimer","GLOBAL",'):
+            if a not in tr:
+                bad.append("%s flirt reply lacks the action %s" % (want[talk], a))
+for k, n in found.items():
+    if n != 1:
+        bad.append("%s has %d replies that increment IS#Flirt, expected 1" % (want[k], n))
+for b in bad:
+    print("check: " + b)
+sys.exit(1 if bad else 0)
+EOF2
+}
