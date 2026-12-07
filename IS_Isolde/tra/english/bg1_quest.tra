@@ -4,6 +4,12 @@
 //   @6710-@6739  Nashkel: the sexton
 //   @6740-@6759  Nashkel: the grave talk
 //   @6760-@6789  Beregost: the carter, the dead-carter talk, the closed city
+//   @6790-@6799  journal from the Docks on, the fence's name, her remark
+//   @6800-@6829  the Docks: the fence, his note; the gang's names and barks
+//   @6830-@6859  the hideout: the leader's talk and his surrender
+//   @6860-@6879  the ledger and the bodies (IS#ISOLJ)
+//   @6880-@6899  the end talk (IS#ISOLJ) and the items
+//   @6920-@6929  Elara Dawnshield's lines (bg1/dlg/bodytrade_elara.d)
 
 // --- Journal ---
 @6700 = ~The Body Trade~
@@ -92,3 +98,143 @@ The carter on the north road out of Beregost is dead, and he never told us what 
 
 // --- The city still closed (IS#ISOLJ, bt_wait) ---
 @6780 = ~So the trail runs to the Docks of Baldur's Gate, and the city has shut its gates. (She sighs.) Waiting is the hardest part of this work. The dead have all the patience in the world; it's only the living who fidget. We'll go when the gates open.~
+
+// --- Journal: the Docks, the hideout, the end ---
+@6790 = ~The Body Trade
+
+A fence in the Docks of Baldur's Gate, Lothan Quill, sells the stolen dead as "anatomical specimens for scholars". He told us where his suppliers work: Gantolandan's House, a house in the district east of the Docks, marked on the map there. The old man who owns it sleeps upstairs and hears nothing; the gang works on the ground floor. We should go in with Isolde by the street door of Gantolandan's House and find their leader, a man called Corlen.~
+@6791 = ~The Body Trade
+
+A fence in the Docks of Baldur's Gate was selling the stolen dead as "anatomical specimens for scholars". We never had his story from him, but we have his note: an address for collection. It names Gantolandan's House, a house in the district east of the Docks, marked on the map there, and says to come in by the street door and ask downstairs. We should go in with Isolde by that door and find the gang that supplies him.~
+@6792 = ~The Body Trade
+
+The fence in the Docks of Baldur's Gate is dead, and he never told us where his goods came from. Isolde says a man in his trade writes his addresses down, because he trusts his suppliers even less than his memory. We should search his body, in the street of the Docks where he fell, for a note.~
+@6793 = ~The Body Trade
+
+The body snatchers were waiting on the ground floor of Gantolandan's House, in the district east of the Docks of Baldur's Gate, with the dead they had not yet shipped. Their leader, Corlen, laughed at Isolde and set his men on us. We should beat them, then search Corlen for the book he was writing in when we came in.~
+@6794 = ~The Body Trade
+
+The gang in Gantolandan's House is beaten, but we don't have Corlen's ledger. Isolde saw him writing in it when we came in, and says a man who ships goods keeps accounts. We should go back to Gantolandan's House, in the district east of the Docks of Baldur's Gate, and search Corlen, or his body, for the ledger. If he dropped it, it will be on the floor near where he fell.~
+@6795 = ~The Body Trade
+
+Corlen's ledger lists years of deliveries: the dead of the Sword Coast, shipped south by river and road "to H., at the old cemetery, Athkatla". On one of its oldest pages, written in Athkatla, is the line: "Taken from the cellar after the trouble: one old priest, for H. personally. Paid double." Father Aldren's body was sold, and Isolde now knows to whom, if not yet who H. is. We helped her bury the dead from Gantolandan's House with Jergal's rite. She will want to talk once things are quiet; we should give her a little time, or rest.~
+@6796 = ~The Body Trade
+
+Corlen's ledger lists years of deliveries: the dead of the Sword Coast, shipped south by river and road "to H., at the old cemetery, Athkatla". On one of its oldest pages, written in Athkatla, is the line: "Taken from the cellar after the trouble: one old priest, for H. personally. Paid double." Father Aldren's body was sold, and Isolde now knows to whom, if not yet who H. is. We would not stay to bury the dead from Gantolandan's House; Isolde said she would see to them herself, while we slept. She will want to talk once things are quiet; we should give her a little time, or rest.~
+@6797 = ~The Body Trade
+
+Isolde has kept Corlen's ledger. When our road is done, she means to go home to Athkatla, to the old cemetery, and find out who H. is and what was done with Father Aldren. Until then, the body trade on the Sword Coast is broken and its dead are back in the ground. Isolde gave us a pewter holy symbol of Jergal that belonged to one of them, a priest who would want it used, not buried.~
+
+// --- The Docks: the fence (names, her remark) ---
+@6798 = ~Lothan Quill~
+@6799 = ~"Anatomical specimens for scholars." I'd like a word with whoever wrote that sign.~
+
+// --- The Docks: the fence ---
+@6800 = ~(A plump man in a good coat, which has clearly had better owners, beams at you over a cart covered with canvas.) Discerning faces! I can always tell. Lothan Quill, purveyor of curiosities, at your service. And for the scholar, the physician, the earnest student of the human form: anatomical specimens. Fresh, complete, and discreetly delivered.~
+@6801 = ~Nothing so vulgar as a grave, you understand. My suppliers deal only in the... unclaimed. Now. Are we browsing, or are we buying?~
+@6802 = ~Buying. Our master in Candlekeep needs more than a few specimens, and he pays for quantity. Can your suppliers keep up?~
+@6803 = ~Here are 100 gold. Tell us where your "specimens" come from.~
+@6804 = ~You'll tell us where those bodies come from, or you'll be the next specimen on that cart.~
+@6805 = ~Isolde, I think Master Quill would like to meet you.~
+@6806 = ~Candlekeep! Oh, the monks do love their learning. (He lowers his voice.) For quantity you'll want to talk to my suppliers yourself. I normally take a small fee for the introduction. Naturally. But for Candlekeep, consider it an investment in future business.~
+@6807 = ~(The coins vanish into his coat so smoothly that you almost miss it.) Well! Money is the only honest thing in this city, I always say. And I am, above all things, an honest man.~
+@6808 = ~(His smile stays exactly where it is, but the colour drains out of the rest of his face.) Now, now. No need to be uncivil. I'm a merchant, not a hero. Merchants tell people things. It's practically our function.~
+@6809 = ~I'm a priest of Jergal, Master Quill. I know what a body looks like a tenday after it's buried, and I know what you have under that canvas. You will tell me who sells them to you. Then you'll close your stall, and I won't come back to see whether you did. You wouldn't enjoy it if I came back.~
+@6810 = ~(He looks at her black robes, then at the canvas, and swallows.) A priestess. Of course it's a priestess. All right! All right.~
+@6811 = ~They work out of Gantolandan's House, in the district east of here, past the warehouses. It's on any map of the city. Old Gantolandan sleeps upstairs, deaf as a post and drunk most nights, and thinks he's renting the ground floor to honest carters. Go in by the street door.~
+@6812 = ~Their man calls himself Corlen. Clever with a spade, and he never lets anyone else touch the books. And please, please don't tell him I sent you.~
+@6813 = ~I won't need to. He'll work it out when we arrive.~
+@6814 = ~(He winces.) Yes. I suppose he will.~
+@6815 = ~I have told you everything I know, and I am already regretting it. Please go and be frightening somewhere else.~
+
+// --- The Docks: the fence's note, or the fence dead (IS#ISOLJ) ---
+@6820 = ~(Isolde unfolds the fence's note and reads it twice.) "Gantolandan's House, east of the Docks. Street door, ask downstairs. Collection after dark." He didn't trust his memory. Very sensible. Neither do I.~
+@6821 = ~The district east of the Docks, then: a house owned by an old man who has no idea what his tenants keep on his ground floor. Let's go and introduce ourselves.~
+@6822 = ~Well. That's one way to close a shop. (She looks down at the fence without much sympathy.) A man in his trade writes his addresses down, because he trusts his suppliers even less than he trusts his memory. Search him. There will be a note somewhere about him.~
+
+// --- The hideout: names and barks ---
+@6826 = ~Stop! Stop! I yield!~
+@6827 = ~Shrouds, all along that wall. We've found the shop floor.~
+@6828 = ~Body Snatcher~
+@6829 = ~Corlen~
+
+// --- The hideout: Corlen ---
+@6830 = ~(A lean man with a spade-callused hand looks up from a ledger, glances at the shrouded shapes laid along the wall, and then at you. He grins.) Customers! No. Customers knock. You must be the reason Lothan didn't send word today.~
+@6831 = ~Corlen. I'd shake your hand, but I've been working. You've come about the merchandise, I expect. Everybody does, sooner or later. Usually they're lying on it.~
+@6832 = ~Those are people. You dug them out of their graves.~
+@6833 = ~It's over, Corlen. Surrender.~
+@6834 = ~Who are you selling them to?~
+@6835 = ~Graves, cellars, gibbets. The dead don't care where they come from. Best goods in the world, the dead: they never complain, they never run off, and somebody always wants them.~
+@6836 = ~Somebody. Who?~
+@6837 = ~Ha! Somebody always asks that, too, just before the end. Lads! The lady wants a closer look at the trade.~
+@6838 = ~(Very quietly.) Corlen, was it? I'll remember the name. For the stone.~
+@6839 = ~Surrender? Look around you, friend. I've got three good lads and a room full of people who don't mind being stood on.~
+@6840 = ~(Corlen breathes hard, his back against the wall.)~
+@6841 = ~Enough! Enough. I yield. Here, take the book. That's what you came for, isn't it? Everybody wants the book.~
+@6842 = ~You'll answer to the Flaming Fist.~
+@6843 = ~You robbed the dead. You don't get to walk away from that.~
+@6844 = ~The Flaming Fist are hunting us right now, not you. We'll leave you tied up for them to find.~
+@6845 = ~(You send for the watch. Two Flaming Fist soldiers come at a run and march Corlen out into the street, still talking.) They'll hang me, you know. Fine. Better a rope than her.~
+@6846 = ~(He looks from you to the priestess, and finds no mercy in either face.) ...Fair enough. I never did have the knack of picking customers.~
+@6847 = ~(You bind his hands and feet with his own cart rope and leave him propped against the wall, among his merchandise.) You'll regret this. Somebody always comes, in the end.~
+@6848 = ~(He glares at you over his bonds and says nothing at all.)~
+
+// --- The ledger (IS#ISOLJ) ---
+@6860 = ~(Isolde sits down on an upturned crate with Corlen's ledger across her knees and turns the pages slowly.) Neat hand. Dates, places, weights. "Nashkel, three, whole." "Beregost, one." Half the graveyards on the Sword Coast, shipped south by river and road, and all of it to the same buyer: "H., at the old cemetery, Athkatla."~
+@6861 = ~It goes back years. Before Nashkel. Before they ran north. These first pages were written in Athkatla. (She turns back a page, then another, and stops.)~
+@6862 = ~(She reads it aloud, very evenly.) "Taken from the cellar after the trouble: one old priest, for H. personally. Paid double."~
+@6863 = ~(For a while she says nothing at all. Her thumb rests on the line.)~
+@6864 = ~Isolde. It's him, isn't it? Father Aldren.~
+@6865 = ~(Say nothing, and wait.)~
+@6866 = ~I'm sorry, Isolde.~
+@6867 = ~It's him. "After the trouble." I was the trouble. I broke the circle, and I carried him up, and I went for the watch. And while I was gone, someone came up out of that cellar with a sack and a price already in mind.~
+@6868 = ~(After a long moment she closes the book.) Thank you. For not saying anything. There's nothing to say that I haven't already said to myself.~
+@6869 = ~So am I. (She closes the book.) Don't be too sorry. This morning I knew nothing, and now I know something. That's worth more than comfort.~
+@6870 = ~He was sold, then. Not lost. Sold, like a side of beef, to a man who signs himself "H." (She tucks the ledger inside her robes.) Good. A man with an initial has a name, and a man with a name can be found.~
+@6871 = ~But that's for later, and Athkatla is a long way off. The people under those shrouds should never have left the ground. They're owed a burial and Jergal's rite, and I'd like to give it to them before we go anywhere else. It won't take long. The dead are very patient. I'm less so.~
+@6872 = ~Of course. We'll help you bury them.~
+@6873 = ~We don't have time for this, Isolde.~
+@6874 = ~(It takes the rest of the night. You carry the shrouded dead out to the paupers' field outside the walls, and Isolde speaks the rite over each of them: by name where the ledger gives one, and by the place they were taken from where it doesn't. Her voice never rises, and it never stops until the last of them is in the ground.)~
+@6875 = ~(Afterwards she rinses the grave dirt from her hands.) Thank you. They'd thank you too, if they could. Since they can't, I'll say it twice.~
+@6876 = ~(Isolde looks at you for a moment without any expression at all.) As you like. I'll see to them myself, later, when you're asleep. Don't wait up.~
+@6877 = ~We've won, and we still don't have what we came for. Corlen kept a book; I saw him writing in it when we came in. A man who ships goods keeps accounts. Search him, or search where he fell. I want that ledger.~
+
+// --- The end (IS#ISOLJ) ---
+@6880 = ~(Isolde has the ledger open on her knees again, though she isn't reading it.) I've been thinking about Corlen's book. About the man at the other end of it, the one who paid double.~
+@6881 = ~Corlen died with a sword in his hand, in a room full of the people he sold. I've written his name down with the others. I write everyone down. Jergal keeps the books in the end, and Jergal doesn't round up.~
+@6882 = ~Corlen will hang, I expect, once the Fist have finished asking him questions. Good. Not because I want him dead, but because I want someone to have asked him the questions.~
+@6883 = ~We killed Corlen after he gave up. I won't pretend I mourn him. But I've buried a great many people, and I know the difference between a death and an execution. So do you. Let's both remember it.~
+@6884 = ~We left Corlen tied up in his own shop for the Fist to find. With the Fist busy hunting us, that may take them a while. I hope he gets thirsty. It's not very priestly of me, but there it is.~
+@6885 = ~And the dead from his house are back in the ground, with the rite said over them. That's the part that matters. You helped me with it, and I won't forget that.~
+@6886 = ~And the dead from his house are back in the ground. I went back for them while you slept, as I said I would. It took most of the night. I'm not complaining. Well. A little.~
+@6887 = ~I'm going to keep the ledger. When our road is done and you don't need me any more, I'll go home to Athkatla, to the old cemetery, and find out who "H." is and what was done with Father Aldren. I owe him that much. I owe him rather more, but that's where I'll start.~
+@6888 = ~(She takes something small from a pocket and presses it into your hand: a pewter holy symbol of Jergal, worn smooth.) This came from one of the dead in Corlen's house. A priest of the Scribe, from somewhere up the coast. He'd want it used, not buried. Jergal's servants are practical people. Wear it.~
+@6889 = ~Thank you, Isolde. I hope you find him.~
+@6890 = ~When you go to Athkatla, I'd like to hear what you find.~
+@6891 = ~So do I. (She almost smiles.) I'm very good at finding things. It's the giving up I've never learned.~
+@6892 = ~If we both live that long, you'll hear about it. I'll write. My handwriting is excellent.~
+
+// --- Items ---
+@6893 = ~Pewter Holy Symbol of Jergal~
+@6894 = ~This small pendant of plain pewter shows a jawless skull above a scroll, the sign of Jergal, the Scribe of the Dead. It hangs from a leather cord and is worn smooth by years in a careful hand. It belonged to a priest of Jergal whose body was taken from its grave by the body snatchers of Gantolandan's House. Isolde says he would want it used, not buried. Whoever wears it feels a little steadier when death comes close.
+
+STATISTICS:
+
+Equipped abilities:
+– Save vs. Death: +1
+
+Weight: 0~
+@6895 = ~Corlen's Ledger~
+@6896 = ~A cheap account book, its pages soft with handling. Dates, places and weights fill it in a small, neat hand, column after column: "Nashkel, three, whole, shrouds left." "Beregost, one." "Ulgoth's Beard, two, fair." Every delivery goes the same way, south by river and road, "to H., at the old cemetery, Athkatla".
+
+The oldest pages were written in Athkatla itself, before the gang came north. One entry on them reads:
+
+"Taken from the cellar after the trouble: one old priest, for H. personally. Paid double."~
+@6897 = ~Fence's Note~
+@6898 = ~A scrap of good paper, folded small, in a merchant's careful hand:
+
+"Gantolandan's House, east of the Docks. Street door, ask downstairs. Collection after dark. Mind the old man upstairs. He hears nothing, but don't wake him."~
+
+// --- Elara Dawnshield (bg1/dlg/bodytrade_elara.d) ---
+@6920 = ~Torm forgive me, I want to hurt him. Look at them, all along the wall, wrapped up like sacks of grain. Somebody's mother. Somebody's son.~
+@6921 = ~I've never heard the rite of Jergal before. I thought it would be sad. It isn't, quite. It's careful, like tucking someone in for the night.~

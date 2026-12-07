@@ -3,7 +3,8 @@
 // (IS#ISOLJ and IS#ISOL.BCS must exist). Places are set in lib/config.tpa.
 //
 // Steps: Nashkel (the sexton, the robbed grave), Beregost (the carter, the
-// closed city). Later steps append here.
+// closed city), the Docks of Baldur's Gate (the fence, his note), the hideout
+// in AR1312 (the gang, the ledger), the burial and the end talk.
 // No area file or area script is touched: quest creatures come from her own
 // override script (bg1/baf/bodytrade.baf).
 
@@ -118,6 +119,277 @@ CREATE CRE ~IS#BTCAR~
   WRITE_ASCII 0x280 ~IS#BTCAR~ #32 // script name / death variable
   WRITE_ASCII 0x2cc ~IS#BTCAR~ #8  // dialogue
 
+// Returns in "state" the number of the state of dlg.DLG whose text is strref
+// (fails if there is none).
+DEFINE_ACTION_FUNCTION IS_BT_STATE_SAYING
+  INT_VAR strref = 0 - 1
+  STR_VAR dlg = ~~
+  RET state
+BEGIN
+  OUTER_SET state = 0 - 1
+  COPY_EXISTING ~%dlg%.DLG~ ~override~
+    READ_LONG 0x08 is_n
+    READ_LONG 0x0c is_off
+    FOR (is_i = 0; is_i < is_n; ++is_i) BEGIN
+      READ_LONG (is_off + is_i * 16) is_ref
+      PATCH_IF (is_ref = strref) BEGIN
+        SET state = is_i
+      END
+    END
+    BUT_ONLY
+  ACTION_IF (state < 0) BEGIN
+    FAIL ~%dlg%.DLG has no state saying string %strref%.~
+  END
+END
+
+// -----------------------------------------------------------------------------
+// Items. Copies of vanilla items, so icons, sounds and animations are vanilla.
+// -----------------------------------------------------------------------------
+// The fence's note (IS#BTNOT): a copy of a vanilla letter (SCRL2L). He drops
+// it when he dies; picking it up moves the quest on (bg1/baf/bodytrade.baf).
+COPY_EXISTING ~SCRL2L.ITM~ ~override/IS#BTNOT.ITM~
+  SAY NAME1 @6897
+  SAY NAME2 @6897
+  SAY UNIDENTIFIED_DESC @6898
+  SAY IDENTIFIED_DESC @6898
+  WRITE_LONG  0x34 0               // price
+  WRITE_SHORT 0x42 0               // lore to identify: none needed
+  BUT_ONLY
+
+// Corlen's ledger (IS#LEDG): a copy of a vanilla book (BOOK09), readable in
+// its description. On Corlen's body, or handed over when he surrenders.
+COPY_EXISTING ~BOOK09.ITM~ ~override/IS#LEDG.ITM~
+  SAY NAME1 @6895
+  SAY NAME2 @6895
+  SAY UNIDENTIFIED_DESC @6896
+  SAY IDENTIFIED_DESC @6896
+  WRITE_LONG  0x34 0               // price
+  WRITE_SHORT 0x42 0               // lore to identify: none needed
+  BUT_ONLY
+
+// The reward (IS#JERG): a pewter holy symbol of Jergal, a copy of the vanilla
+// Silver Necklace (AMUL09) with +1 to saves vs. death while equipped and
+// nothing else, weaker than any vanilla magical amulet (The Protector +1
+// gives +1 to every save and AC).
+COPY_EXISTING ~AMUL09.ITM~ ~override/IS#JERG.ITM~
+  SAY NAME1 @6893
+  SAY NAME2 @6893
+  SAY UNIDENTIFIED_DESC @6894
+  SAY IDENTIFIED_DESC @6894
+  // Flags: keep AMUL09's, clear critical (bit 0), two-handed (1) and cursed
+  // (4); set movable (2), displayable (3) and magical (6).
+  READ_LONG 0x18 is_flags
+  WRITE_LONG 0x18 ((is_flags BAND (BNOT 0x13)) BOR 0x4c)
+  WRITE_LONG  0x1e 0               // usable by every class and alignment
+  WRITE_LONG  0x34 400             // price
+  WRITE_SHORT 0x42 0               // lore to identify: none needed
+  WRITE_LONG  0x4c 0               // weight
+  LPF DELETE_EFFECT END            // clear every vanilla effect
+  LPF ADD_ITEM_EQEFFECT INT_VAR
+    opcode = 33                    // save vs. death bonus
+    target = 1                     // self
+    timing = 2                     // while equipped
+    parameter1 = 1
+    parameter2 = 0                 // increment
+    probability1 = 100
+  END
+  BUT_ONLY
+
+// -----------------------------------------------------------------------------
+// The fence of the Docks (IS#BTFEN): Lothan Quill, a level 3 thief who sells
+// the dead as "anatomical specimens". Neutral; no override script, so the
+// player clicks him to talk. He carries the note with the hideout's address
+// (droppable), so killing him never stalls the quest. A criminal: no
+// reputation loss.
+// Saves: SAVEROG.2DA level 3 (13/14/12/16/15).
+// -----------------------------------------------------------------------------
+CREATE CRE ~IS#BTFEN~
+  SAY NAME1 @6798
+  SAY NAME2 @6798
+  FOR (i = 0xa4; i < 0x234; i += 4) BEGIN    // no sounds
+    WRITE_LONG i (0 - 1)
+  END
+  WRITE_LONG  0x10 0x1          // flags: show long name
+  WRITE_LONG  0x14 120          // XP value
+  WRITE_LONG  0x1c 30           // gold
+  WRITE_SHORT 0x24 16           // current HP
+  WRITE_SHORT 0x26 16           // maximum HP
+  WRITE_LONG  0x28 0x6300       // animation: THIEF_MALE_HUMAN
+  // Colours (MPALETTE.BMP rows, as used elsewhere in the mod): a dark green
+  // coat with light grey trim, black hair.
+  WRITE_BYTE  0x2c 30           // metal: grey
+  WRITE_BYTE  0x2d 63           // minor: light grey
+  WRITE_BYTE  0x2e 112          // major: dark green
+  WRITE_BYTE  0x2f 1            // skin: pale
+  WRITE_BYTE  0x30 66           // leather: charcoal
+  WRITE_BYTE  0x31 30           // armor: grey
+  WRITE_BYTE  0x32 136          // hair: black
+  WRITE_SHORT 0x46 10           // natural AC
+  WRITE_SHORT 0x48 10           // effective AC
+  WRITE_BYTE  0x52 19           // THAC0
+  WRITE_BYTE  0x53 1            // attacks per round
+  WRITE_BYTE  0x54 13           // saves: death, wands, polymorph, breath, spells
+  WRITE_BYTE  0x55 14
+  WRITE_BYTE  0x56 12
+  WRITE_BYTE  0x57 16
+  WRITE_BYTE  0x58 15
+  WRITE_BYTE  0x234 3           // level
+  WRITE_BYTE  0x237 1           // SEX stat: male
+  WRITE_BYTE  0x238 10          // STR
+  WRITE_BYTE  0x23a 14          // INT
+  WRITE_BYTE  0x23b 11          // WIS
+  WRITE_BYTE  0x23c 15          // DEX
+  WRITE_BYTE  0x23d 10          // CON
+  WRITE_BYTE  0x23e 15          // CHA
+  WRITE_BYTE  0x23f 6           // morale
+  WRITE_BYTE  0x240 3           // morale break
+  WRITE_BYTE  0x241 255         // racial enemy: none
+  WRITE_ASCII 0x248 ~~ #8       // override script: none
+  WRITE_ASCII 0x268 ~WTASIGHT~ #8  // default script: fights once hostile
+  WRITE_BYTE  0x270 128         // EA: NEUTRAL
+  WRITE_BYTE  0x271 1           // GENERAL: HUMANOID
+  WRITE_BYTE  0x272 1           // RACE: HUMAN
+  WRITE_BYTE  0x273 4           // CLASS: THIEF
+  WRITE_BYTE  0x275 1           // GENDER: MALE
+  WRITE_BYTE  0x27b 0x33        // ALIGNMENT: NEUTRAL_EVIL
+  WRITE_ASCII 0x280 ~IS#BTFEN~ #32 // script name / death variable
+  WRITE_ASCII 0x2cc ~IS#BTFEN~ #8  // dialogue
+  LPF ADD_CRE_EFFECT INT_VAR opcode = 233 target = 1 timing = 9 parameter1 = 1 parameter2 = 96 END // Dagger
+  ADD_CRE_ITEM ~DAGG01~   #0 #0 #0 ~IDENTIFIED~ ~WEAPON1~ EQUIP   // Dagger
+  ADD_CRE_ITEM ~LEAT01~   #0 #0 #0 ~IDENTIFIED~ ~ARMOR~ EQUIP     // Leather Armor
+  ADD_CRE_ITEM ~IS#BTNOT~ #0 #0 #0 ~IDENTIFIED~ ~INV1~            // the note (droppable)
+
+// -----------------------------------------------------------------------------
+// The gang in AR1312 (Gantolandan's House), created by Isolde's script.
+// Neutral until Corlen's talk (or an attack) turns them hostile through
+// IS#BTHostile (bg1/baf/IS#BTLDR.baf, IS#BTTHG.baf); then the vanilla
+// WTASIGHT default script fights for them. A fair Chapter 5 fight: one level
+// 7 fighter and three level 5 fighters, vanilla animations and gear.
+// -----------------------------------------------------------------------------
+// Corlen (IS#BTLDR): level 7 fighter, long sword, chain mail, helmet, small
+// shield; 3/2 attacks. Saves: SAVEWAR.2DA level 7 (10/12/11/12/13). Carries
+// the ledger (droppable). He surrenders below 25% HP if the fence gave the
+// hideout up through talk (IS#BTTalked).
+CREATE CRE ~IS#BTLDR~
+  SAY NAME1 @6829
+  SAY NAME2 @6829
+  FOR (i = 0xa4; i < 0x234; i += 4) BEGIN    // no sounds
+    WRITE_LONG i (0 - 1)
+  END
+  WRITE_LONG  0x10 0x1          // flags: show long name
+  WRITE_LONG  0x14 900          // XP value
+  WRITE_LONG  0x1c 80           // gold
+  WRITE_SHORT 0x24 62           // current HP
+  WRITE_SHORT 0x26 62           // maximum HP
+  WRITE_LONG  0x28 0x6100       // animation: FIGHTER_MALE_HUMAN
+  // Colours (MPALETTE.BMP rows, as used elsewhere in the mod): charcoal and
+  // dark grey, black hair.
+  WRITE_BYTE  0x2c 30           // metal: grey
+  WRITE_BYTE  0x2d 66           // minor: charcoal
+  WRITE_BYTE  0x2e 21           // major: dark grey
+  WRITE_BYTE  0x2f 1            // skin: pale
+  WRITE_BYTE  0x30 66           // leather: charcoal
+  WRITE_BYTE  0x31 66           // armor: charcoal
+  WRITE_BYTE  0x32 136          // hair: black
+  WRITE_SHORT 0x46 10           // natural AC
+  WRITE_SHORT 0x48 10           // effective AC
+  WRITE_BYTE  0x52 14           // THAC0
+  WRITE_BYTE  0x53 7            // attacks per round: 3/2
+  WRITE_BYTE  0x54 10           // saves: death, wands, polymorph, breath, spells
+  WRITE_BYTE  0x55 12
+  WRITE_BYTE  0x56 11
+  WRITE_BYTE  0x57 12
+  WRITE_BYTE  0x58 13
+  WRITE_BYTE  0x234 7           // level
+  WRITE_BYTE  0x237 1           // SEX stat: male
+  WRITE_BYTE  0x238 17          // STR
+  WRITE_BYTE  0x23a 12          // INT
+  WRITE_BYTE  0x23b 10          // WIS
+  WRITE_BYTE  0x23c 15          // DEX
+  WRITE_BYTE  0x23d 16          // CON
+  WRITE_BYTE  0x23e 13          // CHA
+  WRITE_BYTE  0x23f 18          // morale
+  WRITE_BYTE  0x240 0           // morale break: never flees (he surrenders by script)
+  WRITE_BYTE  0x241 255         // racial enemy: none
+  WRITE_ASCII 0x248 ~IS#BTLDR~ #8  // override script (bg1/baf/IS#BTLDR.baf)
+  WRITE_ASCII 0x268 ~WTASIGHT~ #8  // default script: fights once hostile
+  WRITE_BYTE  0x270 128         // EA: NEUTRAL (hostile after his talk)
+  WRITE_BYTE  0x271 1           // GENERAL: HUMANOID
+  WRITE_BYTE  0x272 1           // RACE: HUMAN
+  WRITE_BYTE  0x273 2           // CLASS: FIGHTER
+  WRITE_BYTE  0x275 1           // GENDER: MALE
+  WRITE_BYTE  0x27b 0x33        // ALIGNMENT: NEUTRAL_EVIL
+  WRITE_ASCII 0x280 ~IS#BTLDR~ #32 // script name / death variable
+  WRITE_ASCII 0x2cc ~IS#BTLDR~ #8  // dialogue
+  LPF ADD_CRE_EFFECT INT_VAR opcode = 233 target = 1 timing = 9 parameter1 = 2 parameter2 = 90 END // Long Sword
+  ADD_CRE_ITEM ~SW1H04~   #0 #0 #0 ~IDENTIFIED~ ~WEAPON1~ EQUIP   // Long Sword
+  ADD_CRE_ITEM ~CHAN01~   #0 #0 #0 ~IDENTIFIED~ ~ARMOR~ EQUIP     // Chain Mail
+  ADD_CRE_ITEM ~HELM01~   #0 #0 #0 ~IDENTIFIED~ ~HELMET~ EQUIP    // Helmet
+  ADD_CRE_ITEM ~SHLD01~   #0 #0 #0 ~IDENTIFIED~ ~SHIELD~ EQUIP    // Small Shield
+  ADD_CRE_ITEM ~POTN08~   #1 #0 #0 ~IDENTIFIED~ ~QITEM1~          // Potion of Healing
+  ADD_CRE_ITEM ~IS#LEDG~  #0 #0 #0 ~IDENTIFIED~ ~INV1~            // the ledger (droppable)
+
+// The body snatchers (IS#BTTHG, created three times): level 5 fighters, battle
+// axe, leather armour, small shield. Saves: SAVEWAR.2DA level 5 (11/13/12/13/14).
+CREATE CRE ~IS#BTTHG~
+  SAY NAME1 @6828
+  SAY NAME2 @6828
+  FOR (i = 0xa4; i < 0x234; i += 4) BEGIN    // no sounds
+    WRITE_LONG i (0 - 1)
+  END
+  WRITE_LONG  0x10 0x1          // flags: show long name
+  WRITE_LONG  0x14 175          // XP value
+  WRITE_LONG  0x1c 12           // gold
+  WRITE_SHORT 0x24 40           // current HP
+  WRITE_SHORT 0x26 40           // maximum HP
+  WRITE_LONG  0x28 0x6100       // animation: FIGHTER_MALE_HUMAN
+  WRITE_BYTE  0x2c 30           // metal: grey
+  WRITE_BYTE  0x2d 66           // minor: charcoal
+  WRITE_BYTE  0x2e 28           // major: grey
+  WRITE_BYTE  0x2f 1            // skin: pale
+  WRITE_BYTE  0x30 66           // leather: charcoal
+  WRITE_BYTE  0x31 66           // armor: charcoal
+  WRITE_BYTE  0x32 30           // hair: grey
+  WRITE_SHORT 0x46 10           // natural AC
+  WRITE_SHORT 0x48 10           // effective AC
+  WRITE_BYTE  0x52 16           // THAC0
+  WRITE_BYTE  0x53 1            // attacks per round
+  WRITE_BYTE  0x54 11           // saves: death, wands, polymorph, breath, spells
+  WRITE_BYTE  0x55 13
+  WRITE_BYTE  0x56 12
+  WRITE_BYTE  0x57 13
+  WRITE_BYTE  0x58 14
+  WRITE_BYTE  0x234 5           // level
+  WRITE_BYTE  0x237 1           // SEX stat: male
+  WRITE_BYTE  0x238 16          // STR
+  WRITE_BYTE  0x23a 9           // INT
+  WRITE_BYTE  0x23b 9           // WIS
+  WRITE_BYTE  0x23c 13          // DEX
+  WRITE_BYTE  0x23d 15          // CON
+  WRITE_BYTE  0x23e 8           // CHA
+  WRITE_BYTE  0x23f 14          // morale
+  WRITE_BYTE  0x240 0           // morale break: they fight to the end
+  WRITE_BYTE  0x241 255         // racial enemy: none
+  WRITE_ASCII 0x248 ~IS#BTTHG~ #8  // override script (bg1/baf/IS#BTTHG.baf)
+  WRITE_ASCII 0x268 ~WTASIGHT~ #8  // default script: fights once hostile
+  WRITE_BYTE  0x270 128         // EA: NEUTRAL (hostile with Corlen)
+  WRITE_BYTE  0x271 1           // GENERAL: HUMANOID
+  WRITE_BYTE  0x272 1           // RACE: HUMAN
+  WRITE_BYTE  0x273 2           // CLASS: FIGHTER
+  WRITE_BYTE  0x275 1           // GENDER: MALE
+  WRITE_BYTE  0x27b 0x33        // ALIGNMENT: NEUTRAL_EVIL
+  WRITE_ASCII 0x280 ~IS#BTTHG~ #32 // script name / death variable
+  WRITE_ASCII 0x2cc ~~ #8       // dialogue: none
+  LPF ADD_CRE_EFFECT INT_VAR opcode = 233 target = 1 timing = 9 parameter1 = 2 parameter2 = 92 END // Axe
+  ADD_CRE_ITEM ~AX1H01~   #0 #0 #0 ~IDENTIFIED~ ~WEAPON1~ EQUIP   // Battle Axe
+  ADD_CRE_ITEM ~LEAT01~   #0 #0 #0 ~IDENTIFIED~ ~ARMOR~ EQUIP     // Leather Armor
+  ADD_CRE_ITEM ~SHLD01~   #0 #0 #0 ~IDENTIFIED~ ~SHIELD~ EQUIP    // Small Shield
+
+COPY ~IS_Isolde/bg1/baf/IS#BTLDR.baf~ ~override/IS#BTLDR.BCS~
+  COMPILE_BAF_TO_BCS
+COPY ~IS_Isolde/bg1/baf/IS#BTTHG.baf~ ~override/IS#BTTHG.BCS~
+  COMPILE_BAF_TO_BCS
+
 // -----------------------------------------------------------------------------
 // Script blocks (top of IS#ISOL.BCS) and dialogues
 // -----------------------------------------------------------------------------
@@ -125,9 +397,22 @@ EXTEND_TOP ~IS#ISOL.BCS~ ~IS_Isolde/bg1/baf/bodytrade.baf~ EVALUATE_BUFFER
 
 COMPILE EVALUATE_BUFFER ~IS_Isolde/bg1/dlg/bodytrade.d~
 
+// Elara Dawnshield's two lines (at the hideout, after the burial), only if
+// her mod (ED_Elara) is already installed, as in lib/bg1.tpa; they go into
+// her joined file ED#ELARJ. They interject into states of bodytrade.d, and a
+// state label resolves only within one COMPILE (and not at all for states
+// APPENDed in the same one), so the two states are found here by the string
+// they say and passed in by number.
+ACTION_IF (FILE_EXISTS_IN_GAME ~ED#ELARB.DLG~) BEGIN
+  LAF IS_BT_STATE_SAYING INT_VAR strref = RESOLVE_STR_REF(@6831) STR_VAR dlg = ~IS#BTLDR~ RET is_bt_ldr_talk = state END
+  LAF IS_BT_STATE_SAYING INT_VAR strref = RESOLVE_STR_REF(@6875) STR_VAR dlg = ~IS#ISOLJ~ RET is_bt_bury_thanks = state END
+  COMPILE EVALUATE_BUFFER ~IS_Isolde/bg1/dlg/bodytrade_elara.d~
+END
+
 // -----------------------------------------------------------------------------
 // Journal: BG:EE groups the entries under the quest title (WeiDU writes them
 // into BGEE.LUA). Each entry's first line repeats the title, as vanilla
 // entries do.
 // -----------------------------------------------------------------------------
 ADD_JOURNAL TITLE (@6700) @6701 @6702 @6705 @6706 @6707 @6708 @6709
+  @6790 @6791 @6792 @6793 @6794 @6795 @6796 @6797

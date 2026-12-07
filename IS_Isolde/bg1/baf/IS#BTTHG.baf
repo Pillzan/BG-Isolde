@@ -1,0 +1,22 @@
+// Corlen's men in "The Body Trade" (IS#BTTHG.CRE, created three times),
+// compiled to IS#BTTHG.BCS. They share one script name, so an ActionOverride
+// reaches only one of them: each turns itself hostile when the gang does
+// (IS#BTHostile, set by Corlen's talk or by an attack on any of them). Their
+// default script (WTASIGHT) fights once they are hostile.
+
+IF
+  AttackedBy([GOODCUTOFF],DEFAULT)
+  Global("IS#BTHostile","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#BTHostile","GLOBAL",1)
+    Enemy()
+END
+
+IF
+  Global("IS#BTHostile","GLOBAL",1)
+  !Allegiance(Myself,ENEMY)
+THEN
+  RESPONSE #100
+    Enemy()
+END

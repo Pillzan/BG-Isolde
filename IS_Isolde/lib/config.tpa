@@ -85,12 +85,14 @@ OUTER_SET    is_bt_fence_face  = 0      // S, towards the street
 //   thug 3 [280.540], 36 px clearance, 184 px
 OUTER_SET    is_bt_ldr_x       = 152
 OUTER_SET    is_bt_ldr_y       = 444
+OUTER_SET    is_bt_ldr_face    = 12     // E, towards the arrival point
 OUTER_SET    is_bt_thug1_x     = 456
 OUTER_SET    is_bt_thug1_y     = 348
 OUTER_SET    is_bt_thug2_x     = 376
 OUTER_SET    is_bt_thug2_y     = 508
 OUTER_SET    is_bt_thug3_x     = 280
 OUTER_SET    is_bt_thug3_y     = 540
+OUTER_SET    is_bt_thug_face   = 12     // E, towards the arrival point
 
 // -----------------------------------------------------------------------------
 // BG2:EE (Shadows of Amn)

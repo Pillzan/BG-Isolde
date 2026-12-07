@@ -14,14 +14,19 @@
 //   IS#MERCY.ITM  Final Mercy +1   IS#MERCY.EFF  +1d4 crushing vs. undead
 //   IS#ISOLL/M/S.BMP  portraits (210x330, 169x266, 54x84), from Isolde.png
 //   "The Body Trade" (lib/bodytrade.tpa): IS#BTSEX.CRE/.DLG  the sexton of
-//                 Nashkel; quest blocks at the top of IS#ISOL.BCS; journal
-//                 entries grouped in BGEE.LUA (ADD_JOURNAL)
+//                 Nashkel; IS#BTCAR.CRE/.DLG  the carter of Beregost;
+//                 IS#BTFEN.CRE/.DLG  the fence of the Docks; IS#BTLDR.CRE/
+//                 .DLG/.BCS  Corlen, the gang leader; IS#BTTHG.CRE/.BCS  his
+//                 men; IS#BTNOT, IS#LEDG, IS#JERG.ITM  the fence's note, the
+//                 ledger, the reward amulet; quest blocks at the top of
+//                 IS#ISOL.BCS; journal entries grouped in BGEE.LUA (ADD_JOURNAL)
 //
 // Patched vanilla resources, all in place and restored on uninstall:
 //   PDIALOG.2DA, INTERDIA.2DA, BGEE.LUA (journal) and the spawn area's
 //   script (AR4800.BCS, the Nashkel graveyard). If the spawn point is moved into Candlekeep, that
 //   area's script is patched too (see lib/config.tpa).
-//   With Elara Dawnshield (ED_Elara) installed first: ED#ELARB.DLG.
+//   With Elara Dawnshield (ED_Elara) installed first: ED#ELARB.DLG and
+//   ED#ELARJ.DLG (two lines in "The Body Trade").
 //   BASSIL, BRAGE, DAVAEO, KORAX, MULAHE, NEB, SAREVO and ULCAST.DLG: one
 //   interjection each.
 // All added text is text only: no sounds are added.

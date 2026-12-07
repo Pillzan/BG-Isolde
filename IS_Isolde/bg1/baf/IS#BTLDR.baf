@@ -1,0 +1,70 @@
+// Corlen, the gang leader of "The Body Trade" (IS#BTLDR.CRE), compiled to
+// IS#BTLDR.BCS. Created in AR1312 with his three men by Isolde's script
+// (bg1/baf/bodytrade.baf), neutral until his talk (bg1/dlg/bodytrade.d) or an
+// attack turns the gang hostile through IS#BTHostile. His default script
+// (WTASIGHT) fights for him once he is hostile.
+//
+//   IS#BT        6 gang created; 7 beaten (dead, or surrendered)
+//   IS#BTHostile 1 once the gang has turned hostile
+//   IS#BTTalked  1 if the fence gave the hideout up through talk: only then
+//                does Corlen surrender
+//   IS#BTLeader  0 until the party decides what to do with him
+
+// Surrender below a quarter of his hit points, if the fence talked: he stops
+// fighting and calls out; the next block opens his surrender talk. First, so
+// that it wins over the hostility block below.
+IF
+  HPPercentLT(Myself,25)
+  Global("IS#BTTalked","GLOBAL",1)
+  Global("IS#BT","GLOBAL",6)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#BT","GLOBAL",7)
+    ClearAllActions()
+    ChangeEnemyAlly(Myself,NEUTRAL)
+    DisplayStringHead(Myself,@6826)
+END
+
+// Surrendered and not yet dealt with: open the surrender talk once the
+// fighting is over (IS#BTLDR.DLG, ld_after).
+IF
+  Global("IS#BT","GLOBAL",7)
+  Global("IS#BTLeader","GLOBAL",0)
+  !Allegiance(Myself,ENEMY)
+  See([PC])
+  CombatCounter(0)
+THEN
+  RESPONSE #100
+    StartDialogueNoSet([PC])
+END
+
+// Attacked before his talk: the whole gang turns hostile.
+IF
+  AttackedBy([GOODCUTOFF],DEFAULT)
+  Global("IS#BT","GLOBAL",6)
+  !Allegiance(Myself,ENEMY)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#BTHostile","GLOBAL",1)
+    Enemy()
+END
+
+IF
+  Global("IS#BTHostile","GLOBAL",1)
+  Global("IS#BT","GLOBAL",6)
+  !Allegiance(Myself,ENEMY)
+THEN
+  RESPONSE #100
+    Enemy()
+END
+
+// He opens his talk when he sees the party, until the gang is hostile.
+IF
+  See([PC])
+  Global("IS#BT","GLOBAL",6)
+  Global("IS#BTHostile","GLOBAL",0)
+  !Allegiance(Myself,ENEMY)
+THEN
+  RESPONSE #100
+    StartDialogueNoSet([PC])
+END

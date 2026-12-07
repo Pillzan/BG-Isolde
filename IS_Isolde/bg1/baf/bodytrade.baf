@@ -21,10 +21,12 @@ THEN
 END
 
 // Quest talk ready (IS#BTTalk > 0): start it once it is safe to talk, under
-// the same conditions as the friendship talks.
+// the same conditions as the friendship talks. IS#BTTalk 6 (waiting for the
+// party to pick up the ledger) has no talk, so it never starts one.
 IF
   InParty(Myself)
   GlobalGT("IS#BTTalk","GLOBAL",0)
+  !Global("IS#BTTalk","GLOBAL",6)
   IsValidForPartyDialogue(Myself)
   IsValidForPartyDialogue(Player1)
   CombatCounter(0)
@@ -121,4 +123,122 @@ IF
 THEN
   RESPONSE #100
     SetGlobal("IS#BTTalk","GLOBAL",2)
+END
+
+// The Docks of Baldur's Gate (Chapter 5+), the trail known (IS#BT 4): the
+// fence stands in the street. He has no script; the player clicks him to
+// talk (IS#BTFEN.DLG), and every way through his talk moves the quest to 5.
+IF
+  AreaCheck("AR1200")
+  InParty(Myself)
+  GlobalGT("Chapter","GLOBAL",4)
+  Global("IS#BT","GLOBAL",4)
+  Global("IS#BTFence","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#BTFence","GLOBAL",1)
+    CreateCreature("IS#BTFEN",[%is_bt_fence_x%.%is_bt_fence_y%],%is_bt_fence_face%)
+    DisplayStringHead(Myself,@6799)
+END
+
+// The fence's note in the party's hands (looted from his body, or picked
+// from his pocket) before he talked: she reads it (IS#ISOLJ, bt_note), which
+// moves the quest to 5 with a journal entry. Any area.
+IF
+  InParty(Myself)
+  Global("IS#BT","GLOBAL",4)
+  Global("IS#BTTalk","GLOBAL",0)
+  PartyHasItem("IS#BTNOT")
+THEN
+  RESPONSE #100
+    SetGlobal("IS#BTTalk","GLOBAL",8)
+END
+
+// The fence dead before he talked, and his note not yet taken: once, she
+// tells the party to search him (IS#ISOLJ, bt_fen_dead), with a journal entry.
+// The block above takes over when the note is picked up.
+IF
+  InParty(Myself)
+  AreaCheck("AR1200")
+  Dead("IS#BTFEN")
+  Global("IS#BT","GLOBAL",4)
+  Global("IS#BTTalk","GLOBAL",0)
+  !PartyHasItem("IS#BTNOT")
+  Global("IS#BTFenDead","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#BTFenDead","GLOBAL",1)
+    SetGlobal("IS#BTTalk","GLOBAL",8)
+END
+
+// The hideout, AR1312 (Gantolandan's House, through Door1312 in AR1300), the
+// address known (IS#BT 5): Corlen and his three men, neutral until his talk
+// (bg1/baf/IS#BTLDR.baf). AR1312 has no area script of its own.
+IF
+  AreaCheck("AR1312")
+  InParty(Myself)
+  Global("IS#BT","GLOBAL",5)
+  Global("IS#BTGang","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#BTGang","GLOBAL",1)
+    SetGlobal("IS#BT","GLOBAL",6)
+    CreateCreature("IS#BTLDR",[%is_bt_ldr_x%.%is_bt_ldr_y%],%is_bt_ldr_face%)
+    CreateCreature("IS#BTTHG",[%is_bt_thug1_x%.%is_bt_thug1_y%],%is_bt_thug_face%)
+    CreateCreature("IS#BTTHG",[%is_bt_thug2_x%.%is_bt_thug2_y%],%is_bt_thug_face%)
+    CreateCreature("IS#BTTHG",[%is_bt_thug3_x%.%is_bt_thug3_y%],%is_bt_thug_face%)
+    DisplayStringHead(Myself,@6827)
+END
+
+// Corlen dead in the fight (before or without surrendering): the gang is
+// beaten.
+IF
+  InParty(Myself)
+  Dead("IS#BTLDR")
+  Global("IS#BT","GLOBAL",6)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#BT","GLOBAL",7)
+    SetGlobal("IS#BTLeader","GLOBAL",0)
+END
+
+// The gang beaten and Corlen dead or dealt with (IS#BTLeader 1-3, set in his
+// surrender talk): the ledger talk (IS#ISOLJ, bt_ledger). Without the ledger
+// in the party it sends the party to search for it (IS#BTTalk 6).
+IF
+  InParty(Myself)
+  Global("IS#BT","GLOBAL",7)
+  Global("IS#BTTalk","GLOBAL",0)
+  OR(2)
+    Dead("IS#BTLDR")
+    GlobalGT("IS#BTLeader","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#BTTalk","GLOBAL",3)
+END
+
+// The ledger found after all: back to the ledger talk.
+IF
+  InParty(Myself)
+  Global("IS#BTTalk","GLOBAL",6)
+  PartyHasItem("IS#LEDG")
+THEN
+  RESPONSE #100
+    SetGlobal("IS#BTTalk","GLOBAL",3)
+END
+
+// The dead settled (IS#BT 8): the end talk once the quest's own timer
+// (IS#BTTimer, %is_talk_delay% s, started by the bodies talk) has run out, or
+// after a rest.
+IF
+  InParty(Myself)
+  Global("IS#BT","GLOBAL",8)
+  Global("IS#BTTalk","GLOBAL",0)
+  OR(2)
+    RealGlobalTimerExpired("IS#BTTimer","GLOBAL")
+    PartyRested()
+THEN
+  RESPONSE #100
+    SetGlobal("IS#BT","GLOBAL",9)
+    SetGlobal("IS#BTTalk","GLOBAL",5)
 END
