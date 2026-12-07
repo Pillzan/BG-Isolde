@@ -647,7 +647,7 @@ END
 // opening before and one after Spellhold (Chapter 5 or later). ---
 IF ~Global("IS#I2Rom","GLOBAL",43)
 Global("IS#I2RomActive","GLOBAL",1)
-GlobalLT("Chapter","GLOBAL",5)~ THEN BEGIN is_m_s3d_before
+GlobalLT("Chapter","GLOBAL",%is_ch_5%)~ THEN BEGIN is_m_s3d_before
   SAY @2690
   IF ~~ THEN REPLY @2692 DO ~%is_i2_rom_next%~ GOTO is_m_s3da
   IF ~~ THEN REPLY @2693 DO ~%is_i2_rom_next%~ GOTO is_m_s3db
@@ -656,7 +656,7 @@ END
 
 IF ~Global("IS#I2Rom","GLOBAL",43)
 Global("IS#I2RomActive","GLOBAL",1)
-GlobalGT("Chapter","GLOBAL",4)~ THEN BEGIN is_m_s3d_after
+GlobalGT("Chapter","GLOBAL",%is_ch_4%)~ THEN BEGIN is_m_s3d_after
   SAY @2691
   IF ~~ THEN REPLY @2692 DO ~%is_i2_rom_next%~ GOTO is_m_s3da
   IF ~~ THEN REPLY @2693 DO ~%is_i2_rom_next%~ GOTO is_m_s3db
@@ -862,8 +862,11 @@ IF ~~ THEN BEGIN is_m_s4d_2
 END
 
 // --- The "other romance" talk (IS#I2RomOther 1). Every reply only sets
-// IS#I2RomOther 2 and restarts the timer; no other romance global changes. ---
-IF ~Global("IS#I2RomOther","GLOBAL",1)~ THEN BEGIN is_m_o
+// IS#I2RomOther 2 and restarts the timer; no other romance global changes.
+// On EET this state is for SoA only (lib/platform.tpa, the SoA-only trigger): ToB's own other-romance
+// talk (tob/dlg/talks.d) shares the counter value, and EET_end puts it after
+// this one in IS#I2J. ---
+IF ~Global("IS#I2RomOther","GLOBAL",1)%is_soa_only%~ THEN BEGIN is_m_o
   SAY @2310
   IF ~~ THEN REPLY @2311 DO ~SetGlobal("IS#I2RomOther","GLOBAL",2) RealSetGlobalTimer("IS#I2TalkTimer","GLOBAL",%is_bg2_talk_delay%)~ GOTO is_m_oa
   IF ~~ THEN REPLY @2312 DO ~SetGlobal("IS#I2RomOther","GLOBAL",2) RealSetGlobalTimer("IS#I2TalkTimer","GLOBAL",%is_bg2_talk_delay%)~ GOTO is_m_ob

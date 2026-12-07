@@ -3,11 +3,13 @@
 // IS#MERC2.ITM and IS#MERC3.ITM. Needs lib/config.tpa to run first.
 //
 //   IS#I2T.CRE    Isolde summoned by the Fate Spirit (copy of IS#I2, raised
-//                 to ToB, same script name and death variable IS#I2)
+//                 to ToB, same script name and death variable IS#I2; on EET,
+//                 component 3, the script name is IS#ISOL)
 //   IS#I25P.DLG   ToB post dialogue: summoning, dismissal, rejoining
 //   IS#I25J.DLG   ToB joined dialogue (created empty; later files append)
 //   IS#I225.BCS   ToB override script
-//   IS#MERC5.ITM  Final Mercy +5, restricted to IS#I2
+//   IS#MERC5.ITM  Final Mercy +5, restricted to the script name IS#I2 (IS#ISOL
+//                 on EET, component 3)
 //   IS#I25B.DLG   ToB banters (tob/dlg/banters.d, elara.d; tob_banters.tra)
 //   IS#ALDT.CRE   "Aldren" in the pocket plane (Acceptance follow-up), a copy
 //   IS#ALDT.DLG   of component 1's IS#ALDR; dialogue in tob/dlg/aldren.d,
@@ -18,6 +20,15 @@
 // ToB banter files BSAREV25, BIMOEN25, BVICON25 and BJAHEI25 (and ED#E25B if
 // Elara's ToB component is installed), and component 1's IS#I2.BCS and
 // IS#I2D.BCS.
+//
+// On EET (component 3) the Fate Spirit and the pocket plane use
+// tob/dlg/eet_fatesp.d and tob/baf/eet_ar4500.baf (the Isolde who exists is
+// moved; IS#I2T only if she was never created), IS#I225.BCS gets
+// tob/baf/eet_tob_xp.baf, her fix-up and tob/baf/eet_tob_soa_close.baf on top,
+// and the ToB rows go into 25DIALOG.2DA and 25BANTER.2DA (lib/eet.tpa).
+// IS#I2T.CRE is copied from IS#I2.CRE, so its script name is IS#ISOL there.
+// EET's 25DIALOG.2DA has no override column: IS#I225 reaches a carried-in or
+// moved Isolde through the switch on top of IS#I2.BCS (tob/baf/i2_switch.baf).
 
 // -----------------------------------------------------------------------------
 // Scripts and dialogue
@@ -112,7 +123,7 @@ OUTER_SPRINT is_i25_romother_done ~SetGlobal("IS#I2RomOther","GLOBAL",2) RealSet
 // carries, +1 (IS#MERC2) or +3 (IS#MERC3), equipped or in her pack or in a
 // companion's: the speaker takes it from the party and destroys it, Isolde
 // destroys any copy still on her, gets IS#MERC5 and re-arms.
-OUTER_SPRINT is_i25_merc5 ~TakePartyItem("IS#MERC2") TakePartyItem("IS#MERC3") DestroyItem("IS#MERC2") DestroyItem("IS#MERC3") ActionOverride("IS#I2",DestroyItem("IS#MERC2")) ActionOverride("IS#I2",DestroyItem("IS#MERC3")) GiveItemCreate("IS#MERC5","IS#I2",0,0,0) ActionOverride("IS#I2",EquipMostDamagingMelee())~
+OUTER_SPRINT is_i25_merc5 ~TakePartyItem("IS#MERC2") TakePartyItem("IS#MERC3") DestroyItem("IS#MERC2") DestroyItem("IS#MERC3") ActionOverride("%is_dv%",DestroyItem("IS#MERC2")) ActionOverride("%is_dv%",DestroyItem("IS#MERC3")) GiveItemCreate("IS#MERC5","%is_dv%",0,0,0) ActionOverride("%is_dv%",EquipMostDamagingMelee())~
 // Every branch of Aldren's follow-up ends this way (IS#I25Ald 20 = done).
 OUTER_SPRINT is_i25_ald_done ~SetGlobal("IS#I25Ald","GLOBAL",20) RealSetGlobalTimer("IS#I25Timer","GLOBAL",%is_tob_talk_delay%) %is_i25_merc5%~
 // A choice against her wish: IS#I2Against 1, and the ToB reconciliation waits
@@ -195,12 +206,19 @@ COMPILE EVALUATE_BUFFER ~IS_Isolde/tob/dlg/aldren.d~
 COPY ~IS_Isolde/tob/baf/aldt.baf~ ~override/IS#ALDT.BCS~
   EVALUATE_BUFFER
   COMPILE_BAF_TO_BCS
-COMPILE ~IS_Isolde/tob/dlg/fatesp.d~
+// The Fate Spirit's reply. On EET the Isolde who already exists is moved
+// instead, and she is offered whenever she is alive (tob/dlg/eet_fatesp.d,
+// tob/baf/eet_ar4500.baf); on BG2:EE IS#I2T is always created.
+ACTION_IF is_eet BEGIN
+  COMPILE EVALUATE_BUFFER ~IS_Isolde/tob/dlg/eet_fatesp.d~
+END ELSE BEGIN
+  COMPILE EVALUATE_BUFFER ~IS_Isolde/tob/dlg/fatesp.d~
+END
 
 // Banters (tob/dlg/banters.d): creates IS#I25B and appends the openings of
 // Sarevok, Imoen and Viconia to their own ToB banter files (BSAREV25, BIMOEN25,
 // BVICON25); BJAHEI25 gains Jaheira's replies. Each plays once (IS#I25B<Name>).
-COMPILE ~IS_Isolde/tob/dlg/banters.d~
+COMPILE EVALUATE_BUFFER ~IS_Isolde/tob/dlg/banters.d~
 
 // Banters with Elara Dawnshield, only if her mod's ToB component (ED_Elara) is
 // already installed. Elara's own lines go into her ToB banter file ED#E25B. A
@@ -214,12 +232,30 @@ END ELSE BEGIN
   PRINT @6100
 END
 COMPILE EVALUATE_BUFFER ~IS_Isolde/tob/baf/IS#I225.baf~
+// EET: the close of SoA talks left ready (tob/baf/eet_tob_soa_close.baf: EET_end
+// makes IS#I2J, with its SoA talk states, her ToB join file), her own fix-up
+// (shared with SoA's, bg2/baf/eet_fixup.baf), and the ToB XP floor with the
+// hold while AR4500 has not yet seen a moved Isolde, in that order on top
+// (each EXTEND_TOP goes above the one before).
+ACTION_IF is_eet BEGIN
+  EXTEND_TOP ~IS#I225.BCS~ ~IS_Isolde/tob/baf/eet_tob_soa_close.baf~
+  OUTER_SPRINT is_fx_flag  ~IS#EETTobMoved~
+  OUTER_SPRINT is_fx_dlg   ~IS#I25P~
+  OUTER_SPRINT is_fx_extra ~SetGlobal("IS#I2Spawned","GLOBAL",1)~
+  EXTEND_TOP ~IS#I225.BCS~ ~IS_Isolde/bg2/baf/eet_fixup.baf~ EVALUATE_BUFFER
+  EXTEND_TOP ~IS#I225.BCS~ ~IS_Isolde/tob/baf/eet_tob_xp.baf~
+END
 
-// Summoning: the pocket plane creates her once the Fate Spirit has been asked.
-EXTEND_TOP ~AR4500.BCS~ ~IS_Isolde/tob/baf/ar4500.baf~
+// Summoning: the pocket plane creates her once the Fate Spirit has been asked
+// (on EET: moves her if she exists, else creates IS#I2T).
+ACTION_IF is_eet BEGIN
+  EXTEND_TOP ~AR4500.BCS~ ~IS_Isolde/tob/baf/eet_ar4500.baf~ EVALUATE_BUFFER
+END ELSE BEGIN
+  EXTEND_TOP ~AR4500.BCS~ ~IS_Isolde/tob/baf/ar4500.baf~ EVALUATE_BUFFER
+END
 // Safety net: an Isolde carried over from SoA gets the ToB override script
 // even if the engine did not set it from PDIALOG.2DA.
-EXTEND_TOP ~IS#I2.BCS~ ~IS_Isolde/tob/baf/i2_switch.baf~
+EXTEND_TOP ~IS#I2.BCS~ ~IS_Isolde/tob/baf/i2_switch.baf~ EVALUATE_BUFFER
 // In ToB the dream script records every rest (IS#I2Rested 1), which the
 // vision, Rest's sign and the ToB reconciliation wait for.
 EXTEND_TOP ~IS#I2D.BCS~ ~IS_Isolde/tob/baf/i2d_tob.baf~
@@ -229,14 +265,18 @@ EXTEND_TOP ~IS#I2D.BCS~ ~IS_Isolde/tob/baf/i2d_tob.baf~
 // Rewrite them with the ToB columns (25POST, 25JOIN, 25DREAM, 25OVERRIDE and
 // the 25 banter file).
 // -----------------------------------------------------------------------------
-COPY_EXISTING ~PDIALOG.2DA~ ~override~
-  REPLACE_TEXTUALLY ~^IS#I2 .*$~
-    ~IS#I2        IS#I2P             IS#I2J            IS#I2D         IS#I25P            IS#I25J               IS#I2D                IS#I225~
-  BUT_ONLY
+// On EET the ToB rows are 25DIALOG and 25BANTER (lib/eet.tpa); PDIALOG and
+// INTERDIA keep the SoA columns only.
+ACTION_IF (NOT is_eet) BEGIN
+  COPY_EXISTING ~PDIALOG.2DA~ ~override~
+    REPLACE_TEXTUALLY ~^%is_dv% .*$~
+      ~%is_dv%        IS#I2P             IS#I2J            IS#I2D         IS#I25P            IS#I25J               IS#I2D                IS#I225~
+    BUT_ONLY
 
-COPY_EXISTING ~INTERDIA.2DA~ ~override~
-  REPLACE_TEXTUALLY ~^IS#I2 .*$~ ~IS#I2      IS#I2B    IS#I25B~
-  BUT_ONLY
+  COPY_EXISTING ~INTERDIA.2DA~ ~override~
+    REPLACE_TEXTUALLY ~^%is_dv% .*$~ ~%is_dv%      IS#I2B    IS#I25B~
+    BUT_ONLY
+END
 
 // -----------------------------------------------------------------------------
 // Creature for the Fate Spirit: IS#I2 raised to ToB. XP as the vanilla ToB
@@ -300,8 +340,8 @@ COPY_EXISTING ~IS#I2.CRE~ ~override/IS#I2T.CRE~
 // Final Mercy +5: component 1's IS#MERC3 with enchantment 5, melee THAC0 +5 and
 // damage +6 (1d6+6: the mod's maces keep the vanilla mace's inherent +1, as
 // the +1 deals 1d6+2 and the +3 deals 1d6+4). The once-a-day Negative Plane
-// Protection, the bonus damage against undead and the restriction to IS#I2
-// (opcode 319) are kept.
+// Protection, the bonus damage against undead and the restriction to her script name
+// (opcode 319: IS#I2, on EET IS#ISOL) are kept.
 // -----------------------------------------------------------------------------
 COPY_EXISTING ~IS#MERC3.ITM~ ~override/IS#MERC5.ITM~
   SAY NAME2 @5000
@@ -334,6 +374,8 @@ COPY_EXISTING ~IS#ALDR.CRE~ ~override/IS#ALDT.CRE~
   WRITE_ASCII 0x268 ~WTASIGHT~ #8  // default script: attack on sight once hostile
   WRITE_ASCII 0x280 ~IS#ALDT~ #32  // script name / death variable
   WRITE_ASCII 0x2cc ~IS#ALDT~ #8   // dialogue (tob/dlg/aldren.d)
+  WRITE_ASCII 0x34 ~IS#ALDRS~ #8   // small portrait: Aldren's (component 1 copies it)
+  WRITE_ASCII 0x3c ~IS#ALDRL~ #8   // large portrait
   LPF DELETE_CRE_EFFECT INT_VAR opcode_to_delete = 208 END   // no minimum HP
   BUT_ONLY
 
@@ -366,4 +408,4 @@ COPY ~IS_Isolde/tob/epilogue.2da~ ~override/IS#EP5C.2DA~
   REPLACE ~IS_TEXT~ @6508
 
 // Epilogue blocks: on top, so the vanilla EndCredits block cannot run first.
-EXTEND_TOP ~AR6200.BCS~ ~IS_Isolde/tob/baf/ar6200.baf~
+EXTEND_TOP ~AR6200.BCS~ ~IS_Isolde/tob/baf/ar6200.baf~ EVALUATE_BUFFER

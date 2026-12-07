@@ -1,10 +1,10 @@
 # Isolde Ashveil
 
-*The Keeper of Graves: a Fighter/Cleric of Jergal for Baldur's Gate and Baldur's Gate II: Enhanced Edition*
+*The Keeper of Graves: a Fighter/Cleric of Jergal for Baldur's Gate: Enhanced Edition, Baldur's Gate II: Enhanced Edition and the Enhanced Edition Trilogy*
 
 <img src="Isolde.png" alt="Isolde Ashveil" width="300">
 
-Isolde Ashveil is a joinable companion for Baldur's Gate: Enhanced Edition and, as separate components, for Baldur's Gate II: Enhanced Edition (Shadows of Amn and Throne of Bhaal). She is 27 years old, a half-elf from Athkatla, the daughter of a gravedigger and a priest of Jergal, the Scribe of the Dead.
+Isolde Ashveil is a joinable companion for Baldur's Gate: Enhanced Edition (with or without Siege of Dragonspear) and, as separate components, for Baldur's Gate II: Enhanced Edition (Shadows of Amn and Throne of Bhaal). Since version 0.4.0 she also plays through Siege of Dragonspear and in the Enhanced Edition Trilogy (EET). She is 27 years old, a half-elf from Athkatla, the daughter of a gravedigger and a priest of Jergal, the Scribe of the Dead.
 
 She is calm, clever and dry-humored, and much warmer than her black clothes suggest. To her, death is not an enemy. It is a natural end that every living thing is owed. What she cannot forgive is anyone who robs the dead of their rest.
 
@@ -17,11 +17,12 @@ When bodies began to vanish from Athkatla's graves, she and her mentor, Father A
 - **Her mentor's mace.** Final Mercy +1 hits undead harder and casts Remove Fear once per day. Only she can wield it.
 - **Ready to fight.** She comes with chain mail, a shield, a war hammer, a sling with bullets and a few potions.
 - **Eight personal conversations.** As you travel, she talks about death, her father, rainy evenings, Father Aldren and the night in the crypt. These talks unfold across the whole game.
-- **A friendship with Elara Dawnshield.** If you also have the [Elara Dawnshield](https://github.com/Pillzan/Baldursgate1Mods) mod, the two women share eight banters and slowly become friends.
+- **A friendship with Elara Dawnshield.** If you also have the [Elara Dawnshield](https://github.com/Pillzan/Baldursgate1Mods) mod, the two women share eight banters in Baldur's Gate, two more in Siege of Dragonspear, and slowly become friends.
 - **Banters with four companions:** Imoen, Xzar, Jaheira and Viconia.
 - **Eight interjections.** She speaks up in key story moments, from Mulahey in the Nashkel mines to the ghost of Ulcaster and Sarevok himself.
+- **Siege of Dragonspear and EET.** She can be met again in SoD, with five banters, two with Elara and six interjections, and she carries on through Shadows of Amn and Throne of Bhaal in the Enhanced Edition Trilogy.
 - **Easy to recruit and re-recruit.** You can dismiss her, tell her where to wait and bring her back at any time.
-- **Fits the original game.** She has her own portrait and biography and uses a built-in female voice. All her dialogue is written text.
+- **Fits the original game.** She has her own portrait and biography and uses a built-in female voice. The main characters of her quests (the fence of the Docks, the gang leader Corlen, Father Aldren and Hollis Venn) have their own portraits too, shown when they speak. All her dialogue is written text.
 - **Safe to install.** The mod patches the game files instead of replacing them, and you can uninstall her cleanly.
 
 ## Meeting Isolde
@@ -66,6 +67,16 @@ The third component follows her into the last act of the story. It needs the Sha
 
 **Installing it.** Install the Shadows of Amn component first, then choose *Isolde Ashveil NPC for BG2:EE (Throne of Bhaal)*. A save from Shadows of Amn carries over. With Elara Dawnshield, install her mod first and Isolde's afterwards.
 
+## Siege of Dragonspear and the Enhanced Edition Trilogy
+
+Since version 0.4.0 Isolde can follow you from Baldur's Gate into Siege of Dragonspear, and from there into Shadows of Amn and Throne of Bhaal.
+
+- **Siege of Dragonspear.** In Baldur's Gate: Enhanced Edition with Siege of Dragonspear merged, she can be met again in the Ducal Palace and in the camps of the march, and recruited again. If you left her behind, she is waiting there. You can dismiss her, tell her to wait where she is or send her to a camp. In SoD she has no quest and no friendship talks. She has five banters with SoD's companions, with Rasaad, Baeloth, Minsc, Dorn and Neera, two banters with Elara Dawnshield (see below) and six interjections in key story moments.
+- **The Enhanced Edition Trilogy.** On EET, one installation carries her through the whole campaign. You can recruit her in Baldur's Gate and meet her again in SoD. When the march ends and the party is sent back, she goes ahead to Athkatla and waits in the Graveyard District, and she remembers how you parted. In Throne of Bhaal the Fate Spirit brings her, as in Baldur's Gate II. Her talks, quest and romance work as described above. Her Baldur's Gate talks and *The Body Trade* end with Chapter 7, because the BG1 story is over by then.
+- **Install order.** Install the EET component before `EET_end`, together with your other NPC mods. The installer offers it only on EET, and refuses it after `EET_end`.
+
+If you do not play EET, nothing changes for you: the installer offers the same components as before. Only the Siege of Dragonspear part of the first component is new, and only when SoD is merged into your game.
+
 ## In the party (Baldur's Gate)
 
 | | |
@@ -103,25 +114,32 @@ All of her dialogue is written text in the style of the original game. She speak
 
 ## Installation
 
-You need Baldur's Gate: Enhanced Edition for the first component, and Baldur's Gate II: Enhanced Edition for the second and third. The Throne of Bhaal component needs the Shadows of Amn component. Each is installed into its own game folder. If you own Siege of Dragonspear on Steam or GOG, merge it into Baldur's Gate first with [DLC Merger](https://github.com/Argent77/A7-DlcMerger). WeiDU mods need this.
+You need Baldur's Gate: Enhanced Edition, Baldur's Gate II: Enhanced Edition, the Enhanced Edition Trilogy (EET), or several of them. The Throne of Bhaal component needs the Shadows of Amn component. If you own Siege of Dragonspear on Steam or GOG, merge it into Baldur's Gate first with [DLC Merger](https://github.com/Argent77/A7-DlcMerger). WeiDU mods need this. For EET, install EET first.
 
-1. Download `IS_Isolde-v0.3.0.zip` from the [latest release](../../releases/latest).
+The same download works for every supported game. Unzip it into the game you want her in. The installer shows only the components that fit that game.
+
+1. Download `IS_Isolde-v0.4.0.zip` from the [latest release](../../releases/latest). It holds the installers for Windows and macOS.
 2. Unzip it into your game folder, the one that contains `chitin.key`.
 3. Run the installer:
    - On macOS, double-click `setup-IS_Isolde.command`. If macOS blocks it, run this first in Terminal inside the game folder:
      ```bash
      xattr -dr com.apple.quarantine setup-IS_Isolde setup-IS_Isolde.command IS_Isolde
      ```
-   - On Windows or Linux, get [WeiDU](https://github.com/WeiDUorg/weidu/releases) and rename it to `setup-IS_Isolde.exe` (Windows) or `setup-IS_Isolde` (Linux). Then run it.
-4. Choose English and install.
-5. Start a new game, or load a save from before your first visit to Nashkel. If you already have an earlier version of Isolde installed, run the installer again and reinstall Isolde to put v0.3.0 over it, then carry on in your game. New users follow the steps above as they are: *The Body Trade* starts in Nashkel once she has finished her fourth talk, in Chapter 3 or later. In Baldur's Gate II, see "Isolde in Shadows of Amn" and "Isolde in Throne of Bhaal" above.
+   - On Windows, double-click `setup-IS_Isolde.exe`. It is the official WeiDU v251 and is included in the zip.
+   - On Linux, get [WeiDU](https://github.com/WeiDUorg/weidu/releases) for your system, rename it to `setup-IS_Isolde` and run it.
+4. Choose English and install. On Baldur's Gate: Enhanced Edition, the installer offers the Baldur's Gate component (with the Siege of Dragonspear part if it is merged). On Baldur's Gate II: Enhanced Edition, it offers the Shadows of Amn component and then the Throne of Bhaal component. On EET it offers one component, "Isolde Ashveil NPC for EET". Install it before `EET_end`: if you install other NPC mods too, run `EET_end` last. If `EET_end` is already installed, uninstall it, install Isolde, and install `EET_end` again.
+5. In Baldur's Gate, start a new game, or load a save from before your first visit to Nashkel. In Shadows of Amn, start a new game or load a save from before your first visit to the Graveyard District. On EET, start a new game. If you already have an earlier version of Isolde installed, run the installer again and reinstall Isolde to put v0.4.0 over it, then carry on in your game. *The Body Trade* starts in Nashkel once she has finished her fourth talk, in Chapter 3 or later.
 
-**With Elara Dawnshield:** install Elara first, then Isolde. If Isolde is installed first, their banters are left out. To add them, reinstall Isolde. This holds for each component, including Throne of Bhaal, and also if you uninstall Elara and install her again later.
+**With Elara Dawnshield:** install Elara first, then Isolde. If Isolde is installed first, their banters are left out. To add them, reinstall Isolde. This holds for each component, including Throne of Bhaal and EET, and also if you uninstall Elara and install her again later. On EET, both women can be summoned in Throne of Bhaal: they stand at different spots in the pocket plane.
 
 To uninstall, run the installer again and choose Uninstall. Don't load saves that contain Isolde after you uninstall.
 
+## For other mod authors
+
+If you write content that involves Isolde, see [CROSSMOD.md](CROSSMOD.md): her script names, dialogue file names, the effect of `EET_end` and the globals you can read.
+
 ## About this version
 
-Version 0.3.0 adds her first quest, *The Body Trade*, to the Baldur's Gate component. It also rewords three lines in her first meeting in Shadows of Amn so that they fit players who did the quest and players who did not. The walkthrough ([WALKTHROUGH.md](WALKTHROUGH.md)) now covers it too. Version 0.2.1 added the spoiler walkthrough of her Shadows of Amn quest, also included in the download. Version 0.2.0 added the Throne of Bhaal component: her summoning by the Fate Spirit, seven friendship conversations, the end of her quest, her romance talks and invitations, banters, Final Mercy +5 and her epilogues. Version 0.1.0 had the Baldur's Gate: Enhanced Edition component and the Baldur's Gate II: Enhanced Edition component for Shadows of Amn. The Enhanced Edition Trilogy (EET) is not supported yet, and there is no custom voice acting.
+Version 0.4.0 adds Siege of Dragonspear and the Enhanced Edition Trilogy. In SoD she can be met again, with five banters (Rasaad, Baeloth, Minsc, Dorn, Neera), two banters with Elara and six interjections. On EET one component carries her from Baldur's Gate through SoD and Shadows of Amn to Throne of Bhaal. The zip now includes the Windows installer, `setup-IS_Isolde.exe`, and `CROSSMOD.md` for other mod authors. Version 0.3.0 added her first quest, *The Body Trade*, and the spoiler walkthrough ([WALKTHROUGH.md](WALKTHROUGH.md)) covers it. Version 0.2.1 added the walkthrough of her Shadows of Amn quest. Version 0.2.0 added the Throne of Bhaal component. Version 0.1.0 had the Baldur's Gate: Enhanced Edition component and the Shadows of Amn component. There is no custom voice acting.
 
 The installer is [WeiDU](https://github.com/WeiDUorg/weidu), released under the GPL.

@@ -1,7 +1,8 @@
 // =============================================================================
 // Isolde Ashveil - a joinable Fighter/Cleric NPC for Baldur's Gate:
-// Enhanced Edition and Baldur's Gate II: Enhanced Edition (Shadows of Amn and
-// Throne of Bhaal).
+// Enhanced Edition (with or without Siege of Dragonspear), Baldur's Gate II:
+// Enhanced Edition (Shadows of Amn and Throne of Bhaal) and the Enhanced
+// Edition Trilogy (EET).
 //
 // Resource prefix: IS#   (every new resource and global uses it)
 //
@@ -17,7 +18,9 @@
 //                 Nashkel; IS#BTCAR.CRE/.DLG  the carter of Beregost;
 //                 IS#BTFEN.CRE/.DLG  the fence of the Docks; IS#BTLDR.CRE/
 //                 .DLG/.BCS  Corlen, the gang leader; IS#BTTHG.CRE/.BCS  his
-//                 men; IS#BTNOT, IS#LEDG, IS#JERG.ITM  the fence's note, the
+//                 men; IS#FENL/M/S.BMP and IS#CORLL/M/S.BMP  portraits of
+//                 the fence and Corlen (from portraits/*.png); IS#BTNOT,
+//                 IS#LEDG, IS#JERG.ITM  the fence's note, the
 //                 ledger, the reward amulet; quest blocks at the top of
 //                 IS#ISOL.BCS; journal entries grouped in BGEE.LUA (ADD_JOURNAL)
 //
@@ -29,6 +32,17 @@
 //   ED#ELARJ.DLG (two lines in "The Body Trade").
 //   BASSIL, BRAGE, DAVAEO, KORAX, MULAHE, NEB, SAREVO and ULCAST.DLG: one
 //   interjection each.
+//   With Siege of Dragonspear merged into BG:EE (lib/sod.tpa): BD0101.BCS,
+//   BD7100.BCS and BD3000.BCS (the SoD areas' own scripts, extended: she is
+//   moved to the Ducal Palace or the camp of the march if the party left her
+//   behind), BDDIALOG.2DA (her row), and BDBANTER.2DA (her row; created,
+//   BG:EE names it for SoD but ships none). IS#ISOLP.DLG gains her SoD
+//   reunion and dismissal states (tra/english/sod.tra). Also in place, from
+//   the same part: BDLIIA, BDCAELAR, BDBENCE and BDHEPHER.DLG (six
+//   interjections), the SoD join files of Rasaad, Baeloth, Minsc, Dorn and
+//   Neera (BDRASAAJ, BDBAELOJ, BDMINSCJ, BDDORNJ, BDNEERAJ.DLG: five banters),
+//   and BDDORNB and BDNEERAB.DLG (created when missing). The two Elara banters
+//   open in IS#ISOLB.DLG and, with ED_Elara installed first, in ED#ELARB.DLG.
 // All added text is text only: no sounds are added.
 //
 // Component 1, BG2:EE Shadows of Amn (lib/bg2.tpa, bg2/):
@@ -38,6 +52,7 @@
 //   IS#I2.BCS     override (talk timer, quest)      IS#I2D.BCS  dream script (rests)
 //   IS#ALDR.CRE/.DLG/.BCS  Father Aldren   IS#NECR.CRE/.DLG/.BCS  Hollis Venn
 //                 ("The Unquiet Dead", bg2/dlg/quest.d)
+//   IS#ALDRL/M/S.BMP, IS#NECRL/M/S.BMP  their portraits (from portraits/*.png)
 //   PDIALOG.2DA, INTERDIA.2DA, AR0800.BCS (the Graveyard District spawn)
 //                 and DAWNMAS.DLG (the Mortality rite) are patched in place
 //                 and restored on uninstall. The crypt's creatures (AR0807)
@@ -48,8 +63,9 @@
 //                 BHCRYPT and HLKANG.DLG (one interjection each); with
 //                 Elara Dawnshield (ED_Elara) installed first: ED#E2B.DLG.
 //   IS#MERC3.ITM  Final Mercy +3, swapped in when the quest ends
-//   IS#MERC2.ITM  Final Mercy +1, restricted to IS#I2 (built by IS_MERCY_ITEM,
-//                 which also creates the shared IS#MERCY.EFF)
+//   IS#MERC2.ITM  Final Mercy +1, restricted to the script name IS#I2 (IS#ISOL
+//                 on EET, component 3; built by IS_MERCY_ITEM, which also
+//                 creates the shared IS#MERCY.EFF)
 //   Both components share IS#ISOLL/M/S.BMP (portraits, lib/shared.tpa).
 //
 // Component 2, BG2:EE Throne of Bhaal (lib/tob.tpa, tob/; needs component 1):
@@ -59,8 +75,10 @@
 //                 reconciliation
 //   IS#I25B.DLG   ToB banters (Elara's side goes into ED#E25B.DLG)
 //   IS#I225.BCS   ToB override script (talk scheduler, follow-up triggers)
-//   IS#MERC5.ITM  Final Mercy +5, restricted to IS#I2
-//   IS#ALDT.CRE/.DLG/.BCS  "Aldren" for the Acceptance follow-up
+//   IS#MERC5.ITM  Final Mercy +5, restricted to the script name IS#I2 (IS#ISOL
+//                 on EET, component 3)
+//   IS#ALDT.CRE/.DLG/.BCS  "Aldren" for the Acceptance follow-up (uses
+//                 component 1's IS#ALDRL/S.BMP portraits)
 //   IS#EP1, IS#EP2, IS#EP3, IS#EP4A-C, IS#EP5A-C .2DA  epilogues
 //   Patched in place and restored on uninstall: PDIALOG.2DA and INTERDIA.2DA
 //                 (her rows gain the ToB columns), FATESP.DLG (the Fate Spirit),
@@ -70,11 +88,36 @@
 //                 BSAREV25, BIMOEN25, BVICON25 and BJAHEI25.DLG (banters), and,
 //                 with Elara Dawnshield's ToB component installed first,
 //                 ED#E25B.DLG.
+//
+// Component 3, EET (lib/eet.tpa, lib/platform.tpa; DESIGNATED 3, offered only on
+// EET, refused once EET_end is installed). Install it before EET_end, after
+// ED_Elara. Her script name is IS#ISOL in every campaign. It includes
+// lib/bg1.tpa, lib/bg2.tpa, lib/tob.tpa and lib/sod.tpa, so it holds everything
+// of components 0 (with the SoD part), 1 and 2 under EET's names (AR4800 ->
+// BG4800, NEB -> NEB_, voices BGFEML*), plus:
+//   BGDIALOG, BDDIALOG, PDIALOG, 25DIALOG, BGBANTER, BDBANTER, INTERDIA and
+//   25BANTER.2DA  her rows (patched in place)
+//   K#TELBGT.BCS and BDCUT61.BCS  the SoD-to-SoA transition: how she parted
+//                 (IS#EETParting) and a safety net; AR0800.BCS: she waits in
+//                 the Graveyard District (IS#I2 takes over); AR4500.BCS and
+//                 FATESP.DLG: the Fate Spirit summons her in ToB.
+//   Patched files, each restored on uninstall (tools/tests/*-files.txt):
+//     BG:EE (comp. 0): AR4800.BCS, BGEE.LUA, PDIALOG.2DA, INTERDIA.2DA,
+//       BASSIL, BRAGE, ULCAST, SAREVO, NEB, MULAHE, KORAX, DAVAEO, BVICON,
+//       BXZAR and BIMOEN.DLG, BJAHEI.DLG, ED#ELARB/ED#ELARJ.DLG; with SoD:
+//       BD0101, BD3000 and BD7100.BCS, BDDIALOG.2DA, BDBANTER.2DA,
+//       BDBAELOJ, BDBENCE, BDCAELAR, BDDORNJ, BDHEPHER, BDLIIA, BDMINSCJ,
+//       BDNEERAJ and BDRASAAJ.DLG.
+//     BG2:EE (comp. 1, 2): see the lists above; with EET's names
+//       (BG4800.BCS, BGDIALOG.2DA, BGBANTER.2DA, NEB_.DLG, DORNJ, MINSCJ,
+//       NEERAJ, RASAADJ and BAELOTHJ.DLG as the SoD join files) the same
+//       files are patched in component 3, plus BDCUT61.BCS, K#TELBGT.BCS,
+//       25DIALOG.2DA and 25BANTER.2DA.
 // =============================================================================
 
 BACKUP ~weidu_external/backup/IS_Isolde~
 SUPPORT ~See README.md~
-VERSION ~v0.3.0~
+VERSION ~v0.4.0~
 
 AUTO_TRA ~IS_Isolde/tra/%s~
 
@@ -85,12 +128,14 @@ LANGUAGE ~English~ ~english~
   ~IS_Isolde/tra/english/bg1_banters.tra~
   ~IS_Isolde/tra/english/bg1_interjections.tra~
   ~IS_Isolde/tra/english/bg1_quest.tra~
+  ~IS_Isolde/tra/english/sod.tra~
   ~IS_Isolde/tra/english/bg2_isolde.tra~
   ~IS_Isolde/tra/english/bg2_friendship.tra~
   ~IS_Isolde/tra/english/bg2_quest.tra~
   ~IS_Isolde/tra/english/bg2_romance.tra~
   ~IS_Isolde/tra/english/bg2_banters.tra~
   ~IS_Isolde/tra/english/bg2_interjections.tra~
+  ~IS_Isolde/tra/english/bg2_eet.tra~
   ~IS_Isolde/tra/english/tob_isolde.tra~
   ~IS_Isolde/tra/english/tob_talks.tra~
   ~IS_Isolde/tra/english/tob_aldren.tra~
@@ -103,7 +148,8 @@ DESIGNATED 0
 LABEL ~IS_Isolde_Core~
 REQUIRE_PREDICATE GAME_IS ~bgee~ @2
 
-INCLUDE ~IS_Isolde/lib/config.tpa~
+OUTER_SPRINT is_dv ~IS#ISOL~
+INCLUDE ~IS_Isolde/lib/platform.tpa~   // also includes lib/config.tpa
 INCLUDE ~IS_Isolde/lib/shared.tpa~
 
 LAF IS_PORTRAITS END
@@ -111,13 +157,19 @@ LAF IS_MERCY_ITEM END
 
 INCLUDE ~IS_Isolde/lib/bg1.tpa~
 
+// Siege of Dragonspear (merged into BG:EE): her rejoin and dismissal.
+ACTION_IF is_sod BEGIN
+  INCLUDE ~IS_Isolde/lib/sod.tpa~
+END
+
 // -----------------------------------------------------------------------------
 BEGIN @30
 DESIGNATED 1
 LABEL ~IS_Isolde_SoA~
 REQUIRE_PREDICATE GAME_IS ~bg2ee~ @31
 
-INCLUDE ~IS_Isolde/lib/config.tpa~
+OUTER_SPRINT is_dv ~IS#I2~
+INCLUDE ~IS_Isolde/lib/platform.tpa~   // also includes lib/config.tpa
 INCLUDE ~IS_Isolde/lib/shared.tpa~
 
 LAF IS_PORTRAITS END
@@ -125,7 +177,7 @@ LAF IS_MERCY_ITEM
   INT_VAR name_ref = RESOLVE_STR_REF(@1002)
           desc_ref = RESOLVE_STR_REF(@1003)
           msg_ref  = RESOLVE_STR_REF(@1004)
-  STR_VAR itm = ~IS#MERC2~ owner = ~IS#I2~
+  STR_VAR itm = ~IS#MERC2~ owner = EVAL ~%is_dv%~
 END
 
 INCLUDE ~IS_Isolde/lib/bg2.tpa~
@@ -137,6 +189,43 @@ LABEL ~IS_Isolde_ToB~
 REQUIRE_PREDICATE GAME_IS ~bg2ee~ @31
 REQUIRE_COMPONENT ~IS_Isolde/IS_Isolde.tp2~ 1 @33
 
-INCLUDE ~IS_Isolde/lib/config.tpa~
+OUTER_SPRINT is_dv ~IS#I2~
+INCLUDE ~IS_Isolde/lib/platform.tpa~   // also includes lib/config.tpa
 
 INCLUDE ~IS_Isolde/lib/tob.tpa~
+
+// -----------------------------------------------------------------------------
+// EET (Enhanced Edition Trilogy): BG1, Siege of Dragonspear, Shadows of Amn and
+// Throne of Bhaal in one BG2:EE install. One component, installed after
+// ED_Elara and before EET_end (lib/eet.tpa, lib/platform.tpa).
+BEGIN @34
+DESIGNATED 3
+LABEL ~IS_Isolde_EET~
+REQUIRE_PREDICATE GAME_IS ~eet~ @35
+// EET_end must be the last mod: install this component before it.
+REQUIRE_PREDICATE !MOD_IS_INSTALLED ~EET_END/EET_END.TP2~ ~0~ @36
+
+OUTER_SPRINT is_dv ~IS#ISOL~
+INCLUDE ~IS_Isolde/lib/platform.tpa~   // also includes lib/config.tpa
+INCLUDE ~IS_Isolde/lib/shared.tpa~
+
+LAF IS_PORTRAITS END
+// Final Mercy +1 for BG1 (IS#MERCY) and for SoA (IS#MERC2), both restricted
+// to her one script name IS#ISOL; the +3 and +5 in lib/bg2.tpa and lib/tob.tpa.
+LAF IS_MERCY_ITEM END
+LAF IS_MERCY_ITEM
+  INT_VAR name_ref = RESOLVE_STR_REF(@1002)
+          desc_ref = RESOLVE_STR_REF(@1003)
+          msg_ref  = RESOLVE_STR_REF(@1004)
+  STR_VAR itm = ~IS#MERC2~ owner = EVAL ~%is_dv%~
+END
+
+INCLUDE ~IS_Isolde/lib/bg1.tpa~
+INCLUDE ~IS_Isolde/lib/bg2.tpa~
+INCLUDE ~IS_Isolde/lib/tob.tpa~
+
+// Her SoD rejoin and dismissal (the NPC table rows are written below).
+INCLUDE ~IS_Isolde/lib/sod.tpa~
+
+// Last: her rows in the NPC tables of every campaign.
+INCLUDE ~IS_Isolde/lib/eet.tpa~

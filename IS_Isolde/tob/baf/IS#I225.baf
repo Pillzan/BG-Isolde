@@ -72,7 +72,7 @@
 // Isolde was never summoned, so IS#I2Summoned is still 0).
 IF
   InParty(Myself)
-  GlobalGT("Chapter","GLOBAL",7)
+  GlobalGT("Chapter","GLOBAL",%is_ch_7%)
   !Global("IS#I2Summoned","GLOBAL",2)
 THEN
   RESPONSE #100
@@ -416,7 +416,7 @@ IF
   OR(2)
     Global("IS#I25Friend","GLOBAL",6)
     Global("IS#I25Friend","GLOBAL",8)
-  GlobalLT("Chapter","GLOBAL",9)
+  GlobalLT("Chapter","GLOBAL",%is_ch_9%)
 THEN
   RESPONSE #100
     SetGlobal("IS#I2RomTurn","GLOBAL",0)
@@ -427,7 +427,7 @@ IF
   OR(2)
     Global("IS#I25Friend","GLOBAL",10)
     Global("IS#I25Friend","GLOBAL",12)
-  GlobalLT("Chapter","GLOBAL",10)
+  GlobalLT("Chapter","GLOBAL",%is_ch_10%)
 THEN
   RESPONSE #100
     SetGlobal("IS#I2RomTurn","GLOBAL",0)
@@ -764,7 +764,7 @@ IF
   Global("IS#I2RomFreeze","GLOBAL",0)
   Global("IS#I2RomTurn","GLOBAL",0)
   Global("IS#I25Rom","GLOBAL",12)
-  GlobalGT("Chapter","GLOBAL",8)
+  GlobalGT("Chapter","GLOBAL",%is_ch_8%)
 %is_i25_no_recon%%is_i25_no_ald%%is_i25_no_romother%%is_i25_no_friend%%is_i25_no_soa%THEN
   RESPONSE #100
     IncrementGlobal("IS#I25Rom","GLOBAL",1)
@@ -777,7 +777,7 @@ IF
   Global("IS#I2RomFreeze","GLOBAL",0)
   Global("IS#I2RomTurn","GLOBAL",0)
   Global("IS#I25Rom","GLOBAL",14)
-  GlobalGT("Chapter","GLOBAL",9)
+  GlobalGT("Chapter","GLOBAL",%is_ch_9%)
 %is_i25_no_recon%%is_i25_no_ald%%is_i25_no_romother%%is_i25_no_friend%%is_i25_no_soa%THEN
   RESPONSE #100
     IncrementGlobal("IS#I25Rom","GLOBAL",1)
@@ -793,7 +793,7 @@ IF
   Global("IS#I2RomFreeze","GLOBAL",0)
   Global("IS#I2RomTurn","GLOBAL",0)
   Global("IS#I25Rom","GLOBAL",16)
-  GlobalGT("Chapter","GLOBAL",9)
+  GlobalGT("Chapter","GLOBAL",%is_ch_9%)
   Global("IS#I2Inv6","GLOBAL",0)
   !AreaCheck("AR6200")
 %is_i25_no_recon%%is_i25_no_ald%%is_i25_no_romother%%is_i25_no_friend%%is_i25_no_soa%THEN
@@ -851,7 +851,7 @@ END
 IF
   InParty(Myself)
   RealGlobalTimerExpired("IS#I25Timer","GLOBAL")
-  GlobalGT("Chapter","GLOBAL",8)
+  GlobalGT("Chapter","GLOBAL",%is_ch_8%)
   OR(2)
     Global("IS#I25Friend","GLOBAL",6)
     Global("IS#I25Friend","GLOBAL",8)
@@ -864,7 +864,7 @@ END
 IF
   InParty(Myself)
   RealGlobalTimerExpired("IS#I25Timer","GLOBAL")
-  GlobalGT("Chapter","GLOBAL",9)
+  GlobalGT("Chapter","GLOBAL",%is_ch_9%)
   OR(2)
     Global("IS#I25Friend","GLOBAL",10)
     Global("IS#I25Friend","GLOBAL",12)

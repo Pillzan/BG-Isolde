@@ -1,0 +1,45 @@
+# Files IS_Isolde component 0 puts into override/ on BG:EE when Siege of
+# Dragonspear is merged (lib/sod.tpa), in addition to bg1-files.txt. One name
+# per line. 'patched:' lines name vanilla resources that are modified in place:
+# their SHA-1 (or absence) must be identical before install and after
+# uninstall. regress.sh lists these only when they are present, so manifests
+# of games without SoD (BG:EE without it, BG2:EE) are unchanged.
+# BDBANTER.2DA is created: BG:EE's CAMPAIGN.2DA names it for SoD but the game
+# has no such file. IS#ISOLP.DLG (her post dialogue, SoD states) is in
+# bg1-files.txt. BDDORNB.DLG and BDNEERAB.DLG (Dorn's and Neera's SoD banter
+# files) are created: no SoD game ships them. The four scenes of her SoD
+# interjections and the companions' join files that her SoD banters CHAIN into
+# are patched in place; in BG:EE they come out of the game's BIFs, so they are
+# absent from override/ before the install. ED#ELARB.DLG (Elara's banters) is
+# in bg1-files.txt.
+
+BD0101.BCS
+BD3000.BCS
+BD7100.BCS
+BDBAELOJ.DLG
+BDBANTER.2DA
+BDBENCE.DLG
+BDCAELAR.DLG
+BDDIALOG.2DA
+BDDORNB.DLG
+BDDORNJ.DLG
+BDHEPHER.DLG
+BDLIIA.DLG
+BDMINSCJ.DLG
+BDNEERAB.DLG
+BDNEERAJ.DLG
+BDRASAAJ.DLG
+
+# patched: BD0101.BCS
+# patched: BD3000.BCS
+# patched: BD7100.BCS
+# patched: BDDIALOG.2DA
+# patched: BDBAELOJ.DLG
+# patched: BDBENCE.DLG
+# patched: BDCAELAR.DLG
+# patched: BDDORNJ.DLG
+# patched: BDHEPHER.DLG
+# patched: BDLIIA.DLG
+# patched: BDMINSCJ.DLG
+# patched: BDNEERAJ.DLG
+# patched: BDRASAAJ.DLG

@@ -5,7 +5,7 @@ Usage: cre.py PATH key=value ...
 
 Keys: xp (0x18), hp_max (0x26), thac0 (0x52), level (0x234), class (0x273),
 alignment (0x27b, hex ok), saves (0x54-0x58 as a/b/c/d/e), script_name (0x280),
-dialog (0x2cc), override_script (0x248), default_script (0x268, empty = none),
+dialog (0x2cc), small_portrait (0x34), large_portrait (0x3c), override_script (0x248), default_script (0x268, empty = none),
 flags (0x10, hex ok), ea (0x270), general (0x271).
 Exit 0 when every field matches; exit 1 and print a diff otherwise.
 """
@@ -31,6 +31,8 @@ FIELDS = {
     "saves": (lambda d: "/".join(str(b) for b in d[0x54:0x59]), str),
     "script_name": (lambda d: cstr(d, 0x280, 32), str),
     "dialog": (lambda d: cstr(d, 0x2CC, 8), str),
+    "small_portrait": (lambda d: cstr(d, 0x34, 8), str),
+    "large_portrait": (lambda d: cstr(d, 0x3C, 8), str),
     "override_script": (lambda d: cstr(d, 0x248, 8), str),
     "default_script": (lambda d: cstr(d, 0x268, 8), str),
     "flags": (lambda d: struct.unpack_from("<I", d, 0x10)[0], num),

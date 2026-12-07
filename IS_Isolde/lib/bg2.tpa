@@ -76,7 +76,14 @@ OUTER_SPRINT is_i2_friend_next ~IncrementGlobal("IS#I2Friend","GLOBAL",1) RealSe
 OUTER_SPRINT is_i2_rom_next ~IncrementGlobal("IS#I2Rom","GLOBAL",1) RealSetGlobalTimer("IS#I2TalkTimer","GLOBAL",%is_bg2_talk_delay%) SetGlobal("IS#I2RomTurn","GLOBAL",1) SetGlobal("IS#I2RomNight","GLOBAL",0)~
 
 // Order matters: IS#I2.d creates IS#I2J, which later files append to.
-COMPILE EVALUATE_BUFFER ~IS_Isolde/bg2/dlg/IS#I2.d~
+// On EET bg2/dlg/eet_reunion.d adds the reunion after SoD to IS#I2; it is
+// compiled together with IS#I2.d because it uses that file's state labels.
+ACTION_IF is_eet BEGIN
+  COMPILE EVALUATE_BUFFER ~IS_Isolde/bg2/dlg/IS#I2.d~
+                          ~IS_Isolde/bg2/dlg/eet_reunion.d~
+END ELSE BEGIN
+  COMPILE EVALUATE_BUFFER ~IS_Isolde/bg2/dlg/IS#I2.d~
+END
 COMPILE EVALUATE_BUFFER ~IS_Isolde/bg2/dlg/friendship.d~   // appends to IS#I2J
 // The Unquiet Dead: creates IS#ALDR and IS#NECR, appends to IS#I2J, adds one
 // reply and new states to DAWNMAS (vanilla states are left untouched).
@@ -85,6 +92,7 @@ COMPILE EVALUATE_BUFFER ~IS_Isolde/bg2/dlg/quest.d~
 // IS#I2J (the romance starts from a reply in friendship talk 1).
 COMPILE EVALUATE_BUFFER ~IS_Isolde/bg2/dlg/romance.d~
 COPY ~IS_Isolde/bg2/baf/aldr.baf~ ~override/IS#ALDR.BCS~
+  EVALUATE_BUFFER
   COMPILE_BAF_TO_BCS
 COPY ~IS_Isolde/bg2/baf/necr.baf~ ~override/IS#NECR.BCS~
   COMPILE_BAF_TO_BCS
@@ -92,7 +100,7 @@ COPY ~IS_Isolde/bg2/baf/necr.baf~ ~override/IS#NECR.BCS~
 // Banters: creates IS#I2B and appends the openings of vanilla companions to
 // their own banter files (BKELDOR, BMINSC, BIMOEN2, BANOMEN, BVICONI, BEDWIN;
 // BJAHEIR, BAERIE and BKORGAN gain the companions' replies).
-COMPILE ~IS_Isolde/bg2/dlg/banters.d~
+COMPILE EVALUATE_BUFFER ~IS_Isolde/bg2/dlg/banters.d~
 
 // Banters with Elara Dawnshield, only if her mod's SoA component (ED_Elara)
 // is already installed. Elara's own lines go into her banter file ED#E2B. A
@@ -108,7 +116,7 @@ END
 
 // Interjections: one I_C_T each into BODHI, GAAL, PPIRENI2, LASSAL, BODHI2,
 // KAMIR, BHCRYPT and HLKANG; her lines are appended to IS#I2J.
-COMPILE ~IS_Isolde/bg2/dlg/interjections.d~
+COMPILE EVALUATE_BUFFER ~IS_Isolde/bg2/dlg/interjections.d~
 
 // Override script: schedules the talks of every track and creates the
 // crypt's creatures (The Unquiet Dead).
@@ -223,7 +231,7 @@ CREATE CRE ~IS#I2~
   WRITE_BYTE  0x273 8           // CLASS: FIGHTER_CLERIC
   WRITE_BYTE  0x275 2           // GENDER: FEMALE
   WRITE_BYTE  0x27b 0x21        // ALIGNMENT: LAWFUL_NEUTRAL
-  WRITE_ASCII 0x280 ~IS#I2~ #32    // script name / death variable
+  WRITE_ASCIIE 0x280 ~%is_dv%~ #32 // script name / death variable (is_dv)
   WRITE_ASCII 0x2cc ~IS#I2~ #8     // dialogue
 
   // Weapon proficiencies (opcode 233; parameter 2 = WEAPPROF.2DA id)
@@ -265,21 +273,37 @@ CREATE CRE ~IS#I2~
 // Throne of Bhaal (25*) columns are left empty for now; the engine reads
 // missing trailing columns as empty.
 // -----------------------------------------------------------------------------
-APPEND ~PDIALOG.2DA~ ~IS#I2        IS#I2P             IS#I2J            IS#I2D~
-  UNLESS ~^IS#I2[ %TAB%]~
+// On EET lib/eet.tpa writes every table.
+ACTION_IF (NOT is_eet) BEGIN
+  APPEND ~PDIALOG.2DA~ ~%is_dv%        IS#I2P             IS#I2J            IS#I2D~
+    UNLESS ~^%is_dv%[ %TAB%]~
 
-// Banter file, keyed by script name (IS#I2B.DLG, bg2/dlg/banters.d).
-APPEND ~INTERDIA.2DA~ ~IS#I2      IS#I2B~
-  UNLESS ~^IS#I2[ %TAB%]~
+  // Banter file, keyed by script name (IS#I2B.DLG, bg2/dlg/banters.d).
+  APPEND ~INTERDIA.2DA~ ~%is_dv%      IS#I2B~
+    UNLESS ~^%is_dv%[ %TAB%]~
+END
 
 // -----------------------------------------------------------------------------
 // Spawn (once per game, guarded by IS#I2Spawned)
 // -----------------------------------------------------------------------------
-LAF IS_AREA_BLOCK STR_VAR area = EVAL ~%is_bg2_area%~ baf = ~IS_Isolde/bg2/baf/spawn.baf~ END
+// On EET bg2/baf/eet_spawn.baf is used instead: it moves the creature she was
+// in BG1 and SoD here if she has been in the party, and only creates IS#I2.CRE
+// (script name IS#ISOL) if she has not.
+ACTION_IF is_eet BEGIN
+  OUTER_SPRINT is_bg2_spawn_baf ~IS_Isolde/bg2/baf/eet_spawn.baf~
+END ELSE BEGIN
+  OUTER_SPRINT is_bg2_spawn_baf ~IS_Isolde/bg2/baf/spawn.baf~
+END
+LAF IS_AREA_BLOCK STR_VAR area = EVAL ~%is_bg2_area%~ baf = EVAL ~%is_bg2_spawn_baf%~ END
 
 // -----------------------------------------------------------------------------
 // The Unquiet Dead: Father Aldren, Hollis Venn, Final Mercy +3 and the crypt.
 // -----------------------------------------------------------------------------
+// Their dialogue portraits (IS#ALDRL/M/S, IS#NECRL/M/S .BMP); IS#ALDT in
+// component 2 is a copy of IS#ALDR and uses his.
+LAF IS_PORTRAITS STR_VAR stem = ~IS#ALDR~ END
+LAF IS_PORTRAITS STR_VAR stem = ~IS#NECR~ END
+
 // Father Aldren: an intelligent undead in a priest's body (CLERIC_MALE_HUMAN,
 // grey robes, waxen skin), neutral, never hostile. GENERAL = UNDEAD. He must
 // survive until the player decides: minimum HP 1 (opcode 208), level 18 so a
@@ -337,6 +361,8 @@ CREATE CRE ~IS#ALDR~
   WRITE_BYTE  0x27b 0x21        // ALIGNMENT: LAWFUL_NEUTRAL
   WRITE_ASCII 0x280 ~IS#ALDR~ #32  // script name / death variable
   WRITE_ASCII 0x2cc ~IS#ALDR~ #8   // dialogue
+  WRITE_ASCII 0x34 ~IS#ALDRS~ #8   // small portrait
+  WRITE_ASCII 0x3c ~IS#ALDRL~ #8   // large portrait (EE dialogue window)
   LPF ADD_CRE_EFFECT INT_VAR opcode = 208 target = 1 timing = 9 parameter1 = 1 END             // minimum HP 1
   PATCH_FOR_EACH is_immune IN 5 13 55 124 134 168 209 211 213 238 241 BEGIN
     LPF ADD_CRE_EFFECT INT_VAR opcode = 101 target = 1 timing = 9 parameter2 = is_immune END // immunity to that opcode
@@ -394,6 +420,8 @@ CREATE CRE ~IS#NECR~
   WRITE_BYTE  0x27b 0x33        // ALIGNMENT: NEUTRAL_EVIL
   WRITE_ASCII 0x280 ~IS#NECR~ #32  // script name / death variable
   WRITE_ASCII 0x2cc ~IS#NECR~ #8   // dialogue
+  WRITE_ASCII 0x34 ~IS#NECRS~ #8   // small portrait
+  WRITE_ASCII 0x3c ~IS#NECRL~ #8   // large portrait (EE dialogue window)
   ADD_MEMORIZED_SPELL ~SPWI112~ #0 ~wizard~ (3) // Magic Missile
   ADD_MEMORIZED_SPELL ~SPWI217~ #1 ~wizard~     // Agannazar's Scorcher
   ADD_MEMORIZED_SPELL ~SPWI213~ #1 ~wizard~     // Stinking Cloud
@@ -416,7 +444,7 @@ LAF IS_MERCY_ITEM
           ab_range  = 2
           ab_level  = 10
   STR_VAR itm   = ~IS#MERC3~
-          owner = ~IS#I2~
+          owner = EVAL ~%is_dv%~
           base  = ~BLUN33~
           spell = ~SPPR413~
           icon  = ~SPPR413B~

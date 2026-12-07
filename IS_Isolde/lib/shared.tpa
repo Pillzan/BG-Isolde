@@ -1,13 +1,17 @@
 // Isolde Ashveil - code shared by every component.
 
-// Copies the portraits (large 210x330, medium 169x266, small 54x84; 24-bit
-// BMP), built by tools/make_portraits.py from Isolde.png. A missing
-// portrait is skipped, so the mod installs before the artwork exists.
-DEFINE_ACTION_FUNCTION IS_PORTRAITS BEGIN
+// Copies one set of portraits <stem>L/M/S.BMP (large 210x330, medium 169x266,
+// small 54x84; 24-bit BMP), built by tools/make_portraits.py. The default
+// stem is Isolde's (from Isolde.png); the quest NPCs pass their own (IS#ALDR,
+// IS#NECR, IS#FEN, IS#CORL, from portraits/*.png). A missing portrait is
+// skipped, so the mod installs before the artwork exists.
+DEFINE_ACTION_FUNCTION IS_PORTRAITS
+  STR_VAR stem = ~IS#ISOL~
+BEGIN
   ACTION_FOR_EACH is_size IN L M S BEGIN
-    ACTION_IF FILE_EXISTS ~IS_Isolde/portraits/IS#ISOL%is_size%.bmp~ BEGIN
-      COPY ~IS_Isolde/portraits/IS#ISOL%is_size%.bmp~
-           ~override/IS#ISOL%is_size%.BMP~
+    ACTION_IF FILE_EXISTS ~IS_Isolde/portraits/%stem%%is_size%.bmp~ BEGIN
+      COPY ~IS_Isolde/portraits/%stem%%is_size%.bmp~
+           ~override/%stem%%is_size%.BMP~
     END
   END
 END

@@ -1,0 +1,150 @@
+// EET only, used by lib/tob.tpa instead of tob/baf/ar4500.baf (EXTEND_TOP of
+// AR4500.BCS, EVALUATE_BUFFER). The pocket plane brings Isolde once the Fate
+// Spirit has been asked for her (tob/dlg/eet_fatesp.d). On EET she is always
+// summonable, as on BG2:EE:
+//
+//   creature case  she exists: SoA's AR0800 created or moved her
+//                  (IS#I2Spawned 1; bg2/baf/eet_spawn.baf makes even a never
+//                  recruited stranger global), or she was in the party in BG1
+//                  or SoD and SoA never got as far as AR0800 (BeenInParty).
+//                  The same creature is moved here (MoveGlobal), as EET
+//                  moves its own NPCs in AR4500. IS#EETTobMoved 1.
+//   stranger case  she was never created (IS#I2Spawned 0) and never joined, for
+//                  example a game started in ToB: IS#I2T (script name IS#ISOL
+//                  on EET) is created, as on BG2:EE.
+//
+// Her point is [2059.1218], 60 pixels east of the vanilla summoning point
+// [1999.1218] (where AR4500 creates KELDOR14 and JAHEI14 and where ED_Elara
+// puts Elara on EET): a summoned Elara who waits in the pocket plane stands at
+// the vanilla point, so a second companion made there would stack on her. The
+// point is open ground on AR4500SR.BMP (search map), 117 pixels south of the
+// Fate Spirit (1993,1101).
+//
+// The creature case only moves her (she is in an unloaded SoA area until
+// then); once she stands here, a second block gives her the ToB override
+// script IS#I225 (IS#EETTobMoved 3), and IS#I225 makes her the ToB Isolde on
+// herself with the same fix-up as AR0800's (bg2/baf/eet_fixup.baf: scripts,
+// dialogue IS#I25P, talked-to count 0, EA, specifics, bd_joined, IS#MERCY ->
+// IS#MERC2, IS#I2Spawned 1), setting IS#EETTobMoved 2 last. Her Final Mercy
+// goes on as in component 2: +3 from SoA's outcomes, +5 from "Aldren"'s scene
+// (IS#ALDT, created by IS#I225 for the party Isolde in AR4500, whoever she
+// was). IS#I225 holds her greeting while IS#EETTobMoved is 1 or 3. IS#I25P
+// then picks summoned_known or summoned_stranger by IS#I2Met, as for IS#I2T; a
+// BG1/SoD companion SoA never met gets IS#I2Met 1 here. The XP floor (2500000,
+// EET's XP_ToB) is in IS#I225 (tob/baf/eet_tob_xp.baf).
+//
+// Lost (IS#EETTobMoved 4): the creature case assumes she exists, but she can
+// be gone without dying (SoD's BDPARTY EscapeArea() at happiness -299 or
+// less; K#TELBGT's safety net running out; SoA never reached AR0800). Then
+// MoveGlobal moves nobody, IS#I2Summoned would stay 1 and the Fate Spirit
+// would never offer her again. So the creature case starts IS#EETTobLostTimer
+// (15 s, with the party in the pocket plane, where this script runs); if
+// IS#EETTobMoved is still 1 when it has run out, and she is alive, not in the
+// party and not here, the stranger case runs instead: IS#I2T is created, after
+// IS#EETTobMoved 4 (so IS#I225's hold block lets her greet, and nothing here
+// runs twice). IS#I2Met is already 1 for a BG1/SoD companion (the block
+// below), so IS#I25P greets her as known. The check is by presence, and
+// MoveGlobal lands at once, so a merely slow Isolde is here long before then.
+//
+// Never while she is in the party (FATESP's reply also needs !InParty and
+// !InMyArea, so she is never summoned from the party or the pocket plane).
+//
+// Shared with ED_Elara's AR4500 blocks: none of these blocks can stay true
+// without a Continue() (each one changes the global that guards it in the same
+// response, and the retry is throttled by a timer), so neither mod's blocks
+// starve the other's, in either order.
+
+// Creature case: move her here.
+IF
+  Global("IS#I2Summoned","GLOBAL",1)
+  Global("IS#I2SpawnPlane","GLOBAL",0)
+  OR(2)
+    Global("IS#I2Spawned","GLOBAL",1)
+    BeenInParty("%is_dv%")
+  !Dead("%is_dv%")
+  !InParty("%is_dv%")
+THEN
+  RESPONSE #100
+    SetGlobal("IS#I2SpawnPlane","GLOBAL",1)
+    SetGlobal("IS#EETTobMoved","GLOBAL",1)
+    RealSetGlobalTimer("IS#EETTobLostTimer","GLOBAL",15)
+    CreateVisualEffect("SPPORTAL",[2059.1218])
+    Wait(2)
+    MoveGlobal("AR4500","%is_dv%",[2059.1218])
+END
+
+// Creature case: a BG1/SoD companion whom SoA never met (AR0903 never ran, so
+// IS#I2Met is 0) knows the player: IS#I25P greets her as summoned_known.
+IF
+  Global("IS#EETTobMoved","GLOBAL",1)
+  BeenInParty("%is_dv%")
+  Global("IS#I2Met","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#I2Met","GLOBAL",1)
+    Continue()
+END
+
+// Creature case, once she is here: give her the ToB override script (queued
+// first). IS#EETTobMoved 3 at once, so this block fires once (the retry below
+// repeats the script change while it stays 3); IS#I225 then makes her
+// the ToB Isolde on herself and sets IS#EETTobMoved 2 as its last action
+// (bg2/baf/eet_fixup.baf, added by lib/tob.tpa). The DEFAULT slot is cleared
+// first, so SoD's BDPARTY (an Isolde SoA never moved) cannot act meanwhile.
+IF
+  Global("IS#EETTobMoved","GLOBAL",1)
+  AreaCheckObject("AR4500","%is_dv%")
+THEN
+  RESPONSE #100
+    SetGlobal("IS#EETTobMoved","GLOBAL",3)
+    RealSetGlobalTimer("IS#EETTobFixTimer","GLOBAL",3)
+    ActionOverride("%is_dv%",ChangeAIScript("IS#I225",OVERRIDE))
+    ActionOverride("%is_dv%",ChangeAIScript("",DEFAULT))
+    ActionOverride("%is_dv%",Face(S))
+END
+
+// Retry: if one of her old scripts replaced the queued actions before the
+// script change ran, IS#EETTobMoved would stay 3 for good (no greeting). While
+// it is 3, hand her IS#I225 again, at most every 3 seconds (an ActionOverride
+// on every pass would itself clear her queue and could cut off her own
+// fix-up, which then simply runs again on her next pass).
+IF
+  Global("IS#EETTobMoved","GLOBAL",3)
+  AreaCheckObject("AR4500","%is_dv%")
+  !Dead("%is_dv%")
+  RealGlobalTimerExpired("IS#EETTobFixTimer","GLOBAL")
+THEN
+  RESPONSE #100
+    RealSetGlobalTimer("IS#EETTobFixTimer","GLOBAL",3)
+    ActionOverride("%is_dv%",ChangeAIScript("IS#I225",OVERRIDE))
+    ActionOverride("%is_dv%",ChangeAIScript("",DEFAULT))
+END
+
+// Creature case, lost: she was moved but never arrived (see the header).
+IF
+  Global("IS#EETTobMoved","GLOBAL",1)
+  RealGlobalTimerExpired("IS#EETTobLostTimer","GLOBAL")
+  !AreaCheckObject("AR4500","%is_dv%")
+  !Dead("%is_dv%")
+  !InParty("%is_dv%")
+THEN
+  RESPONSE #100
+    SetGlobal("IS#EETTobMoved","GLOBAL",4)
+    CreateVisualEffect("SPPORTAL",[2059.1218])
+    CreateCreature("IS#I2T",[2059.1218],S)
+END
+
+// Stranger case: never created and never in the party.
+IF
+  Global("IS#I2Summoned","GLOBAL",1)
+  Global("IS#I2SpawnPlane","GLOBAL",0)
+  Global("IS#I2Spawned","GLOBAL",0)
+  !BeenInParty("%is_dv%")
+  !Dead("%is_dv%")
+THEN
+  RESPONSE #100
+    SetGlobal("IS#I2SpawnPlane","GLOBAL",1)
+    CreateVisualEffect("SPPORTAL",[2059.1218])
+    Wait(2)
+    CreateCreature("IS#I2T",[2059.1218],S)
+END

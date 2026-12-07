@@ -297,8 +297,8 @@ END // APPEND IS#I25J
 BEGIN ~IS#ALDT~
 
 CHAIN IF ~Global("IS#I25Ald","GLOBAL",1)
-InParty("IS#I2")
-IsValidForPartyDialogue("IS#I2")~ THEN ~IS#ALDT~ is_aldt_open
+InParty("%is_dv%")
+IsValidForPartyDialogue("%is_dv%")~ THEN ~IS#ALDT~ is_aldt_open
   @5920
   == ~IS#I25J~ @5921
   == ~IS#ALDT~ @5922
@@ -314,8 +314,8 @@ APPEND ~IS#ALDT~
 // Isolde is not here or cannot talk: he waits.
 IF ~Global("IS#I25Ald","GLOBAL",1)
 OR(2)
-  !InParty("IS#I2")
-  !IsValidForPartyDialogue("IS#I2")~ THEN BEGIN is_aldt_wait
+  !InParty("%is_dv%")
+  !IsValidForPartyDialogue("%is_dv%")~ THEN BEGIN is_aldt_wait
   SAY @5935
   IF ~~ THEN EXIT
 END

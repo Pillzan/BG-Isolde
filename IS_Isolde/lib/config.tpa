@@ -180,3 +180,59 @@ OUTER_SET    is_bg2_necr_face = 13    // ESE
 // Real-time seconds between her talks with the player in ToB, for every track
 // (friendship, romance, Aldren's follow-up). 2700 = 45 minutes of play.
 OUTER_SET    is_tob_talk_delay = 2700
+
+// -----------------------------------------------------------------------------
+// Siege of Dragonspear (component 0 on BG:EE with SoD, and component 3 on EET;
+// lib/sod.tpa)
+// -----------------------------------------------------------------------------
+// Every point was checked against the area's search map (BDxxxxSR.BMP: a
+// walkable cell with no impassable or exit cell within 4 cells, 64 x 48 px), a
+// flood fill from the entrance, and the area's actors, regions, entrances,
+// doors, containers, the vanilla companion spots (BDPARTY.BCS) and the
+// creatures the area script creates. DEVELOPMENT.md, "SoD points", has the
+// numbers. None of them is Elara Dawnshield's point.
+
+// Where she waits for the party in SoD's Baldur's Gate (chapter 7, before the
+// march north): the Ducal Palace ground floor (BD0101), among the returning
+// companions (Minsc [620.680] 130 px, Safana [904.645] 156 px). Cell (46,55),
+// nearest impassable cell 140 px; nearest of the area's 412 actors 122 px
+// (Rayphus [650.600]); travel region TranBD0102 329 px, entrance ExitBD0102
+// 255 px; no doors or containers. The Flaming Fist parade that the first visit
+// creates (BD0101_ENTER, y 995-1095) is more than 300 px away.
+OUTER_SPRINT is_sod_area      ~BD0101~
+OUTER_SET    is_sod_x         = 750
+OUTER_SET    is_sod_y         = 670
+OUTER_SET    is_sod_face      = 9      // 9 = NNE (DIR.IDS), towards ExitBD0102
+
+// The camps of the march, as SoD's bd_npc_camp_chapter names them (BDPARTY
+// sends the vanilla companions to the current one): 2 = Coast Way Crossing
+// (BD1000, chapter 8), 3 = Troll Claw Woods (BD7100, chapter 9), 4 = the
+// coalition camp (BD3000, chapters 10-12). A dismissed Isolde can be sent to
+// the current one. Each point lies inside the area's Ff_camp region, at least
+// 250 px from every entrance and 200 px from travel regions.
+
+// Coast Way Crossing (BD1000), the east side of Ff_camp [0.2839-1252.3839]:
+// cell (56,281), clearance 75 px; nearest actor BDFIST23 153 px; nearest
+// vanilla companion spot [560.3515] 366 px; Container010 351 px; ExitSW
+// 620 px.
+OUTER_SPRINT is_sod_camp2_area ~BD1000~
+OUTER_SET    is_sod_camp2_x    = 900
+OUTER_SET    is_sod_camp2_y    = 3379
+OUTER_SET    is_sod_camp2_face = 3     // 3 = SWW (DIR.IDS), towards the exits
+
+// Troll Claw Woods (BD7100), inside Ff_camp [1.3116-1443.3839]: cell (23,261),
+// clearance 92 px; nearest actors BDFIST23 141 px and GRHOG01 142 px; nearest
+// vanilla spot [475.3270] 164 px; PlayerChest00 251 px; ExitSW 383 px.
+OUTER_SPRINT is_sod_camp3_area ~BD7100~
+OUTER_SET    is_sod_camp3_x    = 380
+OUTER_SET    is_sod_camp3_y    = 3136
+OUTER_SET    is_sod_camp3_face = 0     // 0 = S (DIR.IDS)
+
+// The coalition camp (BD3000), outside the three battle lanes of chapter 10
+// (Eastern_lane 35 px away is the nearest): cell (88,130), clearance 60 px;
+// nearest actor BDCAMPF1 240 px; vanilla spots [1385.1685] 118 px and
+// [1509.1490] 127 px; Container008 238 px.
+OUTER_SPRINT is_sod_camp_area ~BD3000~
+OUTER_SET    is_sod_camp_x    = 1410
+OUTER_SET    is_sod_camp_y    = 1570
+OUTER_SET    is_sod_camp_face = 0      // 0 = S (DIR.IDS)

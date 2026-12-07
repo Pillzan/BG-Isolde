@@ -1,0 +1,28 @@
+// EET only: added to the top of her ToB override script IS#I225.BCS by
+// lib/tob.tpa (EXTEND_TOP, after it is compiled).
+//
+// The ToB XP floor, as EET's own XP_ToB block (EET_functions.tph): in the
+// party with less than 2500000 XP, raised once (LOCALS). It matters for the
+// Isolde the pocket plane moves from SoA (tob/baf/eet_ar4500.baf); IS#I2T
+// starts at 2500000.
+IF
+  Global("IS#EETTobXP","LOCALS",0)
+  InParty(Myself)
+  XPLT(Myself,2500000)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#EETTobXP","LOCALS",1)
+    ChangeStat(Myself,XP,2500000,SET)
+    Continue()
+END
+
+// Moved to the pocket plane and AR4500 has not yet seen her here
+// (IS#EETTobMoved 1): do nothing, so the summoned greeting below cannot start
+// with her SoA dialogue. No Continue(): this pass ends here. At 3 the fix-up
+// block below this one (bg2/baf/eet_fixup.baf) runs, and sets 2 last.
+IF
+  Global("IS#EETTobMoved","GLOBAL",1)
+THEN
+  RESPONSE #100
+    NoAction()
+END

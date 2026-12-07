@@ -28,8 +28,8 @@ END
 IF
   Global("IS#I25Ald","GLOBAL",1)
   See(Player1)
-  InParty("IS#I2")
-  IsValidForPartyDialogue("IS#I2")
+  InParty("%is_dv%")
+  IsValidForPartyDialogue("%is_dv%")
   IsValidForPartyDialogue(Player1)
   CombatCounter(0)
   !See([ENEMY])
@@ -51,7 +51,7 @@ THEN
     FadeToColor([20.0],0)
     Wait(2)
     FadeFromColor([20.0],0)
-    ActionOverride("IS#I2",EquipMostDamagingMelee())
+    ActionOverride("%is_dv%",EquipMostDamagingMelee())
     DestroySelf()
 END
 
@@ -65,7 +65,7 @@ THEN
     SetGlobal("IS#AldtGone","LOCALS",1)
     ClearAllActions()
     CreateVisualEffectObject("SPDIMNDR",Myself)
-    ActionOverride("IS#I2",EquipMostDamagingMelee())
+    ActionOverride("%is_dv%",EquipMostDamagingMelee())
     Wait(1)
     DestroySelf()
 END

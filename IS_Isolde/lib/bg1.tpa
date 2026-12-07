@@ -2,29 +2,38 @@
 // creature, NPC registration, spawn and the move out of Candlekeep. Needs
 // lib/config.tpa and lib/shared.tpa to be included first.
 
-// Candlekeep areas (AR26xx). Dismissing Isolde in any of them sends her to
+// Candlekeep areas (AR26xx; BG26xx on EET, prefix %is_ar% from
+// lib/platform.tpa). Dismissing Isolde in any of them sends her to
 // the waiting place in lib/config.tpa, because Candlekeep closes after the
 // prologue.
 OUTER_SET is_ck_count = 0
 OUTER_SPRINT is_ck_list ~~
 ACTION_FOR_EACH is_area IN
-  AR2600 AR2602 AR2605 AR2606 AR2607 AR2608 AR2609 AR2610 AR2611 AR2612
-  AR2613 AR2614 AR2615 AR2616 AR2617 AR2618 AR2619 AR2622 AR2623 AR2624
-  AR2626 AR2627 AR2628 AR2629 AR2630 AR2631 AR2632 AR2633 AR2634 AR2635
-  AR2636 AR2637 AR2638 AR2639 AR2640 AR2641 AR2642 AR2643
+  2600 2602 2605 2606 2607 2608 2609 2610 2611 2612
+  2613 2614 2615 2616 2617 2618 2619 2622 2623 2624
+  2626 2627 2628 2629 2630 2631 2632 2633 2634 2635
+  2636 2637 2638 2639 2640 2641 2642 2643
 BEGIN
   OUTER_SET is_ck_count += 1
-  OUTER_SPRINT is_ck_list ~%is_ck_list% AreaCheck("%is_area%")~
+  OUTER_SPRINT is_ck_list ~%is_ck_list% AreaCheck("%is_ar%%is_area%")~
 END
 OUTER_SPRINT is_candlekeep_check ~OR(%is_ck_count%)%is_ck_list%~
 
 // Does she start inside Candlekeep? Then she must leave it with the party or
 // move to the waiting place once the party gets there.
 OUTER_SET is_starts_in_ck = 0
-ACTION_IF (~%is_spawn_area%~ STRING_MATCHES_REGEXP ~^[Aa][Rr]26[0-9][0-9]$~ = 0) BEGIN
+// (The area name may be written in any case: CASE_INSENSITIVE maps a
+// Candlekeep name to "CK<number>".)
+OUTER_PATCH_SAVE is_spawn_ck ~%is_spawn_area%~ BEGIN
+  REPLACE_TEXTUALLY CASE_INSENSITIVE ~^%is_ar%\(26[0-9][0-9]\)$~ ~CK\1~
+END
+OUTER_PATCH_SAVE is_wait_ck ~%is_wait_area%~ BEGIN
+  REPLACE_TEXTUALLY CASE_INSENSITIVE ~^%is_ar%\(26[0-9][0-9]\)$~ ~CK\1~
+END
+ACTION_IF (~%is_spawn_ck%~ STRING_MATCHES_REGEXP ~^CK26[0-9][0-9]$~ = 0) BEGIN
   OUTER_SET is_starts_in_ck = 1
 END
-ACTION_IF (~%is_wait_area%~ STRING_MATCHES_REGEXP ~^[Aa][Rr]26[0-9][0-9]$~ = 0) BEGIN
+ACTION_IF (~%is_wait_ck%~ STRING_MATCHES_REGEXP ~^CK26[0-9][0-9]$~ = 0) BEGIN
   FAIL ~is_wait_area must lie outside Candlekeep (see lib/config.tpa).~
 END
 
@@ -172,7 +181,7 @@ CREATE CRE ~IS#ISOL~
                                                                    // WEAPON3 item would be hidden)
   ADD_CRE_ITEM ~BULL01~   #40 #0 #0 ~IDENTIFIED~ ~QUIVER1~         // 40 Bullets
   ADD_CRE_ITEM ~CHAN01~   #0 #0 #0 ~IDENTIFIED~ ~ARMOR~            // Chain Mail
-  ADD_CRE_ITEM ~SHLD03~   #0 #0 #0 ~IDENTIFIED~ ~SHIELD~           // Medium Shield
+  ADD_CRE_ITEM ~%is_itm_SHLD03%~ #0 #0 #0 ~IDENTIFIED~ ~SHIELD~           // Medium Shield
   ADD_CRE_ITEM ~POTN08~   #2 #0 #0 ~IDENTIFIED~ ~QITEM1~           // 2 x Potion of Healing
   ADD_CRE_ITEM ~POTN20~   #1 #0 #0 ~IDENTIFIED~ ~QITEM2~           // Antidote
 
@@ -181,12 +190,16 @@ CREATE CRE ~IS#ISOL~
 // The engine reads missing trailing columns as empty, as with vanilla rows
 // such as TTXAN.
 // -----------------------------------------------------------------------------
-APPEND ~PDIALOG.2DA~ ~IS#ISOL          IS#ISOLP          IS#ISOLJ          IS#ISOLD~
-  UNLESS ~^IS#ISOL[ %TAB%]~
+// On EET lib/eet.tpa writes every table (BGDIALOG, BDDIALOG, PDIALOG,
+// 25DIALOG and the banter tables).
+ACTION_IF (NOT is_eet) BEGIN
+  APPEND ~%is_bg1_pdialog%.2DA~ ~IS#ISOL          IS#ISOLP          IS#ISOLJ          IS#ISOLD~
+    UNLESS ~^IS#ISOL[ %TAB%]~
 
-// Banter file, keyed by script name.
-APPEND ~INTERDIA.2DA~ ~IS#ISOL        IS#ISOLB~
-  UNLESS ~^IS#ISOL[ %TAB%]~
+  // Banter file, keyed by script name.
+  APPEND ~%is_bg1_interdia%.2DA~ ~IS#ISOL        IS#ISOLB~
+    UNLESS ~^IS#ISOL[ %TAB%]~
+END
 
 // -----------------------------------------------------------------------------
 // Spawn (once per game, guarded by IS#Spawned) and, when she starts in

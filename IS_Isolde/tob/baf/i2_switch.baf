@@ -4,7 +4,7 @@
 // switch to it here. In the party she also gets her ToB joined dialogue
 // (PDIALOG.2DA 25JOINDIALOG), which a save made with v0.1.0 never assigned.
 IF
-  GlobalGT("Chapter","GLOBAL",7)
+  GlobalGT("Chapter","GLOBAL",%is_ch_7%)
   InParty(Myself)
 THEN
   RESPONSE #100
@@ -13,7 +13,7 @@ THEN
 END
 
 IF
-  GlobalGT("Chapter","GLOBAL",7)
+  GlobalGT("Chapter","GLOBAL",%is_ch_7%)
   !InParty(Myself)
 THEN
   RESPONSE #100

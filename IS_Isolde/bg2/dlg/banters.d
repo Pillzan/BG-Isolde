@@ -18,9 +18,9 @@ BEGIN ~IS#I2B~
 // His last lines depend on the quest: still searching (IS#I2Quest below 3),
 // Aldren found but the choice not yet made (3 to 9), or resolved (10 Rest,
 // 11/12 Mortality, 13 Acceptance).
-CHAIN IF ~InParty("IS#I2")
-IsValidForPartyDialogue("IS#I2")
-See("IS#I2")
+CHAIN IF ~InParty("%is_dv%")
+IsValidForPartyDialogue("%is_dv%")
+See("%is_dv%")
 Global("IS#I2BKeldorn","GLOBAL",0)~ THEN ~BKELDOR~ is_i2_keldorn
   @3500 DO ~SetGlobal("IS#I2BKeldorn","GLOBAL",1)~
   == ~IS#I2B~ @3501
@@ -53,9 +53,9 @@ Global("IS#I2BJaheira","GLOBAL",0)~ THEN ~IS#I2B~ is_i2_jaheira
 EXIT
 
 // --- 3. Minsc: Dynaheir's name (Minsc opens) -----------------------------------
-CHAIN IF ~InParty("IS#I2")
-IsValidForPartyDialogue("IS#I2")
-See("IS#I2")
+CHAIN IF ~InParty("%is_dv%")
+IsValidForPartyDialogue("%is_dv%")
+See("%is_dv%")
 Global("IS#I2BMinsc","GLOBAL",0)~ THEN ~BMINSC~ is_i2_minsc
   @3560 DO ~SetGlobal("IS#I2BMinsc","GLOBAL",1)~
   == ~IS#I2B~ @3561
@@ -71,9 +71,9 @@ EXIT
 // Imoen rejoins only after Spellhold, so her soul is already taken. Isolde's
 // first answer depends on whether they travelled together on the Sword Coast
 // (IS#I2Reunion 1).
-CHAIN IF ~InParty("IS#I2")
-IsValidForPartyDialogue("IS#I2")
-See("IS#I2")
+CHAIN IF ~InParty("%is_dv%")
+IsValidForPartyDialogue("%is_dv%")
+See("%is_dv%")
 Global("IS#I2BImoen","GLOBAL",0)~ THEN ~BIMOEN2~ is_i2_imoen
   @3590 DO ~SetGlobal("IS#I2BImoen","GLOBAL",1)~
   == ~IS#I2B~ IF ~!Global("IS#I2Reunion","GLOBAL",1)~ THEN @3591
@@ -105,9 +105,9 @@ EXIT
 // Before his knighthood test he still calls himself a squire (@3650); once he
 // is a knight, or has failed the test (AnomenIsNotKnight 1), he boasts without
 // a rank (@3658). The rest is the same; IS#I2BAnomen makes it play once.
-CHAIN IF ~InParty("IS#I2")
-IsValidForPartyDialogue("IS#I2")
-See("IS#I2")
+CHAIN IF ~InParty("%is_dv%")
+IsValidForPartyDialogue("%is_dv%")
+See("%is_dv%")
 Global("AnomenIsKnight","GLOBAL",0)
 !Global("AnomenIsNotKnight","GLOBAL",1)
 Global("IS#I2BAnomen","GLOBAL",0)~ THEN ~BANOMEN~ is_i2_anomen
@@ -121,9 +121,9 @@ Global("IS#I2BAnomen","GLOBAL",0)~ THEN ~BANOMEN~ is_i2_anomen
   == ~IS#I2B~ @3657
 EXIT
 
-CHAIN IF ~InParty("IS#I2")
-IsValidForPartyDialogue("IS#I2")
-See("IS#I2")
+CHAIN IF ~InParty("%is_dv%")
+IsValidForPartyDialogue("%is_dv%")
+See("%is_dv%")
 OR(2)
   Global("AnomenIsKnight","GLOBAL",1)
   Global("AnomenIsNotKnight","GLOBAL",1)
@@ -139,9 +139,9 @@ Global("IS#I2BAnomen","GLOBAL",0)~ THEN ~BANOMEN~ is_i2_anomen_late
 EXIT
 
 // --- 7. Viconia: remembering and forgetting (Viconia opens) --------------------
-CHAIN IF ~InParty("IS#I2")
-IsValidForPartyDialogue("IS#I2")
-See("IS#I2")
+CHAIN IF ~InParty("%is_dv%")
+IsValidForPartyDialogue("%is_dv%")
+See("%is_dv%")
 Global("IS#I2BViconia","GLOBAL",0)~ THEN ~BVICONI~ is_i2_viconia
   @3680 DO ~SetGlobal("IS#I2BViconia","GLOBAL",1)~
   == ~IS#I2B~ @3681
@@ -154,9 +154,9 @@ Global("IS#I2BViconia","GLOBAL",0)~ THEN ~BVICONI~ is_i2_viconia
 EXIT
 
 // --- 8. Edwin: lichdom (Edwin opens) -------------------------------------------
-CHAIN IF ~InParty("IS#I2")
-IsValidForPartyDialogue("IS#I2")
-See("IS#I2")
+CHAIN IF ~InParty("%is_dv%")
+IsValidForPartyDialogue("%is_dv%")
+See("%is_dv%")
 Global("IS#I2BEdwin","GLOBAL",0)~ THEN ~BEDWIN~ is_i2_edwin
   @3710 DO ~SetGlobal("IS#I2BEdwin","GLOBAL",1)~
   == ~IS#I2B~ @3711

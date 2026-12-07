@@ -183,7 +183,8 @@ done
 # so the optional fight can end.
 if [ -f "$OVR/IS#ALDT.CRE" ]; then
   python3 -I "$REPO_DIR/tools/tests/cre.py" "$OVR/IS#ALDT.CRE" script_name=IS#ALDT dialog=IS#ALDT \
-    override_script=IS#ALDT ea=128 general=4 >/dev/null || { echo "check: IS#ALDT.CRE fields wrong"; FAILED=1; }
+    override_script=IS#ALDT ea=128 general=4 small_portrait=IS#ALDRS large_portrait=IS#ALDRL >/dev/null ||
+    { echo "check: IS#ALDT.CRE fields wrong"; FAILED=1; }
   python3 -I - "$OVR/IS#ALDT.CRE" <<'PY' || FAILED=1
 import struct, sys
 d = open(sys.argv[1], "rb").read()
@@ -1298,7 +1299,7 @@ PY
 TPA="$REPO_DIR/IS_Isolde/lib/tob.tpa"
 has "$TPA" 'FILE_EXISTS_IN_GAME ~ED#E25B.DLG~' "tob.tpa does not test for ED#E25B.DLG before the Elara banters"
 has "$TPA" 'COMPILE EVALUATE_BUFFER ~IS_Isolde/tob/dlg/elara.d~' "tob.tpa does not compile tob/dlg/elara.d"
-has "$TPA" 'COMPILE ~IS_Isolde/tob/dlg/banters.d~' "tob.tpa does not compile tob/dlg/banters.d"
+has "$TPA" 'COMPILE EVALUATE_BUFFER ~IS_Isolde/tob/dlg/banters.d~' "tob.tpa does not compile tob/dlg/banters.d"
 has "$TPA" 'PRINT @6100' "tob.tpa has no PRINT @6100 when ED#E25B.DLG is missing"
 has "$TPA" 'IS#I25BElaraTimer' "tob.tpa does not define the Elara banter timer"
 mkdir -p "$WORK/van"

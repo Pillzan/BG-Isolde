@@ -5,11 +5,15 @@
 // and is alive, the party finds her here instead, once: the copy left in
 // Candlekeep removes itself when the party comes back (IS#ISOL.baf).
 // IS#Joined is set by every JoinParty() in her dialogue.
+// Only in BG1 (CHAPTER below 8, SOD_fromimport 0): after the party has left
+// BG1 for SoD (or on EET for SoA), nothing is created for the walk back.
 IF
   Global("IS#Spawned","GLOBAL",1)
   Global("IS#Joined","GLOBAL",0)
   Global("IS#Relocated","GLOBAL",0)
   !Dead("IS#ISOL")
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
 THEN
   RESPONSE #100
     SetGlobal("IS#Relocated","GLOBAL",1)

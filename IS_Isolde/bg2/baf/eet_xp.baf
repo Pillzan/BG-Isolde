@@ -1,0 +1,16 @@
+// EET only: added to the top of her SoA override script IS#I2.BCS by
+// lib/eet.tpa (EXTEND_TOP). The XP floor of the SoA move from SoD
+// (bg2/baf/eet_spawn.baf): a Fighter 8 / Cleric 8 has 300000 XP (EET's
+// XPLEVEL.2DA, 150000 each). Checked by her own script with XPLT(Myself), as
+// EET's own transition code does it (EET_functions.tph, XP_ToB); it only
+// raises, and only once (LOCALS). The creature made from IS#I2.CRE starts at
+// 300000, so for it this never fires.
+IF
+  Global("IS#EETXPFloor","LOCALS",0)
+  XPLT(Myself,300000)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#EETXPFloor","LOCALS",1)
+    ChangeStat(Myself,XP,300000,SET)
+    Continue()
+END

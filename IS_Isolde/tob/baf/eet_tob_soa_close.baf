@@ -1,0 +1,109 @@
+// EET only: added to the top of her ToB override script IS#I225.BCS by
+// lib/tob.tpa (EXTEND_TOP, before the fix-up and the XP floor, so it sits
+// below them and above all of IS#I225's own blocks).
+//
+// EET_end makes IS#I2J her join file in ToB as well (it merges IS#I25J into it
+// and points 25DIALOG.2DA's join column at it, her SoA talk states first). A
+// player who clicks her in ToB therefore gets the SoA talk states of IS#I2J
+// first. On BG2:EE ToB uses IS#I25J and they never play there. An SoA talk
+// left ready (odd counter) when SoA ended is closed here, as BG2:EE
+// effectively does: the counter goes back to even (nothing in ToB raises it
+// again). Every block continues, so nothing below waits a pass.
+//
+// The counters are exactly the ones whose SoA states open IS#I2J (checked by
+// tools/tests/eet-tob-gate.py against the decompiled dialogue). What ToB reads
+// is not changed in a way it can notice: the carry-over blocks below
+// (IS#I2TobStart 0) and the "no SoA talk is ready" lists of the ToB raise
+// blocks only test the odd values of IS#I2Friend, IS#I2Rom and IS#I2After,
+// which are even from here on (the carry-over would have made them even too,
+// upwards, a few passes later), and the carry-over's reconciliation block
+// tests IS#I2Recon below 3, which 0 is. IS#I2RomOther is not touched at all:
+// ToB's other-romance talk (IS#I2RomOther 1, tob/dlg/talks.d) shares its value
+// with SoA's, which is SoA-only on EET instead (the SoA-only trigger of
+// lib/platform.tpa). The ToB counters IS#I25Friend, IS#I25Rom, IS#I25Ald and
+// IS#I25Recon, which have states of their own in IS#I2J, are not closed.
+
+IF
+  OR(10)
+    Global("IS#I2Friend","GLOBAL",1)
+    Global("IS#I2Friend","GLOBAL",3)
+    Global("IS#I2Friend","GLOBAL",5)
+    Global("IS#I2Friend","GLOBAL",7)
+    Global("IS#I2Friend","GLOBAL",9)
+    Global("IS#I2Friend","GLOBAL",11)
+    Global("IS#I2Friend","GLOBAL",13)
+    Global("IS#I2Friend","GLOBAL",15)
+    Global("IS#I2Friend","GLOBAL",17)
+    Global("IS#I2Friend","GLOBAL",19)
+THEN
+  RESPONSE #100
+    IncrementGlobal("IS#I2Friend","GLOBAL",-1)
+    Continue()
+END
+
+IF
+  OR(30)
+    Global("IS#I2Rom","GLOBAL",1)
+    Global("IS#I2Rom","GLOBAL",3)
+    Global("IS#I2Rom","GLOBAL",5)
+    Global("IS#I2Rom","GLOBAL",7)
+    Global("IS#I2Rom","GLOBAL",9)
+    Global("IS#I2Rom","GLOBAL",11)
+    Global("IS#I2Rom","GLOBAL",13)
+    Global("IS#I2Rom","GLOBAL",15)
+    Global("IS#I2Rom","GLOBAL",17)
+    Global("IS#I2Rom","GLOBAL",19)
+    Global("IS#I2Rom","GLOBAL",21)
+    Global("IS#I2Rom","GLOBAL",23)
+    Global("IS#I2Rom","GLOBAL",25)
+    Global("IS#I2Rom","GLOBAL",27)
+    Global("IS#I2Rom","GLOBAL",29)
+    Global("IS#I2Rom","GLOBAL",31)
+    Global("IS#I2Rom","GLOBAL",33)
+    Global("IS#I2Rom","GLOBAL",35)
+    Global("IS#I2Rom","GLOBAL",37)
+    Global("IS#I2Rom","GLOBAL",39)
+    Global("IS#I2Rom","GLOBAL",41)
+    Global("IS#I2Rom","GLOBAL",43)
+    Global("IS#I2Rom","GLOBAL",45)
+    Global("IS#I2Rom","GLOBAL",47)
+    Global("IS#I2Rom","GLOBAL",49)
+    Global("IS#I2Rom","GLOBAL",51)
+    Global("IS#I2Rom","GLOBAL",53)
+    Global("IS#I2Rom","GLOBAL",55)
+    Global("IS#I2Rom","GLOBAL",57)
+    Global("IS#I2Rom","GLOBAL",59)
+THEN
+  RESPONSE #100
+    IncrementGlobal("IS#I2Rom","GLOBAL",-1)
+    Continue()
+END
+
+IF
+  OR(3)
+    Global("IS#I2After","GLOBAL",1)
+    Global("IS#I2After","GLOBAL",3)
+    Global("IS#I2After","GLOBAL",5)
+THEN
+  RESPONSE #100
+    IncrementGlobal("IS#I2After","GLOBAL",-1)
+    Continue()
+END
+
+IF
+  OR(2)
+    Global("IS#I2Clue","GLOBAL",1)
+    Global("IS#I2Clue","GLOBAL",3)
+THEN
+  RESPONSE #100
+    IncrementGlobal("IS#I2Clue","GLOBAL",-1)
+    Continue()
+END
+
+IF
+  Global("IS#I2Recon","GLOBAL",1)
+THEN
+  RESPONSE #100
+    IncrementGlobal("IS#I2Recon","GLOBAL",-1)
+    Continue()
+END

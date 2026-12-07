@@ -1,15 +1,24 @@
-"""Build Isolde's BG:EE portraits from the source artwork.
+"""Build the mod's BG:EE / BG2:EE portraits from the source artwork.
 
 Usage:
-    python3 tools/make_portraits.py [source.png] [output_dir]
+    python3 tools/make_portraits.py                      # every portrait below
+    python3 tools/make_portraits.py STEM [STEM ...]      # only these, e.g. IS#NECR
+    python3 tools/make_portraits.py source.png [output_dir]
+        # one source with Isolde's crops (the original interface)
 
-Defaults: Isolde.png in the repository root, IS_Isolde/portraits/.
+Defaults: sources as listed in SOURCES, output in IS_Isolde/portraits/.
 Requires Pillow (pip install Pillow).
 
-Output (24-bit uncompressed BMP, the format BG:EE reads):
-    IS#ISOLL.bmp  210x330  large  - character record, inventory
-    IS#ISOLM.bmp  169x266  medium - character generation / selection screens
-    IS#ISOLS.bmp   54x84   small  - party sidebar
+Output per stem (24-bit uncompressed BMP, the format the games read):
+    <STEM>L.bmp  210x330  large  - character record, inventory, EE dialogue
+    <STEM>M.bmp  169x266  medium - character generation / selection screens
+    <STEM>S.bmp   54x84   small  - party sidebar
+
+    IS#ISOL   Isolde.png                   Isolde (components 0 and 1)
+    IS#ALDR   portraits/Fader Aldren.png   Father Aldren, IS#ALDR / IS#ALDT
+    IS#NECR   portraits/Hollis Venn.png    Hollis Venn, IS#NECR
+    IS#FEN    portraits/Lothan Quill.png   Lothan Quill, IS#BTFEN
+    IS#CORL   portraits/Corlen.png         Corlen, IS#BTLDR
 
 The image is cropped to each target's aspect ratio, never stretched. The
 crop boxes are given as fractions of the source so a new source image of a
@@ -22,14 +31,44 @@ from pathlib import Path
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "IS_Isolde" / "portraits"
 
-# name, size, crop centre x (fraction of width), crop height (fraction of
-# source height), crop top (fraction of source height)
-PORTRAITS = [
-    ("IS#ISOLL", (210, 330), 0.50, 1.00, 0.00),
-    ("IS#ISOLM", (169, 266), 0.50, 1.00, 0.00),
+SIZES = {"L": (210, 330), "M": (169, 266), "S": (54, 84)}
+
+# Per size: crop centre x (fraction of width), crop height (fraction of
+# source height), crop top (fraction of source height).
+ISOLDE_CROPS = {
+    "L": (0.50, 1.00, 0.00),
+    "M": (0.50, 1.00, 0.00),
     # Small: tighter crop on head and hood so it stays readable.
-    ("IS#ISOLS", (54, 84), 0.42, 0.56, 0.00),
+    "S": (0.42, 0.56, 0.00),
+}
+
+# stem, source (relative to the repository root), crops per size. The NPC
+# sources are 1086x1448 head-and-shoulders paintings; the small crops keep
+# the head from crown to chin.
+SOURCES = [
+    ("IS#ISOL", "Isolde.png", ISOLDE_CROPS),
+    ("IS#ALDR", "portraits/Fader Aldren.png", {
+        "L": (0.50, 1.00, 0.00),
+        "M": (0.50, 1.00, 0.00),
+        "S": (0.50, 0.64, 0.00),
+    }),
+    ("IS#NECR", "portraits/Hollis Venn.png", {
+        "L": (0.51, 1.00, 0.00),
+        "M": (0.51, 1.00, 0.00),
+        "S": (0.50, 0.64, 0.00),
+    }),
+    ("IS#FEN", "portraits/Lothan Quill.png", {
+        "L": (0.53, 1.00, 0.00),
+        "M": (0.53, 1.00, 0.00),
+        "S": (0.55, 0.60, 0.00),
+    }),
+    ("IS#CORL", "portraits/Corlen.png", {
+        "L": (0.48, 1.00, 0.00),
+        "M": (0.48, 1.00, 0.00),
+        "S": (0.47, 0.62, 0.00),
+    }),
 ]
 
 
@@ -47,18 +86,33 @@ def crop_box(src_w, src_h, size, centre_x, height_frac, top_frac):
     return left, top, left + w, top + h
 
 
-def main():
-    src = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "Isolde.png"
-    out = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "IS_Isolde" / "portraits"
+def build(stem, src, crops, out):
     out.mkdir(parents=True, exist_ok=True)
-
     image = Image.open(src).convert("RGB")
-    for name, size, cx, hf, tf in PORTRAITS:
-        box = crop_box(image.width, image.height, size, cx, hf, tf)
+    for suffix, size in SIZES.items():
+        name = f"{stem}{suffix}"
+        if len(name) > 8:
+            sys.exit(f"{name}: resource names are at most 8 characters")
+        box = crop_box(image.width, image.height, size, *crops[suffix])
         portrait = image.crop(box).resize(size, Image.Resampling.LANCZOS)
         target = out / f"{name}.bmp"
         portrait.save(target, format="BMP")  # 24-bit, uncompressed
         print(f"{target.name}: {size[0]}x{size[1]} from crop {box}")
+
+
+def main():
+    args = sys.argv[1:]
+    stems = {stem: (src, crops) for stem, src, crops in SOURCES}
+    if args and args[0].lower().endswith(".png"):
+        out = Path(args[1]) if len(args) > 1 else OUT
+        build("IS#ISOL", Path(args[0]), ISOLDE_CROPS, out)
+        return
+    for stem in args:
+        if stem not in stems:
+            sys.exit(f"unknown stem {stem}; known: {' '.join(stems)}")
+    for stem in args or stems:
+        src, crops = stems[stem]
+        build(stem, ROOT / src, crops, OUT)
 
 
 if __name__ == "__main__":

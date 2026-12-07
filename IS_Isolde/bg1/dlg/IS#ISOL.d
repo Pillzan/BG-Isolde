@@ -138,9 +138,12 @@ JoinParty()~ EXIT
   IF ~~ THEN REPLY @152 GOTO keep_waiting
 END
 
+// bd_joined is SoD's own LOCALS flag of a dismissed companion; set back to 0
+// here, as in bg1/dlg/sod.d: from the SoD rejoin offer, SoD's BDPARTY script
+// would otherwise start this dialogue again and again. Unused outside SoD.
 IF ~~ THEN BEGIN keep_waiting
   SAY @153
-  IF ~~ THEN EXIT
+  IF ~~ THEN DO ~SetGlobal("bd_joined","LOCALS",0)~ EXIT
 END
 
 // ---------------------------------------------------------------------------

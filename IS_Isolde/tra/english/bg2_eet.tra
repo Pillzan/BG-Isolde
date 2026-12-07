@@ -1,0 +1,20 @@
+// Dialogue strings for Isolde Ashveil on EET only: the SoA reunion after Siege
+// of Dragonspear (bg2/dlg/eet_reunion.d, IS#I2). Range @4100-@4199 is reserved
+// for this file (free: no .tra file of the mod uses @4000-@4999).
+//
+// Reunion variant 1 (IS#EETParting below 2, parted after BG1) reuses
+// bg2_isolde.tra @1100 and @1104-@1110.
+
+// --- Reunion variant 2: left behind in SoD (IS#EETParting 2) ---
+@4100 = ~(A half-elven woman in charcoal and silver kneels beside a grave, pressing the loose earth flat with her palm. At the sound of your steps she looks up, and for a moment she does not seem to breathe.) <CHARNAME>. I had begun to read the names on these stones for yours. The news reached me where you left me: that the dukes had taken you for Skie Silvershield's death, and then that you had left the city in the night. After that, nothing. Not a word for months.~
+@4101 = ~I was taken again, after I left the city. It is a long story, and not a pleasant one.~
+@4102 = ~I would rather not talk about it. What are you doing in Athkatla?~
+@4103 = ~Then I will not press you, not here. I will listen whenever you are ready to tell it. (She rises, brushing the earth from her hands.) I should have been with you. I waited where you left me, as I promised, and by the time the news came there was no one left to follow.~
+@4104 = ~When the news came I did not know what to do with myself. Half the city said you had murdered Skie, and the other half said you had run. I knew neither was true, and I could prove neither. So I came south, to Athkatla. It is the only place I know how to wait: the dead keep their appointments, and the living can be held to theirs later. I have tended these graves since I arrived. Of Father Aldren there is still no trace.~
+
+// --- Reunion variant 3: with the party when SoD ended (IS#EETParting 3) ---
+@4110 = ~(A half-elven woman in charcoal and silver kneels beside a grave, pressing the loose earth flat with her palm. At the sound of your steps she looks up, and the color leaves her face.) <CHARNAME>. You are alive. When the Fist took you at the camp they would not let any of us follow. They marched us out by the other gate and told us to be grateful it was not a rope.~
+@4111 = ~I got out of Baldur's Gate, and then I was taken again. It is a long story, and not a pleasant one.~
+@4112 = ~I would rather not talk about it. Why did you come here?~
+@4113 = ~Then I will not press you, not here. I will listen whenever you are ready to tell it. (She rises and grips your forearm, briefly and hard.) I asked after you at every gate between the camp and the city. Nobody would tell me anything, and in the end there was nothing left to ask.~
+@4114 = ~When they marched us off I swore I would go south and wait for you among the graves of this district, and I have kept to it. Athkatla is my city, the dead here are my oldest acquaintances, and a grave-tender may linger as long as she likes without anyone asking why. I have tended these graves since I arrived. Of Father Aldren there is still no trace.~

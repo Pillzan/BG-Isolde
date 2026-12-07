@@ -1,0 +1,97 @@
+// Siege of Dragonspear: reunion and dismissal (IS#ISOLP; bg1/dlg/sod.d). Text
+// only. Range @700-@799. The dismissal states reuse @139-@145 of
+// bg1_isolde.tra.
+
+// --- Reunion: the first talk in SoD after she was moved to a rejoin point ---
+@700 = ~<CHARNAME>. I heard you were in the thick of it again, and that the road north was filling with soldiers and with graves. I came as far as the Fist would let me. If you have a use for a priest and a mace on that road, you have both.~
+@701 = ~It is good to see you, Isolde. Join me again.~
+@702 = ~Not yet. Wait for me here.~
+@703 = ~Then I shall wait. It is half of my profession, as I have said. Come for me when you need me.~
+
+// --- Dismissal in SoD ---
+@710 = ~Go to the Ducal Palace and wait for me there.~
+@711 = ~The palace, then. I will find a quiet corner of it, though I doubt it has one. Come back whole, <CHARNAME>. I would rather not be of professional use.~
+@712 = ~Go back to the camp and wait for me there.~
+@713 = ~The camp, then. I will keep a fire and say nothing to the men who pretend they are not afraid. Mind the road, <CHARNAME>.~
+// Dismissed in chapter 12 in an area that closes behind the party (sod.d is_sod_dismissed_closed): she refuses and stays.
+@714 = ~Leave me here? No, <CHARNAME>. There is no road back from this place, and I did not follow you this far to be left on the wrong side of it. I stay.~
+
+// --- After the arrest (chapter 13): she cannot follow ---
+@720 = ~They mean to take you away in chains, and I cannot follow where you are going. I will not abandon you, <CHARNAME>. I will go south, to Athkatla and the graves of its Graveyard District, and wait for you there. May Jergal write your name kindly, and late.~
+
+// --- SoD banters (bg1/dlg/sod_banters.d, sod_elara.d). Five with SoD's
+// companions, two with Elara Dawnshield (the ED_Elara mod). Each plays once,
+// from chapter 8, while the party is in SoD (chapters 8-12). @800-@899 ---
+
+// Rasaad (Isolde opens): the hours they keep
+@800 = ~You were awake before the sentries changed, Rasaad. I had thought I was the only one on this march who kept those hours.~
+@801 = ~The dawn exercises. A monk begins the day by reminding the body who rules it. And you, priestess? What is your hour for?~
+@802 = ~Dusk. After a battle I walk the field and say what has to be said over the ones nobody else will. This march gives me a great deal of field.~
+@803 = ~Does it not weigh on you? So many, and nearly all strangers.~
+@804 = ~It would weigh more if I stopped. Strangers are the ones nobody mourns. Someone ought to.~
+@805 = ~Then let me walk with you tonight, if you will allow it. I have little to say, but I can hold a lantern.~
+@806 = ~That is exactly what is wanted. Most of my profession is lanterns.~
+
+// Baeloth (Isolde opens): the beautiful corpse
+@810 = ~Baeloth. You have spent a quarter of an hour on your hair, in a camp that expects to be attacked before noon. I am curious which of us is the better prepared.~
+@811 = ~Oh, priestess, one must look glorious in battle. If I am to die, I intend to be a beautiful corpse. Do you do corpses? You must have such an eye.~
+@812 = ~I have an eye for the ones who did not plan on it. You have planned for it. That makes you the rarest thing on this march.~
+@813 = ~...Was that a compliment? It had the shape of one, but you said it as though reading out a will.~
+@814 = ~It was a kindness, in the only voice I own. Few on this road are dying well. You might at least try to live that way.~
+@815 = ~How tiresome. Now I shall have to be good company on purpose.~
+
+// Minsc (Isolde opens): Boo and the dead
+@820 = ~Minsc, how is Boo? I notice he has gone quiet since the last battle.~
+@821 = ~Boo is thinking, priestess! Great deeds weigh heavily on small hamsters. He says the dead we passed were brave, though he does not think all of them were clever. Boo is kind, but honest.~
+@822 = ~Boo is right on both counts. Tell him I said the rites over them. All of them. Even the clever ones who ought to have run.~
+@823 = ~Boo is pleased! He says that if the rites are said and the road is clear, the dead may rest and Minsc may kick evil in the face without feeling bad about it.~
+@824 = ~I cannot promise the feeling. I can promise the rites. In my experience the one does not depend on the other.~
+@825 = ~Hm. Minsc will think on that. Boo will think on it more quietly.~
+
+// Dorn (Dorn opens, BDDORNB): the shovel
+@830 = ~You spent the night kneeling over crusaders, priestess. Men who would have cut your throat. I counted fourteen.~
+@831 = ~Fifteen. You missed the one behind the cart. He was very young.~
+@832 = ~They carried the Shining Lady's banner. They killed our people. Why give them words?~
+@833 = ~Because the words are not for them. A name said and a grave dug means someone saw it happen. Leave a body in the road and the road grows a little more lawless. That is not mercy, Dorn. It is housekeeping.~
+@834 = ~...A strange sort of housekeeper.~
+@835 = ~I have been called worse by cleaner people. Hand me that shovel, when you have finished glaring at it.~
+
+// Neera (Neera opens, BDNEERAB): the rabbit
+@840 = ~Priestess! Question! If I accidentally turn someone into a rabbit, and the rabbit then dies, who does the funeral? The wizard one or the rabbit one? Is there a rabbit rite?~
+@841 = ~There is a general rite. It has never been asked to cover rabbits. I would say it all the same, and I would say the rabbit's name with some care.~
+@842 = ~I haven't named him yet. Hypothetically. For the hypothetical rabbit.~
+@843 = ~Then you had better start. A name is the first thing the dead are owed, and the last thing we manage to give them.~
+@844 = ~...Huh. That is kind of sad. And kind of nice. I am going to be so careful with my surges now. Mostly. Probably.~
+@845 = ~That is all anyone can promise. I would say the same to most of this army.~
+
+// Elara 9 (Isolde opens): the parley
+@850 = ~You have been quiet since the parley, Elara. Quiet for you, I mean. You hummed only four hymns.~
+@851 = ~Six. She was sincere, Isolde. That is what I cannot put down. I have met liars and I have met fanatics, and I know what to do with both. She was neither.~
+@852 = ~No. She was grieving, with an army behind her. I have seen graveside scenes go badly, but never one so large.~
+@853 = ~Torm would have me judge by deeds, and her deeds are terrible. But I cannot find the line between her and the person I mean to be, and that frightens me more than her army does.~
+@854 = ~I can find it. Her grief gave her a following and nobody to tell her no. You asked me once to tell you if you were slow. I will tell you if you ever become fast at the wrong thing.~
+@855 = ~That is more comforting than I expected.~
+@856 = ~I am out of practice. Do not tell anyone.~
+
+// Elara 10 (Elara opens): the rites
+@860 = ~Isolde, may I ask you to teach me something? The words you say over the dead. I have been standing at the back with my helm in my hands, feeling useless.~
+@861 = ~They are not complicated. "Your name is written. Nothing is owed. Go in peace." Said slowly, and meant.~
+@862 = ~That is all?~
+@863 = ~That is all of it. The rest is the digging, and the standing there afterwards. I would rather you learned that part. Anyone can recite.~
+@864 = ~Then I will learn the shovel first. Torm teaches that no one should be left to the crows. I had not thought of it so practically.~
+@865 = ~Torm has a sound mind. He simply does not say who should do the digging. Take the left side; the ground is softer there.~
+
+// --- SoD interjections (bg1/dlg/sod_interjections.d), spoken from %is_sod_join%:
+// IS#ISOLJ on BG:EE, IS#I2J on EET (lib/platform.tpa). @880-@885 ---
+// BDLIIA 2 - the assassins' poison in the Ducal Palace (Imoen)
+@880 = ~A poison that clever wants to be noticed late. If you will allow it, I would like to sit with Imoen while you work. I have kept watch over the dying, and over those who only looked it. The second sort is a good deal more pleasant.~
+// BDCAELAR 26 - Caelar's parley at the Winding Water (the damned)
+@881 = ~She is not lying. I have sat with a great many families in their grief, and I know the sound of someone who has stopped hearing anything else. What she hears is real to her. That is why she is dangerous.~
+// BDBENCE 55 - the crusade attacks the camp
+@882 = ~Fire in a camp is rarely the worst of it. Tents burn with the sick still lying in them. Go where you are needed, <CHARNAME>. I will go to the wounded, and I will stay with those nobody else can lift.~
+// BDCAELAR 50 - the vault of Dragonspear Castle
+@883 = ~Everyone who ever filled a mass grave believed it was worthwhile. I have met the people who dug them. Be careful, <CHARNAME>. She is sincere, and sincerity is not the same as being right.~
+// BDHEPHER 19 - Aun Argent's bargain in Avernus
+@884 = ~A soul paid for a soul. Jergal's ledger would have an entry for that and no way to balance it. The man who offered himself, the one who asked for the trade, and the child who has been repaying it ever since with other people's lives. That is a very long column of debt.~
+// BDBENCE 6 - Skie's death
+@885 = ~I have laid out a great many dead, Corporal. Look at the girl before you look at <CHARNAME>. Death leaves a signature, and I would like to read this one before anyone is hanged for it.~
