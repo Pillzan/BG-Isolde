@@ -73,4 +73,4 @@ COMPILE EVALUATE_BUFFER ~IS_Isolde/bg1/dlg/bodytrade.d~
 // into BGEE.LUA). Each entry's first line repeats the title, as vanilla
 // entries do.
 // -----------------------------------------------------------------------------
-ADD_JOURNAL TITLE (@6700) @6701 @6702
+ADD_JOURNAL TITLE (@6700) @6701 @6702 @6705

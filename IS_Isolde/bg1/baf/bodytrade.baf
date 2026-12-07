@@ -50,3 +50,20 @@ THEN
   RESPONSE #100
     SetGlobal("IS#BTTalk","GLOBAL",1)
 END
+
+// Nashkel, the sexton dead (before or after his talk): she finds the grave
+// herself, so the quest never stalls. From stage 1 this also moves the quest
+// to 2; her grave talk then writes an entry that carries his news too.
+IF
+  InParty(Myself)
+  AreaCheck("AR4800")
+  Dead("IS#BTSEX")
+  OR(2)
+    Global("IS#BT","GLOBAL",1)
+    Global("IS#BT","GLOBAL",2)
+  Global("IS#BTTalk","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#BT","GLOBAL",2)
+    SetGlobal("IS#BTTalk","GLOBAL",1)
+END

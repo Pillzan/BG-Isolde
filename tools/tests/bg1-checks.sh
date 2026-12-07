@@ -74,10 +74,12 @@ for f in IS#ISOL.baf IS#ISOLJ.d IS#BTSEX.d; do
 done
 
 # Journal grouping: ADD_JOURNAL TITLE puts the quest into BGEE.LUA as a
-# createQuest with its entries. Find the title's strref in dialog.tlk.
-python3 -I - "$GAME_DIR" <<'PY' || FAILED=1
+# createQuest with its entries. Find the title's strref in dialog.tlk; the
+# entries under it must be exactly the journal strrefs that the quest's
+# dialogue transitions (those changing IS#BT) write.
+python3 -I - "$GAME_DIR" "$WORK/out" <<'PY' || FAILED=1
 import re, struct, sys, os
-game = sys.argv[1]
+game, out = sys.argv[1], sys.argv[2]
 bad = []
 d = open(os.path.join(game, "lang/en_US/dialog.tlk"), "rb").read()
 n, off = struct.unpack_from("<II", d, 10)
@@ -86,6 +88,12 @@ for i in range(n - 1, -1, -1):
     o, l = struct.unpack_from("<II", d, 18 + i * 26 + 18)
     if l == 14 and d[off + o:off + o + l] == b"The Body Trade":
         title = i; break
+dlg = set()
+for f in ("IS#ISOLJ.d", "IS#BTSEX.d"):
+    text = open(os.path.join(out, f), encoding="latin1").read()
+    for x in re.findall(r'^  IF ~.*?(?=^  IF ~|^END)', text, re.S | re.M):
+        if 'SetGlobal("IS#BT","GLOBAL",' in x:
+            dlg |= {int(r) for r in re.findall(r'(?:UN)?SOLVED_JOURNAL #(\d+)', x)}
 lua = os.path.join(game, "override/BGEE.LUA")
 if title is None:
     bad.append("dialog.tlk has no string 'The Body Trade'")
@@ -95,8 +103,12 @@ else:
     t = open(lua, encoding="latin1").read()
     if not re.search(r'createQuest\s*\(\s*%d\s*\)' % title, t):
         bad.append("BGEE.LUA has no createQuest for 'The Body Trade' (strref %d)" % title)
-    if len(re.findall(r'createEntry\s*\(\s*%d\s*,' % title, t)) < 2:
-        bad.append("BGEE.LUA has fewer than two entries under 'The Body Trade'")
+    lua_e = {int(r) for r in re.findall(r'createEntry\s*\(\s*%d\s*,\s*-?\d+\s*,\s*(\d+)' % title, t)}
+    if not dlg:
+        bad.append("no quest dialogue transition writes a journal entry")
+    elif lua_e != dlg:
+        bad.append("BGEE.LUA entries under 'The Body Trade' %s differ from the dialogues' journal strrefs %s"
+                   % (sorted(lua_e), sorted(dlg)))
 for b in bad: print("check: " + b)
 sys.exit(1 if bad else 0)
 PY
@@ -173,9 +185,9 @@ if not any('IS#ISOLJ' in x for x in re.findall(r'EXTERN ~([^~]*)~', sex)):
 
 # Stage 3: the grave talk. A block raises IS#BTTalk 1 when the sexton stands
 # within range at the grave (See + Range, not NearLocation).
-gb = [t for t, a in blocks if 'SetGlobal("IS#BTTalk","GLOBAL",1)' in a]
+gb = [t for t, a in blocks if 'SetGlobal("IS#BTTalk","GLOBAL",1)' in a and 'See("IS#BTSEX")' in t]
 if len(gb) != 1:
-    fail("IS#ISOL.BCS needs exactly one block setting IS#BTTalk 1 (found %d)" % len(gb))
+    fail("IS#ISOL.BCS needs exactly one block setting IS#BTTalk 1 when she sees the sexton (found %d)" % len(gb))
 else:
     for need in ('Global("IS#BT","GLOBAL",2)', 'Global("IS#BTTalk","GLOBAL",0)', 'AreaCheck("AR4800")',
                  'InParty(Myself)', 'See("IS#BTSEX")', 'Range("IS#BTSEX",15)'):
@@ -184,9 +196,39 @@ else:
 if 'NearLocation' in baf:
     fail("IS#ISOL.BCS uses NearLocation")
 
+# Fallback: a dead sexton (before or after his talk) must not stall the
+# quest. One block raises the grave talk without him, and moves stage 1 on.
+db = [(t, a) for t, a in blocks if 'SetGlobal("IS#BTTalk","GLOBAL",1)' in a and 'Dead("IS#BTSEX")' in t]
+if len(db) != 1:
+    fail("IS#ISOL.BCS needs exactly one dead-sexton fallback block setting IS#BTTalk 1 (found %d)" % len(db))
+else:
+    t, a = db[0]
+    for need in ('InParty(Myself)', 'AreaCheck("AR4800")', 'Global("IS#BTTalk","GLOBAL",0)', 'OR(2)',
+                 'Global("IS#BT","GLOBAL",1)', 'Global("IS#BT","GLOBAL",2)'):
+        if low(need) not in low(t):
+            fail("the dead-sexton fallback block lacks the trigger %s" % need)
+    if re.search(r'!\s*Dead\("IS#BTSEX"\)', t):
+        fail('the dead-sexton fallback block negates Dead("IS#BTSEX")')
+    if 'SetGlobal("IS#BT","GLOBAL",2)' not in a:
+        fail("the dead-sexton fallback block does not move IS#BT to 2")
+
 st = entry(isolj, r'(?<!!)Global\("IS#BTTalk","GLOBAL",1\)')
 if not st:
     fail("IS#ISOLJ has no state for IS#BTTalk 1 (the grave)")
+# Both openings exist: with the sexton alive and with him dead. The dead
+# opening's journal also carries what the sexton would have told (the graves
+# of Nashkel, the shrouds), since his talk may never have happened.
+gst = {n: t for t, n, b in states(isolj) if re.search(r'(?<!!)Global\("IS#BTTalk","GLOBAL",1\)', t)}
+if not any(re.search(r'!\s*Dead\("IS#BTSEX"\)', t) for t in gst.values()):
+    fail('IS#ISOLJ has no grave opening for a living sexton (!Dead("IS#BTSEX"))')
+dead_st = entry(isolj, r'(?s)^(?=.*(?<!!)Global\("IS#BTTalk","GLOBAL",1\))(?=.*Dead\("IS#BTSEX"\))(?!.*!\s*Dead\("IS#BTSEX"\))')
+if not dead_st:
+    fail('IS#ISOLJ has no grave opening for a dead sexton (Dead("IS#BTSEX"))')
+for b in dead_st:
+    for x in trans(b):
+        j = re.search(r'UNSOLVED_JOURNAL #\d+ /\* ~(.*?)~ \*/', x, re.S)
+        if not j or "shrouds" not in j.group(1) or "Nashkel" not in j.group(1):
+            fail("a reply of the dead-sexton grave opening has no journal entry with the sexton's news (Nashkel, shrouds)")
 for b in st:
     tr = trans(b)
     if not tr: fail("the grave state has no transitions")
