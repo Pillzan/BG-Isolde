@@ -203,6 +203,7 @@ COPY_EXISTING ~AMUL09.ITM~ ~override/IS#JERG.ITM~
 // reputation loss.
 // Saves: SAVEROG.2DA level 3 (13/14/12/16/15).
 // -----------------------------------------------------------------------------
+LAF IS_PORTRAITS STR_VAR stem = ~IS#FEN~ END   // IS#FENL/M/S.BMP
 CREATE CRE ~IS#BTFEN~
   SAY NAME1 @6798
   SAY NAME2 @6798
@@ -254,6 +255,8 @@ CREATE CRE ~IS#BTFEN~
   WRITE_BYTE  0x27b 0x33        // ALIGNMENT: NEUTRAL_EVIL
   WRITE_ASCII 0x280 ~IS#BTFEN~ #32 // script name / death variable
   WRITE_ASCII 0x2cc ~IS#BTFEN~ #8  // dialogue
+  WRITE_ASCII 0x34 ~IS#FENS~ #8    // small portrait
+  WRITE_ASCII 0x3c ~IS#FENL~ #8    // large portrait (EE dialogue window)
   LPF ADD_CRE_EFFECT INT_VAR opcode = 233 target = 1 timing = 9 parameter1 = 1 parameter2 = 96 END // Dagger
   ADD_CRE_ITEM ~DAGG01~   #0 #0 #0 ~IDENTIFIED~ ~WEAPON1~ EQUIP   // Dagger
   ADD_CRE_ITEM ~LEAT01~   #0 #0 #0 ~IDENTIFIED~ ~ARMOR~ EQUIP     // Leather Armor
@@ -270,6 +273,7 @@ CREATE CRE ~IS#BTFEN~
 // shield; 3/2 attacks. Saves: SAVEWAR.2DA level 7 (10/12/11/12/13). Carries
 // the ledger (droppable). He surrenders below 25% HP if the fence gave the
 // hideout up through talk (IS#BTTalked).
+LAF IS_PORTRAITS STR_VAR stem = ~IS#CORL~ END  // IS#CORLL/M/S.BMP
 CREATE CRE ~IS#BTLDR~
   SAY NAME1 @6829
   SAY NAME2 @6829
@@ -321,6 +325,8 @@ CREATE CRE ~IS#BTLDR~
   WRITE_BYTE  0x27b 0x33        // ALIGNMENT: NEUTRAL_EVIL
   WRITE_ASCII 0x280 ~IS#BTLDR~ #32 // script name / death variable
   WRITE_ASCII 0x2cc ~IS#BTLDR~ #8  // dialogue
+  WRITE_ASCII 0x34 ~IS#CORLS~ #8   // small portrait
+  WRITE_ASCII 0x3c ~IS#CORLL~ #8   // large portrait (EE dialogue window)
   LPF ADD_CRE_EFFECT INT_VAR opcode = 233 target = 1 timing = 9 parameter1 = 2 parameter2 = 90 END // Long Sword
   ADD_CRE_ITEM ~SW1H04~   #0 #0 #0 ~IDENTIFIED~ ~WEAPON1~ EQUIP   // Long Sword
   ADD_CRE_ITEM ~CHAN01~   #0 #0 #0 ~IDENTIFIED~ ~ARMOR~ EQUIP     // Chain Mail

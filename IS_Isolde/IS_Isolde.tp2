@@ -17,7 +17,9 @@
 //                 Nashkel; IS#BTCAR.CRE/.DLG  the carter of Beregost;
 //                 IS#BTFEN.CRE/.DLG  the fence of the Docks; IS#BTLDR.CRE/
 //                 .DLG/.BCS  Corlen, the gang leader; IS#BTTHG.CRE/.BCS  his
-//                 men; IS#BTNOT, IS#LEDG, IS#JERG.ITM  the fence's note, the
+//                 men; IS#FENL/M/S.BMP and IS#CORLL/M/S.BMP  portraits of
+//                 the fence and Corlen (from portraits/*.png); IS#BTNOT,
+//                 IS#LEDG, IS#JERG.ITM  the fence's note, the
 //                 ledger, the reward amulet; quest blocks at the top of
 //                 IS#ISOL.BCS; journal entries grouped in BGEE.LUA (ADD_JOURNAL)
 //
@@ -38,6 +40,7 @@
 //   IS#I2.BCS     override (talk timer, quest)      IS#I2D.BCS  dream script (rests)
 //   IS#ALDR.CRE/.DLG/.BCS  Father Aldren   IS#NECR.CRE/.DLG/.BCS  Hollis Venn
 //                 ("The Unquiet Dead", bg2/dlg/quest.d)
+//   IS#ALDRL/M/S.BMP, IS#NECRL/M/S.BMP  their portraits (from portraits/*.png)
 //   PDIALOG.2DA, INTERDIA.2DA, AR0800.BCS (the Graveyard District spawn)
 //                 and DAWNMAS.DLG (the Mortality rite) are patched in place
 //                 and restored on uninstall. The crypt's creatures (AR0807)
@@ -60,7 +63,8 @@
 //   IS#I25B.DLG   ToB banters (Elara's side goes into ED#E25B.DLG)
 //   IS#I225.BCS   ToB override script (talk scheduler, follow-up triggers)
 //   IS#MERC5.ITM  Final Mercy +5, restricted to IS#I2
-//   IS#ALDT.CRE/.DLG/.BCS  "Aldren" for the Acceptance follow-up
+//   IS#ALDT.CRE/.DLG/.BCS  "Aldren" for the Acceptance follow-up (uses
+//                 component 1's IS#ALDRL/S.BMP portraits)
 //   IS#EP1, IS#EP2, IS#EP3, IS#EP4A-C, IS#EP5A-C .2DA  epilogues
 //   Patched in place and restored on uninstall: PDIALOG.2DA and INTERDIA.2DA
 //                 (her rows gain the ToB columns), FATESP.DLG (the Fate Spirit),

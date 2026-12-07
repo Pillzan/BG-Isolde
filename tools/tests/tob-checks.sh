@@ -183,7 +183,8 @@ done
 # so the optional fight can end.
 if [ -f "$OVR/IS#ALDT.CRE" ]; then
   python3 -I "$REPO_DIR/tools/tests/cre.py" "$OVR/IS#ALDT.CRE" script_name=IS#ALDT dialog=IS#ALDT \
-    override_script=IS#ALDT ea=128 general=4 >/dev/null || { echo "check: IS#ALDT.CRE fields wrong"; FAILED=1; }
+    override_script=IS#ALDT ea=128 general=4 small_portrait=IS#ALDRS large_portrait=IS#ALDRL >/dev/null ||
+    { echo "check: IS#ALDT.CRE fields wrong"; FAILED=1; }
   python3 -I - "$OVR/IS#ALDT.CRE" <<'PY' || FAILED=1
 import struct, sys
 d = open(sys.argv[1], "rb").read()

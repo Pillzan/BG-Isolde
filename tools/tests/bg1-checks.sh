@@ -990,5 +990,11 @@ for b in bad: print("check: " + b)
 sys.exit(1 if bad else 0)
 PY
 
+# Dialogue portraits of the fence and Corlen (lib/bodytrade.tpa).
+python3 -I "$REPO_DIR/tools/tests/cre.py" "$GAME_DIR/override/IS#BTFEN.CRE" small_portrait=IS#FENS large_portrait=IS#FENL \
+  >/dev/null || { echo "check: IS#BTFEN.CRE portraits are not IS#FENS/IS#FENL"; FAILED=1; }
+python3 -I "$REPO_DIR/tools/tests/cre.py" "$GAME_DIR/override/IS#BTLDR.CRE" small_portrait=IS#CORLS large_portrait=IS#CORLL \
+  >/dev/null || { echo "check: IS#BTLDR.CRE portraits are not IS#CORLS/IS#CORLL"; FAILED=1; }
+
 [ "$FAILED" = 0 ] && echo "bg1-checks: ok"
 exit $FAILED

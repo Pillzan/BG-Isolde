@@ -854,7 +854,8 @@ PY
 # IS#ALDR is a neutral undead with his own script and dialogue; IS#MERC3 is a
 # +3 mace usable only by IS#I2.
 python3 -I "$REPO_DIR/tools/tests/cre.py" "$GAME_DIR/override/IS#ALDR.CRE" ea=128 general=4 script_name=IS#ALDR dialog=IS#ALDR \
-  override_script=IS#ALDR >/dev/null || { echo "check: IS#ALDR.CRE fields wrong (neutral undead, script/dialogue IS#ALDR)"; FAILED=1; }
+  override_script=IS#ALDR small_portrait=IS#ALDRS large_portrait=IS#ALDRL >/dev/null ||
+  { echo "check: IS#ALDR.CRE fields wrong (neutral undead, script/dialogue IS#ALDR, portraits IS#ALDRS/L)"; FAILED=1; }
 # Aldren cannot be killed or removed before the choice: minimum HP 1 (208) and
 # immunity (101) to charm, kill, slay, teleport, petrification, remove creature
 # (168: Death Spell and banishing effects), Power Word: Kill, imprisonment,
@@ -868,7 +869,7 @@ imm = {p2 for op, p1, p2 in fx if op == 101}
 sys.exit(0 if (208, 1, 0) in [(op, p1, p2) for op, p1, p2 in fx] and imm >= {5, 13, 55, 124, 134, 168, 209, 211, 213, 238, 241} else 1)
 PY
 python3 -I "$REPO_DIR/tools/tests/cre.py" "$GAME_DIR/override/IS#NECR.CRE" script_name=IS#NECR dialog=IS#NECR \
-  override_script=IS#NECR >/dev/null || { echo "check: IS#NECR.CRE fields wrong"; FAILED=1; }
+  override_script=IS#NECR small_portrait=IS#NECRS large_portrait=IS#NECRL >/dev/null || { echo "check: IS#NECR.CRE fields wrong"; FAILED=1; }
 cp "$GAME_DIR/override/IS#MERC3.ITM" "$WORK/out/" 2>/dev/null || { echo "check: override/IS#MERC3.ITM missing"; FAILED=1; }
 if [ -f "$WORK/out/IS#MERC3.ITM" ]; then
   item_effects "$WORK/out/IS#MERC3.ITM" > "$WORK/merc3.fx"

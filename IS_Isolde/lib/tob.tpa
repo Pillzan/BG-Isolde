@@ -334,6 +334,8 @@ COPY_EXISTING ~IS#ALDR.CRE~ ~override/IS#ALDT.CRE~
   WRITE_ASCII 0x268 ~WTASIGHT~ #8  // default script: attack on sight once hostile
   WRITE_ASCII 0x280 ~IS#ALDT~ #32  // script name / death variable
   WRITE_ASCII 0x2cc ~IS#ALDT~ #8   // dialogue (tob/dlg/aldren.d)
+  WRITE_ASCII 0x34 ~IS#ALDRS~ #8   // small portrait: Aldren's (component 1 copies it)
+  WRITE_ASCII 0x3c ~IS#ALDRL~ #8   // large portrait
   LPF DELETE_CRE_EFFECT INT_VAR opcode_to_delete = 208 END   // no minimum HP
   BUT_ONLY
 

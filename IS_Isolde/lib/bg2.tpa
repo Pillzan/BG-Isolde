@@ -280,6 +280,11 @@ LAF IS_AREA_BLOCK STR_VAR area = EVAL ~%is_bg2_area%~ baf = ~IS_Isolde/bg2/baf/s
 // -----------------------------------------------------------------------------
 // The Unquiet Dead: Father Aldren, Hollis Venn, Final Mercy +3 and the crypt.
 // -----------------------------------------------------------------------------
+// Their dialogue portraits (IS#ALDRL/M/S, IS#NECRL/M/S .BMP); IS#ALDT in
+// component 2 is a copy of IS#ALDR and uses his.
+LAF IS_PORTRAITS STR_VAR stem = ~IS#ALDR~ END
+LAF IS_PORTRAITS STR_VAR stem = ~IS#NECR~ END
+
 // Father Aldren: an intelligent undead in a priest's body (CLERIC_MALE_HUMAN,
 // grey robes, waxen skin), neutral, never hostile. GENERAL = UNDEAD. He must
 // survive until the player decides: minimum HP 1 (opcode 208), level 18 so a
@@ -337,6 +342,8 @@ CREATE CRE ~IS#ALDR~
   WRITE_BYTE  0x27b 0x21        // ALIGNMENT: LAWFUL_NEUTRAL
   WRITE_ASCII 0x280 ~IS#ALDR~ #32  // script name / death variable
   WRITE_ASCII 0x2cc ~IS#ALDR~ #8   // dialogue
+  WRITE_ASCII 0x34 ~IS#ALDRS~ #8   // small portrait
+  WRITE_ASCII 0x3c ~IS#ALDRL~ #8   // large portrait (EE dialogue window)
   LPF ADD_CRE_EFFECT INT_VAR opcode = 208 target = 1 timing = 9 parameter1 = 1 END             // minimum HP 1
   PATCH_FOR_EACH is_immune IN 5 13 55 124 134 168 209 211 213 238 241 BEGIN
     LPF ADD_CRE_EFFECT INT_VAR opcode = 101 target = 1 timing = 9 parameter2 = is_immune END // immunity to that opcode
@@ -394,6 +401,8 @@ CREATE CRE ~IS#NECR~
   WRITE_BYTE  0x27b 0x33        // ALIGNMENT: NEUTRAL_EVIL
   WRITE_ASCII 0x280 ~IS#NECR~ #32  // script name / death variable
   WRITE_ASCII 0x2cc ~IS#NECR~ #8   // dialogue
+  WRITE_ASCII 0x34 ~IS#NECRS~ #8   // small portrait
+  WRITE_ASCII 0x3c ~IS#NECRL~ #8   // large portrait (EE dialogue window)
   ADD_MEMORIZED_SPELL ~SPWI112~ #0 ~wizard~ (3) // Magic Missile
   ADD_MEMORIZED_SPELL ~SPWI217~ #1 ~wizard~     // Agannazar's Scorcher
   ADD_MEMORIZED_SPELL ~SPWI213~ #1 ~wizard~     // Stinking Cloud
