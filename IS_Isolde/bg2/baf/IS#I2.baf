@@ -27,6 +27,12 @@
 //   IS#I2RomNight          1 while the night invitation is being started
 //   IS#I2Friend            friendship talks (bg2/dlg/friendship.d): even =
 //                          waiting, odd = ready (1,3,...,19), 20 = done
+//   IS#Joke                romance jokes heard, 0-11 (blocks at the end)
+//   IS#JokeNow             1 while a joke is being started
+//   IS#JokeTimerOn         1 once the first joke timer has been started
+//   IS#JokeTimer           real-time delay between jokes
+//   IS#JokeLatch           real-time limit after which a left-over
+//                          IS#JokeNow is cleared
 //
 // When the timer expires, exactly one counter is raised to "ready", in this
 // order of priority: reconciliation, other romance, aftermath, the quest's

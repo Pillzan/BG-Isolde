@@ -26,12 +26,11 @@
 //   BD0101.BCS, BD7100.BCS, BD3000.BCS  the areas' own scripts (named in the
 //                           ARE header), extended with bg1/baf/sod_move.baf
 //   IS#ISOLP.DLG            reunion and SoD dismissal states (bg1/dlg/sod.d)
-//   IS#ISOLJ.DLG            the talk on the march (bg1/dlg/sod_flirt.d; on EET
-//                           in IS#I2J)
+//   IS#ISOLJ.DLG            the talk on the march (bg1/dlg/sod_flirt.d) and her
+//                           SoD interjection lines (on EET both go into
+//                           IS#I2J, her SoD join file there)
 //   IS#ISOLB.DLG            banters she opens in SoD (bg1/dlg/sod_banters.d,
 //                           sod_elara.d)
-//   IS#ISOLJ.DLG            her SoD interjection lines (BG:EE; on EET they go
-//                           into IS#I2J, her SoD join file there)
 //   ED#ELARB.DLG            Elara's side of her SoD banter with Elara (if the
 //                           mod is installed)
 //   BDDORNB.DLG, BDNEERAB.DLG  Dorn's and Neera's banter files: created empty

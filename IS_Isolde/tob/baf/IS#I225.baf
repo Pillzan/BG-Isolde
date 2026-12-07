@@ -38,6 +38,13 @@
 //                     romance; the warm reconciliation answers clear it
 //   IS#I2Bio          1 once one of her epilogues has been shown
 //   IS#I25B<Name>     a ToB banter played
+//   IS#Joke           romance jokes heard, 0-11, shared with SoA (blocks at
+//                     the end)
+//   IS#JokeNow        1 while a joke is being started
+//   IS#JokeTimerOn    1 once the first joke timer has been started
+//   IS#JokeTimer      real-time delay between jokes
+//   IS#JokeLatch      real-time limit after which a left-over IS#JokeNow is
+//                     cleared
 //   IS#I2TMerc        LOCALS: 1 once Final Mercy +1 has been swapped for +3
 //                     on a summoned copy (below)
 //

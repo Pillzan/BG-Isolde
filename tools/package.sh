@@ -1,9 +1,9 @@
 #!/bin/sh
-# Build one distributable zip in dist/ with the mod folder (README, WALKTHROUGH
-# and CROSSMOD inside it) and the setup launchers of both systems:
-#   setup-IS_Isolde.exe      Windows WeiDU binary
-#   setup-IS_Isolde          macOS WeiDU binary
-#   setup-IS_Isolde.command  macOS double-click launcher
+# Build the two distributable zips in dist/, each with the mod folder (README,
+# WALKTHROUGH and CROSSMOD inside it) and the setup launcher for its system:
+#   IS_Isolde-VERSION-windows.zip  setup-IS_Isolde.exe (Windows WeiDU binary)
+#   IS_Isolde-VERSION-macos.zip    setup-IS_Isolde (macOS WeiDU binary) and
+#                                  setup-IS_Isolde.command (double-click)
 # The binaries are copies of those in tools/weidu/.
 #
 # Linux players use their own WeiDU, renamed to setup-IS_Isolde. See README.md.
@@ -33,7 +33,12 @@ EOF
 chmod +x "$STAGE/setup-IS_Isolde" "$STAGE/setup-IS_Isolde.command"
 
 mkdir -p "$REPO_DIR/dist"
-OUT="$REPO_DIR/dist/IS_Isolde-$VERSION.zip"
-rm -f "$OUT"
-(cd "$STAGE" && zip -qr -X "$OUT" IS_Isolde setup-IS_Isolde.exe setup-IS_Isolde setup-IS_Isolde.command WeiDU-COPYING)
-echo "$OUT"
+build() { # SYSTEM LAUNCHER...
+  OUT="$REPO_DIR/dist/IS_Isolde-$VERSION-$1.zip"
+  shift
+  rm -f "$OUT"
+  (cd "$STAGE" && zip -qr -X "$OUT" IS_Isolde WeiDU-COPYING "$@")
+  echo "$OUT"
+}
+build windows setup-IS_Isolde.exe
+build macos setup-IS_Isolde setup-IS_Isolde.command
