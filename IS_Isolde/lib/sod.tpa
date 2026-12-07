@@ -108,6 +108,8 @@ COMPILE EVALUATE_BUFFER ~IS_Isolde/bg1/dlg/sod_banters.d~
 // With Elara Dawnshield (ED_Elara) installed first, as for the BG1 banters
 // (lib/bg1.tpa; on EET her component 3 is installed before this one).
 ACTION_IF (FILE_EXISTS_IN_GAME ~ED#ELARB.DLG~) BEGIN
+  // Own counter, shared timer (see sod_elara.d).
+  OUTER_SPRINT is_sod_banter_next ~IncrementGlobal("IS#BElaraSoD","GLOBAL",1) RealSetGlobalTimer("IS#BElaraTimer","GLOBAL",%is_banter_delay%)~
   COMPILE EVALUATE_BUFFER ~IS_Isolde/bg1/dlg/sod_elara.d~
 END
 COMPILE EVALUATE_BUFFER ~IS_Isolde/bg1/dlg/sod_interjections.d~

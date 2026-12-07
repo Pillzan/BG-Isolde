@@ -170,7 +170,7 @@ sod_interjections() {
 }
 
 # sod_banters OUTDIR ELARA STYLE: the five banters with SoD companions (guard
-# IS#SoDB<Name>) and, when ELARA is 1, the two with Elara (IS#BElara 8 and 9).
+# IS#SoDB<Name>) and, when ELARA is 1, the two with Elara (own counter IS#BElaraSoD 0 and 1, independent of the BG1 series IS#BElara).
 # The companions answer from their SoD join files: STYLE bd is BG:EE's
 # (BDRASAAJ, BDBAELOJ, BDMINSCJ, BDDORNJ, BDNEERAJ), STYLE eet is EET's own
 # BDDIALOG.2DA (RASAADJ, BAELOTHJ, MINSCJ, DORNJ, NEERAJ: BDDORNJ and the like
@@ -198,10 +198,10 @@ sod_banters() {
                    qr/SetGlobal\("IS#SoDB$n","GLOBAL",1\)/];
     }
     if ($elara) {
-      push @spec, ["Elara9", "You have been quiet since the parley", [qr/Global\("IS#BElara","GLOBAL",8\)/, qr/IsValidForPartyDialogue\("ED#ELARA"\)/, qr/See\("ED#ELARA"\)/, $sod, qr/GlobalGT\("bd_plot","GLOBAL",174\)/i],
-                   qr/IncrementGlobal\("IS#BElara","GLOBAL",1\)/];
-      push @spec, ["Elara10", "may I ask you to teach me something", [qr/Global\("IS#BElara","GLOBAL",9\)/, qr/IsValidForPartyDialogue\("IS#ISOL"\)/, qr/See\("IS#ISOL"\)/, $sod, qr/GlobalGT\("bd_plot","GLOBAL",174\)/i],
-                   qr/IncrementGlobal\("IS#BElara","GLOBAL",1\)/];
+      push @spec, ["Elara9", "You have been quiet since the parley", [qr/Global\("IS#BElaraSoD","GLOBAL",0\)/, qr/IsValidForPartyDialogue\("ED#ELARA"\)/, qr/See\("ED#ELARA"\)/, $sod, qr/GlobalGT\("bd_plot","GLOBAL",174\)/i],
+                   qr/IncrementGlobal\("IS#BElaraSoD","GLOBAL",1\)/];
+      push @spec, ["Elara10", "may I ask you to teach me something", [qr/Global\("IS#BElaraSoD","GLOBAL",1\)/, qr/IsValidForPartyDialogue\("IS#ISOL"\)/, qr/See\("IS#ISOL"\)/, $sod, qr/GlobalGT\("bd_plot","GLOBAL",174\)/i],
+                   qr/IncrementGlobal\("IS#BElaraSoD","GLOBAL",1\)/];
     }
     # The answer of the companion is in the SoD join file.
     my %join = $style eq "eet"

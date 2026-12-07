@@ -74,8 +74,8 @@ gate_elara_bt() {
 }
 
 # gate_banters N FILE...: her BG1 banters (globals IS#BImoen, IS#BXzar,
-# IS#BJaheira, IS#BViconia and IS#BElara 0-7 (8 and 9 are the SoD banters with
-# Elara, which need the opposite: SoD), in IS#ISOLB, the companions'
+# IS#BJaheira, IS#BViconia and IS#BElara 0-7 (the two SoD banters with
+# Elara use IS#BElaraSoD and need the opposite: SoD), in IS#ISOLB, the companions'
 # banter files and ED#ELARB) must stop in SoD, as her talks do: each opening
 # state carries both gates. IS#ISOLB is her banter file in SoD too
 # (BDBANTER.2DA), and Imoen is in the party in SoD's prologue. N is 12 with

@@ -3,11 +3,13 @@
 // IS#MERC2.ITM and IS#MERC3.ITM. Needs lib/config.tpa to run first.
 //
 //   IS#I2T.CRE    Isolde summoned by the Fate Spirit (copy of IS#I2, raised
-//                 to ToB, same script name and death variable IS#I2)
+//                 to ToB, same script name and death variable IS#I2; on EET,
+//                 component 3, the script name is IS#ISOL)
 //   IS#I25P.DLG   ToB post dialogue: summoning, dismissal, rejoining
 //   IS#I25J.DLG   ToB joined dialogue (created empty; later files append)
 //   IS#I225.BCS   ToB override script
-//   IS#MERC5.ITM  Final Mercy +5, restricted to IS#I2
+//   IS#MERC5.ITM  Final Mercy +5, restricted to the script name IS#I2 (IS#ISOL
+//                 on EET, component 3)
 //   IS#I25B.DLG   ToB banters (tob/dlg/banters.d, elara.d; tob_banters.tra)
 //   IS#ALDT.CRE   "Aldren" in the pocket plane (Acceptance follow-up), a copy
 //   IS#ALDT.DLG   of component 1's IS#ALDR; dialogue in tob/dlg/aldren.d,
@@ -338,8 +340,8 @@ COPY_EXISTING ~IS#I2.CRE~ ~override/IS#I2T.CRE~
 // Final Mercy +5: component 1's IS#MERC3 with enchantment 5, melee THAC0 +5 and
 // damage +6 (1d6+6: the mod's maces keep the vanilla mace's inherent +1, as
 // the +1 deals 1d6+2 and the +3 deals 1d6+4). The once-a-day Negative Plane
-// Protection, the bonus damage against undead and the restriction to IS#I2
-// (opcode 319) are kept.
+// Protection, the bonus damage against undead and the restriction to her script name
+// (opcode 319: IS#I2, on EET IS#ISOL) are kept.
 // -----------------------------------------------------------------------------
 COPY_EXISTING ~IS#MERC3.ITM~ ~override/IS#MERC5.ITM~
   SAY NAME2 @5000

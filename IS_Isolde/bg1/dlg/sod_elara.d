@@ -1,8 +1,10 @@
 // Siege of Dragonspear: Isolde's two banters with Elara Dawnshield (ED_Elara).
 // Compiled by lib/sod.tpa with EVALUATE_BUFFER, only if ED#ELARB.DLG exists.
-// They continue the count of the BG1 banters in elara.d: IS#BElara 8 and 9
-// (that file plays 0-7, from chapters 1 to 7), with the same real-time delay
-// (%is_banter_delay% s, restarted by every opening line, %is_banter_next%).
+// They have their own counter, IS#BElaraSoD (0 -> 1 -> 2), independent of how
+// far the BG1 series in elara.d (IS#BElara 0-8) got: a BG1 series that stalled
+// must not keep these two from playing. They share the BG1 banter timer
+// (IS#BElaraTimer, %is_banter_delay% s, restarted by every opening line,
+// %is_sod_banter_next%).
 // Isolde opens the first, in IS#ISOLB; Elara opens the second, so it is
 // appended to her banter file ED#ELARB, with the same SoD gate her own SoD
 // banters use (CHAPTER above 7), and below 13. Text in tra/english/sod.tra
@@ -12,18 +14,18 @@
 // both need GlobalGT("bd_plot","GLOBAL",174): BDCAELAR sets bd_plot 170 when
 // the parley starts, and BDBENCE/BDCORWIJ set 175 once it is over.
 //
-// Naming: the labels is_sod_b_elara9 and is_sod_b_elara10 are the 9th and 10th
-// banter of the IS#BElara series, which BG1's elara.d plays as 1-8
-// (IS#BElara 0-7); they are guarded by IS#BElara 8 and 9.
+// Naming: the labels is_sod_b_elara9 and is_sod_b_elara10 are kept from the
+// time the two continued the BG1 series; they are guarded by IS#BElaraSoD 0
+// and 1.
 
 // --- 9 (Isolde opens): the parley ----------------------------------------------------
 CHAIN IF ~GlobalGT("CHAPTER","GLOBAL",7) GlobalLT("CHAPTER","GLOBAL",13)
 GlobalGT("bd_plot","GLOBAL",174)
 IsValidForPartyDialogue("%is_elara_dv%")
 See("%is_elara_dv%")
-Global("IS#BElara","GLOBAL",8)
+Global("IS#BElaraSoD","GLOBAL",0)
 RealGlobalTimerExpired("IS#BElaraTimer","GLOBAL")~ THEN ~IS#ISOLB~ is_sod_b_elara9
-  @850 DO ~%is_banter_next%~
+  @850 DO ~%is_sod_banter_next%~
   == ~ED#ELARB~ @851
   == ~IS#ISOLB~ @852
   == ~ED#ELARB~ @853
@@ -37,9 +39,9 @@ CHAIN IF ~GlobalGT("CHAPTER","GLOBAL",7) GlobalLT("CHAPTER","GLOBAL",13)
 GlobalGT("bd_plot","GLOBAL",174)
 IsValidForPartyDialogue("IS#ISOL")
 See("IS#ISOL")
-Global("IS#BElara","GLOBAL",9)
+Global("IS#BElaraSoD","GLOBAL",1)
 RealGlobalTimerExpired("IS#BElaraTimer","GLOBAL")~ THEN ~ED#ELARB~ is_sod_b_elara10
-  @860 DO ~%is_banter_next%~
+  @860 DO ~%is_sod_banter_next%~
   == ~IS#ISOLB~ @861
   == ~ED#ELARB~ @862
   == ~IS#ISOLB~ @863
