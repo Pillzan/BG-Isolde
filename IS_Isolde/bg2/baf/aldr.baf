@@ -32,6 +32,7 @@ THEN
     FadeToColor([20.0],0)
     Wait(2)
     FadeFromColor([20.0],0)
+    ActionOverride("IS#I2",EquipMostDamagingMelee())
     SetGlobal("IS#AldrGone","LOCALS",1)
     SetInterrupt(TRUE)
     DestroySelf()

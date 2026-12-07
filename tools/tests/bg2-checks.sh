@@ -299,9 +299,10 @@ if len(c1) != 1 or not all(x in c1[0] for x in ['Global("IS#I2Quest","GLOBAL",0)
 if len(c3) != 1 or not all(x in c3[0] for x in ['Global("IS#I2Quest","GLOBAL",1)', 'Global("IS#I2Clue","GLOBAL",2)', 'AreaCheck("AR0800")']):
     fail("no single clue-2 block (IS#I2Quest 1, IS#I2Clue 2, in AR0800)")
 # Clue 2 never follows clue 1 at once: it needs the talk timer (restarted by
-# clue 1's replies) or the party at the tomb's door (Door0807, its toggle point [2211.1163]).
-elif not re.search(r'OR\(2\)\s*RealGlobalTimerExpired\("IS#I2TalkTimer","GLOBAL"\)\s*NearLocation\(Myself,2211,1163,\d+\)', c3[0]):
-    fail("the clue-2 block does not wait for the talk timer or the tomb's door (OR(2) timer / NearLocation)")
+# clue 1's replies), the party at the tomb's door (Door0807, its toggle point
+# [2211.1163]) or the party already inside the tomb (AR0807).
+elif not re.search(r'OR\(3\)\s*RealGlobalTimerExpired\("IS#I2TalkTimer","GLOBAL"\)\s*NearLocation\(Myself,2211,1163,\d+\)\s*AreaCheck\("AR0807"\)', c3[0]):
+    fail("the clue-2 block does not wait for the talk timer, the tomb's door or the tomb (OR(3))")
 fr = raising("IS#I2RomFreeze", 1)
 if len(fr) != 1 or not all(x in fr[0] for x in ['Global("IS#I2Against","GLOBAL",1)', 'Global("IS#I2RomActive","GLOBAL",1)',
         'GlobalLT("IS#I2Recon","GLOBAL",3)', 'Global("IS#I2RomFreeze","GLOBAL",0)']):

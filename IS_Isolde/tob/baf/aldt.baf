@@ -51,6 +51,7 @@ THEN
     FadeToColor([20.0],0)
     Wait(2)
     FadeFromColor([20.0],0)
+    ActionOverride("IS#I2",EquipMostDamagingMelee())
     DestroySelf()
 END
 
@@ -64,6 +65,7 @@ THEN
     SetGlobal("IS#AldtGone","LOCALS",1)
     ClearAllActions()
     CreateVisualEffectObject("SPDIMNDR",Myself)
+    ActionOverride("IS#I2",EquipMostDamagingMelee())
     Wait(1)
     DestroySelf()
 END

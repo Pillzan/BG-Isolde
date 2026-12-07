@@ -626,7 +626,6 @@ END
 
 IF
   InParty(Myself)
-  RealGlobalTimerExpired("IS#I25Timer","GLOBAL")
   Global("IS#I25Ald","GLOBAL",0)
   Global("IS#I2Quest","GLOBAL",13)
   GlobalGT("IS#I25Friend","GLOBAL",3)

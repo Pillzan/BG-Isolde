@@ -1,3 +1,18 @@
+// Pocket plane (AR4500): an Isolde carried into ToB by a save made with v0.1.0
+// may have no ToB override script or joined dialogue (that version's
+// PDIALOG.2DA row had no ToB columns). Give them to her once, on the first
+// visit. Harmless when the engine has already set them.
+IF
+  GlobalGT("Chapter","GLOBAL",7)
+  InParty("IS#I2")
+  Global("IS#I2TobFix","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#I2TobFix","GLOBAL",1)
+    ActionOverride("IS#I2",SetDialogue("IS#I25J"))
+    ActionOverride("IS#I2",ChangeAIScript("IS#I225",OVERRIDE))
+END
+
 // Pocket plane (AR4500): create Isolde once the Fate Spirit has been asked for
 // her (tob/dlg/fatesp.d), at the vanilla summoning point (where AR4500 creates
 // KELDOR14, JAHEI14 and the other vanilla joiners).

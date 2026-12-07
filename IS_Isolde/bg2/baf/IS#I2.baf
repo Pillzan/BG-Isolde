@@ -279,15 +279,20 @@ END
 
 // Quest clue 2: the tomb on the eastern path (Door0807 in the Graveyard
 // District). Ready once she is back in the Graveyard District and either the
-// talk timer has expired since clue 1 or the party walks past the tomb's door.
+// talk timer has expired since clue 1 or the party walks past the tomb's door,
+// or at once if the party has already gone into the tomb (AR0807): the talk
+// then plays at its door as the party comes back out.
 IF
   InParty(Myself)
   Global("IS#I2Quest","GLOBAL",1)
   Global("IS#I2Clue","GLOBAL",2)
-  AreaCheck("AR0800")
   OR(2)
+    AreaCheck("AR0800")
+    AreaCheck("AR0807")
+  OR(3)
     RealGlobalTimerExpired("IS#I2TalkTimer","GLOBAL")
     NearLocation(Myself,2211,1163,20)
+    AreaCheck("AR0807")
 %is_i2_no_recon%%is_i2_no_romother%%is_i2_no_after%%is_i2_no_rom%%is_i2_no_friend%THEN
   RESPONSE #100
     SetGlobal("IS#I2Clue","GLOBAL",3)
@@ -925,14 +930,17 @@ END
 // tracks add their own start blocks here.
 // =============================================================================
 
-// A quest clue talk is ready. Not inside the crypt (AR0807): clue 2 stops the
-// party at its door, so it waits until the party is outside.
+// A quest clue talk is ready. Clue 2 stops the party at the tomb's door, so
+// its talk plays only in the Graveyard District (AR0800): clue 1 anywhere, or
+// clue 2 in AR0800.
 IF
   InParty(Myself)
   OR(2)
     Global("IS#I2Clue","GLOBAL",1)
+    AreaCheck("AR0800")
+  OR(2)
+    Global("IS#I2Clue","GLOBAL",1)
     Global("IS#I2Clue","GLOBAL",3)
-  !AreaCheck("AR0807")
   IsValidForPartyDialogue(Myself)
   IsValidForPartyDialogue(Player1)
   CombatCounter(0)

@@ -226,6 +226,12 @@ has "$WORK/out/AR4500.baf" 'Global("IS#I2Summoned","GLOBAL",1)' "AR4500 does not
 has "$WORK/out/AR4500.baf" 'Global("IS#I2SpawnPlane","GLOBAL",0)' "AR4500 has no IS#I2SpawnPlane guard"
 has "$WORK/out/AR4500.baf" 'CreateCreature("IS#I2T",[1999.1218]' "AR4500 does not create IS#I2T at [1999.1218]"
 has "$WORK/out/AR4500.baf" 'SetGlobal("IS#I2SpawnPlane","GLOBAL",1)' "AR4500 never sets IS#I2SpawnPlane"
+# A v0.1.0 save carried into ToB: her ToB joined dialogue and script are set by
+# her own switch block and, once, on the first pocket-plane visit.
+has "$WORK/out/IS#I2.baf" 'SetDialogue("IS#I25J")' "IS#I2's ToB switch does not set her ToB joined dialogue"
+has "$WORK/out/AR4500.baf" 'ActionOverride("IS#I2",SetDialogue("IS#I25J"))' "AR4500 does not give a carried-over Isolde her ToB dialogue"
+has "$WORK/out/AR4500.baf" 'ActionOverride("IS#I2",ChangeAIScript("IS#I225",OVERRIDE))' "AR4500 does not give a carried-over Isolde her ToB script"
+has "$WORK/out/AR4500.baf" 'SetGlobal("IS#I2TobFix","GLOBAL",1)' "AR4500's ToB fix is not guarded by IS#I2TobFix"
 
 # SoA script: a carried-over Isolde switches to the ToB script in Chapter 8+.
 has "$WORK/out/IS#I2.baf" 'ChangeAIScript("IS#I225",OVERRIDE)' "IS#I2.BCS does not switch to IS#I225"
@@ -942,7 +948,10 @@ for i, (t, p, a) in enumerate(blocks):
     raisers += 1
     order += [(i, k) for k in raised]
     name = "/".join(sorted(raised))
-    if 'RealGlobalTimerExpired("%s","GLOBAL")' % TIMER_NAME not in t:
+    # Acceptance's follow-up starts on any pocket-plane visit (AR4500), so a
+    # timer still running there cannot make it miss every visit.
+    acc = raised == {"IS#I25Ald"} and 'Global("IS#I2Quest","GLOBAL",13)' in t and 'AreaCheck("AR4500")' in t
+    if not acc and 'RealGlobalTimerExpired("%s","GLOBAL")' % TIMER_NAME not in t:
         fail("a block raising %s does not wait for IS#I25Timer" % name)
     if 'InParty(Myself)' not in t:
         fail("a block raising %s does not require InParty(Myself)" % name)

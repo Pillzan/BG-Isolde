@@ -113,6 +113,7 @@ IF ~!Global("IS#I2Summoned","GLOBAL",1)
 Global("IS#I2KickedOut","GLOBAL",1)~ THEN BEGIN rejoin_offer
   SAY @5047
   IF ~~ THEN REPLY @5048 DO ~SetGlobal("IS#I2KickedOut","GLOBAL",0)
+RealSetGlobalTimer("IS#I25Timer","GLOBAL",%is_tob_talk_delay%)
 JoinParty()~ EXIT
   IF ~~ THEN REPLY @5049 GOTO keep_waiting
 END

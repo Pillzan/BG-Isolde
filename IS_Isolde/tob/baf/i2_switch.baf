@@ -1,9 +1,20 @@
 // Added on top of the SoA override script (IS#I2.BCS) by the ToB component.
 // Throne of Bhaal starts at Chapter 8. If the engine did not give an Isolde
 // carried over from SoA her ToB override script (PDIALOG.2DA 25OVERRIDE),
-// switch to it here.
+// switch to it here. In the party she also gets her ToB joined dialogue
+// (PDIALOG.2DA 25JOINDIALOG), which a save made with v0.1.0 never assigned.
 IF
   GlobalGT("Chapter","GLOBAL",7)
+  InParty(Myself)
+THEN
+  RESPONSE #100
+    SetDialogue("IS#I25J")
+    ChangeAIScript("IS#I225",OVERRIDE)
+END
+
+IF
+  GlobalGT("Chapter","GLOBAL",7)
+  !InParty(Myself)
 THEN
   RESPONSE #100
     ChangeAIScript("IS#I225",OVERRIDE)
