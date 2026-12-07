@@ -24,8 +24,8 @@
 // the player active = IS#I2RomActive 1 and ED#E2RomActive 1.
 
 // --- 1 (Isolde opens): Athkatla, and something blue ---------------------------
-CHAIN IF ~IsValidForPartyDialogue("ED#E2")
-See("ED#E2")
+CHAIN IF ~IsValidForPartyDialogue("%is_elara_dv%")
+See("%is_elara_dv%")
 Global("IS#I2BElara","GLOBAL",0)
 RealGlobalTimerExpired("IS#I2BElaraTimer","GLOBAL")~ THEN ~IS#I2B~ is_i2_elara1
   @3300 DO ~%is_i2_banter_next%~
@@ -41,8 +41,8 @@ EXIT
 
 // --- 2 (Elara opens): the order -------------------------------------------------
 // Still a squire, or fallen after her hearing (ED#E2Quest 3).
-CHAIN IF ~IsValidForPartyDialogue("IS#I2")
-See("IS#I2")
+CHAIN IF ~IsValidForPartyDialogue("%is_dv%")
+See("%is_dv%")
 Global("IS#I2BElara","GLOBAL",1)
 RealGlobalTimerExpired("IS#I2BElaraTimer","GLOBAL")~ THEN ~ED#E2B~ is_i2_elara2
   @3320 DO ~%is_i2_banter_next%~
@@ -60,8 +60,8 @@ EXIT
 
 // --- 3 (Isolde opens): the crypt ------------------------------------------------
 // Before Aldren is found (IS#I2Quest 0-2), or after (3 and up).
-CHAIN IF ~IsValidForPartyDialogue("ED#E2")
-See("ED#E2")
+CHAIN IF ~IsValidForPartyDialogue("%is_elara_dv%")
+See("%is_elara_dv%")
 Global("IS#I2BElara","GLOBAL",2)
 RealGlobalTimerExpired("IS#I2BElaraTimer","GLOBAL")~ THEN ~IS#I2B~ is_i2_elara3
   @3340 DO ~%is_i2_banter_next%~
@@ -78,8 +78,8 @@ RealGlobalTimerExpired("IS#I2BElaraTimer","GLOBAL")~ THEN ~IS#I2B~ is_i2_elara3
 EXIT
 
 // --- 4 (Elara opens): the paupers' field ---------------------------------------
-CHAIN IF ~IsValidForPartyDialogue("IS#I2")
-See("IS#I2")
+CHAIN IF ~IsValidForPartyDialogue("%is_dv%")
+See("%is_dv%")
 Global("IS#I2BElara","GLOBAL",3)
 RealGlobalTimerExpired("IS#I2BElaraTimer","GLOBAL")~ THEN ~ED#E2B~ is_i2_elara4
   @3360 DO ~%is_i2_banter_next%~
@@ -95,8 +95,8 @@ RealGlobalTimerExpired("IS#I2BElaraTimer","GLOBAL")~ THEN ~ED#E2B~ is_i2_elara4
 EXIT
 
 // --- 5 (Isolde opens): letters home --------------------------------------------
-CHAIN IF ~IsValidForPartyDialogue("ED#E2")
-See("ED#E2")
+CHAIN IF ~IsValidForPartyDialogue("%is_elara_dv%")
+See("%is_elara_dv%")
 Global("IS#I2BElara","GLOBAL",4)
 RealGlobalTimerExpired("IS#I2BElaraTimer","GLOBAL")~ THEN ~IS#I2B~ is_i2_elara5
   @3380 DO ~%is_i2_banter_next%~
@@ -114,8 +114,8 @@ EXIT
 // If both romance the player (IS#I2RomActive 1 and ED#E2RomActive 1) they talk
 // about sharing; nothing ends and no global changes but the counter.
 // Otherwise Elara asks about love in general.
-CHAIN IF ~IsValidForPartyDialogue("IS#I2")
-See("IS#I2")
+CHAIN IF ~IsValidForPartyDialogue("%is_dv%")
+See("%is_dv%")
 Global("IS#I2BElara","GLOBAL",5)
 RealGlobalTimerExpired("IS#I2BElaraTimer","GLOBAL")~ THEN ~ED#E2B~ is_i2_elara6
   @3400 DO ~%is_i2_banter_next%~
@@ -139,11 +139,11 @@ EXIT
 // --- 7 (Isolde opens): faith after the quest -----------------------------------
 // Once the quest is resolved (IS#Faith 1 Jergal, 2 Kelemvor, 3 doubt) or, if it
 // never is, from Chapter 4 (IS#Faith 0: she prays for time).
-CHAIN IF ~IsValidForPartyDialogue("ED#E2")
-See("ED#E2")
+CHAIN IF ~IsValidForPartyDialogue("%is_elara_dv%")
+See("%is_elara_dv%")
 OR(2)
   GlobalGT("IS#Faith","GLOBAL",0)
-  GlobalGT("Chapter","GLOBAL",3)
+  GlobalGT("Chapter","GLOBAL",%is_ch_3%)
 Global("IS#I2BElara","GLOBAL",6)
 RealGlobalTimerExpired("IS#I2BElaraTimer","GLOBAL")~ THEN ~IS#I2B~ is_i2_elara7
   @3420 DO ~%is_i2_banter_next%~
@@ -169,8 +169,8 @@ RealGlobalTimerExpired("IS#I2BElaraTimer","GLOBAL")~ THEN ~IS#I2B~ is_i2_elara7
 EXIT
 
 // --- 8 (Elara opens): the stew, and after --------------------------------------
-CHAIN IF ~IsValidForPartyDialogue("IS#I2")
-See("IS#I2")
+CHAIN IF ~IsValidForPartyDialogue("%is_dv%")
+See("%is_dv%")
 Global("IS#I2BElara","GLOBAL",7)
 RealGlobalTimerExpired("IS#I2BElaraTimer","GLOBAL")~ THEN ~ED#E2B~ is_i2_elara8
   @3450 DO ~%is_i2_banter_next%~

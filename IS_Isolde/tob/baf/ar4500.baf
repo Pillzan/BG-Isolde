@@ -3,14 +3,14 @@
 // PDIALOG.2DA row had no ToB columns). Give them to her once, on the first
 // visit. Harmless when the engine has already set them.
 IF
-  GlobalGT("Chapter","GLOBAL",7)
-  InParty("IS#I2")
+  GlobalGT("Chapter","GLOBAL",%is_ch_7%)
+  InParty("%is_dv%")
   Global("IS#I2TobFix","GLOBAL",0)
 THEN
   RESPONSE #100
-    ActionOverride("IS#I2",SetDialogue("IS#I25J"))
-    ActionOverride("IS#I2",SetGlobal("IS#I2TobFix","GLOBAL",1))
-    ActionOverride("IS#I2",ChangeAIScript("IS#I225",OVERRIDE))
+    ActionOverride("%is_dv%",SetDialogue("IS#I25J"))
+    ActionOverride("%is_dv%",SetGlobal("IS#I2TobFix","GLOBAL",1))
+    ActionOverride("%is_dv%",ChangeAIScript("IS#I225",OVERRIDE))
 END
 
 // Pocket plane (AR4500): create Isolde once the Fate Spirit has been asked for

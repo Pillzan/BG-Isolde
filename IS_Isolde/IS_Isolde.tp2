@@ -107,7 +107,8 @@ DESIGNATED 0
 LABEL ~IS_Isolde_Core~
 REQUIRE_PREDICATE GAME_IS ~bgee~ @2
 
-INCLUDE ~IS_Isolde/lib/config.tpa~
+OUTER_SPRINT is_dv ~IS#ISOL~
+INCLUDE ~IS_Isolde/lib/platform.tpa~   // also includes lib/config.tpa
 INCLUDE ~IS_Isolde/lib/shared.tpa~
 
 LAF IS_PORTRAITS END
@@ -121,7 +122,8 @@ DESIGNATED 1
 LABEL ~IS_Isolde_SoA~
 REQUIRE_PREDICATE GAME_IS ~bg2ee~ @31
 
-INCLUDE ~IS_Isolde/lib/config.tpa~
+OUTER_SPRINT is_dv ~IS#I2~
+INCLUDE ~IS_Isolde/lib/platform.tpa~   // also includes lib/config.tpa
 INCLUDE ~IS_Isolde/lib/shared.tpa~
 
 LAF IS_PORTRAITS END
@@ -129,7 +131,7 @@ LAF IS_MERCY_ITEM
   INT_VAR name_ref = RESOLVE_STR_REF(@1002)
           desc_ref = RESOLVE_STR_REF(@1003)
           msg_ref  = RESOLVE_STR_REF(@1004)
-  STR_VAR itm = ~IS#MERC2~ owner = ~IS#I2~
+  STR_VAR itm = ~IS#MERC2~ owner = EVAL ~%is_dv%~
 END
 
 INCLUDE ~IS_Isolde/lib/bg2.tpa~
@@ -141,6 +143,7 @@ LABEL ~IS_Isolde_ToB~
 REQUIRE_PREDICATE GAME_IS ~bg2ee~ @31
 REQUIRE_COMPONENT ~IS_Isolde/IS_Isolde.tp2~ 1 @33
 
-INCLUDE ~IS_Isolde/lib/config.tpa~
+OUTER_SPRINT is_dv ~IS#I2~
+INCLUDE ~IS_Isolde/lib/platform.tpa~   // also includes lib/config.tpa
 
 INCLUDE ~IS_Isolde/lib/tob.tpa~

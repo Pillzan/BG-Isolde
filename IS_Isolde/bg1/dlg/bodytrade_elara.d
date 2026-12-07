@@ -9,10 +9,10 @@
 
 // At the hideout, after Corlen introduces himself (IS#BTLDR, ld_talk).
 INTERJECT_COPY_TRANS ~IS#BTLDR~ %is_bt_ldr_talk% IS#BTElaraLdr
-  == ~ED#ELARJ~ IF ~IsValidForPartyDialogue("ED#ELARA")~ THEN @6920
+  == ~ED#ELARJ~ IF ~IsValidForPartyDialogue("%is_elara_dv%")~ THEN @6920
 END
 
 // After the burial, before the fade (IS#ISOLJ, bt_bury_thanks).
 INTERJECT_COPY_TRANS ~IS#ISOLJ~ %is_bt_bury_thanks% IS#BTElaraBury
-  == ~ED#ELARJ~ IF ~IsValidForPartyDialogue("ED#ELARA")~ THEN @6921
+  == ~ED#ELARJ~ IF ~IsValidForPartyDialogue("%is_elara_dv%")~ THEN @6921
 END

@@ -85,6 +85,7 @@ COMPILE EVALUATE_BUFFER ~IS_Isolde/bg2/dlg/quest.d~
 // IS#I2J (the romance starts from a reply in friendship talk 1).
 COMPILE EVALUATE_BUFFER ~IS_Isolde/bg2/dlg/romance.d~
 COPY ~IS_Isolde/bg2/baf/aldr.baf~ ~override/IS#ALDR.BCS~
+  EVALUATE_BUFFER
   COMPILE_BAF_TO_BCS
 COPY ~IS_Isolde/bg2/baf/necr.baf~ ~override/IS#NECR.BCS~
   COMPILE_BAF_TO_BCS
@@ -92,7 +93,7 @@ COPY ~IS_Isolde/bg2/baf/necr.baf~ ~override/IS#NECR.BCS~
 // Banters: creates IS#I2B and appends the openings of vanilla companions to
 // their own banter files (BKELDOR, BMINSC, BIMOEN2, BANOMEN, BVICONI, BEDWIN;
 // BJAHEIR, BAERIE and BKORGAN gain the companions' replies).
-COMPILE ~IS_Isolde/bg2/dlg/banters.d~
+COMPILE EVALUATE_BUFFER ~IS_Isolde/bg2/dlg/banters.d~
 
 // Banters with Elara Dawnshield, only if her mod's SoA component (ED_Elara)
 // is already installed. Elara's own lines go into her banter file ED#E2B. A
@@ -108,7 +109,7 @@ END
 
 // Interjections: one I_C_T each into BODHI, GAAL, PPIRENI2, LASSAL, BODHI2,
 // KAMIR, BHCRYPT and HLKANG; her lines are appended to IS#I2J.
-COMPILE ~IS_Isolde/bg2/dlg/interjections.d~
+COMPILE EVALUATE_BUFFER ~IS_Isolde/bg2/dlg/interjections.d~
 
 // Override script: schedules the talks of every track and creates the
 // crypt's creatures (The Unquiet Dead).
@@ -223,7 +224,7 @@ CREATE CRE ~IS#I2~
   WRITE_BYTE  0x273 8           // CLASS: FIGHTER_CLERIC
   WRITE_BYTE  0x275 2           // GENDER: FEMALE
   WRITE_BYTE  0x27b 0x21        // ALIGNMENT: LAWFUL_NEUTRAL
-  WRITE_ASCII 0x280 ~IS#I2~ #32    // script name / death variable
+  WRITE_ASCIIE 0x280 ~%is_dv%~ #32 // script name / death variable (is_dv)
   WRITE_ASCII 0x2cc ~IS#I2~ #8     // dialogue
 
   // Weapon proficiencies (opcode 233; parameter 2 = WEAPPROF.2DA id)
@@ -265,12 +266,12 @@ CREATE CRE ~IS#I2~
 // Throne of Bhaal (25*) columns are left empty for now; the engine reads
 // missing trailing columns as empty.
 // -----------------------------------------------------------------------------
-APPEND ~PDIALOG.2DA~ ~IS#I2        IS#I2P             IS#I2J            IS#I2D~
-  UNLESS ~^IS#I2[ %TAB%]~
+APPEND ~PDIALOG.2DA~ ~%is_dv%        IS#I2P             IS#I2J            IS#I2D~
+  UNLESS ~^%is_dv%[ %TAB%]~
 
 // Banter file, keyed by script name (IS#I2B.DLG, bg2/dlg/banters.d).
-APPEND ~INTERDIA.2DA~ ~IS#I2      IS#I2B~
-  UNLESS ~^IS#I2[ %TAB%]~
+APPEND ~INTERDIA.2DA~ ~%is_dv%      IS#I2B~
+  UNLESS ~^%is_dv%[ %TAB%]~
 
 // -----------------------------------------------------------------------------
 // Spawn (once per game, guarded by IS#I2Spawned)
@@ -425,7 +426,7 @@ LAF IS_MERCY_ITEM
           ab_range  = 2
           ab_level  = 10
   STR_VAR itm   = ~IS#MERC3~
-          owner = ~IS#I2~
+          owner = EVAL ~%is_dv%~
           base  = ~BLUN33~
           spell = ~SPPR413~
           icon  = ~SPPR413B~

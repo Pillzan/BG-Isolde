@@ -647,7 +647,7 @@ END
 // opening before and one after Spellhold (Chapter 5 or later). ---
 IF ~Global("IS#I2Rom","GLOBAL",43)
 Global("IS#I2RomActive","GLOBAL",1)
-GlobalLT("Chapter","GLOBAL",5)~ THEN BEGIN is_m_s3d_before
+GlobalLT("Chapter","GLOBAL",%is_ch_5%)~ THEN BEGIN is_m_s3d_before
   SAY @2690
   IF ~~ THEN REPLY @2692 DO ~%is_i2_rom_next%~ GOTO is_m_s3da
   IF ~~ THEN REPLY @2693 DO ~%is_i2_rom_next%~ GOTO is_m_s3db
@@ -656,7 +656,7 @@ END
 
 IF ~Global("IS#I2Rom","GLOBAL",43)
 Global("IS#I2RomActive","GLOBAL",1)
-GlobalGT("Chapter","GLOBAL",4)~ THEN BEGIN is_m_s3d_after
+GlobalGT("Chapter","GLOBAL",%is_ch_4%)~ THEN BEGIN is_m_s3d_after
   SAY @2691
   IF ~~ THEN REPLY @2692 DO ~%is_i2_rom_next%~ GOTO is_m_s3da
   IF ~~ THEN REPLY @2693 DO ~%is_i2_rom_next%~ GOTO is_m_s3db

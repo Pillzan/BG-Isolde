@@ -12,37 +12,37 @@
 BEGIN ~IS#ISOLB~
 
 // --- Imoen: the spooky mace (Isolde opens) -----------------------------------
-CHAIN IF ~IsValidForPartyDialogue("Imoen")
-See("Imoen")
+CHAIN IF ~IsValidForPartyDialogue("%is_imoen%")
+See("%is_imoen%")
 Global("IS#BImoen","GLOBAL",0)~ THEN ~IS#ISOLB~ is_imoen
   @500 DO ~SetGlobal("IS#BImoen","GLOBAL",1)~
-  == ~BIMOEN~ @501
+  == ~%is_dlg_BIMOEN%~ @501
   == ~IS#ISOLB~ @502
-  == ~BIMOEN~ @503
+  == ~%is_dlg_BIMOEN%~ @503
   == ~IS#ISOLB~ @504
-  == ~BIMOEN~ @505
+  == ~%is_dlg_BIMOEN%~ @505
 EXIT
 
 // --- Xzar: counting bones (Xzar opens) -----------------------------------------
 CHAIN IF ~IsValidForPartyDialogue("IS#ISOL")
 See("IS#ISOL")
-Global("IS#BXzar","GLOBAL",0)~ THEN ~BXZAR~ is_xzar
+Global("IS#BXzar","GLOBAL",0)~ THEN ~%is_dlg_BXZAR%~ is_xzar
   @510 DO ~SetGlobal("IS#BXzar","GLOBAL",1)~
   == ~IS#ISOLB~ @511
-  == ~BXZAR~ @512
+  == ~%is_dlg_BXZAR%~ @512
   == ~IS#ISOLB~ @513
-  == ~BXZAR~ @514
+  == ~%is_dlg_BXZAR%~ @514
 EXIT
 
 // --- Jaheira: the dead and the balance (Jaheira opens) -------------------------
 CHAIN IF ~IsValidForPartyDialogue("IS#ISOL")
 See("IS#ISOL")
-Global("IS#BJaheira","GLOBAL",0)~ THEN ~BJAHEI~ is_jaheira
+Global("IS#BJaheira","GLOBAL",0)~ THEN ~%is_dlg_BJAHEI%~ is_jaheira
   @520 DO ~SetGlobal("IS#BJaheira","GLOBAL",1)~
   == ~IS#ISOLB~ @521
-  == ~BJAHEI~ @522
+  == ~%is_dlg_BJAHEI%~ @522
   == ~IS#ISOLB~ @523
-  == ~BJAHEI~ @524
+  == ~%is_dlg_BJAHEI%~ @524
 EXIT
 
 // --- Viconia: the Pitiless One (Isolde opens) --------------------------------
@@ -50,9 +50,9 @@ CHAIN IF ~IsValidForPartyDialogue("Viconia")
 See("Viconia")
 Global("IS#BViconia","GLOBAL",0)~ THEN ~IS#ISOLB~ is_viconia
   @530 DO ~SetGlobal("IS#BViconia","GLOBAL",1)~
-  == ~BVICON~ @531
+  == ~%is_dlg_BVICON%~ @531
   == ~IS#ISOLB~ @532
-  == ~BVICON~ @533
+  == ~%is_dlg_BVICON%~ @533
   == ~IS#ISOLB~ @534
-  == ~BVICON~ @535
+  == ~%is_dlg_BVICON%~ @535
 EXIT

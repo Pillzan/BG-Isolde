@@ -1,0 +1,121 @@
+// Isolde Ashveil - platform variables.
+//
+// Everything that differs between the stand-alone games (BG:EE, BG2:EE) and
+// EET (Enhanced Edition Trilogy: BG1, SoD, SoA and ToB in one BG2:EE install)
+// is held in one of the variables below. The .tpa, .d and .baf code uses the
+// variables instead of the literal names, and every .d/.baf that names one is
+// compiled (or extended into a script) with EVALUATE_BUFFER. A text that holds
+// a %variable% and is written into a resource uses WRITE_ASCIIE, never
+// WRITE_ASCII (WRITE_ASCII does not evaluate it and once corrupted a header).
+//
+// The tp2 sets is_dv (the script name of the component's Isolde) before it
+// includes this file. Then this file includes lib/config.tpa, because three
+// of the settings there (the BG1 areas and the voice) are rewritten on EET.
+//
+//   Variable          Stand-alone value              EET value
+//   is_eet            0                              1
+//   is_sod            1 if BD0103.ARE exists, else 0 1
+//   is_dv             IS#ISOL (comp. 0),             IS#ISOL
+//                     IS#I2 (comp. 1, 2)
+//   is_ar             AR                             BG  (prefix of BG1 areas)
+//   is_dlg_<NAME>     <NAME>                         <NAME>_ if that file exists
+//                     (BG1 dialogues the mod patches: BASSIL, BRAGE, MULAHE,
+//                     KORAX, ULCAST, DAVAEO, NEB, SAREVO and the companion
+//                     banter files BIMOEN, BXZAR, BJAHEI, BVICON; on EET only
+//                     NEB changes, to NEB_)
+//   is_ch_<n>         n                              n + 12
+//                     (n = 1..10: vanilla BG2 chapter n; EET counts the
+//                     BG1 and SoD chapters first)
+//   is_voice          as in lib/config.tpa           FEMALEn/MALEn rewritten
+//                                                    to BGFEMLn/BGMALEn, the
+//                                                    BG1 columns of EET's
+//                                                    merged CHARSND.2DA
+//   is_spawn_area,    as in lib/config.tpa           AR prefix rewritten to BG
+//   is_wait_area
+//   is_imoen          Imoen                          IMOEN2 (Imoen's BG1
+//                                                    script name on EET)
+//   is_itm_SHLD01     SHLD01                         SHLD01A (the BG1 Small
+//   is_itm_SHLD03     SHLD03                         SHLD03A  and Medium
+//                                                    Shield; the unsuffixed
+//                                                    items are BG2's)
+//   is_bg1_pdialog    PDIALOG                        BGDIALOG (BG1's table)
+//   is_bg1_interdia   INTERDIA                       BGBANTER (BG1's table)
+//   is_elara_dv       ED#ELARA (comp. 0),            ED#ELARA
+//                     ED#E2 (comp. 1, 2)             (script name of Elara)
+//   is_sod_join       IS#ISOLJ                       IS#I2J (her SoD join
+//                                                    file, BDDIALOG.2DA; the
+//                                                    file EET_end merges
+//                                                    every join file into)
+//
+// Source: EET's Modder's Notes and BG1 reference table (areas AR -> BG; a
+// BG1 resource whose name clashes with a BG2 one gets a "_" or "A" suffix),
+// and DEVELOPMENT.md ("EET notes").
+
+INCLUDE ~IS_Isolde/lib/config.tpa~
+
+OUTER_SET is_eet = GAME_IS ~eet~ ? 1 : 0
+
+ACTION_IF is_eet BEGIN
+  OUTER_SET is_sod = 1
+END ELSE ACTION_IF (FILE_EXISTS_IN_GAME ~BD0103.ARE~) BEGIN
+  OUTER_SET is_sod = 1
+END ELSE BEGIN
+  OUTER_SET is_sod = 0
+END
+
+// The BG1 dialogues the mod patches whose names may change on EET.
+ACTION_FOR_EACH is_name IN BASSIL BRAGE MULAHE KORAX ULCAST DAVAEO NEB SAREVO
+                           BIMOEN BXZAR BJAHEI BVICON BEGIN
+  OUTER_SPRINT $is_dlg(~%is_name%~) ~%is_name%~
+  ACTION_IF is_eet BEGIN
+    ACTION_IF (FILE_EXISTS_IN_GAME ~%is_name%_.DLG~) BEGIN
+      OUTER_SPRINT $is_dlg(~%is_name%~) ~%is_name%_~
+    END
+  END
+END
+
+// Vanilla BG2 chapter n is chapter n + 12 on EET.
+OUTER_FOR (is_n = 1; is_n <= 10; ++is_n) BEGIN
+  ACTION_IF is_eet BEGIN
+    OUTER_SET $is_ch(~%is_n%~) = is_n + 12
+  END ELSE BEGIN
+    OUTER_SET $is_ch(~%is_n%~) = is_n
+  END
+END
+
+// Elara's script name: ED#E2 in BG2:EE (components 1 and 2), ED#ELARA in
+// BG:EE and on EET.
+ACTION_IF (NOT is_eet AND (~%is_dv%~ STRING_EQUAL ~IS#I2~)) BEGIN
+  OUTER_SPRINT is_elara_dv ~ED#E2~
+END ELSE BEGIN
+  OUTER_SPRINT is_elara_dv ~ED#ELARA~
+END
+
+ACTION_IF is_eet BEGIN
+  OUTER_SPRINT is_dv           ~IS#ISOL~
+  OUTER_SPRINT is_ar           ~BG~
+  OUTER_SPRINT is_imoen        ~IMOEN2~
+  OUTER_SPRINT is_itm_SHLD01   ~SHLD01A~
+  OUTER_SPRINT is_itm_SHLD03   ~SHLD03A~
+  OUTER_SPRINT is_bg1_pdialog  ~BGDIALOG~
+  OUTER_SPRINT is_bg1_interdia ~BGBANTER~
+  OUTER_SPRINT is_sod_join     ~IS#I2J~
+  OUTER_PATCH_SAVE is_spawn_area ~%is_spawn_area%~ BEGIN
+    REPLACE_TEXTUALLY CASE_INSENSITIVE ~^AR\([0-9][0-9][0-9][0-9]\)$~ ~BG\1~
+  END
+  OUTER_PATCH_SAVE is_wait_area ~%is_wait_area%~ BEGIN
+    REPLACE_TEXTUALLY CASE_INSENSITIVE ~^AR\([0-9][0-9][0-9][0-9]\)$~ ~BG\1~
+  END
+  OUTER_PATCH_SAVE is_voice ~%is_voice%~ BEGIN
+    REPLACE_TEXTUALLY CASE_INSENSITIVE ~^FEMALE\([1-8]\)$~ ~BGFEML\1~
+    REPLACE_TEXTUALLY CASE_INSENSITIVE ~^MALE\([1-8]\)$~ ~BGMALE\1~
+  END
+END ELSE BEGIN
+  OUTER_SPRINT is_ar           ~AR~
+  OUTER_SPRINT is_imoen        ~Imoen~
+  OUTER_SPRINT is_itm_SHLD01   ~SHLD01~
+  OUTER_SPRINT is_itm_SHLD03   ~SHLD03~
+  OUTER_SPRINT is_bg1_pdialog  ~PDIALOG~
+  OUTER_SPRINT is_bg1_interdia ~INTERDIA~
+  OUTER_SPRINT is_sod_join     ~IS#ISOLJ~
+END

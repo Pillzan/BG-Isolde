@@ -21,8 +21,8 @@
 // the player active = IS#I2RomActive 1 and ED#E2RomActive 1.
 
 // --- 1 (Isolde opens): the end of the road --------------------------------------
-CHAIN IF ~IsValidForPartyDialogue("ED#E2")
-See("ED#E2")
+CHAIN IF ~IsValidForPartyDialogue("%is_elara_dv%")
+See("%is_elara_dv%")
 Global("IS#I25BElara","GLOBAL",0)
 RealGlobalTimerExpired("IS#I25BElaraTimer","GLOBAL")~ THEN ~IS#I25B~ is_i25_elara1
   @6120 DO ~%is_i25_banter_next%~
@@ -42,8 +42,8 @@ EXIT
 //   lives        End 2 and not quest 12 (the vision); End 0, quest 12, no letter
 //   spared       IS#I25End 4; End 0 and quest 13
 //   not ended    End 0 and the quest unresolved (below 10, or 11)
-CHAIN IF ~IsValidForPartyDialogue("IS#I2")
-See("IS#I2")
+CHAIN IF ~IsValidForPartyDialogue("%is_dv%")
+See("%is_dv%")
 Global("IS#I25BElara","GLOBAL",1)
 RealGlobalTimerExpired("IS#I25BElaraTimer","GLOBAL")~ THEN ~ED#E25B~ is_i25_elara2
   @6130 DO ~%is_i25_banter_next%~
@@ -91,8 +91,8 @@ RealGlobalTimerExpired("IS#I25BElaraTimer","GLOBAL")~ THEN ~ED#E25B~ is_i25_elar
 EXIT
 
 // --- 3 (Isolde opens): the day after --------------------------------------------
-CHAIN IF ~IsValidForPartyDialogue("ED#E2")
-See("ED#E2")
+CHAIN IF ~IsValidForPartyDialogue("%is_elara_dv%")
+See("%is_elara_dv%")
 Global("IS#I25BElara","GLOBAL",2)
 RealGlobalTimerExpired("IS#I25BElaraTimer","GLOBAL")~ THEN ~IS#I25B~ is_i25_elara3
   @6150 DO ~%is_i25_banter_next%~
@@ -109,8 +109,8 @@ EXIT
 // about what comes after the Throne for the three of them (SoA banter 6 already
 // settled the sharing): warm and dry, never a rivalry, and nothing ends.
 // Otherwise Elara asks for letters. No global changes but the counter.
-CHAIN IF ~IsValidForPartyDialogue("IS#I2")
-See("IS#I2")
+CHAIN IF ~IsValidForPartyDialogue("%is_dv%")
+See("%is_dv%")
 Global("IS#I25BElara","GLOBAL",3)
 RealGlobalTimerExpired("IS#I25BElaraTimer","GLOBAL")~ THEN ~ED#E25B~ is_i25_elara4
   @6160 DO ~%is_i25_banter_next%~

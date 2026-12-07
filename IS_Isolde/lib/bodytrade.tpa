@@ -331,7 +331,7 @@ CREATE CRE ~IS#BTLDR~
   ADD_CRE_ITEM ~SW1H04~   #0 #0 #0 ~IDENTIFIED~ ~WEAPON1~ EQUIP   // Long Sword
   ADD_CRE_ITEM ~CHAN01~   #0 #0 #0 ~IDENTIFIED~ ~ARMOR~ EQUIP     // Chain Mail
   ADD_CRE_ITEM ~HELM01~   #0 #0 #0 ~IDENTIFIED~ ~HELMET~ EQUIP    // Helmet
-  ADD_CRE_ITEM ~SHLD01~   #0 #0 #0 ~IDENTIFIED~ ~SHIELD~ EQUIP    // Small Shield
+  ADD_CRE_ITEM ~%is_itm_SHLD01%~  #0 #0 #0 ~IDENTIFIED~ ~SHIELD~ EQUIP    // Small Shield
   ADD_CRE_ITEM ~POTN08~   #1 #0 #0 ~IDENTIFIED~ ~QITEM1~          // Potion of Healing
   ADD_CRE_ITEM ~IS#LEDG~  #0 #0 #0 ~IDENTIFIED~ ~INV1~            // the ledger (droppable)
 
@@ -389,7 +389,7 @@ CREATE CRE ~IS#BTTHG~
   LPF ADD_CRE_EFFECT INT_VAR opcode = 233 target = 1 timing = 9 parameter1 = 2 parameter2 = 92 END // Axe
   ADD_CRE_ITEM ~AX1H01~   #0 #0 #0 ~IDENTIFIED~ ~WEAPON1~ EQUIP   // Battle Axe
   ADD_CRE_ITEM ~LEAT01~   #0 #0 #0 ~IDENTIFIED~ ~ARMOR~ EQUIP     // Leather Armor
-  ADD_CRE_ITEM ~SHLD01~   #0 #0 #0 ~IDENTIFIED~ ~SHIELD~ EQUIP    // Small Shield
+  ADD_CRE_ITEM ~%is_itm_SHLD01%~  #0 #0 #0 ~IDENTIFIED~ ~SHIELD~ EQUIP    // Small Shield
 
 COPY ~IS_Isolde/bg1/baf/IS#BTLDR.baf~ ~override/IS#BTLDR.BCS~
   COMPILE_BAF_TO_BCS

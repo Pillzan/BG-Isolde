@@ -41,7 +41,7 @@ END
 // journal entry (written here, since no dialogue has run yet); every later
 // path (his talk, or his death) goes on from it.
 IF
-  AreaCheck("AR4800")
+  AreaCheck("%is_ar%4800")
   InParty(Myself)
   GlobalGT("IS#Talk","GLOBAL",7)
   GlobalGT("Chapter","GLOBAL",2)
@@ -57,7 +57,7 @@ END
 // Nashkel, quest taken: the sexton waits at the robbed grave. When she
 // reaches him there, she reads it (IS#ISOLJ, bt_grave).
 IF
-  AreaCheck("AR4800")
+  AreaCheck("%is_ar%4800")
   InParty(Myself)
   Global("IS#BT","GLOBAL",2)
   Global("IS#BTTalk","GLOBAL",0)
@@ -73,7 +73,7 @@ END
 // to 2; her grave talk then writes an entry that carries his news too.
 IF
   InParty(Myself)
-  AreaCheck("AR4800")
+  AreaCheck("%is_ar%4800")
   Dead("IS#BTSEX")
   OR(2)
     Global("IS#BT","GLOBAL",1)
@@ -89,7 +89,7 @@ END
 // He has no script; the player clicks him to talk (IS#BTCAR.DLG), and his
 // story moves the quest to 4.
 IF
-  AreaCheck("AR3300")
+  AreaCheck("%is_ar%3300")
   InParty(Myself)
   Global("IS#BT","GLOBAL",3)
   Global("IS#BTCart","GLOBAL",0)
@@ -104,7 +104,7 @@ END
 // instead (IS#ISOLJ, bt_car_dead, IS#BTTalk 7), so the quest never stalls.
 IF
   InParty(Myself)
-  AreaCheck("AR3300")
+  AreaCheck("%is_ar%3300")
   Dead("IS#BTCAR")
   Global("IS#BT","GLOBAL",3)
   Global("IS#BTTalk","GLOBAL",0)
@@ -118,7 +118,7 @@ END
 // has left Beregost. Only when no other quest talk is pending.
 IF
   InParty(Myself)
-  !AreaCheck("AR3300")
+  !AreaCheck("%is_ar%3300")
   Global("IS#BT","GLOBAL",4)
   GlobalLT("Chapter","GLOBAL",5)
   Global("IS#BTWait","GLOBAL",0)
@@ -132,7 +132,7 @@ END
 // fence stands in the street. He has no script; the player clicks him to
 // talk (IS#BTFEN.DLG), and every way through his talk moves the quest to 5.
 IF
-  AreaCheck("AR1200")
+  AreaCheck("%is_ar%1200")
   InParty(Myself)
   GlobalGT("Chapter","GLOBAL",4)
   Global("IS#BT","GLOBAL",4)
@@ -162,7 +162,7 @@ END
 // The block above takes over when the note is picked up.
 IF
   InParty(Myself)
-  AreaCheck("AR1200")
+  AreaCheck("%is_ar%1200")
   Dead("IS#BTFEN")
   Global("IS#BT","GLOBAL",4)
   Global("IS#BTTalk","GLOBAL",0)
@@ -180,7 +180,7 @@ END
 IF
   InParty(Myself)
   Global("IS#BTFenDead","GLOBAL",1)
-  !AreaCheck("AR1200")
+  !AreaCheck("%is_ar%1200")
   Global("IS#BT","GLOBAL",4)
 THEN
   RESPONSE #100
@@ -193,7 +193,7 @@ END
 // 9), so the quest never stalls. IS#BTTalked stays 0: Corlen does not yield.
 IF
   InParty(Myself)
-  AreaCheck("AR1200")
+  AreaCheck("%is_ar%1200")
   Dead("IS#BTFEN")
   Global("IS#BT","GLOBAL",4)
   Global("IS#BTTalk","GLOBAL",0)
@@ -209,7 +209,7 @@ END
 // address known (IS#BT 5): Corlen and his three men, neutral until his talk
 // (bg1/baf/IS#BTLDR.baf). AR1312 has no area script of its own.
 IF
-  AreaCheck("AR1312")
+  AreaCheck("%is_ar%1312")
   InParty(Myself)
   Global("IS#BT","GLOBAL",5)
   Global("IS#BTGang","GLOBAL",0)

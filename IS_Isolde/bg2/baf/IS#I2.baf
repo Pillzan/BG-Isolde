@@ -262,7 +262,7 @@ IF
   Global("IS#I2Quest","GLOBAL",0)
   Global("IS#I2Clue","GLOBAL",0)
   GlobalGT("IS#I2Friend","GLOBAL",5)
-  GlobalGT("Chapter","GLOBAL",1)
+  GlobalGT("Chapter","GLOBAL",%is_ch_1%)
   OR(8)
     AreaCheck("AR0020")
     AreaCheck("AR0300")

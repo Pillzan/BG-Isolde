@@ -14,8 +14,8 @@
 // is ED#ELARA.
 
 // --- 1 (Isolde opens): what Elara prays for ---------------------------------
-CHAIN IF ~IsValidForPartyDialogue("ED#ELARA")
-See("ED#ELARA")
+CHAIN IF ~IsValidForPartyDialogue("%is_elara_dv%")
+See("%is_elara_dv%")
 Global("IS#BElara","GLOBAL",0)
 RealGlobalTimerExpired("IS#BElaraTimer","GLOBAL")~ THEN ~IS#ISOLB~ is_elara1
   @400 DO ~%is_banter_next%~
@@ -43,8 +43,8 @@ RealGlobalTimerExpired("IS#BElaraTimer","GLOBAL")~ THEN ~ED#ELARB~ is_elara2
 EXIT
 
 // --- 3 (Isolde opens): courage ----------------------------------------------
-CHAIN IF ~IsValidForPartyDialogue("ED#ELARA")
-See("ED#ELARA")
+CHAIN IF ~IsValidForPartyDialogue("%is_elara_dv%")
+See("%is_elara_dv%")
 Global("IS#BElara","GLOBAL",2)
 RealGlobalTimerExpired("IS#BElaraTimer","GLOBAL")~ THEN ~IS#ISOLB~ is_elara3
   @420 DO ~%is_banter_next%~
@@ -73,8 +73,8 @@ RealGlobalTimerExpired("IS#BElaraTimer","GLOBAL")~ THEN ~ED#ELARB~ is_elara4
 EXIT
 
 // --- 5 (Isolde opens, Chapter 3+): fathers ----------------------------------
-CHAIN IF ~IsValidForPartyDialogue("ED#ELARA")
-See("ED#ELARA")
+CHAIN IF ~IsValidForPartyDialogue("%is_elara_dv%")
+See("%is_elara_dv%")
 GlobalGT("CHAPTER","GLOBAL",2)
 Global("IS#BElara","GLOBAL",4)
 RealGlobalTimerExpired("IS#BElaraTimer","GLOBAL")~ THEN ~IS#ISOLB~ is_elara5
@@ -105,8 +105,8 @@ RealGlobalTimerExpired("IS#BElaraTimer","GLOBAL")~ THEN ~ED#ELARB~ is_elara6
 EXIT
 
 // --- 7 (Isolde opens, Chapter 3+): Athkatla ---------------------------------
-CHAIN IF ~IsValidForPartyDialogue("ED#ELARA")
-See("ED#ELARA")
+CHAIN IF ~IsValidForPartyDialogue("%is_elara_dv%")
+See("%is_elara_dv%")
 GlobalGT("CHAPTER","GLOBAL",2)
 Global("IS#BElara","GLOBAL",6)
 RealGlobalTimerExpired("IS#BElaraTimer","GLOBAL")~ THEN ~IS#ISOLB~ is_elara7

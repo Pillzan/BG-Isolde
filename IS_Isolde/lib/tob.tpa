@@ -112,7 +112,7 @@ OUTER_SPRINT is_i25_romother_done ~SetGlobal("IS#I2RomOther","GLOBAL",2) RealSet
 // carries, +1 (IS#MERC2) or +3 (IS#MERC3), equipped or in her pack or in a
 // companion's: the speaker takes it from the party and destroys it, Isolde
 // destroys any copy still on her, gets IS#MERC5 and re-arms.
-OUTER_SPRINT is_i25_merc5 ~TakePartyItem("IS#MERC2") TakePartyItem("IS#MERC3") DestroyItem("IS#MERC2") DestroyItem("IS#MERC3") ActionOverride("IS#I2",DestroyItem("IS#MERC2")) ActionOverride("IS#I2",DestroyItem("IS#MERC3")) GiveItemCreate("IS#MERC5","IS#I2",0,0,0) ActionOverride("IS#I2",EquipMostDamagingMelee())~
+OUTER_SPRINT is_i25_merc5 ~TakePartyItem("IS#MERC2") TakePartyItem("IS#MERC3") DestroyItem("IS#MERC2") DestroyItem("IS#MERC3") ActionOverride("%is_dv%",DestroyItem("IS#MERC2")) ActionOverride("%is_dv%",DestroyItem("IS#MERC3")) GiveItemCreate("IS#MERC5","%is_dv%",0,0,0) ActionOverride("%is_dv%",EquipMostDamagingMelee())~
 // Every branch of Aldren's follow-up ends this way (IS#I25Ald 20 = done).
 OUTER_SPRINT is_i25_ald_done ~SetGlobal("IS#I25Ald","GLOBAL",20) RealSetGlobalTimer("IS#I25Timer","GLOBAL",%is_tob_talk_delay%) %is_i25_merc5%~
 // A choice against her wish: IS#I2Against 1, and the ToB reconciliation waits
@@ -195,12 +195,12 @@ COMPILE EVALUATE_BUFFER ~IS_Isolde/tob/dlg/aldren.d~
 COPY ~IS_Isolde/tob/baf/aldt.baf~ ~override/IS#ALDT.BCS~
   EVALUATE_BUFFER
   COMPILE_BAF_TO_BCS
-COMPILE ~IS_Isolde/tob/dlg/fatesp.d~
+COMPILE EVALUATE_BUFFER ~IS_Isolde/tob/dlg/fatesp.d~
 
 // Banters (tob/dlg/banters.d): creates IS#I25B and appends the openings of
 // Sarevok, Imoen and Viconia to their own ToB banter files (BSAREV25, BIMOEN25,
 // BVICON25); BJAHEI25 gains Jaheira's replies. Each plays once (IS#I25B<Name>).
-COMPILE ~IS_Isolde/tob/dlg/banters.d~
+COMPILE EVALUATE_BUFFER ~IS_Isolde/tob/dlg/banters.d~
 
 // Banters with Elara Dawnshield, only if her mod's ToB component (ED_Elara) is
 // already installed. Elara's own lines go into her ToB banter file ED#E25B. A
@@ -216,10 +216,10 @@ END
 COMPILE EVALUATE_BUFFER ~IS_Isolde/tob/baf/IS#I225.baf~
 
 // Summoning: the pocket plane creates her once the Fate Spirit has been asked.
-EXTEND_TOP ~AR4500.BCS~ ~IS_Isolde/tob/baf/ar4500.baf~
+EXTEND_TOP ~AR4500.BCS~ ~IS_Isolde/tob/baf/ar4500.baf~ EVALUATE_BUFFER
 // Safety net: an Isolde carried over from SoA gets the ToB override script
 // even if the engine did not set it from PDIALOG.2DA.
-EXTEND_TOP ~IS#I2.BCS~ ~IS_Isolde/tob/baf/i2_switch.baf~
+EXTEND_TOP ~IS#I2.BCS~ ~IS_Isolde/tob/baf/i2_switch.baf~ EVALUATE_BUFFER
 // In ToB the dream script records every rest (IS#I2Rested 1), which the
 // vision, Rest's sign and the ToB reconciliation wait for.
 EXTEND_TOP ~IS#I2D.BCS~ ~IS_Isolde/tob/baf/i2d_tob.baf~
@@ -230,12 +230,12 @@ EXTEND_TOP ~IS#I2D.BCS~ ~IS_Isolde/tob/baf/i2d_tob.baf~
 // the 25 banter file).
 // -----------------------------------------------------------------------------
 COPY_EXISTING ~PDIALOG.2DA~ ~override~
-  REPLACE_TEXTUALLY ~^IS#I2 .*$~
-    ~IS#I2        IS#I2P             IS#I2J            IS#I2D         IS#I25P            IS#I25J               IS#I2D                IS#I225~
+  REPLACE_TEXTUALLY ~^%is_dv% .*$~
+    ~%is_dv%        IS#I2P             IS#I2J            IS#I2D         IS#I25P            IS#I25J               IS#I2D                IS#I225~
   BUT_ONLY
 
 COPY_EXISTING ~INTERDIA.2DA~ ~override~
-  REPLACE_TEXTUALLY ~^IS#I2 .*$~ ~IS#I2      IS#I2B    IS#I25B~
+  REPLACE_TEXTUALLY ~^%is_dv% .*$~ ~%is_dv%      IS#I2B    IS#I25B~
   BUT_ONLY
 
 // -----------------------------------------------------------------------------
@@ -368,4 +368,4 @@ COPY ~IS_Isolde/tob/epilogue.2da~ ~override/IS#EP5C.2DA~
   REPLACE ~IS_TEXT~ @6508
 
 // Epilogue blocks: on top, so the vanilla EndCredits block cannot run first.
-EXTEND_TOP ~AR6200.BCS~ ~IS_Isolde/tob/baf/ar6200.baf~
+EXTEND_TOP ~AR6200.BCS~ ~IS_Isolde/tob/baf/ar6200.baf~ EVALUATE_BUFFER

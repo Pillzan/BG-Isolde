@@ -1299,7 +1299,7 @@ PY
 TPA="$REPO_DIR/IS_Isolde/lib/tob.tpa"
 has "$TPA" 'FILE_EXISTS_IN_GAME ~ED#E25B.DLG~' "tob.tpa does not test for ED#E25B.DLG before the Elara banters"
 has "$TPA" 'COMPILE EVALUATE_BUFFER ~IS_Isolde/tob/dlg/elara.d~' "tob.tpa does not compile tob/dlg/elara.d"
-has "$TPA" 'COMPILE ~IS_Isolde/tob/dlg/banters.d~' "tob.tpa does not compile tob/dlg/banters.d"
+has "$TPA" 'COMPILE EVALUATE_BUFFER ~IS_Isolde/tob/dlg/banters.d~' "tob.tpa does not compile tob/dlg/banters.d"
 has "$TPA" 'PRINT @6100' "tob.tpa has no PRINT @6100 when ED#E25B.DLG is missing"
 has "$TPA" 'IS#I25BElaraTimer' "tob.tpa does not define the Elara banter timer"
 mkdir -p "$WORK/van"
