@@ -78,9 +78,9 @@ def profs(path):
         if op == 233: out[p2] = out.get(p2, 0) + p1
     return out
 t, base = profs(sys.argv[1]), profs(sys.argv[2])
-want = {101: 3, 97: 2, 112: 3}
+want = {101: 4, 97: 2, 112: 2}
 bad = []
-if t != want: bad.append("IS#I2T.CRE proficiencies %s, expected Mace 3, War Hammer 2, Sword and Shield 3 %s" % (t, want))
+if t != want: bad.append("IS#I2T.CRE proficiencies %s, expected Mace 4, War Hammer 2, Sword and Shield 2 %s" % (t, want))
 if sum(t.values()) - sum(base.values()) != 2: bad.append("IS#I2T.CRE does not have two proficiency pips more than IS#I2.CRE (%s vs %s)" % (t, base))
 for b in bad: print("check: " + b)
 sys.exit(1 if bad else 0)

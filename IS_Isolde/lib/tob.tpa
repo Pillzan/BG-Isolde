@@ -257,7 +257,8 @@ COPY_EXISTING ~INTERDIA.2DA~ ~override~
 // death variable (IS#I2), so every global and Dead() check carries on.
 // Proficiencies: a multiclass Fighter gains a slot every 3 levels, so levels
 // 9 and 12 add two pips to IS#I2's Mace 3, War Hammer 1, Sword and Shield
-// Style 2 (lib/bg2.tpa): War Hammer 2 and Sword and Shield Style 3.
+// Style 2 (lib/bg2.tpa): War Hammer 2 and Mace 4. Sword and Shield Style stays
+// at 2: STYLBONU.2DA has no row for a third pip.
 // -----------------------------------------------------------------------------
 COPY_EXISTING ~IS#I2.CRE~ ~override/IS#I2T.CRE~
   WRITE_LONG  0x18 2500000      // current XP (Fighter 13 / Cleric 13)
@@ -292,7 +293,7 @@ COPY_EXISTING ~IS#I2.CRE~ ~override/IS#I2T.CRE~
   ADD_MEMORIZED_SPELL ~SPPR607~ #5 ~priest~     // Heal
   ADD_MEMORIZED_SPELL ~SPPR609~ #5 ~priest~     // False Dawn
   LPF ALTER_EFFECT INT_VAR match_opcode = 233 match_parameter2 = 97  parameter1 = 2 END // War Hammer
-  LPF ALTER_EFFECT INT_VAR match_opcode = 233 match_parameter2 = 112 parameter1 = 3 END // Sword and Shield Style
+  LPF ALTER_EFFECT INT_VAR match_opcode = 233 match_parameter2 = 101 parameter1 = 4 END // Mace
   BUT_ONLY
 
 // -----------------------------------------------------------------------------
