@@ -925,12 +925,14 @@ END
 // tracks add their own start blocks here.
 // =============================================================================
 
-// A quest clue talk is ready.
+// A quest clue talk is ready. Not inside the crypt (AR0807): clue 2 stops the
+// party at its door, so it waits until the party is outside.
 IF
   InParty(Myself)
   OR(2)
     Global("IS#I2Clue","GLOBAL",1)
     Global("IS#I2Clue","GLOBAL",3)
+  !AreaCheck("AR0807")
   IsValidForPartyDialogue(Myself)
   IsValidForPartyDialogue(Player1)
   CombatCounter(0)

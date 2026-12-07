@@ -145,7 +145,8 @@ END
 // that script does not exist, the installer creates it from the block alone. If
 // the header names no script, the ARE is patched in place to name one after
 // the area, and that script is created. (An area already visited in a saved
-// game keeps its saved header, so such a script runs only in new games.)
+// game keeps its saved header, so such a script runs only in games where the
+// area has not been visited yet.)
 DEFINE_ACTION_FUNCTION IS_AREA_BLOCK
   STR_VAR area = ~~
           baf  = ~~
