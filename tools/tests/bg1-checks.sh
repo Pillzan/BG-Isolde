@@ -156,7 +156,7 @@ SPAWN_SCRIPT=$(python3 -I -c '
 import sys; d = open(sys.argv[1], "rb").read()
 print(d[0x94:0x9c].split(b"\0", 1)[0].decode("latin-1").upper())' "$A" 2>/dev/null)
 [ -n "$SPAWN_SCRIPT" ] || fail "could not read the area script name of Nashkel's ARE"
-GATE_FILES="$SPAWN_SCRIPT.BCS IS#ISOLB.DLG IS#ISOLJ.DLG BIMOEN.DLG BXZAR.DLG BJAHEI.DLG BVICON.DLG BASSIL.DLG BRAGE.DLG MULAHE.DLG KORAX.DLG ULCAST.DLG DAVAEO.DLG NEB.DLG SAREVO.DLG"
+GATE_FILES="$SPAWN_SCRIPT.BCS IS#ISOLB.DLG IS#ISOLJ.DLG BIMOEN.DLG BXZAR.DLG BJAHEI.DLG BVICON.DLG BASSIL.DLG BRAGE.DLG MULAHE.DLG KORAX.DLG ULCAST.DLG DAVAEO.DLG NEB.DLG SAREVO.DLG NIMBUL.DLG WINSKI.DLG GORION3.DLG ANGELO.DLG ENDER.DLG CYTHAN.DLG PRISM.DLG DELTAN2.DLG"
 HAVE_ELARA=0
 find "$GAME_DIR/override" -maxdepth 1 -type f -iname 'ED#ELARB.DLG' | grep -q . && HAVE_ELARA=1
 [ "$HAVE_ELARA" = 1 ] && GATE_FILES="$GATE_FILES ED#ELARB.DLG"
@@ -168,7 +168,8 @@ done
   xargs -0 "$WEIDU" --game . --use-lang en_US --noautoupdate --nofrom --out out >"$WORK/decompile.log" 2>&1)
 O="$WORK/out"
 [ -f "$O/$SPAWN_SCRIPT.baf" ] || fail "could not decompile $SPAWN_SCRIPT.BCS"
-gate_all "$O" "$O/$SPAWN_SCRIPT.baf" "$O/BASSIL.d" "$O/BRAGE.d" "$O/MULAHE.d" "$O/KORAX.d" "$O/ULCAST.d" "$O/DAVAEO.d" "$O/NEB.d" "$O/SAREVO.d"
+gate_all "$O" "$O/$SPAWN_SCRIPT.baf" "$O/BASSIL.d" "$O/BRAGE.d" "$O/MULAHE.d" "$O/KORAX.d" "$O/ULCAST.d" "$O/DAVAEO.d" "$O/NEB.d" "$O/SAREVO.d" "$O/NIMBUL.d" "$O/WINSKI.d" "$O/GORION3.d" "$O/ANGELO.d" "$O/ENDER.d" "$O/CYTHAN.d" "$O/PRISM.d" "$O/DELTAN2.d"
+gate_ict_actions "$O" IS#ISOLJ
 gate_talk_states "$O/IS#ISOLJ.d"
 gate_flirt "$O/IS#ISOLJ.d"
 gate_talk9 "$O/IS#ISOL.baf" "$O/IS#ISOLJ.d"

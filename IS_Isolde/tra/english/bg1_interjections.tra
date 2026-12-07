@@ -1,4 +1,5 @@
-// Isolde's interjections (bg1/dlg/interjections.d). Range @600-@699.
+// Isolde's interjections (bg1/dlg/interjections.d). Ranges @600-@699 and
+// @4600-@4679.
 
 // Bassilus and his undead "family"
 @600  = ~Those are not your family, Bassilus. Those are people who were promised rest, and you broke the promise. Jergal has their names. He will have yours as well.~
@@ -23,3 +24,29 @@
 
 // Sarevok
 @670  = ~Gorion's account was closed honestly, Sarevok. He died standing between you and his child. Yours will read differently, and I'll be there to see it written.~
+
+// Main story (@4600-@4679)
+
+// NIMBUL
+@4600 = ~You are not Death. I have worked for Death. He is quieter, he keeps better time, and he has never once asked to be paid.~
+
+// WINSKI
+@4610 = ~You tutored a man in murder and expect a chapter in history. You will get a line in the ledger. It will not be long, and it will not be flattering.~
+
+// GORION3
+@4620 = ~Careful, <CHARNAME>. A dead man's voice is the easiest thing in the world to borrow and the hardest to refuse. Watch what he asks of you, not how he sounds.~
+
+// ANGELO
+@4630 = ~Judge, jury and executioner. That is three offices in one man, and Jergal will be auditing every one of them.~
+
+// ENDER
+@4640 = ~It is not time. I would know; it is rather my profession. Sit up, and stop rehearsing.~
+
+// CYTHAN
+@4650 = ~You would die to be his favorite again. He will not notice. I will, if it comes to that, and I will take no pleasure in it.~
+
+// PRISM
+@4660 = ~Whoever she is, you are carving her out of your own last days. Eat something. A masterpiece with a dead sculptor beside it is only a headstone.~
+
+// DELTAN2
+@4670 = ~Slowly, Your Grace. You have been closer to my ledger than you know, and I would prefer not to open it again before we reach the harbor.~

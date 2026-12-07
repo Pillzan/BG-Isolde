@@ -63,7 +63,55 @@ gate_all() {
   gate_blocks "$1/IS#BTLDR.baf" 'StartDialog' "IS#BTLDR.BCS talk start"
   gate_blocks "$2" 'CreateCreature("IS#ISOL"' "Isolde spawn block"
   shift 2
-  gate_ict_transitions 8 'IS#I(Bassilus|Brage|Mulahey|Korax|Ulcaster|Davaeorn|Neb|Sarevok)' "$@"
+  gate_ict_transitions 16 'IS#I(Bassilus|Brage|Mulahey|Korax|Ulcaster|Davaeorn|Neb|Sarevok|Nimbul|Winski|Gorion|Angelo|Ender|Cythan|Prism|Eltan)' "$@"
+}
+
+# gate_ict_actions OUTDIR JOIN: the main-story interjections must not move any
+# vanilla action to Isolde. JOIN is the join file that holds her lines (IS#ISOLJ,
+# or IS#I2J after EET_end). For each of the eight dialogues, the state of JOIN
+# that its interjection transition leads to has no transition with an action.
+# DELTAN2 state 0 is the one with actions (I_C_T2): the interjection transition
+# and both vanilla transitions keep them on Duke Eltan, so he and nobody else
+# hands over the items and is destroyed.
+gate_ict_actions() {
+  python3 -I - "$1" "$2" <<'EOF2' || fail "main-story interjections: vanilla actions"
+import re, sys, os
+out, join = sys.argv[1], sys.argv[2]
+bad = []
+def states(name):
+    p = os.path.join(out, name + ".d")
+    if not os.path.exists(p):
+        bad.append("%s.d was not decompiled" % name); return {}
+    t = re.sub(r'/\*.*?\*/', '', open(p, encoding="latin-1").read(), flags=re.S)
+    return {label: [x for x in re.split(r"(?m)^\s+(?=IF ~)", body) if x.startswith("IF ~")]
+            for label, body in re.findall(r"^IF (?:WEIGHT #-?\d+\s*)?~[^~]*~ THEN BEGIN (\d+)[^\n]*\n(.*?)^END$", t, re.M | re.S)}
+isolde = states(join)
+for dlg, g in (("NIMBUL", "Nimbul"), ("WINSKI", "Winski"), ("GORION3", "Gorion"), ("ANGELO", "Angelo"),
+               ("ENDER", "Ender"), ("CYTHAN", "Cythan"), ("PRISM", "Prism"), ("DELTAN2", "Eltan")):
+    st = states(dlg)
+    hits = [x for trs in st.values() for x in trs if 'SetGlobal("IS#I%s","GLOBAL",1)' % g in x]
+    if len(hits) != 1:
+        bad.append("%s has %d transitions into her IS#I%s line, expected 1" % (dlg, len(hits), g)); continue
+    m = re.search(r'EXTERN ~(IS#ISOLJ|IS#I2J)~ (\d+)', hits[0])
+    if not m or m.group(2) not in isolde:
+        bad.append("%s: the interjection does not lead into %s" % (dlg, join)); continue
+    for x in isolde[m.group(2)]:
+        if re.search(r'\bDO ~', x):
+            bad.append("%s: her state %s of %s has an action: %s" % (dlg, m.group(2), join, " ".join(x.split())))
+eltan = states("DELTAN2").get("0", [])
+if len(eltan) != 3:
+    bad.append("DELTAN2 state 0 has %d transitions, expected 3 (two vanilla, one into her line)" % len(eltan))
+for x in eltan:
+    for a in ('GiveItemCreate("MISC55",LastTalkedToBy', 'GiveItemCreate("SCRL2R",LastTalkedToBy', 'AddJournalEntry(', 'DestroySelf()'):
+        if x.count(a) != 1:
+            bad.append("DELTAN2 state 0: a transition has %s %d times: %s" % (a, x.count(a), " ".join(x.split())))
+for label, trs in isolde.items():
+    if any('"MISC55"' in x or '"SCRL2R"' in x for x in trs):
+        bad.append("%s state %s hands out Eltan's items" % (join, label))
+for b in bad:
+    print("check: " + b)
+sys.exit(1 if bad else 0)
+EOF2
 }
 
 # gate_elara_bt FILE...: her two Elara lines in The Body Trade (IS#BTElaraLdr in
