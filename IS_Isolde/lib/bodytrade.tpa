@@ -152,6 +152,8 @@ COPY_EXISTING ~SCRL2L.ITM~ ~override/IS#BTNOT.ITM~
   SAY NAME2 @6897
   SAY UNIDENTIFIED_DESC @6898
   SAY IDENTIFIED_DESC @6898
+  READ_LONG 0x18 is_flags
+  WRITE_LONG 0x18 (is_flags BOR 0x1)  // critical item: it cannot be sold
   WRITE_LONG  0x34 0               // price
   WRITE_SHORT 0x42 0               // lore to identify: none needed
   BUT_ONLY
@@ -163,6 +165,8 @@ COPY_EXISTING ~BOOK09.ITM~ ~override/IS#LEDG.ITM~
   SAY NAME2 @6895
   SAY UNIDENTIFIED_DESC @6896
   SAY IDENTIFIED_DESC @6896
+  READ_LONG 0x18 is_flags
+  WRITE_LONG 0x18 (is_flags BOR 0x1)  // critical item: it cannot be sold
   WRITE_LONG  0x34 0               // price
   WRITE_SHORT 0x42 0               // lore to identify: none needed
   BUT_ONLY
@@ -403,7 +407,7 @@ COMPILE EVALUATE_BUFFER ~IS_Isolde/bg1/dlg/bodytrade.d~
 // state label resolves only within one COMPILE (and not at all for states
 // APPENDed in the same one), so the two states are found here by the string
 // they say and passed in by number.
-ACTION_IF (FILE_EXISTS_IN_GAME ~ED#ELARB.DLG~) BEGIN
+ACTION_IF (FILE_EXISTS_IN_GAME ~ED#ELARB.DLG~ AND FILE_EXISTS_IN_GAME ~ED#ELARJ.DLG~) BEGIN
   LAF IS_BT_STATE_SAYING INT_VAR strref = RESOLVE_STR_REF(@6831) STR_VAR dlg = ~IS#BTLDR~ RET is_bt_ldr_talk = state END
   LAF IS_BT_STATE_SAYING INT_VAR strref = RESOLVE_STR_REF(@6875) STR_VAR dlg = ~IS#ISOLJ~ RET is_bt_bury_thanks = state END
   COMPILE EVALUATE_BUFFER ~IS_Isolde/bg1/dlg/bodytrade_elara.d~
@@ -414,5 +418,5 @@ END
 // into BGEE.LUA). Each entry's first line repeats the title, as vanilla
 // entries do.
 // -----------------------------------------------------------------------------
-ADD_JOURNAL TITLE (@6700) @6701 @6702 @6705 @6706 @6707 @6708 @6709
-  @6790 @6791 @6792 @6793 @6794 @6795 @6796 @6797
+ADD_JOURNAL TITLE (@6700) @6903 @6701 @6702 @6705 @6706 @6707 @6708 @6709
+  @6790 @6791 @6792 @6904 @6793 @6794 @6795 @6796 @6797

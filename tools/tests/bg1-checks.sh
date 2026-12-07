@@ -61,6 +61,15 @@ if os.path.exists(tra):
             bad.append("bg1_quest.tra mentions '%s' (BG2 spoiler)" % w)
 else:
     bad.append("IS_Isolde/tra/english/bg1_quest.tra is missing")
+# Elara's lines compile into ED#ELARJ, so both her files must be required.
+tpa = open(os.path.join(repo, "IS_Isolde/lib/bodytrade.tpa")).read()
+if not re.search(r'ACTION_IF \(FILE_EXISTS_IN_GAME ~ED#ELARB\.DLG~ AND FILE_EXISTS_IN_GAME ~ED#ELARJ\.DLG~\)', tpa):
+    bad.append("bodytrade.tpa must require both ED#ELARB.DLG and ED#ELARJ.DLG before compiling Elara's lines")
+# The ledger and the note are critical items (item flags bit 0): never sold.
+for item in ("IS#BTNOT", "IS#LEDG"):
+    m = re.search(r'COPY_EXISTING ~[^~]+~ ~override/%s\.ITM~(.*?)BUT_ONLY' % re.escape(item), tpa, re.S)
+    if not m or not re.search(r'WRITE_LONG 0x18 \(is_flags BOR 0x1\)', m.group(1)):
+        bad.append("bodytrade.tpa does not set the critical flag (0x18 BOR 0x1) on %s" % item)
 for b in bad: print("check: " + b)
 sys.exit(1 if bad else 0)
 PY
@@ -75,16 +84,25 @@ import re, struct, sys, os
 ov = sys.argv[1]
 bad = []
 # file: (opening stage, the "after" state covers stages above it)
-want = {"IS#BTSEX.DLG": 1, "IS#BTCAR.DLG": 3, "IS#BTFEN.DLG": 4, "IS#BTLDR.DLG": 6}
-def ev(trig, v):
+# The fence has a third triggered state: the "after" line splits on IS#BTTalked
+# (he talked, or the party took his note without a word).
+want = {"IS#BTSEX.DLG": (1, 2), "IS#BTCAR.DLG": (3, 2), "IS#BTFEN.DLG": (4, 3), "IS#BTLDR.DLG": (6, 2)}
+def ev(trig, v, tk=0):
     terms = [t for t in re.split(r'\s*\n\s*|\s{2,}|(?<=\))\s+(?=!?\w+\()', trig.strip()) if t]
+    res = True
     for t in terms:
         m = re.fullmatch(r'Global(GT|LT)?\("IS#BT","GLOBAL",(\d+)\)', t)
-        if not m: return None
-        op, n = m.group(1), int(m.group(2))
-        if not (v == n if op is None else v > n if op == "GT" else v < n): return False
-    return True
-for f, stage in want.items():
+        if m:
+            op, n = m.group(1), int(m.group(2))
+            if not (v == n if op is None else v > n if op == "GT" else v < n): res = False
+            continue
+        m = re.fullmatch(r'Global\("IS#BTTalked","GLOBAL",(\d+)\)', t)
+        if m:
+            if tk != int(m.group(1)): res = False
+            continue
+        return None
+    return res
+for f, (stage, ntrig) in want.items():
     p = os.path.join(ov, f)
     if not os.path.exists(p):
         bad.append("override/%s missing" % f); continue
@@ -96,21 +114,22 @@ for f, stage in want.items():
         if ti >= 0:
             o, l = struct.unpack_from("<II", d, sto + ti * 8)
             trigs.append((i, d[o:o + l].decode("latin1").strip()))
-    if len(trigs) != 2:
-        bad.append("%s has %d states with a trigger; want exactly 2 (the opening and the after state): %s" % (f, len(trigs), trigs))
+    if len(trigs) != ntrig:
+        bad.append("%s has %d states with a trigger; want exactly %d: %s" % (f, len(trigs), ntrig, trigs))
         continue
     for i, t in trigs:
         if ev(t, 0) is None:
             bad.append("%s state %d has an unexpected trigger %r" % (f, i, t))
     if any(ev(t, 0) is None for i, t in trigs): continue
     for v in range(0, 11):
-        on = [i for i, t in trigs if ev(t, v)]
+      for tk in (0, 1):
+        on = [i for i, t in trigs if ev(t, v, tk)]
         if len(on) > 1:
-            bad.append("%s: states %s can both open at IS#BT %d" % (f, on, v))
+            bad.append("%s: states %s can both open at IS#BT %d, IS#BTTalked %d" % (f, on, v, tk))
         if v == stage and not on:
             bad.append("%s: no state opens at IS#BT %d" % (f, v))
         if v > stage and not on:
-            bad.append("%s: no after state opens at IS#BT %d" % (f, v))
+            bad.append("%s: no after state opens at IS#BT %d, IS#BTTalked %d" % (f, v, tk))
 for b in bad: print("check: " + b)
 sys.exit(1 if bad else 0)
 PY
@@ -154,6 +173,12 @@ for f in ("IS#ISOLJ.d", "IS#BTSEX.d", "IS#BTCAR.d", "IS#BTFEN.d", "IS#BTLDR.d"):
         # holds vanilla transitions copied by her interjections.
         if re.search(r'SetGlobal\("IS#BT', x):
             dlg |= {int(r) for r in re.findall(r'(?:UN)?SOLVED_JOURNAL #(\d+)', x)}
+# The first entry (IS#BT 1) is written by Isolde's script, where the sexton
+# is created: AddJournalEntry with a tra string, type QUEST.
+baf_j = {int(r) for r in re.findall(r'AddJournalEntry\((\d+),QUEST\)', open(os.path.join(out, "IS#ISOL.baf"), encoding="latin1").read())}
+if len(baf_j) != 1:
+    bad.append("IS#ISOL.BCS must write exactly one journal entry (the first one, with the sexton); found %s" % sorted(baf_j))
+dlg |= baf_j
 lua = os.path.join(game, "override/BGEE.LUA")
 if title is None:
     bad.append("dialog.tlk has no string 'The Body Trade'")
@@ -466,8 +491,17 @@ for v in sorted(set(re.findall(r'SetGlobal\("IS#BTTalk","GLOBAL",(\d+)\)', baf))
     extra = [re.sub(r'\s+', ' ', t.replace(term, '')).strip() for t, n, b in states(isolj) if term in t]
     if not extra:
         fail("IS#ISOLJ has no state for IS#BTTalk %s" % v)
-    elif '' not in extra and not any(('!' + e) in extra for e in extra):
-        fail("the IS#ISOLJ states for IS#BTTalk %s can all be false: the start block would loop" % v)
+        continue
+    # Exhaustive over the extra conditions: for every truth assignment at
+    # least one state's extras hold (otherwise the start block would loop).
+    terms = [re.findall(r'!?\w+\((?:[^()]|\([^()]*\))*\)', e) for e in extra]
+    atoms = sorted({x.lstrip('!') for ts in terms for x in ts})
+    for bits in range(2 ** len(atoms)):
+        val = {a: bool(bits >> i & 1) for i, a in enumerate(atoms)}
+        if not any(all(val[x.lstrip('!')] != x.startswith('!') for x in ts) for ts in terms):
+            fail("the IS#ISOLJ states for IS#BTTalk %s can all be false (%s): the start block would loop"
+                 % (v, [a for a in atoms if val[a]]))
+            break
 
 # No BG2 spoilers in the new text.
 for name, text in (("IS#BTCAR", car), ("IS#ISOLJ", isolj)):
@@ -634,7 +668,10 @@ for lst, kind in ((nb, "note"), (db, "dead-fence")):
 if nv and dv and nv != dv: fail("the note and dead-fence blocks raise different talks (%s, %s)" % (nv, dv))
 if nv:
     ns = entries("IS#ISOLJ", r'(?s)^(?=.*Global\("IS#BTTalk","GLOBAL",%s\))(?=.*(?<!!)PartyHasItem\("IS#BTNOT"\))' % nv)
-    ds = entries("IS#ISOLJ", r'(?s)^(?=.*Global\("IS#BTTalk","GLOBAL",%s\))(?=.*!\s*PartyHasItem\("IS#BTNOT"\))' % nv)
+    ds = entries("IS#ISOLJ", r'(?s)^(?=.*Global\("IS#BTTalk","GLOBAL",%s\))(?=.*!\s*PartyHasItem\("IS#BTNOT"\))(?=.*(?<!!)Dead\("IS#BTFEN"\))' % nv)
+    # The same talk with the fence alive: neutral, and it keeps the quest
+    # moving (IS#BTTalk 0, IS#BT stays 4 so his own talk still gives the address).
+    als = entries("IS#ISOLJ", r'(?s)^(?=.*Global\("IS#BTTalk","GLOBAL",%s\))(?=.*!\s*PartyHasItem\("IS#BTNOT"\))(?=.*!\s*Dead\("IS#BTFEN"\))' % nv)
     if not ns: fail("IS#ISOLJ has no note state (IS#BTTalk %s with PartyHasItem IS#BTNOT)" % nv)
     if not ds: fail("IS#ISOLJ has no dead-fence state (IS#BTTalk %s without IS#BTNOT)" % nv)
     def note5(x):
@@ -649,6 +686,22 @@ if nv:
         return ('SetGlobal("IS#BTTalk","GLOBAL",0)' in x and 'SetGlobal("IS#BT","GLOBAL"' not in x
                 and "search" in j and "note" in j and "Docks" in j)
     for node in ds: walk(node, search, "dead-fence talk")
+    if not als: fail('IS#ISOLJ has no live-fence state (IS#BTTalk %s without IS#BTNOT, !Dead("IS#BTFEN"))' % nv)
+    def alive(x):
+        "IS#BTTalk 0 and a journal entry, IS#BT unchanged"
+        return ('SetGlobal("IS#BTTalk","GLOBAL",0)' in x and 'SetGlobal("IS#BT","GLOBAL"' not in x and journal(x))
+    for node in als: walk(node, alive, "live-fence talk")
+    for a_ in ds:
+        for b_ in als:
+            if graph[a_][0] == graph[b_][0]: fail("the dead-fence and live-fence states share a trigger")
+    # The fence's repeat lines (fn_after): one when he talked, one when he did not.
+    fa = [(t, b) for t, n_, b in states(fen) if 'GlobalGT("IS#BT","GLOBAL",4)' in t]
+    f1 = [b for t, b in fa if re.search(r'(?<!!)Global\("IS#BTTalked","GLOBAL",1\)', t)]
+    f0 = [b for t, b in fa if re.search(r'(?<!!)Global\("IS#BTTalked","GLOBAL",0\)', t)]
+    if len(f1) != 1 or len(f0) != 1 or len(fa) != 2:
+        fail("IS#BTFEN needs one after state for IS#BTTalked 1 and one for IS#BTTalked 0")
+    elif re.search(r'SAY #(\d+)', f1[0]).group(1) == re.search(r'SAY #(\d+)', f0[0]).group(1):
+        fail("the fence's two after states say the same line")
     # Path walk "the fence dies before he talks": dead block -> search talk ->
     # the party loots the note -> note block -> note talk -> IS#BT 5.
     if dv == nv and ds and ns:
@@ -771,7 +824,26 @@ else:
 # bodies (IS#BTTalk 4); without, a journal entry and IS#BTTalk 6.
 CANON = "Taken at the cemetery gate after the trouble: one old priest, for H. personally. Paid double."
 ly = entries("IS#ISOLJ", r'(?s)^(?=.*Global\("IS#BTTalk","GLOBAL",3\))(?=.*(?<!!)PartyHasItem\("IS#LEDG"\))')
-ln = entries("IS#ISOLJ", r'(?s)^(?=.*Global\("IS#BTTalk","GLOBAL",3\))(?=.*!\s*PartyHasItem\("IS#LEDG"\))')
+ln_all = entries("IS#ISOLJ", r'(?s)^(?=.*Global\("IS#BTTalk","GLOBAL",3\))(?=.*!\s*PartyHasItem\("IS#LEDG"\))')
+# Two states without the ledger: the Fist path (IS#BTLeader 1: she got it back
+# from the sergeant, never ending at IS#BTTalk 6) and every other path.
+lf = [n_ for n_ in ln_all if re.search(r'(?<!!)Global\("IS#BTLeader","GLOBAL",1\)', graph[n_][0])]
+ln = [n_ for n_ in ln_all if n_ not in lf]
+if len(lf) != 1: fail("IS#ISOLJ needs one Fist ledger fallback state (IS#BTTalk 3, !PartyHasItem IS#LEDG, IS#BTLeader 1); found %d" % len(lf))
+for n_ in ln:
+    if not re.search(r'!\s*Global\("IS#BTLeader","GLOBAL",1\)', graph[n_][0]):
+        fail("the ledger-missing state must exclude IS#BTLeader 1 (the Fist fallback)")
+for n_ in lf:
+    for x in graph[n_][1]:
+        c = nocomm(x)
+        tgt = re.search(r'\bGOTO (\d+)', c)
+        if 'GiveItemCreate("IS#LEDG"' not in x or not tgt or ("IS#ISOLJ", tgt.group(1)) not in ly:
+            fail("the Fist fallback must GiveItemCreate IS#LEDG and go on to the ledger talk (it must not end at IS#BTTalk 6)")
+        if 'SetGlobal("IS#BTTalk","GLOBAL",6)' in x:
+            fail("the Fist fallback sets IS#BTTalk 6")
+# The Fist reply: Corlen drops his inventory before he is destroyed.
+if not re.search(r'DropInventory\(\)\s*DestroySelf\(\)', ldr):
+    fail("IS#BTLDR: the Fist transition must run DropInventory() before DestroySelf()")
 if not ly: fail("IS#ISOLJ has no ledger state (IS#BTTalk 3 with PartyHasItem IS#LEDG)")
 if not ln: fail("IS#ISOLJ has no ledger-missing state (IS#BTTalk 3 without IS#LEDG)")
 if CANON not in isolj: fail("IS#ISOLJ does not contain the ledger line verbatim")
@@ -805,8 +877,8 @@ for node in ln: walk(node, wait6, "ledger-missing talk")
 eo = entries("IS#ISOLJ", r'(?<!!)Global\("IS#BTTalk","GLOBAL",5\)')
 if not eo: fail("IS#ISOLJ has no state for IS#BTTalk 5 (the end)")
 def done(x):
-    "IS#BT 10, IS#BTTalk 0, IS#JERG, AddexperienceParty(2500) and SOLVED_JOURNAL"
-    return ('SetGlobal("IS#BT","GLOBAL",10)' in x and 'SetGlobal("IS#BTTalk","GLOBAL",0)' in x
+    "IS#BT 10, IS#BTTalk 0, IS#JERG, AddexperienceParty(2500), the ledger removed once and SOLVED_JOURNAL"
+    return (x.count('TakePartyItem("IS#LEDG")') == 1 and x.count('DestroyItem("IS#LEDG")') == 1 and'SetGlobal("IS#BT","GLOBAL",10)' in x and 'SetGlobal("IS#BTTalk","GLOBAL",0)' in x
             and 'GiveItemCreate("IS#JERG"' in x and 'AddexperienceParty(2500)' in x and 'SOLVED_JOURNAL' in x
             and 'UNSOLVED_JOURNAL' not in x)
 for node in eo: walk(node, done, "end talk")
@@ -846,6 +918,9 @@ l = itm("IS#LEDG.ITM")
 if not l: fail("override/IS#LEDG.ITM missing")
 elif CANON not in s(struct.unpack_from("<i", l, 0x54)[0]) or "H., at the old cemetery, Athkatla" not in s(struct.unpack_from("<i", l, 0x54)[0]):
     fail("IS#LEDG's description lacks the ledger line or 'H., at the old cemetery, Athkatla'")
+for nm_, it_ in (("IS#LEDG", l), ("IS#BTNOT", itm("IS#BTNOT.ITM"))):
+    if it_ and not struct.unpack_from("<I", it_, 0x18)[0] & 1:
+        fail("%s.ITM lacks the critical-item flag (0x18 bit 0)" % nm_)
 n = itm("IS#BTNOT.ITM")
 if not n: fail("override/IS#BTNOT.ITM missing")
 elif "Gantolandan's House" not in s(struct.unpack_from("<i", n, 0x54)[0]):

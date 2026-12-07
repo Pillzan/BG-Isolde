@@ -29,7 +29,7 @@ This part is for the Baldur's Gate: Enhanced Edition component. It tells the who
 
 - Chapter 3 or later (Isolde's fourth talk needs it).
 - Isolde has finished her **fourth friendship talk** (the one about Father Aldren only). In the scripts that is `IS#Talk` 8 or more.
-- Isolde is in the party for every step. The quest never advances without her, dismissing her only pauses it, and nothing is created twice if you take her back.
+- Isolde must be with you for the quest people to appear and for her own quest talks, so keep her in the party. The sexton, carter and fence dialogues themselves move the quest on without checking for her, but nobody new shows up while she is away. Dismissing her only pauses the quest, and nothing is created twice if you take her back.
 - The last part of the quest needs **Chapter 5 or later**, because the city of Baldur's Gate is shut before that.
 
 **The journal.** The quest has one journal title, "The Body Trade". Almost every step adds an entry that names where to go next, so you should never need this guide to know the next step. The entries are quoted below, in the order you see them. **A quest talk never blocks a friendship talk, and never uses its timer.** If both are ready, the friendship talk plays first and the quest talk follows right after.
@@ -53,9 +53,13 @@ This part is for the Baldur's Gate: Enhanced Edition component. It tells the who
 
 > "That man is arguing with a grave. Either he is mad or he is the sexton. Possibly both."
 
+The moment he appears, your journal gets the quest's first entry, "The Body Trade":
+
+> **The Body Trade.** Isolde noticed the sexton of the Nashkel graveyard muttering about his graves. He may be worth a word.
+
 If you are already in Nashkel when the talk finishes, he appears at once. Reloading or leaving does not create him twice.
 
-**What you do.** Click the sexton and talk to him. He tells you that three fresh graves were opened in the last month, that the bodies were taken whole and the shrouds left behind. Choose any of three replies: "Who would want a body?", "Robbers who leave the rings? That's odd." or "That isn't our problem, old man." The third makes Isolde step in and say she is a priest of Jergal, and all three lead to the same place. He mentions a covered cart seen on the north road by a carter from Beregost, then walks to the grave. His talk opens the quest, and your journal gains:
+**What you do.** Click the sexton and talk to him. He tells you that three fresh graves were opened in the last month, that the bodies were taken whole and the shrouds left behind. Choose any of three replies: "Who would want a body?", "Robbers who leave the rings? That's odd." or "That isn't our problem, old man." The third makes Isolde step in and say she is a priest of Jergal, and all three lead to the same place. He mentions a covered cart seen on the north road by a carter from Beregost, then walks to the grave. His talk starts the quest proper, and your journal gains a second entry:
 
 > **The Body Trade.** The sexton of Nashkel says three fresh graves have been opened in the last month. The bodies were taken whole and the shrouds left behind in the holes. The town blames the mines and the restless dead; he blames the living. He went to stand by the last grave that was robbed, on the west side of the Nashkel graveyard, near the Temple of Helm. Isolde wants to look at it, so we should go there with her.
 
@@ -103,7 +107,7 @@ In Chapter 5 or later, the same entry without the last sentence ("Baldur's Gate 
 
 ### Step 3b: The city is still shut (before Chapter 5)
 
-In Chapters 3 and 4 the quest waits. Once you leave Beregost, Isolde says one line, once, and only if no other quest talk is waiting:
+In Chapters 3 and 4 the quest waits. The line fires when you leave the Beregost area map (AR3300) with the trail known. That also happens when you enter a building in Beregost, so you may hear it on your way into an inn or a shop. Isolde says one line, once, and only if no other quest talk is waiting:
 
 > "So the trail runs to the Docks of Baldur's Gate, and the city has shut its gates. (She sighs.) Waiting is the hardest part of this work. The dead have all the patience in the world; it's only the living who fidget. We'll go when the gates open."
 
@@ -122,7 +126,7 @@ It adds no journal entry. If the city opens (Chapter 5) before she says it, she 
 - **Threat.** "You'll tell us where those bodies come from, or you'll be the next specimen on that cart."
 - **Isolde's threat.** "Isolde, I think Master Quill would like to meet you." Only offered while she can talk.
 
-He then tells you the supplier works out of **Gantolandan's House**, in the district east of the Docks, past the warehouses; you go in by the street door; and the man in charge is called Corlen. After this, Isolde and the fence trade a line each, and he repeats that he has told you everything.
+He then tells you the supplier works out of **Gantolandan's House**, in the district east of the Docks, past the warehouses; you go in by the street door; and the man in charge is called Corlen. After this, Isolde and the fence trade a line each. If you click him again later, he says he has told you everything he knows and asks you to be frightening somewhere else. (That line plays only on a later click, and only if he really talked. If the party got the address from his note without a talk, for example by picking his pocket, he says a short neutral goodbye instead and claims nothing.)
 
 **Journal.**
 
@@ -141,6 +145,10 @@ The journal then reads:
 If the fence is dead and you have not taken his note, Isolde tells you once, while you are in the Docks, to search him. This adds its own journal entry (the quest stage does not change):
 
 > **The Body Trade.** The fence in the Docks of Baldur's Gate is dead, and he never told us where his goods came from. Isolde says a man in his trade writes his addresses down, because he trusts his suppliers even less than his memory. We should search his body, in the street of the Docks where he fell, for a note.
+
+If you had the note but no longer have it in the party (sold, dropped or lost) while the fence is still alive, Isolde's talk says so instead of telling you to search a body: she points out that he is alive and can be asked for the address. This adds its own journal entry, and the quest stays at the fence:
+
+> **The Body Trade.** The fence's note is no longer in our pack, and the fence himself is alive in the Docks of Baldur's Gate. If we still need the address of the house where his goods come from, we should ask him for it.
 
 When you take the note, the entry above ("We never had his story from him...") follows. Corlen **never surrenders** on this route, because the fence did not give you the address in talk.
 
@@ -167,7 +175,7 @@ Isolde adds a quiet line of her own as the fight starts: "Corlen, was it? I'll r
 
 **The fight.** It is a fair fight for Chapter 5. They all fight to the end, except Corlen:
 
-- **Surrender.** If the fence gave up the address in talk (any of the four routes), Corlen yields when his health falls below a quarter. He cries "Stop! Stop! I yield!" and stops fighting. The rest of the gang keeps fighting; once it is over, he talks to you. Once he yields, stop attacking him: party members who still have orders to attack can kill him, and then the "died" ending plays.
+- **Surrender.** If the fence gave up the address in talk (any of the four routes), Corlen yields when his health falls below a quarter. He cries "Stop! Stop! I yield!" and stops fighting. The rest of the gang keeps fighting; once it is over, he talks to you. Once he yields, hold everything: his yield clears his own queued actions, but area spells, summons and ongoing effects (fire, poison and the like) can still kill him, and then the "died" ending plays.
 - If you took the note instead, or he dies before he can yield, he fights to the death.
 - You cannot lose by a "wrong choice" here. If Corlen dies in the fight, you go straight on to Step 6.
 
@@ -184,7 +192,8 @@ None of these changes the quest's outcome, only Isolde's words afterwards. The s
 **What triggers it.** The gang is beaten, and Corlen is either dead or dealt with. The ledger talk starts by itself (usual conditions), but it needs the ledger (**Corlen's Ledger**, `IS#LEDG`) in the party.
 
 - **You have it.** A surrendering Corlen hands it over. If he died in the fight, it is on his body: pick it up. Isolde then reads it.
-- **You do not have it.** If Corlen died and you have not picked it up, Isolde says "We've won, and we still don't have what we came for... Search him, or search where he fell." The ledger is on Corlen's body, or, if he dropped it, on the floor near where he fell. Pick it up and the ledger talk plays at once. The journal entry for this case is:
+- **The Fist took him and the ledger is not with you.** If you gave Corlen to the Flaming Fist and the book is not in the party (he passed it on, or it was lost with him), Isolde does not send you looking. She says Corlen must have passed the book to the Fist sergeant and that she asked for it back, the ledger appears in the party, and the ledger talk goes on at once. The quest never stalls on this path.
+- **You do not have it.** If Corlen died or was killed or tied up and you have not picked it up, Isolde says "We've won, and we still don't have what we came for... Search him, or search where he fell." The ledger is on Corlen's body, or, if he dropped it, on the floor near where he fell. Pick it up and the ledger talk plays at once. The journal entry for this case is:
 
 > **The Body Trade.** The gang in Gantolandan's House is beaten, but we don't have Corlen's ledger. Isolde saw him writing in it when we came in, and says a man who ships goods keeps accounts. We should go back to Gantolandan's House, in the district east of the Docks of Baldur's Gate, and search Corlen, or his body, for the ledger. If he dropped it, it will be on the floor near where he fell.
 
@@ -200,9 +209,9 @@ Right after the ledger, Isolde asks to bury the dead from the house with Jergal'
 
 > **The Body Trade.** Corlen's ledger lists years of deliveries: the dead of the Sword Coast, shipped south by river and road "to H., at the old cemetery, Athkatla". On one of its oldest pages, written in Athkatla, is the line: "Taken at the cemetery gate after the trouble: one old priest, for H. personally. Paid double." Father Aldren's body was sold, and Isolde now knows to whom, if not yet who H. is. We helped her bury the dead from Gantolandan's House with Jergal's rite. She will want to talk once things are quiet; we should give her a little time, or rest.
 
-- **"We don't have time for this, Isolde."** She gives you an expressionless look and says she will see to them herself, later, while you sleep. There is no XP. Journal:
+- **"We don't have time for this, Isolde."** She gives you an expressionless look and says she will see to them herself, later, when no one is watching. There is no XP. Journal:
 
-> **The Body Trade.** Corlen's ledger lists years of deliveries: the dead of the Sword Coast, shipped south by river and road "to H., at the old cemetery, Athkatla". On one of its oldest pages, written in Athkatla, is the line: "Taken at the cemetery gate after the trouble: one old priest, for H. personally. Paid double." Father Aldren's body was sold, and Isolde now knows to whom, if not yet who H. is. We would not stay to bury the dead from Gantolandan's House; Isolde said she would see to them herself, while we slept. She will want to talk once things are quiet; we should give her a little time, or rest.
+> **The Body Trade.** Corlen's ledger lists years of deliveries: the dead of the Sword Coast, shipped south by river and road "to H., at the old cemetery, Athkatla". On one of its oldest pages, written in Athkatla, is the line: "Taken at the cemetery gate after the trouble: one old priest, for H. personally. Paid double." Father Aldren's body was sold, and Isolde now knows to whom, if not yet who H. is. We would not stay to bury the dead from Gantolandan's House; Isolde said she would see to them herself, later, when no one was watching. She will want to talk once things are quiet; we should give her a little time, or rest.
 
 Either way, the quest now waits for the timer.
 
@@ -217,7 +226,7 @@ Either way, the quest now waits for the timer.
 - you killed him after he yielded: "I know the difference between a death and an execution..."
 - you left him tied: "I hope he gets thirsty. It's not very priestly of me..."
 
-Next she speaks about the dead: that the rite was said with your help, or that she went back for them while you slept. Then she says she will keep the ledger, and that when your road is done and you no longer need her, she will go home to Athkatla, to the old cemetery, to find out who "H." is and what was done with Father Aldren. She gives you a **Pewter Holy Symbol of Jergal** (`IS#JERG`), taken from one of the dead in Corlen's house: an amulet that gives +1 to saves against death while worn. It is deliberately weaker than any magical amulet in the game. The party also gets **2500 XP**.
+Next she speaks about the dead: that the rite was said with your help, or that she went back for them later, when no one was watching. (The end talk can start on the timer without any rest, so the line does not say you slept.) Then she says she will keep the ledger (it leaves your inventory when she says so: it is a critical item, so you cannot have sold it, and it is removed once at the end of this talk), and that when your road is done and you no longer need her, she will go home to Athkatla, to the old cemetery, to find out who "H." is and what was done with Father Aldren. She gives you a **Pewter Holy Symbol of Jergal** (`IS#JERG`), taken from one of the dead in Corlen's house: an amulet that gives +1 to saves against death while worn. It is deliberately weaker than any magical amulet in the game. The party also gets **2500 XP**.
 
 You have two replies, "Thank you, Isolde. I hope you find him." and "When you go to Athkatla, I'd like to hear what you find." Both give the same result: her last line differs ("So do I." / "I'll write. My handwriting is excellent.").
 
@@ -245,7 +254,7 @@ If you installed the Elara Dawnshield mod before Isolde, and she is in the party
 | Corlen: Fist, kill, tie up | Isolde's closing lines; the Fist is not offered from Chapter 7, tie-up only then |
 | Bodies: bury, refuse | 500 XP and her thanks, or no XP and a cold look |
 
-The end reward is the same for everyone: 2500 XP and the pewter holy symbol. You also earn the usual experience for the fence and the gang if you kill them.
+The end reward is the same for everyone: 2500 XP and the pewter holy symbol. You also earn the usual experience for the fence and the gang if you kill them in combat. If Corlen yields and you have him killed through his dialogue ("You robbed the dead..."), the game gives no kill experience for him.
 
 ### If a step does not trigger (Part 0)
 
@@ -253,11 +262,11 @@ The end reward is the same for everyone: 2500 XP and the pewter holy symbol. You
 - **The sexton is not there.** She must have finished her **fourth talk** and you must be in Chapter 3 or later. Walk into Nashkel (the town) with her; if you were already there, leave and return. He stands by the graveyard.
 - **The grave scene does not start.** Walk Isolde up to the sexton at the grave, at the south-west corner of the west plot, with no enemy in sight. If he is dead, just stay in Nashkel with no enemy near.
 - **No carter.** He appears when you enter Beregost with Isolde **after** the grave scene. Look on the north road, towards the exit to the Friendly Arm Inn. Click him; he never starts the talk himself.
-- **The fence lives and has not talked.** If you only wounded him, he is hostile and still holds the note. Finish him or pick his pocket; he cannot be talked to.
+- **The fence lives and has not talked.** If you only wounded him, he may turn hostile and still holds the note. This is not verified: you may still be able to talk to him, or you can finish him or pick his pocket for the note.
 - **No fence.** He appears only in Chapter 5 or later, in the Docks of Baldur's Gate, and only once you know the trail (the carter's story or the dead carter's purse). He is in the open street south-west of the eastern warehouse. Click him.
 - **The house is empty.** Go in only after you have the address (the fence's talk, or his note), through the unlocked street door of Gantolandan's House, with Isolde. You may need to leave and enter again after getting the address.
 - **Corlen does not talk.** He talks when he sees the party and the gang is still neutral. If you attacked first, the fight is on and he does not talk.
-- **Corlen died after yielding.** Once he cries that he yields, stop attacking him. Party members who still have orders to attack can kill him, and then the "died" ending plays. Pause and re-order them before the last blow.
+- **Corlen died after yielding.** Once he cries that he yields, hold your area spells, summons and anything that keeps burning or poisoning him. Those can still kill him after he yields, and then the "died" ending plays. Pause and re-order the party before the last blow.
 - **Corlen does not surrender.** He surrenders only if the fence gave you the address in talk. With the note, or if he dies first, he fights on.
 - **No ledger talk.** The ledger must be in the party. Search Corlen's body, or the floor near it, and make sure all the gang's fighting has stopped.
 - **The end talk has not come.** It waits for the 45-minute timer or a rest, and for no combat and no enemy in sight. Rest somewhere safe.

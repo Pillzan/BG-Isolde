@@ -37,7 +37,9 @@ THEN
 END
 
 // Nashkel, after her talk 4 (Father Aldren) and from Chapter 3: the sexton
-// appears by the graveyard and she remarks on him.
+// appears by the graveyard and she remarks on him. This is the quest's first
+// journal entry (written here, since no dialogue has run yet); every later
+// path (his talk, or his death) goes on from it.
 IF
   AreaCheck("AR4800")
   InParty(Myself)
@@ -49,6 +51,7 @@ THEN
     SetGlobal("IS#BT","GLOBAL",1)
     CreateCreature("IS#BTSEX",[%is_bt_sexton_x%.%is_bt_sexton_y%],%is_bt_sexton_face%)
     DisplayStringHead(Myself,@6703)
+    AddJournalEntry(@6903,QUEST)
 END
 
 // Nashkel, quest taken: the sexton waits at the robbed grave. When she
