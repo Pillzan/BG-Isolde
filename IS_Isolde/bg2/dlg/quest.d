@@ -26,7 +26,8 @@
 //                 romance is active and no reconciliation has happened; the
 //                 warm reconciliation answers clear it.
 //   IS#I2After    aftermath talks: even = waiting, odd = ready (1,3,5), 6 = done
-//   IS#I2Crypt    1 once AR0807.BCS has created Aldren, Venn and the undead
+//   IS#I2Crypt    1 once IS#I2.BCS has created Aldren, Venn and the undead
+//                 in the crypt (AR0807)
 //
 // Every talk that ends here restarts IS#I2TalkTimer, so no other talk follows
 // at once. The outcomes swap Final Mercy +1 for +3: TakePartyItem and
@@ -332,7 +333,8 @@ END
 // The temple step (Mortality): one reply added to the Dawnmaster's opening
 // state, offered only while IS#I2Quest is 11 and Isolde can talk. The rite
 // costs 5000 gold (the amount is also named in bg2_quest.tra @1813 and @1815)
-// or Isolde's vow of service.
+// or Isolde's vow of service. Her vow (@1814) has a reluctant version (@1939)
+// when she had wished for Rest (IS#I2Wish 1) and the player chose Mortality.
 // =============================================================================
 EXTEND_BOTTOM ~DAWNMAS~ 0
   IF ~Global("IS#I2Quest","GLOBAL",11)
@@ -344,7 +346,8 @@ CHAIN ~DAWNMAS~ is_dm1
   @1811
   == ~IS#I2J~ @1812
   == ~DAWNMAS~ @1813
-  == ~IS#I2J~ @1814
+  == ~IS#I2J~ IF ~!Global("IS#I2Wish","GLOBAL",1)~ THEN @1814
+  == ~IS#I2J~ IF ~Global("IS#I2Wish","GLOBAL",1)~ THEN @1939
 END
   IF ~PartyGoldGT(4999)~ THEN REPLY @1815 EXTERN ~DAWNMAS~ is_dm_gold
   IF ~~ THEN REPLY @1816 EXTERN ~DAWNMAS~ is_dm_vow

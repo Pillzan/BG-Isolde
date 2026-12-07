@@ -50,7 +50,7 @@ Father Aldren still exists, raised as an undead by the necromancer Hollis Venn, 
 Father Aldren still existed, raised as an undead by the necromancer Hollis Venn, with his mind and his soul intact. We chose to let Isolde lay him to rest with Jergal's rite. He spoke the words with her until the end. Final Mercy has changed since that night.~
 @1708 = ~The Unquiet Dead
 
-The priests of Lathander kept their vigil in Father Aldren's tomb, and by morning he was a living man again: cold, hungry and complaining. He will live out his years among the Morninglord's people and die as a mortal when his time comes. Final Mercy has changed since the rite.~
+The Dawnmaster of Lathander has agreed to give Father Aldren back his life. At dusk his priests will go to Aldren's tomb and keep their vigil, and by morning Aldren will be a living man again: cold, hungry and complaining. He will live out his years among the Morninglord's people and die as a mortal when his time comes. Final Mercy changed in Isolde's hand the moment the Dawnmaster gave his word.~
 @1709 = ~The Unquiet Dead
 
 Father Aldren still exists, raised as an undead by the necromancer Hollis Venn, with his mind and his soul intact. We chose to let him remain as he is, hidden in his tomb in the Graveyard District, on his promise never to harm the living. Isolde did not wish for this. Final Mercy has changed since that night.~
@@ -68,7 +68,7 @@ Father Aldren still exists, raised as an undead by the necromancer Hollis Venn, 
 @1727 = ~If it is anything at all, it will be in the Graveyard District, in the old tombs on the eastern paths. When we next pass that way, I want to look.~
 
 // --- Clue 2: the tomb on the eastern path (AR0800) ---
-@1730 = ~(Isolde stops beside a small tomb on the eastern path. Its door has been opened recently; the dust on the step is scuffed, and someone has scratched a sign into the lintel: a quill crossed over a closed eye.)
+@1730 = ~(Isolde leads you along the eastern path to a small tomb and stops at its door. The door has been opened recently; the dust on the step is scuffed, and someone has scratched a sign into the lintel: a quill crossed over a closed eye.)
 
 That is Jergal's sign. Badly drawn, the way Aldren drew it in winter, when his hands shook. And these marks... someone has been carrying things in and out. Bones, from the drag-lines. (She lays her palm flat against the door.) It's cold. Colder than stone has any right to be in this weather.~
 @1731 = ~We can go in now, or prepare first. It's your call.~
@@ -167,6 +167,9 @@ Look at me. I'm cold. Cold! I had entirely forgotten how much I dislike it. And 
 @1812 = ~His name is Aldren. A necromancer raised him, and he woke with his mind and his soul still his own, and refused to serve. He sits in a tomb in the Graveyard District and prays. He wants to be mortal again, and to die when his time comes.~
 @1813 = ~Then he asks for the dawn honestly, and Lathander refuses that to no one. But a body that has walked in the dark is not easily brought back into the light. The rite takes three of my priests and a night's vigil, and the temple asks a gift of five thousand gold for it, or a service of equal weight.~
 @1814 = ~I have no gold to speak of. I have a priest's training and two hands. If the Morninglord's house has dead who will not lie quiet, I will lay them down for you, whenever you call me, for as long as I live. That is the only coin a priestess of Jergal carries.~
+@1939 = ~(Isolde is quiet for a moment before she answers, and when she does her voice is level.) I asked for him to rest. I was overruled, and he was not; he asked for the dawn himself. It is not my place to stand between a soul and the god it calls on, so I will not.
+
+I have no gold to speak of. I have a priest's training and two hands. If the Morninglord's house has dead who will not lie quiet, I will lay them down for you, whenever you call me, for as long as I live. That is the only coin a priestess of Jergal carries, and I do not spend it lightly.~
 @1815 = ~Take this gold for the temple. (Give 5000 gold.)~
 @1816 = ~Accept Isolde's vow, then.~
 @1817 = ~We'll come back later.~

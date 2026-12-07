@@ -80,9 +80,10 @@ OUTER_SET    is_bg2_talk_delay = 2700
 // AR0805, AR0806, AR0810 and AR0813 hold vanilla undead; AR0801-AR0804 and
 // AR0808-AR0809 hold vanilla actors or scripted vanilla quests (Korgan's
 // tomb raid, Bodhi's lair); AR0811 leads to Hexxat's tomb (OH7000). AR0812 is
-// as empty as AR0807 and would also do. As the ARE header names no script, the installer writes the
-// script name AR0807 into it and creates AR0807.BCS (lib/shared.tpa,
-// IS_AREA_BLOCK).
+// as empty as AR0807 and would also do. The ARE header names no script, so the
+// creatures are created by Isolde's own override script (bg2/baf/IS#I2.baf,
+// AreaCheck) and the area's files are left alone: this also works in a game
+// where the crypt was visited before the mod was installed.
 //
 // Points, checked against AR0807SR.BMP: the area is 832x640 px (WED, 13x10
 // tiles) and the search map 52x54 cells, so one cell is 16 px wide and about

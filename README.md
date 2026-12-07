@@ -35,17 +35,17 @@ You find Isolde in the **Nashkel graveyard**, on the path between the graves bes
 
 The second component brings Isolde to Baldur's Gate II: Enhanced Edition. She has come home to Athkatla, and the search that began on the Sword Coast ends here.
 
-**Where to find her.** From Chapter 2, she tends a grave in the **Graveyard District**. If you travelled with her in the first game, you can say so, and she greets you as an old friend. If not, she introduces herself. You can dismiss her, tell her to wait or send her back to the Graveyard District, and recruit her again at any time.
+**Where to find her.** Once you reach Athkatla, she tends a grave in the **Graveyard District**. If you travelled with her in the first game, you can say so, and she greets you as an old friend. If not, she introduces herself. You can dismiss her, tell her to wait or send her back to the Graveyard District, and recruit her again at any time.
 
 **In the party.** She is a Fighter 8 / Cleric 8 with Final Mercy +1, plate armor, a shield and a good supply of priest spells.
 
 - **Friendship.** As you travel, she opens up in a long series of personal conversations about her work, her faith, her fears and what she wants from the years ahead. Players who do not romance her get the whole of it.
-- **The Unquiet Dead.** Her personal quest. Clues in the city lead her back to the place where Father Aldren fell, and in the end she has to decide what she believes. The quest is told in conversation, not in a dungeon, and it has several endings. Final Mercy grows with it, and what you and she choose will be remembered.
+- **The Unquiet Dead.** Her personal quest. Clues in the city lead her back to the place where Father Aldren fell, and in the end she has to decide what she believes. The quest is told in conversation, not in a dungeon, and it has several endings, and what you and she choose will be remembered.
 - **Romance.** Open to every player character, whatever your gender or race. It is slow and quiet, and it builds through trust, dry teasing and the things she finds hard to say. She is never forced into it: it begins when you ask, it never ends because someone else is in your heart, and it can be picked up again later if you step away from it.
 - **Elara Dawnshield.** If you have the Elara Dawnshield mod for Shadows of Amn, the two friends meet again and talk.
 - **Banters and interjections.** She trades words with several of the other companions, and she speaks up at key moments of the story.
 
-**Installing it.** Run the installer in your Baldur's Gate II: Enhanced Edition folder and choose the component *Isolde Ashveil NPC for BG2:EE (Shadows of Amn)*. Start a new game, or load a save from before Chapter 2.
+**Installing it.** Run the installer in your Baldur's Gate II: Enhanced Edition folder and choose the component *Isolde Ashveil NPC for BG2:EE (Shadows of Amn)*. Start a new game or load a Shadows of Amn save.
 
 ## Isolde in Throne of Bhaal
 

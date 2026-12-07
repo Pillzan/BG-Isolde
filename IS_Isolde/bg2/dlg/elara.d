@@ -143,7 +143,7 @@ CHAIN IF ~IsValidForPartyDialogue("ED#E2")
 See("ED#E2")
 OR(2)
   GlobalGT("IS#Faith","GLOBAL",0)
-  GlobalGT("CHAPTER","GLOBAL",3)
+  GlobalGT("Chapter","GLOBAL",3)
 Global("IS#I2BElara","GLOBAL",6)
 RealGlobalTimerExpired("IS#I2BElaraTimer","GLOBAL")~ THEN ~IS#I2B~ is_i2_elara7
   @3420 DO ~%is_i2_banter_next%~

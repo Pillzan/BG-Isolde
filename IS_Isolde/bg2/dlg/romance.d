@@ -127,7 +127,7 @@ Global("IS#I2RomActive","GLOBAL",1)
 Global("IS#I2Inv1","GLOBAL",2)
 Global("IS#I2Inv2","GLOBAL",1)~ THEN BEGIN is_m_i12n
   SAY @2385
-  IF ~~ THEN REPLY @2386 DO ~%is_i2_rom_next% SetGlobal("IS#I2Inv1","GLOBAL",1)~ GOTO is_m_i12a
+  IF ~~ THEN REPLY @2386 DO ~%is_i2_rom_next% SetGlobal("IS#I2Inv1","GLOBAL",1)~ GOTO is_m_i12na
   IF ~~ THEN REPLY @2387 DO ~%is_i2_rom_next% SetGlobal("IS#I2Inv1","GLOBAL",3)~ GOTO is_m_i12b
 END
 
@@ -153,6 +153,12 @@ END
 
 IF ~~ THEN BEGIN is_m_i12b
   SAY @2384
+  IF ~~ THEN EXIT
+END
+
+// Accepted after the kiss (is_m_i12n): nothing left to stop pretending.
+IF ~~ THEN BEGIN is_m_i12na
+  SAY @2388
   IF ~~ THEN EXIT
 END
 
@@ -310,9 +316,22 @@ IF ~~ THEN BEGIN is_m_i22b
 END
 
 // --- Stage 2, talk 1 (IS#I2Rom 23): after the kiss ---
+// Stage 2 can come after the night together (IS#I2Inv3 1) when the kiss was
+// first declined and accepted only at its second offer; talks 1 and 3 then
+// open with a version that knows it (@2508, @2549), same replies.
 IF ~Global("IS#I2Rom","GLOBAL",23)
-Global("IS#I2RomActive","GLOBAL",1)~ THEN BEGIN is_m_s2a
+Global("IS#I2RomActive","GLOBAL",1)
+!Global("IS#I2Inv3","GLOBAL",1)~ THEN BEGIN is_m_s2a
   SAY @2500
+  IF ~~ THEN REPLY @2501 DO ~%is_i2_rom_next%~ GOTO is_m_s2aa
+  IF ~~ THEN REPLY @2502 DO ~%is_i2_rom_next%~ GOTO is_m_s2ab
+  IF ~~ THEN REPLY @2503 DO ~%is_i2_rom_next%~ GOTO is_m_s2ac
+END
+
+IF ~Global("IS#I2Rom","GLOBAL",23)
+Global("IS#I2RomActive","GLOBAL",1)
+Global("IS#I2Inv3","GLOBAL",1)~ THEN BEGIN is_m_s2a_late
+  SAY @2508
   IF ~~ THEN REPLY @2501 DO ~%is_i2_rom_next%~ GOTO is_m_s2aa
   IF ~~ THEN REPLY @2502 DO ~%is_i2_rom_next%~ GOTO is_m_s2ab
   IF ~~ THEN REPLY @2503 DO ~%is_i2_rom_next%~ GOTO is_m_s2ac
@@ -359,8 +378,18 @@ END
 
 // --- Stage 2, talk 3 (IS#I2Rom 27): the buckles (before or after meeting Aldren) ---
 IF ~Global("IS#I2Rom","GLOBAL",27)
-Global("IS#I2RomActive","GLOBAL",1)~ THEN BEGIN is_m_s2c
+Global("IS#I2RomActive","GLOBAL",1)
+!Global("IS#I2Inv3","GLOBAL",1)~ THEN BEGIN is_m_s2c
   SAY @2540
+  IF ~~ THEN REPLY @2541 DO ~%is_i2_rom_next%~ GOTO is_m_s2ca
+  IF ~~ THEN REPLY @2542 DO ~%is_i2_rom_next%~ GOTO is_m_s2cb
+  IF ~~ THEN REPLY @2543 DO ~%is_i2_rom_next%~ GOTO is_m_s2cc
+END
+
+IF ~Global("IS#I2Rom","GLOBAL",27)
+Global("IS#I2RomActive","GLOBAL",1)
+Global("IS#I2Inv3","GLOBAL",1)~ THEN BEGIN is_m_s2c_late
+  SAY @2549
   IF ~~ THEN REPLY @2541 DO ~%is_i2_rom_next%~ GOTO is_m_s2ca
   IF ~~ THEN REPLY @2542 DO ~%is_i2_rom_next%~ GOTO is_m_s2cb
   IF ~~ THEN REPLY @2543 DO ~%is_i2_rom_next%~ GOTO is_m_s2cc
@@ -455,13 +484,13 @@ Global("IS#I2Inv4","GLOBAL",1)~ THEN BEGIN is_m_i32n
 END
 
 IF ~~ THEN BEGIN is_m_i3a
-  SAY @2584 = @2586
-  IF ~~ THEN EXIT
+  SAY @2584
+  IF ~~ THEN GOTO is_m_night
 END
 
 IF ~~ THEN BEGIN is_m_i3b
-  SAY @2585 = @2586
-  IF ~~ THEN EXIT
+  SAY @2585
+  IF ~~ THEN GOTO is_m_night
 END
 
 IF ~~ THEN BEGIN is_m_i3c
@@ -470,8 +499,19 @@ IF ~~ THEN BEGIN is_m_i3c
 END
 
 IF ~~ THEN BEGIN is_m_i32a
-  SAY @2593 = @2586
-  IF ~~ THEN EXIT
+  SAY @2593
+  IF ~~ THEN GOTO is_m_night
+END
+
+// The night itself is implied only: one line, then a fade to black and back
+// that nothing interrupts (as in Elara Dawnshield's romance).
+IF ~~ THEN BEGIN is_m_night
+  SAY @2586
+  IF ~~ THEN DO ~SetInterrupt(FALSE)
+FadeToColor([20.0],0)
+Wait(3)
+FadeFromColor([20.0],0)
+SetInterrupt(TRUE)~ EXIT
 END
 
 IF ~~ THEN BEGIN is_m_i32b

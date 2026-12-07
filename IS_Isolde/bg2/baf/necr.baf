@@ -1,7 +1,7 @@
 // Hollis Venn, the necromancer (IS#NECR.CRE), compiled to IS#NECR.BCS. Created
-// in the crypt (AR0807) with Aldren by bg2/baf/crypt.baf, neutral until his
-// talk (bg2/dlg/quest.d) makes him hostile (Enemy()) or sends him away
-// (EscapeArea()). His class script (MAGE10A) and default script (WTASIGHT)
+// in the crypt (AR0807) with Aldren by Isolde's script (bg2/baf/IS#I2.baf),
+// neutral until his talk (bg2/dlg/quest.d) makes him hostile (Enemy()) or
+// sends him away (EscapeArea()). His class script (MAGE10A) and default script (WTASIGHT)
 // fight for him once he is hostile; WTASIGHT also turns him hostile if the
 // party attacks him first.
 

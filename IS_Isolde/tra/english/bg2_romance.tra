@@ -14,7 +14,7 @@
 // --- The "other romance" talk (IS#I2RomOther 1) ---
 @2310 = ~I am going to say something, and I would like to say it once and then never need to again.
 
-I have seen how things are between you and someone else in this company. (She raises a hand before you can answer.) I am not asking you to choose. I am a half-elf; I have watched people love more than one thing at a time all my life, and I am not so proud that I need to be the only name on a page. But I am not a fool either, and I would rather know where I stand than guess.~
+I have seen how things are between you and someone else. (She raises a hand before you can answer.) I am not asking you to choose. I am a half-elf; I have watched people love more than one thing at a time all my life, and I am not so proud that I need to be the only name on a page. But I am not a fool either, and I would rather know where I stand than guess.~
 @2311 = ~You're not a footnote, Isolde. What we have is real, and it isn't going anywhere.~
 @2312 = ~I care about you both. I won't pretend otherwise.~
 @2313 = ~It's complicated. I'm still working it out.~
@@ -70,6 +70,7 @@ I will ask once more, and then I will not ask this again; I would rather be a go
 I would like that question answered properly, once, and then I will not ask it again. Is this more than friendship to you, or only a kiss we both enjoyed?~
 @2386 = ~It's more. It has been for a while. I should have said so.~
 @2387 = ~It was a kiss. I'm sorry, Isolde; friendship is what I can give.~
+@2388 = ~(She lets out a breath, and then, unexpectedly, laughs.) Good. Then it goes in the ledger as what it is, and not as a pleasant accident I was too proud to ask about. I was tired of not knowing which column to file it under.~
 @2384 = ~Then that is what we have, and it is not small. (She smiles, and most of the smile is real.) I will not ask this again. I keep my promises. You know where I write them down.~
 
 // --- Stage 1, talk 1 (IS#I2Rom 9): the page of the living ---
@@ -144,6 +145,7 @@ So, for the ledger and for no one else: if I ask to kiss you now, in daylight, w
 
 // --- Stage 2, talk 1 (IS#I2Rom 23): after the kiss ---
 @2500 = ~I have been thinking about the kiss. Purely academically. (She says it the way she would report on the state of a crypt.) My conclusions are as follows. It was a good kiss. I would like another, at a time of my choosing. And the rest of the company has noticed, because they have eyes and no shame.~
+@2508 = ~I have been thinking about the kiss. Yes, only the kiss; I am aware that we did things in an unusual order, and I refuse to be embarrassed about it. Purely academically, then. (She says it the way she would report on the state of a crypt.) My conclusions are as follows. It was a good kiss. I would like another, at a time of my choosing. And the rest of the company has noticed, because they have eyes and no shame.~
 @2501 = ~"Your choosing"? I thought I'd get a vote.~
 @2502 = ~How about now?~
 @2503 = ~Do you mind them knowing?~
@@ -166,6 +168,9 @@ So, for the ledger and for no one else: if I ask to kiss you now, in daylight, w
 @2540 = ~(She is wrestling with the straps of her plate, which have tangled at her back in a way that defeats one person and most theology.) Do not laugh. Help. The left buckle. No, the other left.
 
 (When the armour comes free she sits back, her hair slipping out of its severe knot, and for once she looks like somebody's guest instead of somebody's priest.) Thank you. When it does that I usually sleep in it. Aldren said I was the only acolyte he had ever met who would rather be uncomfortable than ask.~
+@2549 = ~(She is wrestling with the straps of her plate, which have tangled at her back in a way that defeats one person and most theology.) Do not laugh. Help. The left buckle. No, the other left. You have seen me out of this armour before, so there is no need to look so pleased about it.
+
+(When the armour comes free she sits back, her hair slipping out of its severe knot, and for once she looks like somebody's guest instead of somebody's priest.) Thank you. When it does that and you are not there, I usually sleep in it. Aldren said I was the only acolyte he had ever met who would rather be uncomfortable than ask.~
 @2541 = ~You should let your hair down more often.~
 @2542 = ~You can always ask me. For buckles or anything else.~
 @2543 = ~You sleep in plate? That explains a great deal.~
@@ -196,9 +201,9 @@ I would like to stay with you tonight. Not to talk. (A small, dry smile.) We can
 @2581 = ~(Lift the blanket.) Stay.~
 @2582 = ~I've wanted this for a long time, Isolde.~
 @2583 = ~I care for you, but not tonight. I'm not ready for this.~
-@2584 = ~(She lies down beside you without another word. Her hands are cold, and then they are not. Much later she laughs once, very softly, against your shoulder, as if at a private joke that has finally come out right.)~
+@2584 = ~(She lies down beside you without another word. Her hands are cold, and then they are not.)~
 @2585 = ~So have I. (She leans down.) I am told I am very thorough. I should hate to disappoint.~
-@2586 = ~(The embers burn down. What follows belongs to the two of you, and the night keeps it.)~
+@2586 = ~(The embers burn down. What follows belongs to the two of you, and the night keeps it. Much later she laughs once, very softly, against your shoulder, as if at a private joke that has finally come out right.)~
 @2587 = ~(She nods slowly, and you see her decide not to be hurt, which is not the same thing as not being hurt.) Then not tonight. Thank you for being honest; I would rather have that than anything you could have pretended. (She touches your hair, once, and goes back to her own blanket.) Sleep well, <CHARNAME>.~
 @2590 = ~(She sits down by your bedroll as the camp settles, and does not pretend she has come to check your bandages.) Once before you told me "not tonight". I listened. I am asking one more time, and then I will leave the question with you and never raise it again. Would you like me to stay?~
 @2591 = ~Yes. Stay with me.~

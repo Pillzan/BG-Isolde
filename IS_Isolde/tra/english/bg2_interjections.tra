@@ -3,7 +3,7 @@
 // @3900 + 10*(N-1). Text only.
 
 // --- 1. BODHI 6: Bodhi's first offer ---
-@3900 = ~(Isolde leans close to you, her voice very low.) <CHARNAME>. Watch her breath on the cold air. There isn't any. Whatever she is offering, she is not offering it as one of the living. Be very careful what you buy from the dead.~
+@3900 = ~(Isolde leans close to you, her voice very low.) <CHARNAME>. Watch her when she speaks. Her chest never rises; she does not breathe. Whatever she is offering, she is not offering it as one of the living. Be very careful what you buy from the dead.~
 
 // --- 2. GAAL 6: the Pit of the Faithless ---
 @3910 = ~"Offered." You throw your own faithful into a pit, unburied and unnamed, and call it worship. I have seen paupers' trenches that were kinder. (To you, quietly.) Whatever we do here, <CHARNAME>, someone should say the words over that pit. It may as well be me.~

@@ -29,10 +29,10 @@
 //   IS#I2.BCS     override (talk timer, quest)      IS#I2D.BCS  dream script (rests)
 //   IS#ALDR.CRE/.DLG/.BCS  Father Aldren   IS#NECR.CRE/.DLG/.BCS  Hollis Venn
 //                 ("The Unquiet Dead", bg2/dlg/quest.d)
-//   PDIALOG.2DA, INTERDIA.2DA, AR0800.BCS (the Graveyard District spawn),
-//                 DAWNMAS.DLG (the Mortality rite) and AR0807.ARE (the crypt,
-//                 which gains a script name; AR0807.BCS is created) are
-//                 patched in place and restored on uninstall.
+//   PDIALOG.2DA, INTERDIA.2DA, AR0800.BCS (the Graveyard District spawn)
+//                 and DAWNMAS.DLG (the Mortality rite) are patched in place
+//                 and restored on uninstall. The crypt's creatures (AR0807)
+//                 come from IS#I2.BCS, so no crypt file is touched.
 //   IS#I2B.DLG    banters. Patched in place: BKELDOR, BJAHEIR, BMINSC,
 //                 BIMOEN2, BAERIE, BANOMEN, BVICONI, BEDWIN and BKORGAN.DLG
 //                 (banters); BODHI, GAAL, PPIRENI2, LASSAL, BODHI2, KAMIR,

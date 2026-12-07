@@ -70,7 +70,7 @@
 @3400 = ~Isolde... may I ask you something, if you promise not to laugh?~
 @3401 = ~I rarely laugh. It frightens the horses. Ask.~
 @3402 = ~You and <CHARNAME>. And... me and <CHARNAME>. I've been trying to decide whether I ought to feel guilty, or jealous, or whether I should say something noble and step aside, and none of them fits.~
-@3403 = ~Good. They're all terrible. (She considers.) I'm a half-elf, Elara. I've watched people love more than one thing at a time my whole life. The heart isn't a ledger with a single column.~
+@3403 = ~Good. They're all terrible. (She considers.) Guilt is for people who took something, and jealousy is for people who think there's only so much to go round. Neither of us took anything, Elara. The heart isn't a ledger with a single column.~
 @3404 = ~You're not angry?~
 @3405 = ~I'm a great many things, most of them before breakfast. Angry with you isn't one of them. We're grown women, and <CHARNAME> is quite old enough to make <PRO_HISHER> own mistakes. Let's not make any for <PRO_HIMHER>.~
 @3406 = ~(Elara lets out a long breath.) Torm be thanked. I was so afraid I would lose you over this.~
@@ -86,12 +86,12 @@
 
 // --- Elara 7 (Isolde opens): faith after the quest ---
 // By IS#Faith: 1 Jergal, 2 Kelemvor, 3 doubt, 0 the quest not yet resolved.
-@3420 = ~Elara. On the Sword Coast you asked me what I pray for, and I said good records. Do you remember?~
+@3420 = ~Elara. On the Sword Coast I asked what you pray for, and then I told you my own prayer: good records. Do you remember?~
 @3421 = ~Every word. You promised I'd come out of the ledger better than I think.~
 @3422 = ~I said the same prayer this morning, and it was harder than it used to be. I closed Aldren's ledger with my own hands, and the god I closed it for said nothing at all. He never does. I thought I would feel abandoned. Instead I felt... witnessed. As if someone had read the last page and nodded.~
 @3423 = ~That sounds like faith to me.~
 @3424 = ~It sounds like stubbornness to me. Some days I can't tell the difference.~
-@3425 = ~Torm's priests say there isn't one. Not on the days that matter.~
+@3425 = ~Torm's priests say faith is only stubbornness that knows what it's for. On the hard days, I think they're right.~
 @3426 = ~I've caught myself saying Kelemvor's name instead of Jergal's. Twice now, in the morning, before I'm properly awake.~
 @3427 = ~Is that... allowed?~
 @3428 = ~Jergal gave the judging of the dead to Kelemvor long ago; I'm only following the paperwork. But it feels like moving house. All my old prayers are in boxes, and I keep reaching for things that aren't where I left them.~
@@ -126,6 +126,7 @@
 @3502 = ~And yet his servants do, it seems. Tell me: when I put a ghoul to rest with my blade, do I do his work, or only my own?~
 @3503 = ~His. Every one you free is one more name he can finally write in the right column. My teacher, Aldren, used to say a paladin's sword is the bluntest pen in the world, but it writes legibly.~
 @3504 = ~Your teacher. The one you seek in the crypts, I think; forgive me, the others speak of it. If you find him... as he is... will you be able to do what must be done?~
+@3510 = ~Your teacher. You have found him, the others say, and the choice is still before you. When you make it... will you be able to do what must be done?~
 @3505 = ~I don't know, ser. I've put down a great many dead men. None of them ever called me "little lamp".~
 @3506 = ~(He is quiet for a long moment.) Then may you not have to choose alone. I will stand with you, if you will have an old man's sword.~
 @3507 = ~Your teacher. You found him, I hear, and the choice was made. I would not ask what it cost you.~
@@ -137,6 +138,7 @@
 @3531 = ~(Her jaw tightens.) I said what I could, in that cursed place, with Irenicus's creatures at the door. It was not enough. It was not anything.~
 @3532 = ~It was something. Jergal hears a rite whispered in a dungeon as well as one sung in a temple; he isn't fussy about acoustics. But the living sometimes need the louder version.~
 @3533 = ~And you are offering to perform it, I suppose. For a man you never met.~
+@3537 = ~And you are offering to perform it, I suppose. You barely knew him, if you knew him at all.~
 @3534 = ~For a man you loved. That's the only introduction I need. There's a quiet corner in the Graveyard District, under a yew. An empty grave is still an address. You would have somewhere to go and be angry at him.~
 @3535 = ~(A long silence.) ...He would have hated the fuss. He would have stammered through the whole thing. (Her voice catches, then steadies.) When this is over. Not before. I will not grieve him properly while Irenicus still breathes.~
 @3536 = ~When it's over, then. I'll keep the corner for him. The yew won't mind waiting.~
@@ -152,8 +154,9 @@
 @3567 = ~I didn't see a thing. Priests of the dead are excellent at not seeing things.~
 
 // --- 4. Imoen (Imoen opens): half a soul ---
-@3590 = ~Hey, Isolde? You're a death priest, right? Like, an expert?~
-@3591 = ~I've been called worse. What is it, Imoen?~
+@3590 = ~Hey, Isolde? Can I ask you a death-priest question? A real one, not a ghoul one.~
+@3591 = ~"Death priest." I've been called worse. What is it, Imoen?~
+@3598 = ~You asked me ghoul questions all the way down the Sword Coast, Imoen. A real one will make a nice change. What is it?~
 @3592 = ~Irenicus ripped my soul out and handed it to his vampire sister. Most of it, anyway. So I've been wonderin'... am I kinda half dead? Is that a thing? Do I go in your god's book half written?~
 @3593 = ~(Isolde looks at her for a long moment.) Give me your hand. (She holds it, quite seriously, two fingers on the wrist.) Warm. A pulse like a rabbit's. You blush when you're embarrassed, which you are now. You are entirely alive, Imoen. I would stake my vows on it.~
 @3594 = ~But the soul thing...~
@@ -173,6 +176,7 @@
 
 // --- 6. Anomen (Anomen opens): counting the dead ---
 @3650 = ~Priestess! I have been meaning to tell you: I have slain more undead than any squire in the Order. Skeletons, ghouls, a wight in the sewers. Helm's hammer does not suffer the restless dead!~
+@3658 = ~Priestess! I have been meaning to tell you: I have slain more undead than any man I have ridden with. Skeletons, ghouls, a wight in the sewers. My hammer does not suffer the restless dead!~
 @3651 = ~How many?~
 @3652 = ~I... beg your pardon?~
 @3653 = ~How many, Anomen? Did you count them? Did you look at their faces before you swung? Some of them had names once. Mothers. Bad knees.~

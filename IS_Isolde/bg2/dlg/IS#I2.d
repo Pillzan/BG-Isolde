@@ -13,7 +13,8 @@
 //   IS#I2KickedOut  0 = in party (or never joined), 1 = dismissed and waiting
 //   Chapter         vanilla: 4 (Brynnlaw, Spellhold) and 5 (Underdark) have no
 //                   way back, so "wait here" is not offered there
-// Dismissing her changes nothing but IS#I2KickedOut.
+// Dismissing her changes nothing but IS#I2KickedOut; taking her back also
+// restarts the talk timer IS#I2TalkTimer.
 
 // ---------------------------------------------------------------------------
 // Pre-recruitment
@@ -130,9 +131,12 @@ IF ~~ THEN BEGIN go_back
 MoveGlobal("%is_bg2_area%",Myself,[%is_bg2_x%.%is_bg2_y%])~ EXIT
 END
 
+// Rejoining restarts the talk timer (IS#I2.BCS), so no talk is raised the
+// moment she is back in the party.
 IF ~Global("IS#I2KickedOut","GLOBAL",1)~ THEN BEGIN rejoin_offer
   SAY @1140
   IF ~~ THEN REPLY @1141 DO ~SetGlobal("IS#I2KickedOut","GLOBAL",0)
+RealSetGlobalTimer("IS#I2TalkTimer","GLOBAL",%is_bg2_talk_delay%)
 JoinParty()~ EXIT
   IF ~~ THEN REPLY @1142 GOTO keep_waiting
 END

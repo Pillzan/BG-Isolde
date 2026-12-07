@@ -13,8 +13,9 @@
 //   IS#ALDR.CRE/.DLG/.BCS  Father Aldren, intelligent undead (bg2/baf/aldr.baf)
 //   IS#NECR.CRE/.DLG/.BCS  Hollis Venn, the necromancer (bg2/baf/necr.baf)
 //   IS#MERC3.ITM           Final Mercy +3, given when the quest ends
-//   AR0807.ARE/.BCS        the crypt: the ARE is patched to name its script,
-//                          the script is created (bg2/baf/crypt.baf)
+//   the crypt (AR0807)     Aldren, Venn and the undead are created there by
+//                          Isolde's own script (bg2/baf/IS#I2.baf); the
+//                          area's files are not touched
 //   DAWNMAS.DLG            one reply and new states (the Mortality rite)
 
 // -----------------------------------------------------------------------------
@@ -109,7 +110,8 @@ END
 // KAMIR, BHCRYPT and HLKANG; her lines are appended to IS#I2J.
 COMPILE ~IS_Isolde/bg2/dlg/interjections.d~
 
-// Override script: schedules the talks of every track.
+// Override script: schedules the talks of every track and creates the
+// crypt's creatures (The Unquiet Dead).
 COMPILE EVALUATE_BUFFER ~IS_Isolde/bg2/baf/IS#I2.baf~
 
 // -----------------------------------------------------------------------------
@@ -283,8 +285,9 @@ LAF IS_AREA_BLOCK STR_VAR area = EVAL ~%is_bg2_area%~ baf = ~IS_Isolde/bg2/baf/s
 // survive until the player decides: minimum HP 1 (opcode 208), level 18 so a
 // party cleric cannot turn him to dust, and immunity (opcode 101) to the
 // effects that remove a creature without damage: 5 charm, 13 kill, 55 slay,
-// 124 teleport, 134 petrification, 209 Power Word: Kill, 211 imprisonment,
-// 213 maze, 238 disintegrate, 241 control. bg2/baf/aldr.baf turns him back to
+// 124 teleport, 134 petrification, 168 remove creature (how Death Spell and
+// banishing effects dismiss summoned or planar creatures), 209 Power Word:
+// Kill, 211 imprisonment, 213 maze, 238 disintegrate, 241 control. bg2/baf/aldr.baf turns him back to
 // neutral if he is ever made hostile. No default script (he never fights).
 CREATE CRE ~IS#ALDR~
   SAY NAME1 @1700
@@ -335,7 +338,7 @@ CREATE CRE ~IS#ALDR~
   WRITE_ASCII 0x280 ~IS#ALDR~ #32  // script name / death variable
   WRITE_ASCII 0x2cc ~IS#ALDR~ #8   // dialogue
   LPF ADD_CRE_EFFECT INT_VAR opcode = 208 target = 1 timing = 9 parameter1 = 1 END             // minimum HP 1
-  PATCH_FOR_EACH is_immune IN 5 13 55 124 134 209 211 213 238 241 BEGIN
+  PATCH_FOR_EACH is_immune IN 5 13 55 124 134 168 209 211 213 238 241 BEGIN
     LPF ADD_CRE_EFFECT INT_VAR opcode = 101 target = 1 timing = 9 parameter2 = is_immune END // immunity to that opcode
   END
 
@@ -420,5 +423,5 @@ LAF IS_MERCY_ITEM
 END
 
 // The crypt (lib/config.tpa): Aldren, Venn and the undead appear when the
-// party enters with Isolde once the crypt is located.
-LAF IS_AREA_BLOCK STR_VAR area = EVAL ~%is_bg2_crypt%~ baf = ~IS_Isolde/bg2/baf/crypt.baf~ END
+// party enters with Isolde once the crypt is located. The block is in
+// Isolde's override script (bg2/baf/IS#I2.baf), compiled above.

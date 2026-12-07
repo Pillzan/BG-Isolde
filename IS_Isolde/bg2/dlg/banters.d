@@ -15,8 +15,9 @@
 BEGIN ~IS#I2B~
 
 // --- 1. Keldorn: the bluntest pen (Keldorn opens) -----------------------------
-// His last lines depend on the quest: still searching (IS#I2Quest below 10) or
-// resolved (10 Rest, 11/12 Mortality, 13 Acceptance).
+// His last lines depend on the quest: still searching (IS#I2Quest below 3),
+// Aldren found but the choice not yet made (3 to 9), or resolved (10 Rest,
+// 11/12 Mortality, 13 Acceptance).
 CHAIN IF ~InParty("IS#I2")
 IsValidForPartyDialogue("IS#I2")
 See("IS#I2")
@@ -25,7 +26,8 @@ Global("IS#I2BKeldorn","GLOBAL",0)~ THEN ~BKELDOR~ is_i2_keldorn
   == ~IS#I2B~ @3501
   == ~BKELDOR~ @3502
   == ~IS#I2B~ @3503
-  == ~BKELDOR~ IF ~GlobalLT("IS#I2Quest","GLOBAL",10)~ THEN @3504
+  == ~BKELDOR~ IF ~GlobalLT("IS#I2Quest","GLOBAL",3)~ THEN @3504
+  == ~BKELDOR~ IF ~GlobalGT("IS#I2Quest","GLOBAL",2) GlobalLT("IS#I2Quest","GLOBAL",10)~ THEN @3510
   == ~IS#I2B~ IF ~GlobalLT("IS#I2Quest","GLOBAL",10)~ THEN @3505
   == ~BKELDOR~ IF ~GlobalLT("IS#I2Quest","GLOBAL",10)~ THEN @3506
   == ~BKELDOR~ IF ~GlobalGT("IS#I2Quest","GLOBAL",9)~ THEN @3507
@@ -34,6 +36,8 @@ Global("IS#I2BKeldorn","GLOBAL",0)~ THEN ~BKELDOR~ is_i2_keldorn
 EXIT
 
 // --- 2. Jaheira: the words over Khalid (Isolde opens) --------------------------
+// Jaheira's second line depends on whether the player travelled with Isolde on
+// the Sword Coast (IS#I2Reunion 1), where she may have met Khalid.
 CHAIN IF ~InParty("Jaheira")
 IsValidForPartyDialogue("Jaheira")
 See("Jaheira")
@@ -41,7 +45,8 @@ Global("IS#I2BJaheira","GLOBAL",0)~ THEN ~IS#I2B~ is_i2_jaheira
   @3530 DO ~SetGlobal("IS#I2BJaheira","GLOBAL",1)~
   == ~BJAHEIR~ @3531
   == ~IS#I2B~ @3532
-  == ~BJAHEIR~ @3533
+  == ~BJAHEIR~ IF ~!Global("IS#I2Reunion","GLOBAL",1)~ THEN @3533
+  == ~BJAHEIR~ IF ~Global("IS#I2Reunion","GLOBAL",1)~ THEN @3537
   == ~IS#I2B~ @3534
   == ~BJAHEIR~ @3535
   == ~IS#I2B~ @3536
@@ -63,13 +68,16 @@ Global("IS#I2BMinsc","GLOBAL",0)~ THEN ~BMINSC~ is_i2_minsc
 EXIT
 
 // --- 4. Imoen: half a soul (Imoen opens) ---------------------------------------
-// Imoen rejoins only after Spellhold, so her soul is already taken.
+// Imoen rejoins only after Spellhold, so her soul is already taken. Isolde's
+// first answer depends on whether they travelled together on the Sword Coast
+// (IS#I2Reunion 1).
 CHAIN IF ~InParty("IS#I2")
 IsValidForPartyDialogue("IS#I2")
 See("IS#I2")
 Global("IS#I2BImoen","GLOBAL",0)~ THEN ~BIMOEN2~ is_i2_imoen
   @3590 DO ~SetGlobal("IS#I2BImoen","GLOBAL",1)~
-  == ~IS#I2B~ @3591
+  == ~IS#I2B~ IF ~!Global("IS#I2Reunion","GLOBAL",1)~ THEN @3591
+  == ~IS#I2B~ IF ~Global("IS#I2Reunion","GLOBAL",1)~ THEN @3598
   == ~BIMOEN2~ @3592
   == ~IS#I2B~ @3593
   == ~BIMOEN2~ @3594
@@ -94,13 +102,33 @@ Global("IS#I2BAerie","GLOBAL",0)~ THEN ~IS#I2B~ is_i2_aerie
 EXIT
 
 // --- 6. Anomen: counting the dead (Anomen opens) -------------------------------
-// Before his knighthood test: he still calls himself a squire.
+// Before his knighthood test he still calls himself a squire (@3650); once he
+// is a knight, or has failed the test (AnomenIsNotKnight 1), he boasts without
+// a rank (@3658). The rest is the same; IS#I2BAnomen makes it play once.
 CHAIN IF ~InParty("IS#I2")
 IsValidForPartyDialogue("IS#I2")
 See("IS#I2")
 Global("AnomenIsKnight","GLOBAL",0)
+!Global("AnomenIsNotKnight","GLOBAL",1)
 Global("IS#I2BAnomen","GLOBAL",0)~ THEN ~BANOMEN~ is_i2_anomen
   @3650 DO ~SetGlobal("IS#I2BAnomen","GLOBAL",1)~
+  == ~IS#I2B~ @3651
+  == ~BANOMEN~ @3652
+  == ~IS#I2B~ @3653
+  == ~BANOMEN~ @3654
+  == ~IS#I2B~ @3655
+  == ~BANOMEN~ @3656
+  == ~IS#I2B~ @3657
+EXIT
+
+CHAIN IF ~InParty("IS#I2")
+IsValidForPartyDialogue("IS#I2")
+See("IS#I2")
+OR(2)
+  Global("AnomenIsKnight","GLOBAL",1)
+  Global("AnomenIsNotKnight","GLOBAL",1)
+Global("IS#I2BAnomen","GLOBAL",0)~ THEN ~BANOMEN~ is_i2_anomen_late
+  @3658 DO ~SetGlobal("IS#I2BAnomen","GLOBAL",1)~
   == ~IS#I2B~ @3651
   == ~BANOMEN~ @3652
   == ~IS#I2B~ @3653

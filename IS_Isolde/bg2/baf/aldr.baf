@@ -1,5 +1,5 @@
 // Father Aldren (IS#ALDR.CRE), compiled to IS#ALDR.BCS. Created in the crypt
-// (AR0807) by bg2/baf/crypt.baf. Neutral; he never fights and cannot be killed
+// (AR0807) by Isolde's script (bg2/baf/IS#I2.baf). Neutral; he never fights and cannot be killed
 // or removed (lib/bg2.tpa). His talks are in bg2/dlg/quest.d.
 //
 // Rest (IS#I2Quest 10): the rite is over; the screen fades and he is gone.
@@ -19,16 +19,21 @@ THEN
     ClearActions(Myself)
 END
 
+// The fade runs uninterrupted, and IS#AldrGone is set only once the screen is
+// back, just before he goes: if anything still cuts the fade short, the block
+// runs again instead of leaving him standing mute in his alcove.
 IF
   Global("IS#I2Quest","GLOBAL",10)
   Global("IS#AldrGone","LOCALS",0)
 THEN
   RESPONSE #100
-    SetGlobal("IS#AldrGone","LOCALS",1)
     ClearAllActions()
+    SetInterrupt(FALSE)
     FadeToColor([20.0],0)
     Wait(2)
     FadeFromColor([20.0],0)
+    SetGlobal("IS#AldrGone","LOCALS",1)
+    SetInterrupt(TRUE)
     DestroySelf()
 END
 

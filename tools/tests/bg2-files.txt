@@ -1,7 +1,6 @@
 # Files IS_Isolde component 1 (BG2:EE, Shadows of Amn) puts into override/. One name per line.
 # 'patched:' lines name vanilla resources that are modified in place: their SHA-1
 # (or absence) must be identical before install and after uninstall.
-# Later tasks extend this list.
 
 IS#MERC2.ITM
 IS#MERCY.EFF
@@ -24,8 +23,6 @@ IS#ALDR.BCS
 IS#NECR.CRE
 IS#NECR.DLG
 IS#NECR.BCS
-AR0807.ARE
-AR0807.BCS
 DAWNMAS.DLG
 IS#I2B.DLG
 # ED#E2B.DLG is Elara's SoA banter file: the BG2:EE test game has ED_Elara installed.
@@ -51,7 +48,6 @@ HLKANG.DLG
 # patched: AR0800.BCS
 # patched: PDIALOG.2DA
 # patched: INTERDIA.2DA
-# patched: AR0807.ARE
 # patched: DAWNMAS.DLG
 # patched: ED#E2B.DLG
 # patched: BKELDOR.DLG

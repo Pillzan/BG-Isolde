@@ -82,12 +82,12 @@ python3 -I "$REPO_DIR/tools/tests/cre.py" "$GAME_DIR/override/IS#I2.CRE" xp=3000
 # Dialogues and scripts: decompile the mod's files and the patched area script
 # from the game's override folder (WeiDU writes .d and .baf next to them).
 for f in IS#I2.DLG IS#I2P.DLG IS#I2J.DLG IS#I2.BCS IS#I2D.BCS AR0800.BCS \
-         IS#ALDR.DLG IS#NECR.DLG DAWNMAS.DLG IS#ALDR.BCS IS#NECR.BCS AR0807.BCS; do
+         IS#ALDR.DLG IS#NECR.DLG DAWNMAS.DLG IS#ALDR.BCS IS#NECR.BCS; do
   cp "$GAME_DIR/override/$f" "$WORK/out/" || { echo "check: override/$f missing"; exit 1; }
   (cd "$WORK" && "$WEIDU" --use-lang en_US --out out --no-exit-pause "out/$f" >/dev/null 2>&1 </dev/null)
 done
 for f in IS#I2.d IS#I2P.d IS#I2J.d IS#I2.baf IS#I2D.baf AR0800.baf \
-         IS#ALDR.d IS#NECR.d DAWNMAS.d IS#ALDR.baf IS#NECR.baf AR0807.baf; do
+         IS#ALDR.d IS#NECR.d DAWNMAS.d IS#ALDR.baf IS#NECR.baf; do
   [ -s "$WORK/out/$f" ] || { echo "check: could not decompile $f"; exit 1; }
 done
 
@@ -109,10 +109,19 @@ hasnot "$WORK/out/IS#I2P.d" 'IS#I2Rom' "IS#I2P touches the romance"
 hasnot "$WORK/out/IS#I2P.d" 'IS#I2Quest' "IS#I2P touches the quest"
 hasnot "$WORK/out/IS#I2P.d" 'IS#Faith' "IS#I2P touches faith"
 hasnot "$WORK/out/IS#I2P.d" 'DPLAYER2' "IS#I2P names DPLAYER2"
+# Taking her back restarts the talk timer, so no talk is raised at once.
+python3 -I - "$WORK/out/IS#I2P.d" <<'PY' || { echo "check: IS#I2P rejoin (IS#I2KickedOut 1 -> JoinParty) does not restart IS#I2TalkTimer"; FAILED=1; }
+import re, sys
+t = open(sys.argv[1]).read()
+st = re.search(r'IF ~\s*Global\("IS#I2KickedOut","GLOBAL",1\)\s*~ THEN BEGIN \d+.*?^END', t, re.S | re.M)
+joins = [tr for tr in re.findall(r'DO ~([^~]*)~', st.group(0)) if 'JoinParty()' in tr] if st else []
+sys.exit(0 if joins and all('RealSetGlobalTimer("IS#I2TalkTimer","GLOBAL",' in tr for tr in joins) else 1)
+PY
 
 # Talk engine (IS#I2.BCS) and friendship talks (IS#I2J). Every block that
 # raises a track's counter must also require every other track to have no talk
-# ready (odd counter, or 1 for IS#I2Recon / IS#I2RomOther). The highest ready IS#I2Rom value the scheduler covers is read from lib/bg2.tpa.
+# ready (odd counter, or 1 for IS#I2Recon / IS#I2RomOther). The highest ready
+# IS#I2Rom value the scheduler covers is read from lib/bg2.tpa.
 ROM_LAST=$(sed -n 's/^OUTER_SET is_i2_rom_last_ready = \([0-9]*\).*/\1/p' "$REPO_DIR/IS_Isolde/lib/bg2.tpa")
 python3 -I - "$WORK/out/IS#I2.baf" "$WORK/out/IS#I2J.d" "${ROM_LAST:-0}" <<'PY' || FAILED=1
 import re, sys
@@ -238,11 +247,15 @@ import re, sys, os
 d = sys.argv[1]
 rd = lambda f: open(os.path.join(d, f)).read()
 baf, dlg, ald, dawn = rd("IS#I2.baf"), rd("IS#I2J.d"), rd("IS#ALDR.d"), rd("DAWNMAS.d")
-crypt, aldb, necb, dream, necd = rd("AR0807.baf"), rd("IS#ALDR.baf"), rd("IS#NECR.baf"), rd("IS#I2D.baf"), rd("IS#NECR.d")
+aldb, necb, dream, necd = rd("IS#ALDR.baf"), rd("IS#NECR.baf"), rd("IS#I2D.baf"), rd("IS#NECR.d")
 bad = []
 def fail(msg): bad.append(msg)
 pos = lambda name, val, t: re.search(r'(?<![!t])Global\("%s","GLOBAL",%d\)' % (name, val), t)
 blocks = re.findall(r'^IF\n(.*?)^THEN\n(.*?)^END', baf, re.S | re.M)
+# The crypt block lives in IS#I2.BCS (AreaCheck AR0807), so it also works when
+# the crypt was visited before the install (its saved ARE names no script).
+cb = [t + "THEN\n" + a for t, a in blocks if 'CreateCreature("IS#ALDR"' in a]
+crypt = cb[0] if len(cb) == 1 else ""
 def states(text):
     out = []
     for trig, num, body in re.findall(r'^IF (?:WEIGHT #-?\d+ )?~(.*?)~ THEN BEGIN (\d+).*?\n(.*?)^END', text, re.S | re.M):
@@ -285,6 +298,10 @@ if len(c1) != 1 or not all(x in c1[0] for x in ['Global("IS#I2Quest","GLOBAL",0)
     fail("no single clue-1 block (IS#I2Quest 0, IS#I2Friend >= 6, Chapter >= 2, timer, one of the 8 Athkatla exteriors)")
 if len(c3) != 1 or not all(x in c3[0] for x in ['Global("IS#I2Quest","GLOBAL",1)', 'Global("IS#I2Clue","GLOBAL",2)', 'AreaCheck("AR0800")']):
     fail("no single clue-2 block (IS#I2Quest 1, IS#I2Clue 2, in AR0800)")
+# Clue 2 never follows clue 1 at once: it needs the talk timer (restarted by
+# clue 1's replies) or the party at the tomb's door (Door0807, [2190.1085]).
+elif not re.search(r'OR\(2\)\s*RealGlobalTimerExpired\("IS#I2TalkTimer","GLOBAL"\)\s*NearLocation\(Myself,2190,1085,\d+\)', c3[0]):
+    fail("the clue-2 block does not wait for the talk timer or the tomb's door (OR(2) timer / NearLocation)")
 fr = raising("IS#I2RomFreeze", 1)
 if len(fr) != 1 or not all(x in fr[0] for x in ['Global("IS#I2Against","GLOBAL",1)', 'Global("IS#I2RomActive","GLOBAL",1)',
         'GlobalLT("IS#I2Recon","GLOBAL",3)', 'Global("IS#I2RomFreeze","GLOBAL",0)']):
@@ -424,16 +441,33 @@ if not re.search(r'Global\("IS#I2Quest","GLOBAL",11\)', dawn) or 'IsValidForPart
     fail("DAWNMAS: the temple step must be offered only on IS#I2Quest 11 with Isolde able to talk, beside the vanilla store reply")
 
 # --- Crypt and creatures -----------------------------------------------------
-for x, why in (('Global("IS#I2Quest","GLOBAL",2)', "waits for IS#I2Quest 2"), ('InParty("IS#I2")', "needs Isolde in the party"),
+if len(cb) != 1 or 'AreaCheck("AR0807")' not in crypt or 'InParty(Myself)' not in crypt:
+    fail("IS#I2.BCS needs one crypt block (AreaCheck AR0807, InParty(Myself)) creating Aldren")
+for x, why in (('Global("IS#I2Quest","GLOBAL",2)', "waits for IS#I2Quest 2"), ('InParty(Myself)', "needs Isolde in the party"),
                ('Global("IS#I2Crypt","GLOBAL",0)', "is guarded by IS#I2Crypt"), ('SetGlobal("IS#I2Crypt","GLOBAL",1)', "sets IS#I2Crypt"),
                ('CreateCreature("IS#ALDR",[376.267]', "creates Aldren at [376.267]"), ('CreateCreature("IS#NECR",[280.338]', "creates the necromancer at [280.338]")):
-    if x not in crypt: fail("AR0807.BCS spawn block: %s" % why)
+    if x not in crypt: fail("the crypt block %s" % why)
 if len(re.findall(r'CreateCreature\("(SKELWA01|GHOGR01)"', crypt)) not in (2, 3):
-    fail("AR0807.BCS must create two or three vanilla undead")
+    fail("the crypt block must create two or three vanilla undead")
+# Final Mercy +1 left in a container at an outcome: taken and destroyed later,
+# on a one-minute timer so a copy the engine cannot take never stalls the talks.
+mb = [(t, a) for t, a in blocks if 'TakePartyItem("IS#MERC2")' in a and 'DestroyItem("IS#MERC2")' in a]
+if len(mb) != 1 or not all(x in mb[0][0] for x in ('PartyHasItem("IS#MERC2")', 'RealGlobalTimerExpired("IS#I2MercTimer","GLOBAL")', 'OR(3)')) \
+        or not all(pos("IS#I2Quest", q, mb[0][0]) for q in (10, 12, 13)) or pos("IS#I2Quest", 11, mb[0][0]) \
+        or 'RealSetGlobalTimer("IS#I2MercTimer","GLOBAL",' not in mb[0][1]:
+    fail("IS#I2.BCS needs one block removing a stray IS#MERC2 after outcomes 10/12/13, on IS#I2MercTimer")
 if not re.search(r'Global\("IS#I2Quest","GLOBAL",2\).*?IsValidForPartyDialogue\("IS#I2"\).*?StartDialog(ue)?NoSet', aldb, re.S):
     fail("IS#ALDR.BCS does not start the meeting on IS#I2Quest 2 with Isolde able to talk")
 if not re.search(r'Global\("IS#I2Quest","GLOBAL",10\).*?DestroySelf\(\)', aldb, re.S):
     fail("IS#ALDR.BCS does not remove Aldren after Rest (IS#I2Quest 10)")
+# The Rest fade cannot leave him behind: IS#AldrGone is set only after the
+# screen is back, inside SetInterrupt(FALSE).
+if not re.search(r'SetInterrupt\(FALSE\)\s*FadeToColor\(.*?FadeFromColor\(.*?SetGlobal\("IS#AldrGone","LOCALS",1\)\s*SetInterrupt\(TRUE\)\s*DestroySelf\(\)', aldb, re.S):
+    fail("IS#ALDR.BCS Rest block: IS#AldrGone must be set after the fade, uninterruptible, before DestroySelf()")
+# Her vow at the temple is reluctant when she had wished for Rest (the CHAIN
+# puts the condition on the transition into her line).
+if not re.search(r'(?<!!)Global\("IS#I2Wish","GLOBAL",1\)', dawn) or '!Global("IS#I2Wish","GLOBAL",1)' not in dawn:
+    fail("the temple vow does not branch on IS#I2Wish 1 (reluctant) / not 1")
 # Aldren must never stay hostile: the first block turns him back to neutral.
 if not re.match(r'\s*IF\n\s*!Allegiance\(Myself,NEUTRAL\)\nTHEN\n\s*RESPONSE #100\n\s*ChangeEnemyAlly\(Myself,NEUTRAL\)', aldb):
     fail("IS#ALDR.BCS does not start with a block turning him back to neutral")
@@ -767,6 +801,36 @@ for c in (("A",) * 4, ("DD",) * 4):
     for i in range(len(seq) - 1):
         if seq[i][0] != "friend" and seq[i + 1][0] != "friend" and any(e[0] == "friend" for e in seq[i + 2:]):
             fail("turn-taking (%s): two romance items in a row while friendship talks were left" % c[0]); break
+# Turn release: with friendship talks 1-5 done (IS#I2Friend 10) and Aldren
+# not yet met (IS#I2Quest < 3), no friendship talk can be raised, so the turn
+# goes straight back to the romance; it must reach the quest gate (IS#I2Rom
+# 30) with no friendship talk played and nothing left ready.
+for q in (0, 1, 2):
+    V = dict(BASE, **{"IS#I2Friend": 10, "IS#I2Quest": q})
+    log, err = run(V, dict.fromkeys(INV, "A"))
+    if err or V[ROM] != 30 or V["IS#I2Friend"] != 10 or any(e[0] == "friend" for e in log) \
+            or [e[1] for e in log if e[0] == "talk"] != [1, 3, 9, 11, 13, 15, 23, 25, 27, 29]:
+        fail("turn release (IS#I2Friend 10, IS#I2Quest %d): romance at %d, friendship %d %s"
+             % (q, V[ROM], V["IS#I2Friend"], err or ""))
+# The night together fades to black and back (as in Elara's romance), after
+# the line that ends the scene, for every accept.
+night = [s for s in S.values() if 'FadeToColor(' in ''.join(tr['act'] for tr in s['tr'])]
+if len(night) != 1 or not all(x in night[0]['tr'][0]['act'] for x in ('SetInterrupt(FALSE)', 'FadeFromColor(', 'SetInterrupt(TRUE)')):
+    fail("IS#I2J needs one night state ending in SetInterrupt(FALSE) FadeToColor ... FadeFromColor SetInterrupt(TRUE)")
+else:
+    into = [s['n'] for s in S.values() for tr in s['tr'] if tr['goto'] == night[0]['n']]
+    if len(into) != 3: fail("the night fade state must follow all three accepts of the third invitation (got %d)" % len(into))
+# Stage 2 after the night (the kiss accepted only at its second offer, after
+# invitation 3 was accepted): talks 1 and 3 open with their late versions.
+for v in (23, 27):
+    es = [s for s in rom_entries if pos(ROM, v, s['trig'])]
+    if len(es) != 2 or sum(pos(INV[3], 1, s['trig']) is not None for s in es) != 1 \
+            or sum('!Global("%s","GLOBAL",1)' % INV[3] in s['trig'] for s in es) != 1:
+        fail("stage 2 talk IS#I2Rom %d needs two opening states split on IS#I2Inv3 1" % v)
+V = dict(BASE)
+log, err = run(V, {1: "A", 2: "DA", 3: "A", 4: "A"})
+if err or V[ROM] != DONE: fail("late kiss after the night: %s" % (err or V[ROM]))
+
 # Another romance: one talk, once, changing only IS#I2RomOther; nothing ends.
 for name, val in [(n, 2) for n in OTHERS] + [("ED#E2RomActive", 1)]:
     def hook(V, n, log, name=name, val=val):
@@ -786,21 +850,21 @@ if len(bad) > 40: print("check: ... and %d more" % (len(bad) - 40))
 sys.exit(1 if bad else 0)
 PY
 
-# AR0807.ARE now names its script; IS#ALDR is a neutral undead with his own
-# script and dialogue; IS#MERC3 is a +3 mace usable only by IS#I2.
-[ "$(dd if="$GAME_DIR/override/AR0807.ARE" bs=1 skip=$((0x94)) count=6 2>/dev/null)" = AR0807 ] || { echo "check: AR0807.ARE does not name the script AR0807"; FAILED=1; }
+# IS#ALDR is a neutral undead with his own script and dialogue; IS#MERC3 is a
+# +3 mace usable only by IS#I2.
 python3 -I "$REPO_DIR/tools/tests/cre.py" "$GAME_DIR/override/IS#ALDR.CRE" ea=128 general=4 script_name=IS#ALDR dialog=IS#ALDR \
   override_script=IS#ALDR >/dev/null || { echo "check: IS#ALDR.CRE fields wrong (neutral undead, script/dialogue IS#ALDR)"; FAILED=1; }
 # Aldren cannot be killed or removed before the choice: minimum HP 1 (208) and
-# immunity (101) to charm, kill, slay, teleport, petrification, Power Word:
-# Kill, imprisonment, maze, disintegrate and control.
+# immunity (101) to charm, kill, slay, teleport, petrification, remove creature
+# (168: Death Spell and banishing effects), Power Word: Kill, imprisonment,
+# maze, disintegrate and control.
 python3 -I - "$GAME_DIR/override/IS#ALDR.CRE" <<'PY' || { echo "check: IS#ALDR.CRE lacks minimum HP 1 or an immunity (opcode 101)"; FAILED=1; }
 import struct, sys
 c = open(sys.argv[1], "rb").read()
 off, n = struct.unpack_from("<II", c, 0x2c4)
 fx = [struct.unpack_from("<Iii", c, off + i * 0x108 + 8)[0:1] + struct.unpack_from("<ii", c, off + i * 0x108 + 0x14) for i in range(n)] if c[0x33] else []
 imm = {p2 for op, p1, p2 in fx if op == 101}
-sys.exit(0 if (208, 1, 0) in [(op, p1, p2) for op, p1, p2 in fx] and imm >= {5, 13, 55, 124, 134, 209, 211, 213, 238, 241} else 1)
+sys.exit(0 if (208, 1, 0) in [(op, p1, p2) for op, p1, p2 in fx] and imm >= {5, 13, 55, 124, 134, 168, 209, 211, 213, 238, 241} else 1)
 PY
 python3 -I "$REPO_DIR/tools/tests/cre.py" "$GAME_DIR/override/IS#NECR.CRE" script_name=IS#NECR dialog=IS#NECR \
   override_script=IS#NECR >/dev/null || { echo "check: IS#NECR.CRE fields wrong"; FAILED=1; }
@@ -863,18 +927,40 @@ VANILLA = [("Keldorn", "BKELDOR", "IS#I2"), ("Jaheira", "IS#I2B", "Jaheira"),
            ("Viconia", "BVICONI", "IS#I2"), ("Edwin", "BEDWIN", "IS#I2"),
            ("Korgan", "IS#I2B", "Korgan")]
 alltext = "".join(text(n) for n in "IS#I2B ED#E2B BKELDOR BJAHEIR BMINSC BIMOEN2 BAERIE BANOMEN BVICONI BEDWIN BKORGAN".split())
+# Anomen has two openings (squire; knight or failed), one global between them.
+OPENINGS = {"Anomen": 2}
 for name, f, partner in VANILLA:
     g = 'Global("IS#I2B%s","GLOBAL",0)' % name
     st = [s for s in (states(f) or []) if g in s[0]]
-    if len(st) != 1:
-        fail("%s needs exactly one opening state guarded by %s (got %d)" % (f, g, len(st))); continue
-    trig, body = st[0]
-    for need in ('InParty("%s")' % partner, 'IsValidForPartyDialogue("%s")' % partner, 'See("%s")' % partner):
-        if need not in trig: fail("%s banter %s: trigger lacks %s" % (f, name, need))
-    if 'SetGlobal("IS#I2B%s","GLOBAL",1)' % name not in body:
-        fail("%s banter %s: the opening line does not set IS#I2B%s to 1" % (f, name, name))
-    n = alltext.count('SetGlobal("IS#I2B%s","GLOBAL",1)' % name)
-    if n != 1: fail("IS#I2B%s is set %d times, expected once" % (name, n))
+    want = OPENINGS.get(name, 1)
+    if len(st) != want:
+        fail("%s needs exactly %d opening state(s) guarded by %s (got %d)" % (f, want, g, len(st))); continue
+    for trig, body in st:
+        for need in ('InParty("%s")' % partner, 'IsValidForPartyDialogue("%s")' % partner, 'See("%s")' % partner):
+            if need not in trig: fail("%s banter %s: trigger lacks %s" % (f, name, need))
+        if 'SetGlobal("IS#I2B%s","GLOBAL",1)' % name not in body:
+            fail("%s banter %s: the opening line does not set IS#I2B%s to 1" % (f, name, name))
+    # (a CHAIN whose next line is conditional repeats the opening action on
+    # each of its transitions, so count outside the opening states)
+    n = alltext.count('SetGlobal("IS#I2B%s","GLOBAL",1)' % name) - sum(b.count('SetGlobal("IS#I2B%s","GLOBAL",1)' % name) for t, b in st)
+    if n != 0: fail("IS#I2B%s is set %d times outside its opening state(s)" % (name, n))
+an = [t for t, b in (states("BANOMEN") or []) if 'Global("IS#I2BAnomen","GLOBAL",0)' in t]
+if len(an) == 2 and not (any('Global("AnomenIsKnight","GLOBAL",0)' in t and '!Global("AnomenIsNotKnight","GLOBAL",1)' in t for t in an)
+                         and any('Global("AnomenIsKnight","GLOBAL",1)' in t and 'Global("AnomenIsNotKnight","GLOBAL",1)' in t and 'OR(2)' in t for t in an)):
+    fail("the Anomen banter openings must split on AnomenIsKnight 0 (squire) and AnomenIsKnight 1 / AnomenIsNotKnight 1")
+# Keldorn's middle lines split on the quest: searching (< 3), Aldren found
+# (3-9), resolved (>= 10).
+kel = text("BKELDOR") + text("IS#I2B")   # (conditions sit on the previous speaker's transitions)
+for g in ('GlobalLT("IS#I2Quest","GLOBAL",3)', 'GlobalGT("IS#I2Quest","GLOBAL",2)', 'GlobalLT("IS#I2Quest","GLOBAL",10)', 'GlobalGT("IS#I2Quest","GLOBAL",9)'):
+    if g not in kel: fail("the Keldorn banter does not branch on %s" % g)
+# Imoen and Jaheira: one line each for players who met her in BG1 (IS#I2Reunion 1)
+# and for those who did not.
+# (CHAIN puts each condition on the transition into the line, so it sits in
+# the previous speaker's file: Imoen's in BIMOEN2, Jaheira's in IS#I2B.)
+for name, where in (("Imoen", "BIMOEN2"), ("Jaheira", "IS#I2B")):
+    t = text(where)
+    if t.count('!Global("IS#I2Reunion","GLOBAL",1)') < 1 or len(re.findall(r'(?<!!)Global\("IS#I2Reunion","GLOBAL",1\)', t)) < 1:
+        fail("the %s banter has no line for each of IS#I2Reunion 1 and not 1 (in %s)" % (name, where))
 
 # Elara: eight banters in order, alternating who opens: Isolde (IS#I2B) at
 # IS#I2BElara 0, 2, 4, 6 and Elara (ED#E2B) at 1, 3, 5, 7. Each needs the

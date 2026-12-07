@@ -30,15 +30,17 @@
 //
 // When the timer expires, exactly one counter is raised to "ready", in this
 // order of priority: reconciliation, other romance, aftermath, the quest's
-// clues, romance, friendship (the second clue talk waits only for the
-// Graveyard District, not for the timer). Blocks run top to bottom and the first true one wins, so the
-// higher-priority tracks' blocks sit above the friendship blocks. A counter is
+// clues, romance, friendship (the second clue talk also starts without the
+// timer when the party passes the tomb's door). Blocks run top to bottom and
+// the first true one wins, so the higher-priority tracks' blocks sit above
+// the friendship blocks. A counter is
 // raised only while no other track has a talk ready (every raise block carries
 // the %is_i2_no_*% lists of all the other tracks), so at most one talk is ever
 // ready. The talk's replies make its counter even (or "said") again and
 // restart the timer; the timer keeps running while she is out of the party,
 // and the counters keep their values, so dismissing and re-recruiting her
-// resumes every track where it was.
+// resumes every track where it was. Re-recruiting her restarts the timer
+// (IS#I2P), so no talk is raised the moment she is back.
 
 // The third invitation (a night together, IS#I2Rom 31 as first or second
 // offer, 47 as the second offer after the fourth invitation) is raised like
@@ -77,6 +79,51 @@ IF
 THEN
   RESPONSE #100
     SetGlobal("IS#I2Rested","GLOBAL",1)
+END
+
+// The crypt of "The Unquiet Dead" (%is_bg2_crypt%, see lib/config.tpa): when
+// the party enters it with Isolde once the crypt has been located
+// (IS#I2Quest 2), Father Aldren, the necromancer Hollis Venn and three of
+// Venn's undead servants appear. This lives in her own script, not in the
+// area's, so it works in a game where the crypt was visited before the mod
+// was installed (a visited area keeps its saved header, and the crypt's
+// names no script). IS#I2Crypt guards against duplicates after save/load or
+// re-entry. Points checked against the area's search map (lib/config.tpa).
+IF
+  InParty(Myself)
+  AreaCheck("%is_bg2_crypt%")
+  Global("IS#I2Quest","GLOBAL",2)
+  Global("IS#I2Crypt","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#I2Crypt","GLOBAL",1)
+    CreateCreature("IS#ALDR",[%is_bg2_aldr_x%.%is_bg2_aldr_y%],%is_bg2_aldr_face%)
+    CreateCreature("IS#NECR",[%is_bg2_necr_x%.%is_bg2_necr_y%],%is_bg2_necr_face%)
+    CreateCreature("SKELWA01",[312.302],14)   // Skeleton Warrior, SE
+    CreateCreature("GHOGR01",[504.326],0)     // Greater Ghoul, S
+    CreateCreature("GHOGR01",[392.409],12)    // Greater Ghoul, E
+END
+
+// Final Mercy +1 after the quest: every outcome that hands her the +3 (Rest
+// 10, Mortality done 12, Acceptance 13) takes the +1 from the party with
+// TakePartyItem, which does not reach into containers such as a bag of
+// holding. A +1 left in one is taken and destroyed here as soon as the party
+// carries it where the engine sees it. Checked once a minute (IS#I2MercTimer),
+// so that a copy the engine reports but cannot take never holds up the talk
+// blocks below.
+IF
+  InParty(Myself)
+  OR(3)
+    Global("IS#I2Quest","GLOBAL",10)
+    Global("IS#I2Quest","GLOBAL",12)
+    Global("IS#I2Quest","GLOBAL",13)
+  PartyHasItem("IS#MERC2")
+  RealGlobalTimerExpired("IS#I2MercTimer","GLOBAL")
+THEN
+  RESPONSE #100
+    RealSetGlobalTimer("IS#I2MercTimer","GLOBAL",60)
+    TakePartyItem("IS#MERC2")
+    DestroyItem("IS#MERC2")
 END
 
 // Start the first timer when she first joins.
@@ -228,13 +275,17 @@ IF
     SetGlobal("IS#I2Clue","GLOBAL",1)
 END
 
-// Quest clue 2: the tomb on the eastern path, as soon as she is back in the
-// Graveyard District (no timer).
+// Quest clue 2: the tomb on the eastern path (Door0807 in the Graveyard
+// District). Ready once she is back in the Graveyard District and either the
+// talk timer has expired since clue 1 or the party walks past the tomb's door.
 IF
   InParty(Myself)
   Global("IS#I2Quest","GLOBAL",1)
   Global("IS#I2Clue","GLOBAL",2)
   AreaCheck("AR0800")
+  OR(2)
+    RealGlobalTimerExpired("IS#I2TalkTimer","GLOBAL")
+    NearLocation(Myself,2190,1085,20)
 %is_i2_no_recon%%is_i2_no_romother%%is_i2_no_after%%is_i2_no_rom%%is_i2_no_friend%THEN
   RESPONSE #100
     SetGlobal("IS#I2Clue","GLOBAL",3)

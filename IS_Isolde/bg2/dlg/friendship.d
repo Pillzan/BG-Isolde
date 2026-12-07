@@ -438,10 +438,14 @@ IF ~~ THEN BEGIN is_f9_cold
 END
 
 // --- Talk 10: counting herself; Final Mercy (quest) -------------------------
+// The second reply compares her with the woman on the Sword Coast only for a
+// player who travelled with her there (IS#I2Reunion 1); otherwise with the
+// woman met at the grave (@1651).
 IF ~Global("IS#I2Friend","GLOBAL",19)~ THEN BEGIN is_f10
   SAY @1610
   IF ~~ THEN REPLY @1611 DO ~%is_i2_friend_next%~ GOTO is_f10_a
-  IF ~~ THEN REPLY @1612 DO ~%is_i2_friend_next%~ GOTO is_f10_b
+  IF ~Global("IS#I2Reunion","GLOBAL",1)~ THEN REPLY @1612 DO ~%is_i2_friend_next%~ GOTO is_f10_b
+  IF ~!Global("IS#I2Reunion","GLOBAL",1)~ THEN REPLY @1651 DO ~%is_i2_friend_next%~ GOTO is_f10_b
   IF ~~ THEN REPLY @1613 DO ~%is_i2_friend_next%~ GOTO is_f10_c
 END
 

@@ -73,7 +73,7 @@ In one version he looks at me and knows me. That is the one I cannot finish. Wha
 @1434 = ~Duty. Yes. It looks rather less noble from the inside; mostly it looks like trembling hands. But thank you.~
 @1435 = ~He was. That was the cruelty of it, and the gift. I am still deciding which of the two I will remember.~
 @1436 = ~Not today. But ask me again some day, and I will be more honest than I am now. That is a promise. I keep a ledger.~
-@1437 = ~Thank you for being there. You were the one who didn't leave.~
+@1437 = ~Thank you for being there. You stood in that crypt as if you had every right to, and I leaned on that more than I let you see.~
 
 // --- Talk 6: Aldren's lessons (reacts to the quest) ---
 @1450 = ~Aldren taught me three things in my first week at the temple. How to wash a body. How to sit with the grieving without trying to mend them. And how to swing a mace without hitting the mourners.
@@ -142,13 +142,13 @@ Do you read, <CHARNAME>?~
 @1580 = ~You may borrow anything of mine except my good opinion; that one is out on loan until further notice. (A thin smile.) I am working on getting it back.~
 
 // --- Talk 10: counting herself (reacts to the quest) ---
-@1610 = ~I counted all of you again tonight. You know about that. Then I counted myself, which I never do. I think I wanted to know whether I am still all here, after this city.~
+@1610 = ~I counted all of you again tonight. It is an old habit; I do it every night before I sleep, the way other people check the locks. Then I counted myself, which I never do. I think I wanted to know whether I am still all here, after this city.~
 @1611 = ~And are you?~
 @1612 = ~You're more here than you ever were on the Sword Coast.~
 @1613 = ~Count me twice. Just to be sure.~
 @1614 = ~Mostly. A few pieces left in a crypt, a few in my father's grave, one with an elf I barely remember. The rest is walking beside you. I've decided that is enough to be going on with.~
 @1615 = ~Am I? ...Perhaps. On the Sword Coast I was looking for a body. Here I had to look for a man, and it turned out to ask a great deal more of me.~
-@1616 = ~(She laughs, and doesn't hide it.) I always do. Once with the others, and once more for you. I told you not to read anything into that. I've stopped insisting.~
+@1616 = ~(She laughs, and doesn't hide it.) I already do. Once with the others, and once more for you. For a long time I told myself not to read anything into that. I've stopped insisting.~
 @1617 = ~Final Mercy has felt heavier since we found him. Aldren's mace, in Aldren's presence. I can't tell whether it is waiting to be used or waiting for me to put it down.~
 @1618 = ~Final Mercy has felt lighter since the rite. It did the thing it was made for, once, properly. Now it can be a mace again, and I can be only a priest.~
 @1619 = ~Aldren told me to keep Final Mercy. "Once the temple is done with me, I shall be needing a walking stick, not a mace," he said. I have promised to find him a good one. Something that does not smite anything.~
@@ -160,3 +160,4 @@ Do you read, <CHARNAME>?~
 // --- Romance start (talk 1): the reply. Her reaction (state is_f1_rom) is in
 // --- bg2_romance.tra.
 @1650 = ~I find I don't much mind where we are, as long as you're in it.~
+@1651 = ~You seem more here than the woman I found kneeling by that grave.~
