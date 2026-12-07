@@ -14,7 +14,7 @@ Isolde has one script name per game, and on EET one script name in every campaig
 | Joined (talks, interjections) | `IS#ISOLJ` | `IS#I2J` (SoA), `IS#I25J` (ToB) | all of these |
 | Banter | `IS#ISOLB` | `IS#I2B` (SoA), `IS#I25B` (ToB) | all of these |
 
-On BG:EE with Siege of Dragonspear merged, her SoD interjection states are in `IS#ISOLJ`. Her SoD banters open from `IS#ISOLB` (Rasaad, Baeloth, Minsc and the first of the two with Elara) or from another file: Dorn and Neera from the companion's own (`BDDORNB`, `BDNEERAB`), the second Elara banter from Elara's banter file `ED#ELARB`. On EET the SoD interjection states are states of `IS#I2J` (her SoD join file there), added only on EET; they are not part of the names you can rely on, and nothing outside this mod should refer to them.
+On BG:EE with Siege of Dragonspear merged, her SoD interjection states are in `IS#ISOLJ`, and so is her talk on the march (the follow-up to the Baldur's Gate flirt). Her SoD banters open from `IS#ISOLB` (Rasaad, Baeloth, Minsc and the first of the two with Elara) or from another file: Dorn and Neera from the companion's own (`BDDORNB`, `BDNEERAB`), the second Elara banter from Elara's banter file `ED#ELARB`. On EET the SoD interjection states are states of `IS#I2J` (her SoD join file there), added only on EET; they are not part of the names you can rely on, and nothing outside this mod should refer to them.
 
 The creature resources are `IS#ISOL.CRE` (BG1), `IS#I2.CRE` (SoA) and `IS#I2T.CRE` (ToB, if she is summoned for the first time). On EET the script name of all of them is `IS#ISOL`, so `InParty("IS#ISOL")`, `Dead("IS#ISOL")` and `ActionOverride("IS#ISOL", ...)` work in every campaign. On BG2:EE (not EET) her script name is `IS#I2`.
 
@@ -43,9 +43,13 @@ All globals use the `GLOBAL` scope. Read them, do not write them.
 | `IS#Talk` | BG1 | Friendship talk counter: even = waiting, odd = a talk is ready, 16 = all done |
 | `IS#Warmth` | BG1 | Warm replies the player picked in her talks: 0-4 |
 | `IS#Promise` | BG1 | 1 if the player promised to go to Athkatla with her |
+| `IS#Flirt` | BG1 | Flirting replies the player picked in her talks: 0-4 |
+| `IS#Talk9` | BG1 | The Chapter 7 talk: 0 not ready, 1 ready, 2 played |
+| `IS#FlirtEnd` | BG1; read in SoD and, on EET, SoA | How the BG1 flirting ended: 0 never came to a head, 1 confirmed, 2 kept as friendship |
 | `IS#BT` | BG1 | "The Body Trade": 0 no quest, 1-9 the stages, 10 done (see `DEVELOPMENT.md`) |
 | `IS#BTLeader` | BG1 | Outcome: 0 the gang leader died in the fight, 1 handed to the Flaming Fist, 2 killed after surrender, 3 left tied |
 | `IS#SoDMet` | SoD | 1 after the reunion in SoD, after any SoD dismissal, or if she was in the party when SoD began |
+| `IS#SoDFlirt` | SoD | 1 once her follow-up to the BG1 flirting has been seen |
 | `IS#SoDMoved` | SoD | 0 not placed, 1 Ducal Palace, 2-4 the camp where she was sent or waits |
 | `IS#EETParting` | EET | How she left the BG1/SoD party: 1 parted after BG1, 2 left behind in SoD, 3 with the party when SoD ended |
 | `IS#I2Spawned` | SoA | 1 once `AR0800` has dealt with her: created, moved there, or found dead. On EET also set when ToB's pocket plane brings the Isolde who exists |
@@ -58,6 +62,7 @@ All globals use the `GLOBAL` scope. Read them, do not write them.
 | `IS#I2Quest` | SoA | "The Unquiet Dead": 0 none, 1 clues heard, 2 crypt located, 3 Aldren met, 10 Rest, 11 Mortality pending, 12 Mortality done, 13 Acceptance |
 | `IS#Faith` | SoA | 1 Jergal, 2 Kelemvor, 3 doubt |
 | `IS#I2Summoned` | ToB | 0 never, 1 once the Fate Spirit has been asked to bring her, 2 met in ToB or in a ToB party (she can no longer be summoned) |
+| `IS#Joke` | SoA, ToB | Jokes of the romance heard: 0-11, one count for both campaigns |
 | `IS#I25Friend` | ToB | ToB friendship talk counter: even = waiting, odd = ready, 14 = done |
 | `IS#I25Rom` | ToB | ToB romance counter: even = waiting, odd = ready, 22 = done |
 | `IS#I25Ald` | ToB | Aldren's follow-up: 0 not started, 20 = done |

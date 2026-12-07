@@ -1,0 +1,54 @@
+// Isolde's BG1 flirt track: the flirt replies (bg1/dlg/talks.d) and talk 9
+// (bg1/dlg/talk9.d), and what Siege of Dragonspear remembers of it
+// (bg1/dlg/sod.d, sod_flirt.d) and Shadows of Amn (bg2/dlg/eet_reunion.d,
+// friendship.d). Range @4200-@4399.
+
+// --- Flirt replies in talks 1, 3, 7 and 8 ---
+@4200 = ~Is that what you ask everyone you're fond of?~
+@4201 = ~(She considers this with great seriousness.) I have not been fond of enough people to have a method. ...You assume a great deal, <CHARNAME>. I have not said you are wrong.~
+@4210 = ~Then stay where you are. I like the view from here.~
+@4211 = ~(She turns to see what view you mean, finds that you are looking at her, and turns back rather quickly.) The view is a wet half-elf and a great deal of canvas. Your standards are alarming.~
+@4220 = ~Next time you count, come close enough to be sure.~
+@4221 = ~(Her mouth opens and then shuts.) Close enough to hear you breathe. That would be... thorough. I do like to be thorough.~
+@4230 = ~Then stay close. I'd welcome it, whatever follows me.~
+@4231 = ~(She does not answer at once. When she does, it is to the fire rather than to you.) Be careful what you welcome. I am very difficult to be rid of. Ask any of the ghosts.~
+
+// --- Talk 9 (Chapter 7): the Bhaal reveal and the peak ---
+@4250 = ~<CHARNAME>. Sit a moment. I have heard what is said about your father, and I have been composing something wise to say. This is the third draft. The first two were worse.~
+@4251 = ~The Lord of Murder. My order is older than his reign and outlasted it; we filed his papers. I know what that name weighs. I want you to hear what I make of it before you decide for yourself what I must be thinking.~
+@4252 = ~Are you afraid of me now?~
+@4253 = ~You should leave, while you still can.~
+@4254 = ~What does your god say about me?~
+@4255 = ~Afraid of you? I have sat up with murderers on their last night, and with the people they made widows. You resemble neither. Afraid for you, yes. Blood like yours is a thing others will try to spend.~
+@4256 = ~Leave? I count you every night. Did you suppose I would stop because the sum came out strange?~
+@4257 = ~Very little. Jergal does not ask who fathered you. His book has no column for it.~
+@4258 = ~It records what you did. I have been there for a good deal of it. If I had to close your page tonight, it would not trouble me to sign it.~
+@4259 = ~And you said you would come to Athkatla with me. I have not struck that line out. A god's child may keep an appointment like anyone else.~
+@4260 = ~Whatever waits for us under this city, I will be there. Someone has to keep the record straight.~
+@4261 = ~(She takes your hand as she might lift something from a grave: carefully, half expecting it to come apart.) I have buried everyone I let myself need. I made a rule about it afterwards. It was a very good rule.~
+@4262 = ~I would like to break it, if you are willing. When this is done. When there is an after.~
+@4263 = ~(Hold her hand.) Break it. I'm not going anywhere.~
+@4264 = ~You are dear to me, Isolde, but as a friend.~
+@4265 = ~(She holds on, and for once finds nothing dry to say.) ...Good. Good. Then you will oblige me by not dying. I mean to be very strict about it.~
+@4266 = ~(She lets go gently.) Thank you for saying it plainly. The rule stands, then, with one friend inside it, which is already more than it allowed. Come. We have a city to keep alive.~
+
+// --- Siege of Dragonspear: the warmer reunion ---
+@4280 = ~(She sees you, and for a moment forgets to arrange her face.) <CHARNAME>. I broke a rule for you, before Sarevok. I have had time to reconsider. I find that I decline to.~
+
+// --- Siege of Dragonspear: on the march ---
+@4281 = ~(Isolde falls into step beside you, a little apart from the others.) We spoke of an after. I did not expect it to have quite so many soldiers in it.~
+@4282 = ~I am not complaining. I only want it written down that I remember. I count you first now, and then the others. It is shamefully unprofessional.~
+@4283 = ~I remember too. We'll have our after.~
+@4284 = ~One war at a time, Isolde.~
+@4285 = ~(Her fingers find yours, briefly, below the side of a supply wagon.) Then I shall hold you to it. You know how I am about records.~
+@4286 = ~Very sensible. One war at a time. I will keep the page open.~
+
+// --- Shadows of Amn: the reunion (EET) ---
+// Variant 1, parted after BG1
+@4300 = ~(Quieter.) And I have not struck out what I said to you in Baldur's Gate. I tried, once or twice. The ink holds.~
+// Variants 2 and 3, after Siege of Dragonspear
+@4301 = ~(For your ears only.) We kept saying "after". I have begun to suspect it will not arrive on its own, and that we shall have to take it where we find it.~
+
+// --- Shadows of Amn: friendship talk 1, the romance reply that remembers BG1 ---
+@4310 = ~You promised me an after, back in Baldur's Gate. Is this it?~
+@4311 = ~(She stops walking. Her eyes go very bright, and she keeps them very dry.) It is rather shabbier than I pictured. (She takes your hand, as she did then.) Yes. I believe it is. Let us begin it slowly; I do everything slowly, and I have waited for this longer than for most things.~

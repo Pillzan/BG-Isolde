@@ -27,6 +27,12 @@
 //   IS#I2RomNight          1 while the night invitation is being started
 //   IS#I2Friend            friendship talks (bg2/dlg/friendship.d): even =
 //                          waiting, odd = ready (1,3,...,19), 20 = done
+//   IS#Joke                romance jokes heard, 0-11 (blocks at the end)
+//   IS#JokeNow             1 while a joke is being started
+//   IS#JokeTimerOn         1 once the first joke timer has been started
+//   IS#JokeTimer           real-time delay between jokes
+//   IS#JokeLatch           real-time limit after which a left-over
+//                          IS#JokeNow is cleared
 //
 // When the timer expires, exactly one counter is raised to "ready", in this
 // order of priority: reconciliation, other romance, aftermath, the quest's
@@ -175,6 +181,30 @@ THEN
   RESPONSE #100
     SetGlobal("IS#I2RomActive","GLOBAL",4)
     SetGlobal("IS#I2Rom","GLOBAL",62)
+END
+
+// A left-over IS#JokeNow (see the joke blocks at the end): the joke's dialogue
+// did not open. Drop it as soon as a talk is ready or the romance is frozen,
+// and in any case once IS#JokeLatch runs out (long enough for her to walk up),
+// so it can never take a later click or another talk's place. Above every
+// block that raises or starts a talk; Continue(), so nothing waits a pass.
+IF
+  Global("IS#JokeNow","GLOBAL",1)
+  OR(19)
+    Global("IS#I2RomFreeze","GLOBAL",1)
+    RealGlobalTimerExpired("IS#JokeLatch","GLOBAL")
+%is_i2_joke_ready%THEN
+  RESPONSE #100
+    SetGlobal("IS#JokeNow","GLOBAL",0)
+    Continue()
+END
+
+IF
+  Global("IS#JokeNow","GLOBAL",1)
+%is_i2_rom_ready_or%THEN
+  RESPONSE #100
+    SetGlobal("IS#JokeNow","GLOBAL",0)
+    Continue()
 END
 
 // =============================================================================
@@ -1052,5 +1082,50 @@ IF
   !See([ENEMY])
 THEN
   RESPONSE #100
+    StartDialogueNoSet(Player1)
+END
+
+// =============================================================================
+// ROMANCE JOKES (bg2/dlg/jokes.d), eleven, in order (IS#Joke). IS#JokeNow is 1
+// only while one is being started.
+// Only after the night was accepted, with the romance active and not frozen,
+// no talk ready on any track, and safe to talk. They are no talk of a track:
+// they use their own timer (IS#JokeTimer) and change nothing of the romance.
+// Last in the script, so every talk block goes first. Never in the Hell trials
+// (AR2900-AR2905).
+// =============================================================================
+// The first joke comes one delay after she is first eligible.
+IF
+  InParty(Myself)
+  Global("IS#JokeTimerOn","GLOBAL",0)
+  Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#I2Inv3","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#JokeTimerOn","GLOBAL",1)
+    RealSetGlobalTimer("IS#JokeTimer","GLOBAL",%is_joke_delay%)
+END
+
+IF
+  InParty(Myself)
+  GlobalLT("IS#Joke","GLOBAL",11)
+  RealGlobalTimerExpired("IS#JokeTimer","GLOBAL")
+  Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#I2RomFreeze","GLOBAL",0)
+  Global("IS#I2Inv3","GLOBAL",1)
+%is_i2_no_recon%%is_i2_no_romother%%is_i2_no_after%%is_i2_no_clue%%is_i2_no_rom%%is_i2_no_friend%  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  CombatCounter(0)
+  !See([ENEMY])
+  !AreaCheck("AR2900")
+  !AreaCheck("AR2901")
+  !AreaCheck("AR2902")
+  !AreaCheck("AR2903")
+  !AreaCheck("AR2904")
+  !AreaCheck("AR2905")
+THEN
+  RESPONSE #100
+    SetGlobal("IS#JokeNow","GLOBAL",1)
+    RealSetGlobalTimer("IS#JokeLatch","GLOBAL",15)
     StartDialogueNoSet(Player1)
 END

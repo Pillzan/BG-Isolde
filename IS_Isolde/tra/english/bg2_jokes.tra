@@ -1,0 +1,69 @@
+// Isolde Ashveil - the romance jokes (bg2/dlg/jokes.d), Shadows of Amn and
+// Throne of Bhaal. Joke n starts at @4400 + (n-1)*10: her opener, reply A, her
+// answer to A, reply B, her answer to B.
+
+@4400 = ~You were very stiff this morning.~
+@4401 = ~I slept on a rock.~
+@4402 = ~That is one explanation.~
+@4403 = ~You noticed?~
+@4404 = ~It is my trade. Stiffness usually passes within two days. If yours lasts that long, I shall be concerned. Or impressed. I have not decided which to write down.~
+
+@4410 = ~I have been bringing my ledger up to date. Last night needed a page of its own.~
+@4411 = ~Only one page?~
+@4412 = ~I continued in the margin. Then on the back. I may have to buy a second volume.~
+@4413 = ~You write that down?~
+@4414 = ~In a private cipher. Calm yourself. Only Jergal can read it, and he has seen worse. Though not, I suspect, more often.~
+
+@4420 = ~A priest of Jergal learns to recognise every kind of death. The poets of Calimshan describe one that our liturgy leaves out entirely. I consider that a gap in my education.~
+@4421 = ~Are you asking me to help with your research?~
+@4422 = ~For scholarship. Naturally, a single case proves nothing. We would have to repeat it.~
+@4423 = ~Isolde! Here?~
+@4424 = ~I said nothing about here. You did. How very forward of you.~
+
+@4430 = ~You have been watching me polish this mace for some time.~
+@4431 = ~You're very thorough.~
+@4432 = ~Long, patient strokes. Anything worth keeping deserves them. (She does not look up.) Breathe, <CHARNAME>.~
+@4433 = ~I was admiring the weapon.~
+@4434 = ~Of course you were. It is a good size, well balanced, and it has never once let me down. Try not to look so worried.~
+
+@4440 = ~Half-elves live a long time, and priests of Jergal are patient. People assume this means I am slow to finish things.~
+@4441 = ~And are you?~
+@4442 = ~I am slow on purpose. I have not heard you complain. I have heard you do a number of other things.~
+@4443 = ~I've noticed no such problem.~
+@4444 = ~No. You were not in a position to notice much of anything.~
+
+@4450 = ~It is late. We should go to bed.~
+@4451 = ~To rest?~
+@4452 = ~I serve the god of eternal rest, <CHARNAME>. What I have in mind is neither eternal nor restful.~
+@4453 = ~I'm not tired.~
+@4454 = ~Good. I would take it as a professional insult if you were, afterwards and not before.~
+
+@4460 = ~I need help getting out of this armour.~
+@4461 = ~Which buckles?~
+@4462 = ~All of them. Take your time with the first three. After that I will not be grading you.~
+@4463 = ~You managed alone yesterday.~
+@4464 = ~I did. It was quick, efficient and a complete waste of an evening.~
+
+@4470 = ~The sentry asked me whether you were hurt last night. Apparently you were calling on the gods.~
+@4471 = ~What did you tell them?~
+@4472 = ~That I was administering rites. They asked which god. I said it was certainly not Jergal. Nobody has ever called on him with that much enthusiasm.~
+@4473 = ~You weren't exactly silent either.~
+@4474 = ~I was praying. Loudly. Several times.~
+
+@4480 = ~You spend a great deal of time on your knees for someone who claims not to be devout.~
+@4481 = ~I found something worth worshipping.~
+@4482 = ~That is blasphemy. (A long pause.) Continue.~
+@4483 = ~Is that a complaint?~
+@4484 = ~I am a priest. I would never complain about thorough devotion.~
+
+@4490 = ~You have a mark on your neck. I have examined it, and if you were on my slab I could name the cause.~
+@4491 = ~Good thing I'm alive.~
+@4492 = ~Yes. You announced it last night, at considerable length.~
+@4493 = ~Whose fault is that?~
+@4494 = ~Mine. I sign my work.~
+
+@4500 = ~I intend to hold a vigil tonight. No sleep, a great deal of kneeling, and at least one of us crying out to a higher power.~
+@4501 = ~Which one of us?~
+@4502 = ~We shall take turns. I am a fair woman.~
+@4503 = ~Should I bring candles?~
+@4504 = ~Bring water. Candles are for people who mean to be able to see straight.~

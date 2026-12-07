@@ -75,6 +75,17 @@ OUTER_SPRINT is_i2_friend_next ~IncrementGlobal("IS#I2Friend","GLOBAL",1) RealSe
 // latch of the third invitation is cleared.
 OUTER_SPRINT is_i2_rom_next ~IncrementGlobal("IS#I2Rom","GLOBAL",1) RealSetGlobalTimer("IS#I2TalkTimer","GLOBAL",%is_bg2_talk_delay%) SetGlobal("IS#I2RomTurn","GLOBAL",1) SetGlobal("IS#I2RomNight","GLOBAL",0)~
 
+// Romance jokes (bg2/dlg/jokes.d): every reply ends a joke this way.
+OUTER_SPRINT is_joke_next ~SetGlobal("IS#JokeNow","GLOBAL",0) IncrementGlobal("IS#Joke","GLOBAL",1) RealSetGlobalTimer("IS#JokeTimer","GLOBAL",%is_joke_delay%)~
+// "A talk is ready" for the block that drops a left-over IS#JokeNow: the 17
+// ready values of the friendship, aftermath, reconciliation, other-romance and
+// clue tracks as positive triggers (the romance's are is_i2_rom_ready_or). The
+// block's OR adds two more triggers (see bg2/baf/IS#I2.baf).
+OUTER_SPRINT is_i2_joke_ready ~%is_i2_no_friend%%is_i2_no_after%%is_i2_no_recon%%is_i2_no_romother%%is_i2_no_clue%~
+OUTER_PATCH_SAVE is_i2_joke_ready ~%is_i2_joke_ready%~ BEGIN
+  REPLACE_TEXTUALLY ~!Global~ ~  Global~
+END
+
 // Order matters: IS#I2.d creates IS#I2J, which later files append to.
 // On EET bg2/dlg/eet_reunion.d adds the reunion after SoD to IS#I2; it is
 // compiled together with IS#I2.d because it uses that file's state labels.
@@ -91,6 +102,10 @@ COMPILE EVALUATE_BUFFER ~IS_Isolde/bg2/dlg/quest.d~
 // The romance: talks, invitations and the "other romance" talk, appended to
 // IS#I2J (the romance starts from a reply in friendship talk 1).
 COMPILE EVALUATE_BUFFER ~IS_Isolde/bg2/dlg/romance.d~
+// The romance jokes, appended to IS#I2J after every talk, so that a ready
+// talk's state always comes first.
+OUTER_SPRINT is_joke_dlg ~IS#I2J~
+COMPILE EVALUATE_BUFFER ~IS_Isolde/bg2/dlg/jokes.d~
 COPY ~IS_Isolde/bg2/baf/aldr.baf~ ~override/IS#ALDR.BCS~
   EVALUATE_BUFFER
   COMPILE_BAF_TO_BCS

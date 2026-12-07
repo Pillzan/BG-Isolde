@@ -197,12 +197,25 @@ GlobalLT("IS#I2Quest","GLOBAL",10)~ THEN GOTO is_r4_e0
 Global("IS#I2Quest","GLOBAL",11)~ THEN GOTO is_r4_e0
 ~~~~~
 
+// Romance jokes (bg2/dlg/jokes.d): every reply ends a joke this way.
+OUTER_SPRINT is_joke_next ~SetGlobal("IS#JokeNow","GLOBAL",0) IncrementGlobal("IS#Joke","GLOBAL",1) RealSetGlobalTimer("IS#JokeTimer","GLOBAL",%is_joke_delay%)~
+// "A ToB talk is ready", the 22 ready values as positive triggers, for the
+// block that drops a left-over IS#JokeNow; its OR adds two more triggers (see
+// tob/baf/IS#I225.baf).
+OUTER_SPRINT is_i25_joke_ready ~%is_i25_no_recon%%is_i25_no_ald%%is_i25_no_romother%%is_i25_no_rom%%is_i25_no_friend%~
+OUTER_PATCH_SAVE is_i25_joke_ready ~%is_i25_joke_ready%~ BEGIN
+  REPLACE_TEXTUALLY ~!Global~ ~  Global~
+END
+
 // Order matters: IS#I25.d creates IS#I25J, which later files append to.
 COMPILE EVALUATE_BUFFER ~IS_Isolde/tob/dlg/IS#I25.d~
 COMPILE EVALUATE_BUFFER ~IS_Isolde/tob/dlg/talks.d~      // appends to IS#I25J
 // Aldren's follow-up and the ToB reconciliation: appends to IS#I25J, creates
 // IS#ALDT.DLG.
 COMPILE EVALUATE_BUFFER ~IS_Isolde/tob/dlg/aldren.d~
+// The romance jokes of component 1's file, appended to IS#I25J after every talk.
+OUTER_SPRINT is_joke_dlg ~IS#I25J~
+COMPILE EVALUATE_BUFFER ~IS_Isolde/bg2/dlg/jokes.d~
 COPY ~IS_Isolde/tob/baf/aldt.baf~ ~override/IS#ALDT.BCS~
   EVALUATE_BUFFER
   COMPILE_BAF_TO_BCS

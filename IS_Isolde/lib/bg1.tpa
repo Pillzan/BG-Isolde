@@ -52,6 +52,7 @@ COMPILE ~IS_Isolde/bg1/baf/IS#ISOLD.baf~
 // banters.d creates IS#ISOLB.
 COMPILE EVALUATE_BUFFER ~IS_Isolde/bg1/dlg/IS#ISOL.d~
                         ~IS_Isolde/bg1/dlg/talks.d~
+                        ~IS_Isolde/bg1/dlg/talk9.d~
                         ~IS_Isolde/bg1/dlg/banters.d~
                         ~IS_Isolde/bg1/dlg/interjections.d~
 

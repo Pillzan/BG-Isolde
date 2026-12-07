@@ -1629,4 +1629,8 @@ PY
   done
 fi
 
+# --- Romance jokes (joke-gate.py) -------------------------------------------
+python3 -I "$REPO_DIR/tools/tests/joke-gate.py" dlg "$WORK/out/IS#I25J.d" "$REPO_DIR/IS_Isolde/tra/english/bg2_jokes.tra" 1 || FAILED=1
+python3 -I "$REPO_DIR/tools/tests/joke-gate.py" baf "$WORK/out/IS#I225.baf" tob || FAILED=1
+
 exit $FAILED

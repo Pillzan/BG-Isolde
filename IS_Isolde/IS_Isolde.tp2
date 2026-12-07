@@ -30,7 +30,8 @@
 //   area's script is patched too (see lib/config.tpa).
 //   With Elara Dawnshield (ED_Elara) installed first: ED#ELARB.DLG and
 //   ED#ELARJ.DLG (two lines in "The Body Trade").
-//   BASSIL, BRAGE, DAVAEO, KORAX, MULAHE, NEB, SAREVO and ULCAST.DLG: one
+//   BASSIL, BRAGE, DAVAEO, KORAX, MULAHE, NEB, SAREVO, ULCAST, NIMBUL,
+//   WINSKI, GORION3, ANGELO, ENDER, CYTHAN, PRISM and DELTAN2.DLG: one
 //   interjection each.
 //   With Siege of Dragonspear merged into BG:EE (lib/sod.tpa): BD0101.BCS,
 //   BD7100.BCS and BD3000.BCS (the SoD areas' own scripts, extended: she is
@@ -103,7 +104,8 @@
 //                 FATESP.DLG: the Fate Spirit summons her in ToB.
 //   Patched files, each restored on uninstall (tools/tests/*-files.txt):
 //     BG:EE (comp. 0): AR4800.BCS, BGEE.LUA, PDIALOG.2DA, INTERDIA.2DA,
-//       BASSIL, BRAGE, ULCAST, SAREVO, NEB, MULAHE, KORAX, DAVAEO, BVICON,
+//       BASSIL, BRAGE, ULCAST, SAREVO, NEB, MULAHE, KORAX, DAVAEO, NIMBUL,
+//       WINSKI, GORION3, ANGELO, ENDER, CYTHAN, PRISM, DELTAN2, BVICON,
 //       BXZAR and BIMOEN.DLG, BJAHEI.DLG, ED#ELARB/ED#ELARJ.DLG; with SoD:
 //       BD0101, BD3000 and BD7100.BCS, BDDIALOG.2DA, BDBANTER.2DA,
 //       BDBAELOJ, BDBENCE, BDCAELAR, BDDORNJ, BDHEPHER, BDLIIA, BDMINSCJ,
@@ -117,7 +119,7 @@
 
 BACKUP ~weidu_external/backup/IS_Isolde~
 SUPPORT ~See README.md~
-VERSION ~v0.4.0~
+VERSION ~v0.5.0~
 
 AUTO_TRA ~IS_Isolde/tra/%s~
 
@@ -135,12 +137,14 @@ LANGUAGE ~English~ ~english~
   ~IS_Isolde/tra/english/bg2_romance.tra~
   ~IS_Isolde/tra/english/bg2_banters.tra~
   ~IS_Isolde/tra/english/bg2_interjections.tra~
+  ~IS_Isolde/tra/english/bg2_jokes.tra~
   ~IS_Isolde/tra/english/bg2_eet.tra~
   ~IS_Isolde/tra/english/tob_isolde.tra~
   ~IS_Isolde/tra/english/tob_talks.tra~
   ~IS_Isolde/tra/english/tob_aldren.tra~
   ~IS_Isolde/tra/english/tob_banters.tra~
   ~IS_Isolde/tra/english/tob_epilogue.tra~
+  ~IS_Isolde/tra/english/bg1_flirt.tra~
 
 // -----------------------------------------------------------------------------
 BEGIN @1

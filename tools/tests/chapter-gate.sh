@@ -16,11 +16,15 @@ SOD0='Global("SOD_fromimport","GLOBAL",0)'
 
 # gate_blocks FILE.baf TEXT LABEL: every IF..END block of FILE that contains
 # TEXT (case-insensitive) must contain both gates; at least one must match.
+# The one SoD block of IS#ISOL.BCS, the follow-up to the BG1 flirt (IS#SoDFlirt
+# with CHAPTER above 7), is not BG1 content; sod-gate.sh sod_flirt checks it.
+SOD_TALK='Global("IS#SoDFlirt","GLOBAL",0)'
 gate_blocks() {
   [ -f "$1" ] || { fail "$3: $1 was not decompiled"; return; }
-  r=$(/usr/bin/awk -v re="$2" -v g1="$CH8" -v g2="$SOD0" '
+  r=$(/usr/bin/awk -v re="$2" -v g1="$CH8" -v g2="$SOD0" -v sod="$SOD_TALK" '
     function done_block() {
-      if (inblk && index(tolower(blk), tolower(re)) > 0) {
+      if (inblk && index(tolower(blk), tolower(re)) > 0 &&
+          !(index(blk, sod) > 0 && index(blk, "GlobalGT(\"CHAPTER\",\"GLOBAL\",7)") > 0)) {
         n++
         if (index(tolower(blk), tolower(g1)) == 0 || index(tolower(blk), tolower(g2)) == 0) bad++
       }
@@ -63,7 +67,73 @@ gate_all() {
   gate_blocks "$1/IS#BTLDR.baf" 'StartDialog' "IS#BTLDR.BCS talk start"
   gate_blocks "$2" 'CreateCreature("IS#ISOL"' "Isolde spawn block"
   shift 2
-  gate_ict_transitions 8 'IS#I(Bassilus|Brage|Mulahey|Korax|Ulcaster|Davaeorn|Neb|Sarevok)' "$@"
+  gate_ict_transitions 16 'IS#I(Bassilus|Brage|Mulahey|Korax|Ulcaster|Davaeorn|Neb|Sarevok|Nimbul|Winski|Gorion|Angelo|Ender|Cythan|Prism|Eltan)' "$@"
+}
+
+# gate_ict_actions OUTDIR JOIN: the main-story interjections must not move any
+# vanilla action to Isolde. JOIN is the join file that holds her lines (IS#ISOLJ,
+# or IS#I2J after EET_end). For each of the eight dialogues, the state of JOIN
+# that its interjection transition leads to has no transition with an action.
+# The one exception is Duke Eltan: her line is in DELTAN2 state 1 (the Harbor
+# Master's building), whose only action sets the global EltanMove, harmless
+# whoever runs it. So plain I_C_T: her state must set EltanMove 2 and nothing
+# else, and the vanilla transition of state 1 still sets it too. DELTAN2 state 0
+# (the rescue: items, journal, DestroySelf()) must be untouched, with its two
+# vanilla transitions and no added one.
+gate_ict_actions() {
+  python3 -I - "$1" "$2" <<'EOF2' || fail "main-story interjections: vanilla actions"
+import re, sys, os
+out, join = sys.argv[1], sys.argv[2]
+bad = []
+def states(name):
+    p = os.path.join(out, name + ".d")
+    if not os.path.exists(p):
+        bad.append("%s.d was not decompiled" % name); return {}
+    t = re.sub(r'/\*.*?\*/', '', open(p, encoding="latin-1").read(), flags=re.S)
+    return {label: [x for x in re.split(r"(?m)^\s+(?=IF ~)", body) if x.startswith("IF ~")]
+            for label, body in re.findall(r"^IF (?:WEIGHT #-?\d+\s*)?~[^~]*~ THEN BEGIN (\d+)[^\n]*\n(.*?)^END$", t, re.M | re.S)}
+isolde = states(join)
+for dlg, g in (("NIMBUL", "Nimbul"), ("WINSKI", "Winski"), ("GORION3", "Gorion"), ("ANGELO", "Angelo"),
+               ("ENDER", "Ender"), ("CYTHAN", "Cythan"), ("PRISM", "Prism"), ("DELTAN2", "Eltan")):
+    st = states(dlg)
+    hits = [x for trs in st.values() for x in trs if 'SetGlobal("IS#I%s","GLOBAL",1)' % g in x]
+    if len(hits) != 1:
+        bad.append("%s has %d transitions into her IS#I%s line, expected 1" % (dlg, len(hits), g)); continue
+    m = re.search(r'EXTERN ~(IS#ISOLJ|IS#I2J)~ (\d+)', hits[0])
+    if not m or m.group(2) not in isolde:
+        bad.append("%s: the interjection does not lead into %s" % (dlg, join)); continue
+    if dlg == "DELTAN2":
+        allowed = ['SetGlobal("EltanMove","GLOBAL",2)']
+        got = [" ".join(re.findall(r'\bDO ~(.*?)~', x, re.S)).split() for x in isolde[m.group(2)]]
+        if got != [allowed]:
+            bad.append("DELTAN2: her state %s of %s must have one transition that only sets EltanMove 2, has %s" % (m.group(2), join, got))
+    for x in isolde[m.group(2)]:
+        if re.search(r'\bDO ~', x) and dlg != "DELTAN2":
+            bad.append("%s: her state %s of %s has an action: %s" % (dlg, m.group(2), join, " ".join(x.split())))
+st = states("DELTAN2")
+eltan = st.get("0", [])
+if len(eltan) != 2:
+    bad.append("DELTAN2 state 0 has %d transitions, expected the 2 vanilla ones" % len(eltan))
+for x in eltan:
+    if "IS#" in x or "EXTERN" in x:
+        bad.append("DELTAN2 state 0 was changed: %s" % " ".join(x.split()))
+    for a in ('GiveItemCreate("MISC55",LastTalkedToBy', 'GiveItemCreate("SCRL2R",LastTalkedToBy', 'AddJournalEntry(', 'DestroySelf()'):
+        if x.count(a) != 1:
+            bad.append("DELTAN2 state 0: a transition has %s %d times: %s" % (a, x.count(a), " ".join(x.split())))
+harbor = st.get("1", [])
+mine = [x for x in harbor if 'SetGlobal("IS#IEltan","GLOBAL",1)' in x]
+vanilla = [x for x in harbor if x not in mine]
+if len(mine) != 1:
+    bad.append("DELTAN2 state 1 has %d transitions into her line, expected 1" % len(mine))
+if len(vanilla) != 1 or 'SetGlobal("EltanMove","GLOBAL",2)' not in vanilla[0] or "EXTERN" in vanilla[0]:
+    bad.append("DELTAN2 state 1: the vanilla transition no longer just sets EltanMove 2: %s" % [" ".join(x.split()) for x in vanilla])
+for label, trs in isolde.items():
+    if any('"MISC55"' in x or '"SCRL2R"' in x for x in trs):
+        bad.append("%s state %s hands out Eltan's items" % (join, label))
+for b in bad:
+    print("check: " + b)
+sys.exit(1 if bad else 0)
+EOF2
 }
 
 # gate_elara_bt FILE...: her two Elara lines in The Body Trade (IS#BTElaraLdr in
@@ -135,5 +205,142 @@ for m in re.finditer(r"^IF\n(.*?)^THEN\n(.*?)^END", t, re.M | re.S):
     if tr == sorted(['!inpartyallowdead(myself)', 'global("is#joined","global",0)', 'globalgt("chapter","global",7)']) and ac == ["destroyself()"]:
         ok = True
 sys.exit(0 if ok else 1)
+EOF2
+}
+
+# gate_flirt FILE: the BG1 flirt replies. Talks 1, 3, 7 and 8 (IS#Talk 1, 5,
+# 13, 15) each have exactly one reply that increments IS#Flirt, with the
+# counter and timer actions of its sibling replies, shown only while IS#FlirtEnd
+# is 0 and talk 9 has not played (IS#Talk9 below 2). No other transition of the
+# join file increments IS#Flirt. FILE is the join file that holds the talks.
+gate_flirt() {
+  [ -f "$1" ] || { fail "BG1 flirt replies: $1 was not decompiled"; return; }
+  python3 -I - "$1" <<'EOF2' || fail "BG1 flirt replies in $(basename "$1")"
+import re, sys
+t = open(sys.argv[1], encoding="latin-1").read()
+want = {1: "talk 1", 5: "talk 3", 13: "talk 7", 15: "talk 8"}
+found = dict.fromkeys(want, 0)
+bad = []
+for st, label, body in re.findall(r"^IF (?:WEIGHT #-?\d+ [^~]*)?~([^~]*)~ THEN BEGIN (\S+)[^\n]*\n(.*?)^END$", t, re.M | re.S):
+    m = re.search(r'(?<!!)Global\("IS#Talk","GLOBAL",(\d+)\)', st)
+    talk = int(m.group(1)) if m else None
+    for tr in re.split(r"(?m)^\s+(?=IF ~)", body):
+        if 'IncrementGlobal("IS#Flirt","GLOBAL",1)' not in tr:
+            continue
+        if talk not in want:
+            bad.append("state %s increments IS#Flirt and is not talk 1, 3, 7 or 8" % label)
+            continue
+        found[talk] += 1
+        trig = re.match(r"IF ~([^~]*)~", tr).group(1)
+        for c in ('Global("IS#FlirtEnd","GLOBAL",0)', 'GlobalLT("IS#Talk9","GLOBAL",2)'):
+            if not re.search(r"(?<!!)" + re.escape(c), trig):
+                bad.append("%s flirt reply lacks %s" % (want[talk], c))
+        for a in ('IncrementGlobal("IS#Talk","GLOBAL",1)', 'RealSetGlobalTimer("IS#TalkTimer","GLOBAL",'):
+            if a not in tr:
+                bad.append("%s flirt reply lacks the action %s" % (want[talk], a))
+for k, n in found.items():
+    if n != 1:
+        bad.append("%s has %d replies that increment IS#Flirt, expected 1" % (want[k], n))
+for b in bad:
+    print("check: " + b)
+sys.exit(1 if bad else 0)
+EOF2
+}
+
+# gate_talk9 BAF FILE: talk 9, on the Bhaal reveal (bg1/dlg/talk9.d). Every
+# block of IS#ISOL.BCS that names IS#Talk9 (its timer, the block that makes it
+# ready and the start block) is for chapter 7 only: CHAPTER above 6 and below
+# 8, SOD_fromimport 0. The talk's opening state in the join file FILE carries
+# the last two and is evaluated before every other talk state (the DLG next to
+# FILE), so it goes before a ready ordinary or quest talk. IS#FlirtEnd is set
+# in one state only (the peak, 1 or 2), and that state is reached only with
+# IS#Flirt above 1.
+gate_talk9() {
+  [ -f "$1" ] && [ -f "$2" ] || { fail "BG1 talk 9: $1 or $2 was not decompiled"; return; }
+  python3 -I - "$1" "$2" <<'EOF2' || fail "BG1 talk 9 in $(basename "$1") and $(basename "$2")"
+import os, re, struct, sys
+baf = open(sys.argv[1], encoding="latin-1").read()
+t = open(sys.argv[2], encoding="latin-1").read()
+bad = []
+gt6 = 'GlobalGT("CHAPTER","GLOBAL",6)'
+ch8 = 'GlobalLT("CHAPTER","GLOBAL",8)'
+sod0 = 'Global("SOD_fromimport","GLOBAL",0)'
+def lacks(trig, conds):
+    return [c for c in conds if not re.search(r"(?<!!)" + re.escape(c), trig)]
+
+blocks = [b for b in re.findall(r"^IF\n(.*?)^END", baf, re.M | re.S) if "IS#Talk9" in b]
+if not any('SetGlobal("IS#Talk9","GLOBAL",1)' in b for b in blocks):
+    bad.append("no script block makes talk 9 ready")
+if not any("StartDialog" in b for b in blocks):
+    bad.append("no script block starts talk 9")
+for b in blocks:
+    miss = lacks(b.split("THEN")[0], (gt6, ch8, sod0))
+    if miss:
+        bad.append("a talk 9 script block lacks %s" % ", ".join(miss))
+# Only the SoD follow-up block (CHAPTER above 7) reads IS#FlirtEnd.
+if any("IS#FlirtEnd" in b and 'GlobalGT("CHAPTER","GLOBAL",7)' not in b
+       for b in re.findall(r"^IF\n(.*?)^END", baf, re.M | re.S)) or 'SetGlobal("IS#FlirtEnd"' in baf:
+    bad.append("a BG1 block of the override script names IS#FlirtEnd")
+
+# label -> (state trigger, [transitions]); a state without a trigger has "".
+states = {}
+for st, label, body in re.findall(r"^IF (?:WEIGHT #-?\d+ [^~]*)?~([^~]*)~ THEN BEGIN (\S+)[^\n]*\n(.*?)^END$", t, re.M | re.S):
+    states[label] = (st.strip(), [x.strip() for x in re.split(r"(?m)^\s+(?=IF ~)", body) if x.strip().startswith("IF ~")])
+opening = [l for l, (st, _) in states.items() if re.search(r'(?<!!)Global\("IS#Talk9","GLOBAL",1\)', st)]
+if len(opening) != 1:
+    bad.append("%d states open with IS#Talk9 1, expected 1" % len(opening))
+else:
+    miss = lacks(states[opening[0]][0], (ch8, sod0))
+    if miss:
+        bad.append("state talk9 lacks %s" % ", ".join(miss))
+
+setters = [l for l, (_, trs) in states.items() if any('SetGlobal("IS#FlirtEnd"' in x for x in trs)]
+if len(setters) != 1:
+    bad.append("IS#FlirtEnd is set in %d states, expected 1 (talk9_peak)" % len(setters))
+else:
+    peak = setters[0]
+    vals = sorted(v for x in states[peak][1] for v in re.findall(r'SetGlobal\("IS#FlirtEnd","GLOBAL",(\d+)\)', x))
+    if vals != ["1", "2"]:
+        bad.append("talk9_peak sets IS#FlirtEnd to %s, expected 1 and 2" % vals)
+    def into(label):
+        return [(l, x) for l, (_, trs) in states.items() for x in trs if re.search(r"GOTO %s(?!\w)" % re.escape(label), x)]
+    head = peak
+    # A multi-line SAY decompiles to a chain of plain "IF ~~ THEN GOTO" states.
+    while True:
+        e = into(head)
+        if len(e) == 1 and not states[e[0][0]][0] and len(states[e[0][0]][1]) == 1 and re.match(r"IF ~~ THEN GOTO ", e[0][1]):
+            head = e[0][0]
+            continue
+        break
+    if states[head][0]:
+        bad.append("talk9_peak has a state trigger: it can be opened directly")
+    if not e:
+        bad.append("nothing leads to talk9_peak")
+    for l, x in e:
+        trig = re.match(r"IF ~([^~]*)~", x).group(1)
+        if lacks(trig, ('GlobalGT("IS#Flirt","GLOBAL",1)',)):
+            bad.append("state %s reaches talk9_peak without IS#Flirt above 1" % l)
+
+# Evaluation order of the entry states, from the DLG: lower trigger index first.
+dlg = os.path.splitext(sys.argv[2])[0] + ".DLG"
+d = open(dlg, "rb").read()
+n, off = struct.unpack_from("<II", d, 8)
+trig_off, trig_n = struct.unpack_from("<II", d, 0x18)
+def text(i):
+    o, l = struct.unpack_from("<II", d, trig_off + i * 8)
+    return d[o:o + l].decode("latin-1")
+order = []
+for k in range(n):
+    ti = struct.unpack_from("<i", d, off + k * 16 + 12)[0]
+    if ti >= 0:
+        order.append((ti, text(ti)))
+order.sort()
+first9 = next((ti for ti, s in order if 'Global("IS#Talk9","GLOBAL",1)' in s), None)
+others = [ti for ti, s in order if re.search(r'(?<!!)Global\("IS#(Talk|BTTalk)","GLOBAL",', s)]
+if first9 is None or not others or first9 > min(others):
+    bad.append("state talk9 is not evaluated before the other talks (WEIGHT)")
+for b in bad:
+    print("check: " + b)
+sys.exit(1 if bad else 0)
 EOF2
 }

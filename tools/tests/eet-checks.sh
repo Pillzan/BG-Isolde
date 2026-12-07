@@ -219,9 +219,12 @@ has "$WORK/isol.d" "AreaCheck(\"BG2600\")" "IS#ISOL*.DLG have no BG2600 (Candlek
 hasnot "$WORK/isol.d" "AreaCheck(\"AR26" "IS#ISOL*.DLG check AR26xx instead of BG26xx"
 
 # --- BG1 content closes after chapter 7 (the party can return to BG1 areas) ----
-gate_all "$O" "$O/$SPAWN_SCRIPT.baf" "$O/BASSIL.d" "$O/BRAGE.d" "$O/MULAHE.d" "$O/KORAX.d" "$O/ULCAST.d" "$O/DAVAEO.d" "$O/NEB_.d" "$O/SAREVO.d"
+gate_all "$O" "$O/$SPAWN_SCRIPT.baf" "$O/BASSIL.d" "$O/BRAGE.d" "$O/MULAHE.d" "$O/KORAX.d" "$O/ULCAST.d" "$O/DAVAEO.d" "$O/NEB_.d" "$O/SAREVO.d" "$O/NIMBUL.d" "$O/WINSKI.d" "$O/GORION3.d" "$O/ANGELO.d" "$O/ENDER.d" "$O/CYTHAN.d" "$O/PRISM.d" "$O/DELTAN2.d"
+gate_ict_actions "$O" "$J1"
 # Her BG1 talk states: in IS#ISOLJ, which EET_end merges into IS#I2J.
 gate_talk_states "$O/$J1.d"
+gate_flirt "$O/$J1.d"
+gate_talk9 "$O/IS#ISOL.baf" "$O/$J1.d"
 gate_destroy "$O/IS#ISOL.baf"
 gate_banters 12 "$O/IS#ISOLB.d" "$O/BIMOEN.d" "$O/BXZAR.d" "$O/BJAHEI.d" "$O/BVICON.d" "$O/ED#ELARB.d"
 gate_elara_bt "$O/IS#BTLDR.d" "$O/$J1.d"
@@ -236,6 +239,7 @@ sod_move_block "$O/BD0101.baf" BD0101 'Global("IS#SoDMoved","GLOBAL",0)' 1
 sod_move_block "$O/BD7100.baf" BD7100 'GlobalLT("IS#SoDMoved","GLOBAL",3)' 3
 sod_move_block "$O/BD3000.baf" BD3000 'GlobalLT("IS#SoDMoved","GLOBAL",4)' 4
 sod_dialogue "$O/IS#ISOLP.d"
+sod_flirt "$O/IS#ISOLP.d" "$O/IS#I2J.d" "$O/IS#ISOL.baf"
 
 # --- ToB on EET (lib/tob.tpa, lib/eet.tpa): Fate Spirit, AR4500, IS#I225 -------
 python3 -I "$REPO_DIR/tools/tests/eet-tob-gate.py" "$O" "$EETEND_AFTER" || FAILED=1
@@ -259,6 +263,23 @@ sod_banters "$O" "$ELARA" eet
 # gaps in the numbering do not hide a missing one. With EET_end installed every
 # transfer into her join files points into IS#I2J.
 sod_dangling "$O"
+
+# --- SoA remembers the BG1 flirt ------------------------------------------------
+python3 -I "$REPO_DIR/tools/tests/soa-flirt-gate.py" talk1 "$O/IS#I2J.d" || FAILED=1
+python3 -I "$REPO_DIR/tools/tests/soa-flirt-gate.py" reunion "$O/IS#I2.d" || FAILED=1
+
+# --- Romance jokes (joke-gate.py): both campaigns ------------------------------
+# EET_end merges IS#I25J into IS#I2J, so each joke is then there twice.
+JOKES="$REPO_DIR/IS_Isolde/tra/english/bg2_jokes.tra"
+if [ "$EETEND_AFTER" = 1 ]; then
+  python3 -I "$REPO_DIR/tools/tests/joke-gate.py" dlg "$O/IS#I2J.d" "$JOKES" 2 || FAILED=1
+else
+  for f in IS#I2J IS#I25J; do
+    python3 -I "$REPO_DIR/tools/tests/joke-gate.py" dlg "$O/$f.d" "$JOKES" 1 || FAILED=1
+  done
+fi
+python3 -I "$REPO_DIR/tools/tests/joke-gate.py" baf "$O/IS#I2.baf" soa || FAILED=1
+python3 -I "$REPO_DIR/tools/tests/joke-gate.py" baf "$O/IS#I225.baf" tob || FAILED=1
 
 # --- SoD to SoA (lib/eet.tpa): AR0800 spawn, arrest, K#TELBGT, reunion ----------
 python3 -I "$REPO_DIR/tools/tests/eet-soa-gate.py" "$O" || FAILED=1
