@@ -1,10 +1,10 @@
 # Isolde Ashveil
 
-*The Keeper of Graves: a Fighter/Cleric of Jergal for Baldur's Gate: Enhanced Edition*
+*The Keeper of Graves: a Fighter/Cleric of Jergal for Baldur's Gate and Baldur's Gate II: Enhanced Edition*
 
 <img src="Isolde.png" alt="Isolde Ashveil" width="300">
 
-Isolde Ashveil is a joinable companion for Baldur's Gate: Enhanced Edition. She is 27 years old, a half-elf from Athkatla, the daughter of a gravedigger and a priest of Jergal, the Scribe of the Dead.
+Isolde Ashveil is a joinable companion for Baldur's Gate: Enhanced Edition and, as a separate component, for Baldur's Gate II: Enhanced Edition (Shadows of Amn). She is 27 years old, a half-elf from Athkatla, the daughter of a gravedigger and a priest of Jergal, the Scribe of the Dead.
 
 She is calm, clever and dry-humored, and much warmer than her black clothes suggest. To her, death is not an enemy. It is a natural end that every living thing is owed. What she cannot forgive is anyone who robs the dead of their rest.
 
@@ -31,7 +31,23 @@ You find Isolde in the **Nashkel graveyard**, on the path between the graves bes
 - If you turn her down, you can come back and ask her again.
 - If you part ways later, you can tell her to wait where she is or send her back to the Nashkel graveyard, and recruit her again whenever you like.
 
-## In the party
+## Isolde in Shadows of Amn
+
+The second component brings Isolde to Baldur's Gate II: Enhanced Edition. She has come home to Athkatla, and the search that began on the Sword Coast ends here.
+
+**Where to find her.** From Chapter 2, she tends a grave in the **Graveyard District**. If you travelled with her in the first game, you can say so, and she greets you as an old friend. If not, she introduces herself. You can dismiss her, tell her to wait or send her back to the Graveyard District, and recruit her again at any time.
+
+**In the party.** She is a Fighter 8 / Cleric 8 with Final Mercy +1, plate armor, a shield and a good supply of priest spells.
+
+- **Friendship.** As you travel, she opens up in a long series of personal conversations about her work, her faith, her fears and what she wants from the years ahead. Players who do not romance her get the whole of it.
+- **The Unquiet Dead.** Her personal quest. Clues in the city lead her back to the place where Father Aldren fell, and in the end she has to decide what she believes. The quest is told in conversation, not in a dungeon, and it has several endings. Final Mercy grows with it, and what you and she choose will be remembered.
+- **Romance.** Open to every player character, whatever your gender or race. It is slow and quiet, and it builds through trust, dry teasing and the things she finds hard to say. She is never forced into it: it begins when you ask, it never ends because someone else is in your heart, and it can be picked up again later if you step away from it.
+- **Elara Dawnshield.** If you have the Elara Dawnshield mod for Shadows of Amn, the two friends meet again and talk.
+- **Banters and interjections.** She trades words with several of the other companions, and she speaks up at key moments of the story.
+
+**Installing it.** Run the installer in your Baldur's Gate II: Enhanced Edition folder and choose the component *Isolde Ashveil NPC for BG2:EE (Shadows of Amn)*. Start a new game, or load a save from before Chapter 2.
+
+## In the party (Baldur's Gate)
 
 | | |
 |---|---|
@@ -67,7 +83,7 @@ All of her dialogue is written text in the style of the original game. She speak
 
 ## Installation
 
-You need Baldur's Gate: Enhanced Edition. If you own Siege of Dragonspear on Steam or GOG, merge it into Baldur's Gate first with [DLC Merger](https://github.com/Argent77/A7-DlcMerger). WeiDU mods need this.
+You need Baldur's Gate: Enhanced Edition for the first component, and Baldur's Gate II: Enhanced Edition for the second. Each is installed into its own game folder. If you own Siege of Dragonspear on Steam or GOG, merge it into Baldur's Gate first with [DLC Merger](https://github.com/Argent77/A7-DlcMerger). WeiDU mods need this.
 
 1. Download `IS_Isolde-v0.1.0.zip` from the [latest release](../../releases/latest).
 2. Unzip it into your game folder, the one that contains `chitin.key`.
@@ -78,7 +94,7 @@ You need Baldur's Gate: Enhanced Edition. If you own Siege of Dragonspear on Ste
      ```
    - On Windows or Linux, get [WeiDU](https://github.com/WeiDUorg/weidu/releases) and rename it to `setup-IS_Isolde.exe` (Windows) or `setup-IS_Isolde` (Linux). Then run it.
 4. Choose English and install.
-5. Start a new game, or load a save from before your first visit to Nashkel.
+5. Start a new game, or load a save from before your first visit to Nashkel. In Baldur's Gate II, see "Isolde in Shadows of Amn" above.
 
 **With Elara Dawnshield:** install Elara first, then Isolde. If Isolde is installed first, their banters are left out. To add them, reinstall Isolde.
 
@@ -86,6 +102,6 @@ To uninstall, run the installer again and choose Uninstall. Don't load saves tha
 
 ## About this version
 
-Version 0.1.0 is the first release, for Baldur's Gate: Enhanced Edition only. A Baldur's Gate II: Enhanced Edition component is planned, with her personal quest and more of her story. The Enhanced Edition Trilogy (EET) is not supported yet, and there is no custom voice acting.
+Version 0.1.0 is the first release. It contains the Baldur's Gate: Enhanced Edition component and the Baldur's Gate II: Enhanced Edition component for Shadows of Amn, with her personal quest, her friendship and her romance. A Throne of Bhaal component is planned. The Enhanced Edition Trilogy (EET) is not supported yet, and there is no custom voice acting.
 
 The installer is [WeiDU](https://github.com/WeiDUorg/weidu), released under the GPL.
