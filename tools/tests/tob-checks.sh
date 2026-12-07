@@ -1060,4 +1060,110 @@ if len(bad) > 40: print("check: ... and %d more" % (len(bad) - 40))
 sys.exit(1 if bad else 0)
 PY
 
+# --- ToB banters (tob/dlg/banters.d, elara.d) ---------------------------------
+# IS#I25B is her ToB banter file; the openings of Imoen, Viconia and Sarevok are
+# appended to their own ToB banter files, Elara's to ED#E25B (the BG2:EE test
+# game has ED_Elara installed). Elara's banters compile only if ED#E25B.DLG
+# exists (lib/tob.tpa), otherwise a PRINT.
+TPA="$REPO_DIR/IS_Isolde/lib/tob.tpa"
+has "$TPA" 'FILE_EXISTS_IN_GAME ~ED#E25B.DLG~' "tob.tpa does not test for ED#E25B.DLG before the Elara banters"
+has "$TPA" 'COMPILE EVALUATE_BUFFER ~IS_Isolde/tob/dlg/elara.d~' "tob.tpa does not compile tob/dlg/elara.d"
+has "$TPA" 'COMPILE ~IS_Isolde/tob/dlg/banters.d~' "tob.tpa does not compile tob/dlg/banters.d"
+has "$TPA" 'PRINT @6100' "tob.tpa has no PRINT @6100 when ED#E25B.DLG is missing"
+has "$TPA" 'IS#I25BElaraTimer' "tob.tpa does not define the Elara banter timer"
+mkdir -p "$WORK/van"
+for f in IS#I25B ED#E25B BSAREV25 BIMOEN25 BVICON25; do
+  cp "$OVR/$f.DLG" "$WORK/out/" 2>/dev/null || { echo "check: override/$f.DLG missing"; FAILED=1; continue; }
+  (cd "$WORK" && "$WEIDU" --use-lang en_US --out out --no-exit-pause "out/$f.DLG" >/dev/null 2>&1 </dev/null)
+  [ -s "$WORK/out/$f.d" ] || { echo "check: could not decompile $f.DLG"; FAILED=1; }
+done
+# The patched vanilla banter files only gain states and transitions: with
+# comments dropped, every line of the vanilla decompilation is still there.
+for f in BSAREV25 BIMOEN25 BVICON25; do
+  (cd "$WORK" && "$WEIDU" --use-lang en_US --out van --no-exit-pause --biff-get "$f.DLG" >/dev/null 2>&1 </dev/null)
+  (cd "$WORK" && "$WEIDU" --use-lang en_US --out van --no-exit-pause "van/$f.DLG" >/dev/null 2>&1 </dev/null)
+  if [ -s "$WORK/van/$f.d" ] && [ -s "$WORK/out/$f.d" ]; then
+    sed 's://.*$::; s:/\*.*\*/::' "$WORK/van/$f.d" > "$WORK/van/$f.v"
+    sed 's://.*$::; s:/\*.*\*/::' "$WORK/out/$f.d" > "$WORK/van/$f.i"
+    if diff "$WORK/van/$f.v" "$WORK/van/$f.i" | /usr/bin/grep -q '^<'; then
+      echo "check: $f.DLG lost or changed vanilla lines"; FAILED=1
+    fi
+    cmp -s "$WORK/van/$f.v" "$WORK/van/$f.i" && { echo "check: $f.DLG gained nothing"; FAILED=1; }
+  else
+    echo "check: could not compare $f.DLG with the vanilla file"; FAILED=1
+  fi
+done
+python3 -I - "$WORK/out" <<'PY' || FAILED=1
+import os, re, sys
+out = sys.argv[1]
+bad = []
+def fail(m): bad.append(m)
+def states(name):
+    """Top-level (triggered) states of a decompiled DLG: [(trigger, body)]."""
+    p = os.path.join(out, name + ".d")
+    if not os.path.exists(p): return None
+    t = open(p, encoding="latin-1").read()
+    return [(m.group(1), m.group(0)) for m in
+            re.finditer(r'^IF (?:WEIGHT #-?\d+ )?~(.*?)~ THEN BEGIN \d+.*?^END$', t, re.S | re.M)]
+def text(name):
+    p = os.path.join(out, name + ".d")
+    return open(p, encoding="latin-1").read() if os.path.exists(p) else ""
+
+FILES = "IS#I25B ED#E25B BSAREV25 BIMOEN25 BVICON25".split()
+alltext = "".join(text(n) for n in FILES)
+# Vanilla banters: (global suffix, opener's file, partner's script name). Each
+# plays once: the opening state needs the partner in the party, able to talk
+# and seen, and IS#I25B<Name> 0; the opening line sets it to 1, nothing else.
+VANILLA = [("Sarevok", "BSAREV25", "IS#I2"), ("Jaheira", "IS#I25B", "Jaheira"),
+           ("Imoen", "BIMOEN25", "IS#I2"), ("Viconia", "BVICON25", "IS#I2")]
+for name, f, partner in VANILLA:
+    g = 'Global("IS#I25B%s","GLOBAL",0)' % name
+    st = [s for s in (states(f) or []) if g in s[0]]
+    if len(st) != 1:
+        fail("%s needs exactly one opening state guarded by %s (got %d)" % (f, g, len(st))); continue
+    trig, body = st[0]
+    for need in ('InParty("%s")' % partner, 'IsValidForPartyDialogue("%s")' % partner, 'See("%s")' % partner):
+        if need not in trig: fail("%s banter %s: trigger lacks %s" % (f, name, need))
+    if 'SetGlobal("IS#I25B%s","GLOBAL",1)' % name not in body:
+        fail("%s banter %s: the opening line does not set IS#I25B%s to 1" % (f, name, name))
+    n = alltext.count('SetGlobal("IS#I25B%s","GLOBAL",1)' % name)
+    if n != 1: fail("IS#I25B%s is set %d times, expected once" % (name, n))
+    # her side of the banter: the file must also hold a line of IS#I25B in the chain
+    if f != "IS#I25B" and "EXTERN ~IS#I25B~" not in text(f):
+        fail("%s banter %s never hands a line to IS#I25B" % (f, name))
+
+# Elara: four banters in order, alternating who opens: Isolde (IS#I25B) at
+# IS#I25BElara 0 and 2, Elara (ED#E25B) at 1 and 3. Each needs the real-time
+# timer expired and the other one able to talk; the opening line raises the
+# counter and restarts the timer.
+for k in range(4):
+    f, partner = ("IS#I25B", "ED#E2") if k % 2 == 0 else ("ED#E25B", "IS#I2")
+    g = 'Global("IS#I25BElara","GLOBAL",%d)' % k
+    st = [s for s in (states(f) or []) if g in s[0]]
+    if len(st) != 1:
+        fail("Elara banter %d: %s needs exactly one opening state guarded by %s (got %d)" % (k + 1, f, g, len(st))); continue
+    trig, body = st[0]
+    for need in ('IsValidForPartyDialogue("%s")' % partner, 'See("%s")' % partner,
+                 'RealGlobalTimerExpired("IS#I25BElaraTimer","GLOBAL")'):
+        if need not in trig: fail("Elara banter %d: trigger lacks %s" % (k + 1, need))
+    if 'IncrementGlobal("IS#I25BElara","GLOBAL",1)' not in body or 'RealSetGlobalTimer("IS#I25BElaraTimer","GLOBAL",' not in body:
+        fail("Elara banter %d: the opening line does not raise IS#I25BElara and restart IS#I25BElaraTimer" % (k + 1))
+n = alltext.count('IncrementGlobal("IS#I25BElara","GLOBAL",1)')
+if n != 4: fail("IS#I25BElara is raised %d times, expected 4 (once per banter)" % n)
+# The fourth banter touches on both romances only while both are active, and
+# no banter changes a romance, quest or faith global or a joined-talk track.
+# (the branches are states of their own, so look at the whole files)
+both = [t for t in (text("ED#E25B"), text("IS#I25B")) if 'Global("IS#I2RomActive","GLOBAL",1)' in t]
+if not both or not all('Global("ED#E2RomActive","GLOBAL",1)' in t for t in both) or \
+        not (states("ED#E25B") or []):
+    fail("Elara banter 4 does not branch on both romances being active")
+for k in ('SetGlobal("IS#I2RomActive"', 'SetGlobal("ED#E2RomActive"', 'SetGlobal("IS#Faith"', 'SetGlobal("IS#I2Quest"',
+          'SetGlobal("IS#I25End"', "IS#I25Friend", 'IS#I25Rom"', 'IS#I25Timer"', "IS#I2BElara"):
+    for f in ("IS#I25B", "ED#E25B"):
+        if k in text(f): fail("%s touches %s" % (f, k))
+
+for b in bad: print("check: " + b)
+sys.exit(1 if bad else 0)
+PY
+
 exit $FAILED

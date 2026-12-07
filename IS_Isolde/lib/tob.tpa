@@ -8,6 +8,7 @@
 //   IS#I25J.DLG   ToB joined dialogue (created empty; later files append)
 //   IS#I225.BCS   ToB override script
 //   IS#MERC5.ITM  Final Mercy +5, restricted to IS#I2
+//   IS#I25B.DLG   ToB banters (tob/dlg/banters.d, elara.d; tob_banters.tra)
 //   IS#ALDT.CRE   "Aldren" in the pocket plane (Acceptance follow-up), a copy
 //   IS#ALDT.DLG   of component 1's IS#ALDR; dialogue in tob/dlg/aldren.d,
 //   IS#ALDT.BCS   script tob/baf/aldt.baf
@@ -155,6 +156,23 @@ COPY ~IS_Isolde/tob/baf/aldt.baf~ ~override/IS#ALDT.BCS~
   EVALUATE_BUFFER
   COMPILE_BAF_TO_BCS
 COMPILE ~IS_Isolde/tob/dlg/fatesp.d~
+
+// Banters (tob/dlg/banters.d): creates IS#I25B and appends the openings of
+// Sarevok, Imoen and Viconia to their own ToB banter files (BSAREV25, BIMOEN25,
+// BVICON25); BJAHEI25 gains Jaheira's replies. Each plays once (IS#I25B<Name>).
+COMPILE ~IS_Isolde/tob/dlg/banters.d~
+
+// Banters with Elara Dawnshield, only if her mod's ToB component (ED_Elara) is
+// already installed. Elara's own lines go into her ToB banter file ED#E25B. A
+// banter track of its own: IS#I25BElara and its real-time timer
+// IS#I25BElaraTimer (lib/config.tpa: is_banter_delay), restarted by every
+// opening line; it never touches the joined-talk tracks.
+OUTER_SPRINT is_i25_banter_next ~IncrementGlobal("IS#I25BElara","GLOBAL",1) RealSetGlobalTimer("IS#I25BElaraTimer","GLOBAL",%is_banter_delay%)~
+ACTION_IF (FILE_EXISTS_IN_GAME ~ED#E25B.DLG~) BEGIN
+  COMPILE EVALUATE_BUFFER ~IS_Isolde/tob/dlg/elara.d~
+END ELSE BEGIN
+  PRINT @6100
+END
 COMPILE EVALUATE_BUFFER ~IS_Isolde/tob/baf/IS#I225.baf~
 
 // Summoning: the pocket plane creates her once the Fate Spirit has been asked.
