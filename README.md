@@ -103,7 +103,7 @@ All of her dialogue is written text in the style of the original game. She speak
 
 You need Baldur's Gate: Enhanced Edition for the first component, and Baldur's Gate II: Enhanced Edition for the second and third. The Throne of Bhaal component needs the Shadows of Amn component. Each is installed into its own game folder. If you own Siege of Dragonspear on Steam or GOG, merge it into Baldur's Gate first with [DLC Merger](https://github.com/Argent77/A7-DlcMerger). WeiDU mods need this.
 
-1. Download `IS_Isolde-v0.2.0.zip` from the [latest release](../../releases/latest).
+1. Download `IS_Isolde-v0.2.1.zip` from the [latest release](../../releases/latest).
 2. Unzip it into your game folder, the one that contains `chitin.key`.
 3. Run the installer:
    - On macOS, double-click `setup-IS_Isolde.command`. If macOS blocks it, run this first in Terminal inside the game folder:
@@ -120,6 +120,6 @@ To uninstall, run the installer again and choose Uninstall. Don't load saves tha
 
 ## About this version
 
-Version 0.2.0 adds the Throne of Bhaal component: her summoning by the Fate Spirit, seven friendship conversations, the end of her quest, her romance talks and invitations, banters, Final Mercy +5 and her epilogues. Version 0.1.0 had the Baldur's Gate: Enhanced Edition component and the Baldur's Gate II: Enhanced Edition component for Shadows of Amn. The Enhanced Edition Trilogy (EET) is not supported yet, and there is no custom voice acting.
+Version 0.2.1 adds a spoiler walkthrough of her quest ([WALKTHROUGH.md](WALKTHROUGH.md)), also included in the download. Version 0.2.0 added the Throne of Bhaal component: her summoning by the Fate Spirit, seven friendship conversations, the end of her quest, her romance talks and invitations, banters, Final Mercy +5 and her epilogues. Version 0.1.0 had the Baldur's Gate: Enhanced Edition component and the Baldur's Gate II: Enhanced Edition component for Shadows of Amn. The Enhanced Edition Trilogy (EET) is not supported yet, and there is no custom voice acting.
 
 The installer is [WeiDU](https://github.com/WeiDUorg/weidu), released under the GPL.
