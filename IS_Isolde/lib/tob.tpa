@@ -16,8 +16,53 @@
 // -----------------------------------------------------------------------------
 // Scripts and dialogue
 // -----------------------------------------------------------------------------
+// Talk engine (tob/baf/IS#I225.baf). One real-time timer, IS#I25Timer, serves
+// every ToB track, and at most one talk is ever ready: a block that raises one
+// track's counter carries the "no talk of this track is ready" trigger lists
+// of all the other tracks, spliced in with EVALUATE_BUFFER
+// (tools/tests/tob-checks.sh checks this). The lists below cover the
+// friendship track and the SoA counters the one-time carry-over block makes
+// even (IS#I2Friend, IS#I2Rom, IS#I2After). Later tracks add their own lists
+// here and carry these.
+//
+// is_i25_soa_rom_last is the highest odd IS#I2Rom value of the SoA romance
+// (59, as is_i2_rom_last_ready in lib/bg2.tpa).
+OUTER_SET is_i25_soa_rom_last = 59
+
+OUTER_SPRINT is_i25_no_friend ~~
+OUTER_FOR (v = 1; v <= 13; v += 2) BEGIN
+  OUTER_SPRINT is_i25_no_friend ~%is_i25_no_friend%  !Global("IS#I25Friend","GLOBAL",%v%)%LNL%~
+END
+OUTER_SPRINT is_i25_no_soa ~~
+OUTER_FOR (v = 1; v <= 19; v += 2) BEGIN
+  OUTER_SPRINT is_i25_no_soa ~%is_i25_no_soa%  !Global("IS#I2Friend","GLOBAL",%v%)%LNL%~
+END
+OUTER_FOR (v = 1; v <= is_i25_soa_rom_last; v += 2) BEGIN
+  OUTER_SPRINT is_i25_no_soa ~%is_i25_no_soa%  !Global("IS#I2Rom","GLOBAL",%v%)%LNL%~
+END
+OUTER_FOR (v = 1; v <= 5; v += 2) BEGIN
+  OUTER_SPRINT is_i25_no_soa ~%is_i25_no_soa%  !Global("IS#I2After","GLOBAL",%v%)%LNL%~
+END
+// The carry-over block's "SoA counter left odd" lists (OR over every odd
+// value), one per counter.
+OUTER_SPRINT is_i25_soa_friend_odd ~  OR(10)%LNL%~
+OUTER_FOR (v = 1; v <= 19; v += 2) BEGIN
+  OUTER_SPRINT is_i25_soa_friend_odd ~%is_i25_soa_friend_odd%    Global("IS#I2Friend","GLOBAL",%v%)%LNL%~
+END
+OUTER_SET is_i25_soa_rom_n = (is_i25_soa_rom_last + 1) / 2
+OUTER_SPRINT is_i25_soa_rom_odd ~  OR(%is_i25_soa_rom_n%)%LNL%~
+OUTER_FOR (v = 1; v <= is_i25_soa_rom_last; v += 2) BEGIN
+  OUTER_SPRINT is_i25_soa_rom_odd ~%is_i25_soa_rom_odd%    Global("IS#I2Rom","GLOBAL",%v%)%LNL%~
+END
+
+// Every reply of a friendship talk's opening state ends the talk this way:
+// IS#I25Friend becomes even again, the timer restarts, and the romance may
+// take the next turn (IS#I2RomTurn 0, as in SoA).
+OUTER_SPRINT is_i25_friend_next ~IncrementGlobal("IS#I25Friend","GLOBAL",1) RealSetGlobalTimer("IS#I25Timer","GLOBAL",%is_tob_talk_delay%) SetGlobal("IS#I2RomTurn","GLOBAL",0)~
+
 // Order matters: IS#I25.d creates IS#I25J, which later files append to.
 COMPILE EVALUATE_BUFFER ~IS_Isolde/tob/dlg/IS#I25.d~
+COMPILE EVALUATE_BUFFER ~IS_Isolde/tob/dlg/talks.d~      // appends to IS#I25J
 COMPILE ~IS_Isolde/tob/dlg/fatesp.d~
 COMPILE EVALUATE_BUFFER ~IS_Isolde/tob/baf/IS#I225.baf~
 

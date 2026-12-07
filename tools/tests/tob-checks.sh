@@ -188,4 +188,288 @@ for b in bad:
 sys.exit(1 if bad else 0)
 PY
 
+# --- Talk engine, carry-over and friendship talks (IS#I225.BCS, IS#I25J) -----
+# Static checks on the decompiled script and dialogue, then a simulation: the
+# decompiled IS#I225.BCS runs block by block (first true block wins; Continue()
+# blocks run and the scan goes on; the talk timer always expired) and every
+# dialogue it starts is played through the decompiled IS#I25J. The simulation
+# covers the carry-over combinations of the SoA counters (IS#I2Friend,
+# IS#I2Rom, IS#I2After left odd or even, the reconciliation and freeze
+# states, the romance state and turn, the quest and faith outcomes) and fails
+# on any state where a counter stays odd and no talk can start.
+python3 -I - "$WORK/out" <<'PY' || FAILED=1
+import re, sys, os, itertools
+d = sys.argv[1]
+rd = lambda f: open(os.path.join(d, f), encoding="latin-1").read()
+baf, dlg_raw = rd("IS#I225.baf"), rd("IS#I25J.d")
+dlg = re.sub(r'/\*.*?\*/', '', dlg_raw, flags=re.S)
+bad = []
+def fail(m):
+    if m not in bad: bad.append(m)
+
+FR, TIMER_NAME, START = "IS#I25Friend", "IS#I25Timer", "IS#I2TobStart"
+TIMER = 'RealSetGlobalTimer("%s","GLOBAL",' % TIMER_NAME
+SAFE = ['InParty(Myself)', 'IsValidForPartyDialogue(Myself)', 'IsValidForPartyDialogue(Player1)', 'CombatCounter(0)', '!See([ENEMY])']
+# Every ToB track that exists now, and the SoA counters the carry-over checks:
+# their "talk ready" values. Later tasks add their tracks here.
+READY = {
+    FR: list(range(1, 14, 2)),
+    "IS#I2Friend": list(range(1, 20, 2)),
+    "IS#I2Rom": list(range(1, 60, 2)),
+    "IS#I2After": [1, 3, 5],
+}
+SOA_ODD = ("IS#I2Friend", "IS#I2Rom", "IS#I2After")
+
+def parse(s):
+    return [(n == '!', f, [x.strip().strip('"') for x in a.split(',')] if a.strip() else [])
+            for n, f, a in re.findall(r'(!?)(\w+)\(([^()]*)\)', s)]
+def ev1(t, V, ctx):
+    neg, f, a = t
+    g = lambda n: V.get(n, 0)
+    if f == 'Global': r = g(a[0]) == int(a[2])
+    elif f == 'GlobalGT': r = g(a[0]) > int(a[2])
+    elif f == 'GlobalLT': r = g(a[0]) < int(a[2])
+    elif f == 'InParty': r = ctx.get('party', True)
+    elif f in ('IsValidForPartyDialogue', 'RealGlobalTimerExpired', 'True'): r = True
+    elif f == 'CombatCounter': r = a == ['0']
+    elif f == 'PartyRested': r = ctx.get('rest', False)
+    else: r = False                                  # See, HasItem, AreaCheck, ...
+    return r != neg
+def ev(ts, V, ctx):
+    i = 0
+    while i < len(ts):
+        if ts[i][1] == 'OR':
+            n = int(ts[i][2][0])
+            if not any(ev1(t, V, ctx) for t in ts[i + 1:i + 1 + n]): return False
+            i += 1 + n
+        else:
+            if not ev1(ts[i], V, ctx): return False
+            i += 1
+    return True
+def run_actions(s, V):
+    for neg, f, a in parse(s):
+        if f == 'SetGlobal': V[a[0]] = int(a[2])
+        elif f == 'IncrementGlobal': V[a[0]] = V.get(a[0], 0) + int(a[2])
+pos = lambda name, val, t: re.search(r'(?<![!tT])Global\("%s","GLOBAL",%d\)' % (name, val), t)
+
+blocks = [(trig, parse(trig), act) for trig, act in re.findall(r'^IF\n(.*?)^THEN\n(.*?)^END', baf, re.S | re.M)]
+S = {}
+for trig, num, body in re.findall(r'^IF (?:WEIGHT #-?\d+ )?~(.*?)~ THEN BEGIN (\d+)[^\n]*\n(.*?)^END', dlg, re.S | re.M):
+    trs = []
+    for tt, rest in re.findall(r'^  IF ~(.*?)~ THEN(.*?)(?=^  IF ~|\Z)', body, re.S | re.M):
+        a = re.search(r'DO ~(.*?)~', rest, re.S)
+        g = re.search(r'GOTO (\d+)', rest)
+        trs.append({'trig': tt, 't': parse(tt), 'reply': 'REPLY #' in rest, 'act': a.group(1) if a else '',
+                    'goto': int(g.group(1)) if g else None, 'exit': 'EXIT' in rest})
+    S[int(num)] = {'trig': trig, 't': parse(trig), 'tr': trs, 'n': int(num), 'body': body}
+RAW = {int(n): body for n, body in re.findall(r'THEN BEGIN (\d+)[^\n]*\n(.*?)^END', dlg_raw, re.S | re.M)}
+entries = [s for s in S.values() if s['trig'].strip()]
+
+# --- Friendship talks: 7 talks on IS#I25Friend 1,3,...,13 ---------------------
+talk_entries = {}
+for i, v in enumerate(READY[FR], 1):
+    e = [s for s in entries if pos(FR, v, s['trig'])]
+    talk_entries[v] = e
+    if not e:
+        fail("IS#I25J has no entry state for friendship talk %d (IS#I25Friend %d)" % (i, v)); continue
+    for s in e:
+        reps = [tr for tr in s['tr'] if tr['reply']]
+        if len(reps) < 2 or len(reps) != len(s['tr']):
+            fail("friendship talk %d entry state needs player replies only (at least two)" % i)
+        for tr in reps:
+            if 'IncrementGlobal("%s","GLOBAL",1)' % FR not in tr['act'] or TIMER not in tr['act'] \
+                    or 'SetGlobal("IS#I2RomTurn","GLOBAL",0)' not in tr['act']:
+                fail("a reply of friendship talk %d does not raise IS#I25Friend, restart IS#I25Timer and set IS#I2RomTurn 0" % i)
+# Talk 1: two exclusive openings, the unresolved one with her Aldren line.
+UNRES = ['GlobalLT("IS#I2Quest","GLOBAL",10)', 'Global("IS#I2Quest","GLOBAL",11)', 'OR(2)']
+RES = ['!GlobalLT("IS#I2Quest","GLOBAL",10)', '!Global("IS#I2Quest","GLOBAL",11)']
+t1 = talk_entries.get(1, [])
+un = [s for s in t1 if all(x in s['trig'] for x in UNRES) and not any(x in s['trig'] for x in RES)]
+rs = [s for s in t1 if all(x in s['trig'] for x in RES)]
+if len(t1) != 2 or len(un) != 1 or len(rs) != 1:
+    fail("talk 1 needs two openings: one for an unresolved quest (IS#I2Quest < 10 or 11), one for a resolved one")
+elif 'Athkatla' not in RAW[un[0]['n']] or 'Athkatla' in RAW[rs[0]['n']]:
+    fail("only the unresolved opening of talk 1 has her line that Aldren still waits in Athkatla")
+# Talk 1: the romance-opening reply, only while IS#I2RomActive 0, leads to a
+# stub state that sets nothing and ends (Task 4 fills it).
+for s in t1:
+    rom = [tr for tr in s['tr'] if tr['reply'] and 'IS#I2RomActive' in tr['trig']]
+    if len(rom) != 1 or not re.fullmatch(r'\s*Global\("IS#I2RomActive","GLOBAL",0\)\s*', rom[0]['trig']):
+        fail("each opening of talk 1 needs one romance-opening reply gated on IS#I2RomActive 0 only"); continue
+    st = S.get(rom[0]['goto'])
+    if not st or st['trig'].strip() or len(st['tr']) != 1 or st['tr'][0]['act'] or not st['tr'][0]['exit'] \
+            or st['tr'][0]['reply'] or st['tr'][0]['trig'].strip():
+        fail("the romance-opening reply of talk 1 must lead to a stub state that sets nothing and exits")
+# Talk 3 reacts to IS#Faith 0, 1, 2 and 3; talk 5 to every quest outcome.
+for v, conds, what in ((5, ['Global("IS#Faith","GLOBAL",0)', 'Global("IS#Faith","GLOBAL",1)',
+                            'Global("IS#Faith","GLOBAL",2)', 'GlobalGT("IS#Faith","GLOBAL",2)'], "IS#Faith"),
+                       (9, ['GlobalLT("IS#I2Quest","GLOBAL",3)', 'Global("IS#I2Quest","GLOBAL",10)',
+                            'Global("IS#I2Quest","GLOBAL",11)', 'Global("IS#I2Quest","GLOBAL",12)',
+                            'GlobalGT("IS#I2Quest","GLOBAL",12)'], "IS#I2Quest")):
+    seen, todo, txt = set(), [s['n'] for s in talk_entries.get(v, [])], ""
+    while todo:
+        n = todo.pop()
+        if n in seen or n not in S: continue
+        seen.add(n)
+        txt += S[n]['body']
+        todo += [tr['goto'] for tr in S[n]['tr'] if tr['goto'] is not None]
+    for c in conds:
+        if c not in txt:
+            fail("friendship talk %d does not branch on %s" % ((v + 1) // 2, c))
+
+# --- Scheduler ----------------------------------------------------------------
+carry = [(t, a) for t, p, a in blocks if 'Global("%s","GLOBAL",0)' % START in t]
+if not carry or not any('SetGlobal("%s","GLOBAL",1)' % START in a for t, a in carry):
+    fail("no carry-over block guarded by IS#I2TobStart 0 that sets it to 1")
+for t, p, a in blocks:
+    if 'SetGlobal("%s","GLOBAL",1)' % START in a and 'Global("%s","GLOBAL",0)' % START not in t:
+        fail("IS#I2TobStart is set outside a block guarded by IS#I2TobStart 0")
+    touches = [x for x in SOA_ODD + ("IS#I25Recon",) if re.search(r'(Set|Increment)Global\("%s"' % x, a)]
+    if touches and 'Global("%s","GLOBAL",0)' % START not in t:
+        fail("a block changing %s is not part of the carry-over (IS#I2TobStart 0)" % "/".join(touches))
+    if re.search(r'(Set|Increment)Global\("IS#I2RomOther"', a):
+        fail("IS#I225.BCS changes IS#I2RomOther")
+last_carry = max((i for i, (t, p, a) in enumerate(blocks) if 'Global("%s","GLOBAL",0)' % START in t), default=-1)
+if last_carry >= 0 and 'SetGlobal("%s","GLOBAL",1)' % START not in blocks[last_carry][2]:
+    fail("the carry-over block setting IS#I2TobStart 1 must come after the other carry-over blocks")
+# Raise blocks: outside the carry-over, a block that makes a track ready.
+raisers = 0
+for t, p, a in blocks:
+    if 'Global("%s","GLOBAL",0)' % START in t: continue
+    raised = set()
+    for k, vals in READY.items():
+        if re.search(r'IncrementGlobal\("%s","GLOBAL",1\)' % k, a): raised.add(k)
+        for v in re.findall(r'SetGlobal\("%s","GLOBAL",(\d+)\)' % k, a):
+            if int(v) in vals: raised.add(k)
+    if not raised: continue
+    raisers += 1
+    name = "/".join(sorted(raised))
+    if 'RealGlobalTimerExpired("%s","GLOBAL")' % TIMER_NAME not in t:
+        fail("a block raising %s does not wait for IS#I25Timer" % name)
+    if 'InParty(Myself)' not in t:
+        fail("a block raising %s does not require InParty(Myself)" % name)
+    for k, vals in READY.items():
+        if k in raised: continue
+        missing = [v for v in vals if '!Global("%s","GLOBAL",%d)' % (k, v) not in t]
+        if missing:
+            fail("a block raising %s does not require %s even (missing %s)" % (name, k, missing[:4]))
+if raisers < 3:
+    fail("IS#I225.BCS has fewer than three raise blocks (friendship talks 1-3, 4-5, 6-7)")
+fr = [t for t, p, a in blocks if re.search(r'IncrementGlobal\("%s","GLOBAL",1\)' % FR, a)]
+waits = lambda t: {int(v) for v in re.findall(r'(?<!!)Global\("%s","GLOBAL",(\d+)\)' % FR, t)}
+for vals, gate, what in (({0, 2, 4}, None, "talks 1-3 without a chapter gate"),
+                         ({6, 8}, 'GlobalGT("Chapter","GLOBAL",8)', "talks 4-5 gated on Chapter >= 9"),
+                         ({10, 12}, 'GlobalGT("Chapter","GLOBAL",9)', "talks 6-7 gated on Chapter >= 10")):
+    m = [t for t in fr if waits(t) == vals]
+    if len(m) != 1 or (gate is None and 'Chapter' in m[0]) or (gate and gate not in m[0]):
+        fail("no single friendship raise block for %s" % what)
+start = [t for t, p, a in blocks if re.search(r'StartDialog(ue)?NoSet\(Player1\)', a) and FR in t]
+if not any(all(n in t for n in SAFE) and all(pos(FR, v, t) for v in READY[FR]) for t in start):
+    fail("no block starts a ready friendship talk (IS#I25Friend odd) under the party-dialogue conditions")
+if not re.search(r'Global\("IS#I25TimerOn","GLOBAL",0\).*?THEN.*?RealSetGlobalTimer\("IS#I25Timer","GLOBAL",[^)]+\)', baf, re.S):
+    fail("IS#I225.BCS never starts the first IS#I25Timer")
+if not any('PartyRested()' in t and 'SetGlobal("IS#I2Rested","GLOBAL",1)' in a for t, p, a in blocks):
+    fail("IS#I225.BCS never records a rest (PartyRested -> IS#I2Rested 1)")
+if not any('Global("IS#I2RomTurn","GLOBAL",1)' in t and 'SetGlobal("IS#I2RomTurn","GLOBAL",0)' in a
+           and 'Global("%s","GLOBAL",14)' % FR in t for t, p, a in blocks):
+    fail("IS#I225.BCS never gives the turn back to the romance once the friendship talks are done")
+
+# --- Simulation ---------------------------------------------------------------
+def talk(V, log, pick):
+    es = [s for s in entries if ev(s['t'], V, {})]
+    if len(es) != 1:
+        return "a talk was started with %d matching IS#I25J states (IS#I25Friend %d)" % (len(es), V.get(FR, 0))
+    st = es[0]
+    if not pos(FR, V.get(FR, 0), st['trig']):
+        return "a talk started that is not the ready friendship talk"
+    log.append(("friend", V[FR], V["Chapter"], st['n']))
+    reps = [tr for tr in st['tr'] if tr['reply'] and ev(tr['t'], V, {})]
+    if not reps: return "IS#I25J state %d has no reply" % st['n']
+    tr, depth = reps[pick % len(reps)], 0
+    while True:
+        run_actions(tr['act'], V)
+        if tr['goto'] is None: break
+        depth += 1
+        if depth > 20: return "IS#I25J talk loops"
+        nxt = S[tr['goto']]
+        rr = [x for x in nxt['tr'] if x['reply'] and ev(x['t'], V, {})]
+        if rr: tr = rr[pick % len(rr)]; continue
+        tt = [x for x in nxt['tr'] if ev(x['t'], V, {})]
+        if len(tt) != 1: return "IS#I25J state %d has %d true transitions" % (nxt['n'], len(tt))
+        tr = tt[0]
+    return None
+def run(V, pick, away=None, limit=600):
+    log, steps = [], 0
+    for n in range(limit):
+        party = not (away and away[0] <= n < away[1])
+        ctx = {'party': party}
+        fired = None
+        for t, p, a in blocks:
+            if ev(p, V, ctx):
+                if 'Continue()' in a:
+                    run_actions(a, V); continue
+                fired = a; break
+        if fired is None:
+            if not party: continue
+            if V["Chapter"] < 10:
+                V["Chapter"] += 1; continue
+            return log, None
+        if not party and re.search(r'StartDialog(ue)?NoSet', fired):
+            return log, "a talk started while she was out of the party"
+        before = dict(V)
+        run_actions(fired, V)
+        if re.search(r'StartDialog(ue)?NoSet\(Player1\)', fired):
+            err = talk(V, log, pick)
+            if err: return log, err
+        elif V == before:
+            return log, "a block fired without changing anything (IS#I25Friend %d)" % V.get(FR, 0)
+    return log, "the script never settled"
+
+RECON = [(0, 0, 0), (1, 1, 1), (2, 1, 1), (1, 0, 1), (2, 0, 1), (3, 0, 1)]  # IS#I2Recon, IS#I2RomFreeze, IS#I2Against
+QUEST = [0, 5, 10, 11, 12, 13]
+combos = list(itertools.product([0, 7, 19, 20], [0, 13, 30, 59, 62], [0, 3, 5, 6], RECON, [0, 1, 4], [0, 1], [0, 2]))
+for i, (f, r, af, (rc, fz, ag), act, turn, oth) in enumerate(combos):
+    V = {"IS#I2Friend": f, "IS#I2Rom": r, "IS#I2After": af, "IS#I2Recon": rc, "IS#I2RomFreeze": fz, "IS#I2Against": ag,
+         "IS#I2RomActive": act, "IS#I2RomTurn": turn, "IS#I2RomOther": oth, "IS#I2Quest": QUEST[i % len(QUEST)],
+         "IS#Faith": i % 4, "Chapter": 8, "IS#I2Summoned": 2, "IS#I2Met": 1}
+    init = dict(V)
+    away = (40, 60) if i % 7 == 0 else None
+    log, err = run(V, i, away)
+    name = "carry-over %s" % {k: init[k] for k in ("IS#I2Friend", "IS#I2Rom", "IS#I2After", "IS#I2Recon", "IS#I2RomFreeze",
+                                                    "IS#I2RomActive", "IS#I2RomTurn", "IS#I2Quest")}
+    if err: fail("%s: %s" % (name, err)); continue
+    stuck = [k for k in READY if V.get(k, 0) % 2]
+    if stuck: fail("%s: ends with %s odd and no talk can start" % (name, stuck)); continue
+    if V.get(START) != 1: fail("%s: IS#I2TobStart is not 1" % name)
+    if V.get(FR) != 14: fail("%s: ends at IS#I25Friend %d, not 14" % (name, V.get(FR, 0)))
+    for k in SOA_ODD:
+        if V[k] != init[k] + init[k] % 2: fail("%s: %s went from %d to %d, not to the next even value" % (name, k, init[k], V[k]))
+    if V["IS#I2RomOther"] != init["IS#I2RomOther"]: fail("%s: IS#I2RomOther changed" % name)
+    want = 1 if init["IS#I2Recon"] in (1, 2) and init["IS#I2RomFreeze"] == 1 else 0
+    if V.get("IS#I25Recon", 0) != want: fail("%s: IS#I25Recon is %d, expected %d" % (name, V.get("IS#I25Recon", 0), want))
+    if V["IS#I2RomTurn"] != 0: fail("%s: IS#I2RomTurn left at 1 after the last friendship talk" % name)
+    seq = [e[1] for e in log]
+    if seq != READY[FR]: fail("%s: friendship talks played %s, not 1,3,...,13 once each in order" % (name, seq))
+    for e in log:
+        if (e[1] in (7, 9) and e[2] < 9) or (e[1] in (11, 13) and e[2] < 10):
+            fail("%s: friendship talk %d played in Chapter %d" % (name, (e[1] + 1) // 2, e[2]))
+print("tob simulator: %d carry-over combinations" % len(combos))
+# Every quest outcome and faith reaches a single path through every talk, and
+# talk 1's unresolved opening plays exactly when the quest is unresolved.
+for q in range(0, 14):
+    for fa in range(0, 4):
+        for pick in range(4):
+            V = {"IS#I2Quest": q, "IS#Faith": fa, "Chapter": 8, "IS#I2Summoned": 2}
+            log, err = run(V, pick)
+            if err: fail("quest %d, faith %d: %s" % (q, fa, err)); continue
+            first = [e for e in log if e[1] == 1]
+            if first and (first[0][3] == un[0]['n'] if un else False) != (q < 10 or q == 11):
+                fail("quest %d: talk 1 used the wrong opening" % q)
+
+for b in bad[:40]:
+    print("check: " + b)
+if len(bad) > 40: print("check: ... and %d more" % (len(bad) - 40))
+sys.exit(1 if bad else 0)
+PY
+
 exit $FAILED
