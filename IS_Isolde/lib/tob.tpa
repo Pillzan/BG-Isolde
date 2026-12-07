@@ -1,0 +1,114 @@
+// Isolde Ashveil - Throne of Bhaal (BG2:EE) component. Requires component 1
+// (lib/bg2.tpa), whose resources it builds on: IS#I2.CRE, IS#I2.BCS, IS#I2D,
+// IS#MERC2.ITM and IS#MERC3.ITM. Needs lib/config.tpa to run first.
+//
+//   IS#I2T.CRE    Isolde summoned by the Fate Spirit (copy of IS#I2, raised
+//                 to ToB, same script name and death variable IS#I2)
+//   IS#I25P.DLG   ToB post dialogue: summoning, dismissal, rejoining
+//   IS#I25J.DLG   ToB joined dialogue (created empty; later files append)
+//   IS#I225.BCS   ToB override script
+//   IS#MERC5.ITM  Final Mercy +5, restricted to IS#I2
+//
+// Patched in place and restored on uninstall: PDIALOG.2DA and INTERDIA.2DA
+// (her rows, added by component 1), FATESP.DLG, AR4500.BCS, and component 1's
+// IS#I2.BCS.
+
+// -----------------------------------------------------------------------------
+// Scripts and dialogue
+// -----------------------------------------------------------------------------
+// Order matters: IS#I25.d creates IS#I25J, which later files append to.
+COMPILE EVALUATE_BUFFER ~IS_Isolde/tob/dlg/IS#I25.d~
+COMPILE ~IS_Isolde/tob/dlg/fatesp.d~
+COMPILE EVALUATE_BUFFER ~IS_Isolde/tob/baf/IS#I225.baf~
+
+// Summoning: the pocket plane creates her once the Fate Spirit has been asked.
+EXTEND_TOP ~AR4500.BCS~ ~IS_Isolde/tob/baf/ar4500.baf~
+// Safety net: an Isolde carried over from SoA gets the ToB override script
+// even if the engine did not set it from PDIALOG.2DA.
+EXTEND_TOP ~IS#I2.BCS~ ~IS_Isolde/tob/baf/i2_switch.baf~
+
+// -----------------------------------------------------------------------------
+// NPC registration: component 1 added her rows with the SoA columns only.
+// Rewrite them with the ToB columns (25POST, 25JOIN, 25DREAM, 25OVERRIDE and
+// the 25 banter file).
+// -----------------------------------------------------------------------------
+COPY_EXISTING ~PDIALOG.2DA~ ~override~
+  REPLACE_TEXTUALLY ~^IS#I2 .*$~
+    ~IS#I2        IS#I2P             IS#I2J            IS#I2D         IS#I25P            IS#I25J               IS#I2D                IS#I225~
+  BUT_ONLY
+
+COPY_EXISTING ~INTERDIA.2DA~ ~override~
+  REPLACE_TEXTUALLY ~^IS#I2 .*$~ ~IS#I2      IS#I2B    IS#I25B~
+  BUT_ONLY
+
+// -----------------------------------------------------------------------------
+// Creature for the Fate Spirit: IS#I2 raised to ToB. XP as the vanilla ToB
+// joiners created in AR4500.BCS (KELDOR14 and JAHEI14 have 2500000). A
+// multiclass character splits its XP evenly (XPLEVEL.2DA): 1250000 each, which
+// is Fighter 13 (1250000-1499999) and Cleric 13 (1125000-1349999).
+// THAC0 8: THAC0.2DA, Fighter 13 = 8 (Cleric 13 = 12). Each save is the better
+// of SAVEWAR.2DA and SAVEPRS.2DA at level 13:
+//   death   min(5, 5)  = 5     wands  min(7, 9)  = 7
+//   polymorph min(6, 8) = 6    breath min(5, 11) = 5
+//   spells  min(8, 10) = 8
+// HP: 60 at level 8 (lib/bg2.tpa). Level 9 still rolls dice: half of the
+// Fighter d10 average plus the +2 of Constitution 16 (3.75) and half of the
+// Cleric d8 average plus +2 (3.25), 7 in all. From level 10 HPWAR.2DA gives a
+// flat 3 and HPPRS.2DA a flat 2 per level, without Constitution, half each:
+// 4 x 2.5 = 10. 60 + 7 + 10 = 77.
+// CLABFI01 and CLABPR01 give no innates up to level 13. Same script name and
+// death variable (IS#I2), so every global and Dead() check carries on.
+// -----------------------------------------------------------------------------
+COPY_EXISTING ~IS#I2.CRE~ ~override/IS#I2T.CRE~
+  WRITE_LONG  0x18 2500000      // current XP (Fighter 13 / Cleric 13)
+  WRITE_SHORT 0x24 77           // current HP
+  WRITE_SHORT 0x26 77           // maximum HP
+  WRITE_BYTE  0x52 8            // THAC0
+  WRITE_BYTE  0x54 5            // save vs. death
+  WRITE_BYTE  0x55 7            // save vs. wands
+  WRITE_BYTE  0x56 6            // save vs. polymorph
+  WRITE_BYTE  0x57 5            // save vs. breath
+  WRITE_BYTE  0x58 8            // save vs. spells
+  WRITE_BYTE  0x234 13          // level, first class (Fighter)
+  WRITE_BYTE  0x235 13          // level, second class (Cleric)
+  WRITE_ASCII 0x248 ~IS#I225~ #8   // override script (tob/baf/IS#I225.baf)
+  WRITE_ASCII 0x2cc ~IS#I25P~ #8   // dialogue: the summoning (IS#I25P)
+  // Priest spells for Cleric 13 with WIS 17: MXSPLPRS.2DA gives 6/6/6/4/2/2
+  // slots and MXSPLWIS.2DA adds 2/2/1/0, so 8/8/7/4/2/2. IS#I2 has 5/5/4/2;
+  // add 3/3/3/2/2/2, leaning to healing and to the undead.
+  ADD_MEMORIZED_SPELL ~SPPR103~ #0 ~priest~     // Cure Light Wounds
+  ADD_MEMORIZED_SPELL ~SPPR109~ #0 ~priest~     // Sanctuary
+  ADD_MEMORIZED_SPELL ~SPPR111~ #0 ~priest~     // Armor of Faith
+  ADD_MEMORIZED_SPELL ~SPPR201~ #1 ~priest~     // Aid
+  ADD_MEMORIZED_SPELL ~SPPR211~ #1 ~priest~     // Silence, 15' Radius
+  ADD_MEMORIZED_SPELL ~SPPR212~ #1 ~priest~     // Slow Poison
+  ADD_MEMORIZED_SPELL ~SPPR315~ #2 ~priest~     // Cure Medium Wounds
+  ADD_MEMORIZED_SPELL ~SPPR308~ #2 ~priest~     // Remove Paralysis
+  ADD_MEMORIZED_SPELL ~SPPR309~ #2 ~priest~     // Invisibility Purge
+  ADD_MEMORIZED_SPELL ~SPPR401~ #3 ~priest~     // Cure Serious Wounds
+  ADD_MEMORIZED_SPELL ~SPPR409~ #3 ~priest~     // Death Ward
+  ADD_MEMORIZED_SPELL ~SPPR502~ #4 ~priest~     // Cure Critical Wounds
+  ADD_MEMORIZED_SPELL ~SPPR515~ #4 ~priest~     // Repulse Undead
+  ADD_MEMORIZED_SPELL ~SPPR607~ #5 ~priest~     // Heal
+  ADD_MEMORIZED_SPELL ~SPPR609~ #5 ~priest~     // False Dawn
+  BUT_ONLY
+
+// -----------------------------------------------------------------------------
+// Final Mercy +5: component 1's IS#MERC3 with enchantment 5 and melee THAC0 and
+// damage +5. The once-a-day Negative Plane Protection, the bonus damage
+// against undead and the restriction to IS#I2 (opcode 319) are kept.
+// -----------------------------------------------------------------------------
+COPY_EXISTING ~IS#MERC3.ITM~ ~override/IS#MERC5.ITM~
+  SAY NAME2 @5000
+  SAY IDENTIFIED_DESC @5001
+  WRITE_LONG 0x60 5                 // enchantment
+  READ_LONG  0x64 is_ab_off
+  READ_SHORT 0x68 is_ab_count
+  FOR (i = 0; i < is_ab_count; ++i) BEGIN
+    READ_BYTE (is_ab_off + i * 0x38) is_ab_type
+    PATCH_IF (is_ab_type = 1) BEGIN           // melee header only
+      WRITE_SHORT (is_ab_off + i * 0x38 + 0x14) 5   // THAC0 bonus
+      WRITE_SHORT (is_ab_off + i * 0x38 + 0x1a) 5   // damage bonus
+    END
+  END
+  BUT_ONLY

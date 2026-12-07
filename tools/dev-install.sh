@@ -6,7 +6,7 @@
 #
 # The game path can also be given through the BGEE_DIR or BG2EE_DIR environment
 # variable. The folder must contain chitin.key. A BG2:EE folder (one that has
-# AR0903.ARE) installs component 1 (SoA); a BG:EE folder installs component 0
+# AR0903.ARE) installs components 1 (SoA) and 2 (ToB); a BG:EE folder installs component 0
 # and, if it has Siege of Dragonspear as dlc/sod-dlc.zip, must be merged first
 # with DLC Merger (see README.md).
 set -eu
@@ -35,7 +35,7 @@ cd "$GAME_DIR"
 # so if it fails or lists neither area, stop rather than guess the component.
 GAME_FILES=$("$WEIDU" --game . --list-files 2>&1) || GAME_FILES=
 if printf '%s\n' "$GAME_FILES" | grep -qi '^AR0903\.ARE'; then
-  COMPONENT=1   # BG2:EE: Shadows of Amn
+  COMPONENT="1 2"   # BG2:EE: Shadows of Amn and Throne of Bhaal
 elif ! printf '%s\n' "$GAME_FILES" | grep -qi '^AR2600\.ARE'; then
   echo "weidu --list-files failed in $GAME_DIR, or it is neither BG:EE nor BG2:EE:" >&2
   printf '%s\n' "$GAME_FILES" | grep -i 'error' | head -3 >&2
@@ -50,8 +50,16 @@ fi
 WEIDU_ARGS="--language 0 --use-lang en_US --no-exit-pause --noautoupdate --skip-at-view --log setup-IS_Isolde.debug"
 
 if [ "$ACTION" = uninstall ] || [ "$ACTION" = reinstall ]; then
-  if [ -f setup-IS_Isolde ] && grep -qi "IS_ISOLDE" WeiDU.log 2>/dev/null; then
-    ./setup-IS_Isolde $WEIDU_ARGS --force-uninstall $COMPONENT </dev/null
+  # Uninstall only the components WeiDU.log lists, the last one first (WeiDU
+  # fails when asked to remove a component that is not installed).
+  INSTALLED=""
+  for c in $COMPONENT; do
+    if grep -qi "^~IS_ISOLDE/IS_ISOLDE.TP2~ #[0-9]* #$c " WeiDU.log 2>/dev/null; then
+      INSTALLED="$c $INSTALLED"
+    fi
+  done
+  if [ -f setup-IS_Isolde ] && [ -n "$INSTALLED" ]; then
+    ./setup-IS_Isolde $WEIDU_ARGS --force-uninstall-list $INSTALLED </dev/null
   fi
 fi
 
@@ -59,5 +67,5 @@ if [ "$ACTION" = install ] || [ "$ACTION" = reinstall ]; then
   rm -rf IS_Isolde
   cp -R "$REPO_DIR/IS_Isolde" IS_Isolde
   cp "$WEIDU" setup-IS_Isolde
-  ./setup-IS_Isolde $WEIDU_ARGS --force-install $COMPONENT </dev/null
+  ./setup-IS_Isolde $WEIDU_ARGS --force-install-list $COMPONENT </dev/null
 fi

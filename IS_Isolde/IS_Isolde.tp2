@@ -42,6 +42,14 @@
 //   IS#MERC2.ITM  Final Mercy +1, restricted to IS#I2 (built by IS_MERCY_ITEM,
 //                 which also creates the shared IS#MERCY.EFF)
 //   Both components share IS#ISOLL/M/S.BMP (portraits, lib/shared.tpa).
+//
+// Component 2, BG2:EE Throne of Bhaal (lib/tob.tpa, tob/; needs component 1):
+//   IS#I2T.CRE    Isolde summoned by the Fate Spirit (IS#I2 raised to ToB)
+//   IS#I25P.DLG   ToB post dialogue       IS#I25J.DLG  ToB joined dialogue
+//   IS#I225.BCS   ToB override script     IS#MERC5.ITM Final Mercy +5
+//   PDIALOG.2DA and INTERDIA.2DA (her rows gain the ToB columns), FATESP.DLG,
+//                 AR4500.BCS and component 1's IS#I2.BCS are patched in place
+//                 and restored on uninstall.
 // =============================================================================
 
 BACKUP ~weidu_external/backup/IS_Isolde~
@@ -62,6 +70,11 @@ LANGUAGE ~English~ ~english~
   ~IS_Isolde/tra/english/bg2_romance.tra~
   ~IS_Isolde/tra/english/bg2_banters.tra~
   ~IS_Isolde/tra/english/bg2_interjections.tra~
+  ~IS_Isolde/tra/english/tob_isolde.tra~
+  ~IS_Isolde/tra/english/tob_talks.tra~
+  ~IS_Isolde/tra/english/tob_aldren.tra~
+  ~IS_Isolde/tra/english/tob_banters.tra~
+  ~IS_Isolde/tra/english/tob_epilogue.tra~
 
 // -----------------------------------------------------------------------------
 BEGIN @1
@@ -95,3 +108,14 @@ LAF IS_MERCY_ITEM
 END
 
 INCLUDE ~IS_Isolde/lib/bg2.tpa~
+
+// -----------------------------------------------------------------------------
+BEGIN @32
+DESIGNATED 2
+LABEL ~IS_Isolde_ToB~
+REQUIRE_PREDICATE GAME_IS ~bg2ee~ @31
+REQUIRE_COMPONENT ~IS_Isolde/IS_Isolde.tp2~ 1 @33
+
+INCLUDE ~IS_Isolde/lib/config.tpa~
+
+INCLUDE ~IS_Isolde/lib/tob.tpa~

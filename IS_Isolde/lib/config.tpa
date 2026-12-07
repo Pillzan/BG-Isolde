@@ -116,3 +116,10 @@ OUTER_SET    is_bg2_necr_face = 13    // ESE
 // the dialogue text (bg2_quest.tra), so it is fixed in bg2/dlg/quest.d rather
 // than set here. Paying in Aldren's own conversation was rejected: it would
 // leave nothing for "Mortality pending" (11) to wait for.
+
+// -----------------------------------------------------------------------------
+// Throne of Bhaal (component 2)
+// -----------------------------------------------------------------------------
+// Real-time seconds between her talks with the player in ToB, for every track
+// (friendship, romance, Aldren's follow-up). 2700 = 45 minutes of play.
+OUTER_SET    is_tob_talk_delay = 2700

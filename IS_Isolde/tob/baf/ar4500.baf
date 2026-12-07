@@ -1,0 +1,13 @@
+// Pocket plane (AR4500): create Isolde once the Fate Spirit has been asked for
+// her (tob/dlg/fatesp.d), at the vanilla summoning point (where AR4500 creates
+// KELDOR14, JAHEI14 and the other vanilla joiners).
+IF
+  Global("IS#I2Summoned","GLOBAL",1)
+  Global("IS#I2SpawnPlane","GLOBAL",0)
+THEN
+  RESPONSE #100
+    CreateVisualEffect("SPPORTAL",[1999.1218])
+    Wait(2)
+    CreateCreature("IS#I2T",[1999.1218],0)
+    SetGlobal("IS#I2SpawnPlane","GLOBAL",1)
+END

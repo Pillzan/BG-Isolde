@@ -40,3 +40,5 @@ Usable only by:
 // Components
 @30   = ~Isolde Ashveil NPC for BG2:EE (Shadows of Amn)~
 @31   = ~This component requires Baldur's Gate II: Enhanced Edition.~
+@32   = ~Isolde Ashveil NPC for BG2:EE (Throne of Bhaal)~
+@33   = ~This component requires the Shadows of Amn component (Isolde Ashveil NPC for BG2:EE) to be installed first.~

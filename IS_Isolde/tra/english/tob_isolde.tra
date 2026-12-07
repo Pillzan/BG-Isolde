@@ -1,0 +1,71 @@
+// Isolde in Throne of Bhaal: Final Mercy +5 (IS#MERC5), the Fate Spirit's
+// reply (tob/dlg/fatesp.d) and her ToB post dialogue (tob/dlg/IS#I25.d:
+// summoning, dismissal, rejoining). Range @5000-@5299. Text only.
+
+// --- Final Mercy +5 (IS#MERC5) ---
+@5000 = ~Final Mercy +5~
+@5001 = ~This mace of blackened steel belonged to Father Aldren, a priest of Jergal in Athkatla, who carried it for forty years in defense of the city's graves, and then to his apprentice, Isolde Ashveil, who carried it down the Sword Coast, back to Athkatla and at last onto the road to the Throne of Bhaal.
+
+Somewhere on that road the mace grew heavier in the hand and lighter in the swing, as if it had decided at last what it was for. The prayers around its flanges are no longer silver or ink but the dull grey of a ledger's ruled lines, and those who have felt it strike say it does not feel like a blow so much as a name being crossed out, carefully, by someone who means to get it right.
+
+Around the haft, in Aldren's own hand, is engraved:
+
+"Death is not a punishment. Undeath is."
+
+STATISTICS:
+
+Combat abilities:
+– +1d4 crushing damage against undead
+
+Charge abilities:
+– Negative Plane Protection once per day (touch)
+
+THAC0: +5
+Damage: 1d6 +5
+Damage type: Crushing
+Speed Factor: 4
+Proficiency Type: Mace
+Type: One-handed
+Requires:
+ 10 Strength
+
+Weight: 8
+
+Usable only by:
+ Isolde~
+
+// --- The Fate Spirit (FATESP.DLG, state 6) ---
+@5010 = ~Bring me Isolde Ashveil, the half-elven fighter/cleric.~
+
+// --- Summoned: she knows the player ---
+@5020 = ~(The light of the portal fades, and a half-elven woman in charcoal and silver steadies herself on the haft of her mace.) <CHARNAME>. Of course it is you. Nobody else I know would be rude enough to pull me out of my own life by name.~
+@5021 = ~I'll say it before you ask: Aldren is not finished with me, nor I with him. Whatever is left of that story, I will not settle it by sitting at home.~
+@5022 = ~Aldren is where he chose to be, and I have nothing left behind me to chase. That leaves me free to chase whatever is chasing you.~
+@5023 = ~And... I missed you. There. I said it before I could think better of it.~
+@5024 = ~So. Where are we, and what do you need?~
+@5025 = ~I need you with me, Isolde. Will you come?~
+@5026 = ~Wait here for now. I will come back for you.~
+
+// --- Summoned: a stranger ---
+@5030 = ~(The light of the portal fades, and a half-elven woman in charcoal and silver steadies herself on the haft of her mace.) A spirit that plucks people out of their lives and drops them in front of a Bhaalspawn. I have read stranger entries in Jergal's ledger, but not many.~
+@5031 = ~I am Isolde Ashveil, a priest of Jergal, the Scribe of the Dead. I was apprenticed to Father Aldren in Athkatla until a necromancer took his body from its grave. Wherever the dead are restless, I have learned to look for him. I imagine your road passes a great many of them.~
+@5032 = ~It does. Travel with me, and you can look as we go.~
+
+// --- Joining or waiting ---
+@5033 = ~Then I am with you. Jergal keeps a ledger of us all; I would like to see your name in it late rather than early.~
+@5034 = ~I will be here. It is quiet, and I am used to quiet.~
+
+// --- Dismissal (IS#I25P, after she has left a ToB party) ---
+@5040 = ~So this is where we part ways? Say so plainly. Out here, I would rather not guess.~
+@5041 = ~No. I misspoke. Stay with us.~
+@5042 = ~Wait here for me.~
+@5043 = ~Go to the pocket plane and wait for me there.~
+@5044 = ~Good. I had not yet worked out how to walk home from wherever this is.~
+@5045 = ~I will be here. Not much has ever made me leave a place in a hurry.~
+@5046 = ~The pocket plane, then. It is no graveyard, but it is quiet, and the Fate Spirit at least is no worse company than the dead. Don't make me wait so long that I start talking to it.~
+
+// --- Rejoining ---
+@5047 = ~You came back. I am not surprised, only pleased, which is worse. Do you need me again?~
+@5048 = ~Yes. Join me.~
+@5049 = ~Not yet.~
+@5050 = ~Then I will wait. I am good at it. It is half of my profession.~

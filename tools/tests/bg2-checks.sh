@@ -819,9 +819,11 @@ cp "$GAME_DIR/override/PDIALOG.2DA" "$GAME_DIR/override/INTERDIA.2DA" "$WORK/out
 [ "$(/usr/bin/grep -cE '^IS#I2[[:space:]]' "$WORK/out/PDIALOG.2DA")" = 1 ] || { echo "check: PDIALOG.2DA needs exactly one IS#I2 row"; FAILED=1; }
 [ "$(/usr/bin/grep -cE '^IS#I2[[:space:]]' "$WORK/out/INTERDIA.2DA")" = 1 ] || { echo "check: INTERDIA.2DA needs exactly one IS#I2 row"; FAILED=1; }
 /usr/bin/grep -E '^IS#I2[[:space:]]' "$WORK/out/PDIALOG.2DA" | tr -d '\r' | tr -s ' \t' '  ' > "$WORK/pd.row"
-[ "$(cat "$WORK/pd.row")" = "IS#I2 IS#I2P IS#I2J IS#I2D" ] || { echo "check: PDIALOG.2DA row is not IS#I2 IS#I2P IS#I2J IS#I2D"; FAILED=1; }
+# dev-install.sh installs component 2 (ToB) as well, which appends the ToB
+# columns (checked by tob-checks.sh); the SoA columns come first either way.
+[ "$(cut -d' ' -f1-4 "$WORK/pd.row" | sed 's/ *$//')" = "IS#I2 IS#I2P IS#I2J IS#I2D" ] || { echo "check: PDIALOG.2DA row does not start IS#I2 IS#I2P IS#I2J IS#I2D"; FAILED=1; }
 /usr/bin/grep -E '^IS#I2[[:space:]]' "$WORK/out/INTERDIA.2DA" | tr -d '\r' | tr -s ' \t' '  ' > "$WORK/id.row"
-[ "$(cat "$WORK/id.row")" = "IS#I2 IS#I2B" ] || { echo "check: INTERDIA.2DA row is not IS#I2 IS#I2B"; FAILED=1; }
+[ "$(cut -d' ' -f1-2 "$WORK/id.row" | sed 's/ *$//')" = "IS#I2 IS#I2B" ] || { echo "check: INTERDIA.2DA row does not start IS#I2 IS#I2B"; FAILED=1; }
 
 # Banters (bg2/dlg/banters.d, elara.d) and interjections (interjections.d).
 # Decompile Isolde's banter file, Elara's (ED#E2B, patched only because the
