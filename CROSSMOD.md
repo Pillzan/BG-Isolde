@@ -14,7 +14,7 @@ Isolde has one script name per game, and on EET one script name in every campaig
 | Joined (talks, interjections) | `IS#ISOLJ` | `IS#I2J` (SoA), `IS#I25J` (ToB) | all of these |
 | Banter | `IS#ISOLB` | `IS#I2B` (SoA), `IS#I25B` (ToB) | all of these |
 
-On BG:EE with Siege of Dragonspear merged, her SoD interjection states are in `IS#ISOLJ`. Her SoD banters open from `IS#ISOLB` (Rasaad, Baeloth, Minsc and the first of the two with Elara) or from another file: Dorn and Neera from the companion's own (`BDDORNB`, `BDNEERAB`), the second Elara banter from Elara's banter file `ED#ELARB`. On EET the SoD interjection states are states of `IS#I2J` (her SoD join file there), added only on EET; they are not part of the names you can rely on, and nothing outside this mod should refer to them.
+On BG:EE with Siege of Dragonspear merged, her SoD interjection states are in `IS#ISOLJ`, and so is her talk on the march (the follow-up to the Baldur's Gate flirt). Her SoD banters open from `IS#ISOLB` (Rasaad, Baeloth, Minsc and the first of the two with Elara) or from another file: Dorn and Neera from the companion's own (`BDDORNB`, `BDNEERAB`), the second Elara banter from Elara's banter file `ED#ELARB`. On EET the SoD interjection states are states of `IS#I2J` (her SoD join file there), added only on EET; they are not part of the names you can rely on, and nothing outside this mod should refer to them.
 
 The creature resources are `IS#ISOL.CRE` (BG1), `IS#I2.CRE` (SoA) and `IS#I2T.CRE` (ToB, if she is summoned for the first time). On EET the script name of all of them is `IS#ISOL`, so `InParty("IS#ISOL")`, `Dead("IS#ISOL")` and `ActionOverride("IS#ISOL", ...)` work in every campaign. On BG2:EE (not EET) her script name is `IS#I2`.
 

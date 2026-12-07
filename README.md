@@ -17,7 +17,7 @@ When bodies began to vanish from Athkatla's graves, she and her mentor, Father A
 - **Her mentor's mace.** Final Mercy +1 hits undead harder and casts Remove Fear once per day. Only she can wield it.
 - **Ready to fight.** She comes with chain mail, a shield, a war hammer, a sling with bullets and a few potions.
 - **Nine personal conversations.** As you travel, she talks about death, her father, rainy evenings, Father Aldren and the night in the crypt. These talks unfold across the whole game, and the ninth comes in Chapter 7.
-- **Flirting.** Some of her talks let you answer with a flirt. Where it leads is up to you, and a player who never flirts keeps a plain friendship. Later in the saga she remembers.
+- **Flirting.** Some of her talks let you answer with a flirt. Where it leads is up to you, and a player who never flirts keeps a plain friendship. With Siege of Dragonspear merged into BG:EE, or on EET, she remembers it later in the saga.
 - **A friendship with Elara Dawnshield.** If you also have the [Elara Dawnshield](https://github.com/Pillzan/Baldursgate1Mods) mod, the two women share eight banters in Baldur's Gate, two more in Siege of Dragonspear, and slowly become friends.
 - **Banters with four companions:** Imoen, Xzar, Jaheira and Viconia.
 - **Sixteen interjections.** She speaks up in key story moments, from Mulahey in the Nashkel mines to the ghost of Ulcaster and Sarevok himself.
@@ -111,7 +111,7 @@ Isolde has a lot to say once she trusts you.
 - **A quest on the road: The Body Trade.** In Nashkel, robbed graves look like the work she followed in Athkatla. A sexton, a carter, a fence in the Docks of Baldur's Gate and a gang with a ledger lead her to the first answer about what happened to Father Aldren's body. You can play it from Chapter 3, and it finishes in Chapter 5 or later, once the city is open.
 - **A friendship with Elara.** A paladin of Torm and a priest of the dead do not see the world the same way. Over eight banters they argue about prayer, courage and enemies, talk about their fathers and their fears, and end up the kind of friends who tell each other the stew has died.
 - **Banters with companions.** She teases Imoen, warns Xzar, finds common ground with Jaheira and keeps her distance from Viconia.
-- **Comments in key moments.** She speaks up when the dead are not allowed to rest: Mulahey and his skeletons, Bassilus and his undead "family", Korax the talking ghoul and the ghost of Ulcaster. She also has words for Brage, the mage Davaeorn, the child-murderer Neb, and Sarevok, when he boasts of killing Gorion. Eight more moments along the main story draw a word from her as well, among them an assassin who calls himself Death, a prisoner in the bandit camp, the sculptor Prism's last work and the sickbed of Duke Eltan.
+- **Comments in key moments.** She speaks up when the dead are not allowed to rest: Mulahey and his skeletons, Bassilus and his undead "family", Korax the talking ghoul and the ghost of Ulcaster. She also has words for Brage, the mage Davaeorn, the child-murderer Neb, and Sarevok, when he boasts of killing Gorion. Eight more moments along the main story draw a word from her as well, among them an assassin who calls himself Death, a prisoner in the bandit camp, the sculptor Prism's last work and Duke Eltan resting at the Harbor Master's.
 
 All of her dialogue is written text in the style of the original game. She speaks with one of the game's built-in voices.
 

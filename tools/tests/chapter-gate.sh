@@ -74,9 +74,12 @@ gate_all() {
 # vanilla action to Isolde. JOIN is the join file that holds her lines (IS#ISOLJ,
 # or IS#I2J after EET_end). For each of the eight dialogues, the state of JOIN
 # that its interjection transition leads to has no transition with an action.
-# DELTAN2 state 0 is the one with actions (I_C_T2): the interjection transition
-# and both vanilla transitions keep them on Duke Eltan, so he and nobody else
-# hands over the items and is destroyed.
+# The one exception is Duke Eltan: her line is in DELTAN2 state 1 (the Harbor
+# Master's building), whose only action sets the global EltanMove, harmless
+# whoever runs it. So plain I_C_T: her state must set EltanMove 2 and nothing
+# else, and the vanilla transition of state 1 still sets it too. DELTAN2 state 0
+# (the rescue: items, journal, DestroySelf()) must be untouched, with its two
+# vanilla transitions and no added one.
 gate_ict_actions() {
   python3 -I - "$1" "$2" <<'EOF2' || fail "main-story interjections: vanilla actions"
 import re, sys, os
@@ -99,16 +102,31 @@ for dlg, g in (("NIMBUL", "Nimbul"), ("WINSKI", "Winski"), ("GORION3", "Gorion")
     m = re.search(r'EXTERN ~(IS#ISOLJ|IS#I2J)~ (\d+)', hits[0])
     if not m or m.group(2) not in isolde:
         bad.append("%s: the interjection does not lead into %s" % (dlg, join)); continue
+    if dlg == "DELTAN2":
+        allowed = ['SetGlobal("EltanMove","GLOBAL",2)']
+        got = [" ".join(re.findall(r'\bDO ~(.*?)~', x, re.S)).split() for x in isolde[m.group(2)]]
+        if got != [allowed]:
+            bad.append("DELTAN2: her state %s of %s must have one transition that only sets EltanMove 2, has %s" % (m.group(2), join, got))
     for x in isolde[m.group(2)]:
-        if re.search(r'\bDO ~', x):
+        if re.search(r'\bDO ~', x) and dlg != "DELTAN2":
             bad.append("%s: her state %s of %s has an action: %s" % (dlg, m.group(2), join, " ".join(x.split())))
-eltan = states("DELTAN2").get("0", [])
-if len(eltan) != 3:
-    bad.append("DELTAN2 state 0 has %d transitions, expected 3 (two vanilla, one into her line)" % len(eltan))
+st = states("DELTAN2")
+eltan = st.get("0", [])
+if len(eltan) != 2:
+    bad.append("DELTAN2 state 0 has %d transitions, expected the 2 vanilla ones" % len(eltan))
 for x in eltan:
+    if "IS#" in x or "EXTERN" in x:
+        bad.append("DELTAN2 state 0 was changed: %s" % " ".join(x.split()))
     for a in ('GiveItemCreate("MISC55",LastTalkedToBy', 'GiveItemCreate("SCRL2R",LastTalkedToBy', 'AddJournalEntry(', 'DestroySelf()'):
         if x.count(a) != 1:
             bad.append("DELTAN2 state 0: a transition has %s %d times: %s" % (a, x.count(a), " ".join(x.split())))
+harbor = st.get("1", [])
+mine = [x for x in harbor if 'SetGlobal("IS#IEltan","GLOBAL",1)' in x]
+vanilla = [x for x in harbor if x not in mine]
+if len(mine) != 1:
+    bad.append("DELTAN2 state 1 has %d transitions into her line, expected 1" % len(mine))
+if len(vanilla) != 1 or 'SetGlobal("EltanMove","GLOBAL",2)' not in vanilla[0] or "EXTERN" in vanilla[0]:
+    bad.append("DELTAN2 state 1: the vanilla transition no longer just sets EltanMove 2: %s" % [" ".join(x.split()) for x in vanilla])
 for label, trs in isolde.items():
     if any('"MISC55"' in x or '"SCRL2R"' in x for x in trs):
         bad.append("%s state %s hands out Eltan's items" % (join, label))

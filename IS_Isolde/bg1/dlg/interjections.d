@@ -2,8 +2,9 @@
 //
 // INTERJECT_COPY_TRANS (I_C_T) inserts her line after the given state and
 // copies that state's original transitions, so the vanilla conversation
-// continues unchanged. Where those transitions have actions that belong to
-// the speaker, I_C_T2 is used instead (see DELTAN2). Each fires once (WeiDU sets the named global) and only
+// continues unchanged. The copies run their actions from her line, so a state
+// whose actions belong to the speaker is left alone (see DELTAN2). Each fires
+// once (WeiDU sets the named global) and only
 // while she is in the party and able to talk, and only in BG1 (chapter below 8
 // and SOD_fromimport 0: on EET the party can return to these dialogues later,
 // but they close after chapter 7). The state numbers are the ones
@@ -93,10 +94,10 @@ I_C_T ~%is_dlg_PRISM%~ 0 IS#IPrism
   == ~IS#ISOLJ~ IF ~IsValidForPartyDialogue("IS#ISOL") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN @4660
 END
 
-// Duke Eltan, freed from the doppelganger. Both transitions give the party
-// items and DestroySelf(): I_C_T2, which keeps the actions on Eltan's own
-// transition into her line. Plain I_C_T copies them to her state, so that she
-// would remove herself from the game instead of him.
-I_C_T2 ~%is_dlg_DELTAN2%~ 0 IS#IEltan
+// Duke Eltan, safe in the Harbor Master's building. State 1's only action sets
+// the global EltanMove, which is harmless whoever runs it: plain I_C_T.
+// Not state 0 (the rescue): its transitions give the party items and then
+// DestroySelf() at once, which risks cutting her line and the journal entry.
+I_C_T ~%is_dlg_DELTAN2%~ 1 IS#IEltan
   == ~IS#ISOLJ~ IF ~IsValidForPartyDialogue("IS#ISOL") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN @4670
 END

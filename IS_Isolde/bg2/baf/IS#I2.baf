@@ -1091,7 +1091,8 @@ END
 // Only after the night was accepted, with the romance active and not frozen,
 // no talk ready on any track, and safe to talk. They are no talk of a track:
 // they use their own timer (IS#JokeTimer) and change nothing of the romance.
-// Last in the script, so every talk block goes first.
+// Last in the script, so every talk block goes first. Never in the Hell trials
+// (AR2900-AR2905).
 // =============================================================================
 // The first joke comes one delay after she is first eligible.
 IF
@@ -1116,6 +1117,12 @@ IF
   IsValidForPartyDialogue(Player1)
   CombatCounter(0)
   !See([ENEMY])
+  !AreaCheck("AR2900")
+  !AreaCheck("AR2901")
+  !AreaCheck("AR2902")
+  !AreaCheck("AR2903")
+  !AreaCheck("AR2904")
+  !AreaCheck("AR2905")
 THEN
   RESPONSE #100
     SetGlobal("IS#JokeNow","GLOBAL",1)

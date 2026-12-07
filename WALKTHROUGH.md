@@ -9,7 +9,7 @@ This guide covers "The Body Trade" (the Baldur's Gate: Enhanced Edition componen
 - [Part 2: Throne of Bhaal](#part-2-throne-of-bhaal)
 - [Tips and troubleshooting](#tips-and-troubleshooting)
 
-**A note on timing.** Isolde's talks come one at a time, with a pause between them. The pause is a real-time timer. By default it is **45 minutes of play** in Baldur's Gate, Shadows of Amn and Throne of Bhaal (`is_talk_delay`, `is_bg2_talk_delay` and `is_tob_talk_delay`, 2700 seconds each, in `lib/config.tpa`). If you or your mod installer changed those values, every "45 minutes" below changes with them. Every talk you finish restarts the timer, so no two talks follow each other at once. A few quest steps skip the timer; they are noted below.
+**A note on timing.** Isolde's talks come one at a time, and most of them wait for a pause. The pause is a real-time timer. By default it is **45 minutes of play** in Baldur's Gate, Shadows of Amn and Throne of Bhaal (`is_talk_delay`, `is_bg2_talk_delay` and `is_tob_talk_delay`, 2700 seconds each, in `lib/config.tpa`). If you or your mod installer changed those values, every "45 minutes" below changes with them. Each of those talks restarts the timer when you finish it, so the next one does not follow at once. Two things run on timers of their own, and can therefore come right after another talk: her ninth talk in Baldur's Gate, which becomes ready **10 minutes of play** after she is first with you in Chapter 7 (`is_talk9_delay`), and the romance jokes in Shadows of Amn and Throne of Bhaal, **30 minutes of play** apart (`is_joke_delay`). A few quest steps skip the timer; they are noted below.
 
 **When a talk can start.** A talk that is ready starts on its own only when all of these hold:
 

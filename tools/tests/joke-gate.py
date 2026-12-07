@@ -158,6 +158,8 @@ def check_baf(path, track):
              ("Isolde unable to talk", ctx(valid="Myself")), ("the player unable to talk", ctx(valid="Player1")),
              ("the joke timer running", ctx(expired=set()))]
     never += [("the night at %d" % v, ctx({"IS#I2Inv3": v})) for v in (0, 2, 3, 4)]
+    if track == "soa":
+        never += [("a Hell trial area (%s)" % a, ctx(area=a)) for a in ("AR2900", "AR2901", "AR2902", "AR2903", "AR2904", "AR2905")]
     if track == "tob":
         never.append(("the final battle's area", ctx(area="AR6200")))
         never += [("both nights declined (%d)" % v, ctx({"IS#I2Inv3": 4, "IS#I2Inv6": v})) for v in (0, 2, 3)]
