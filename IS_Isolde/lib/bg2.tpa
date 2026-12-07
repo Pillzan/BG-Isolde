@@ -266,12 +266,15 @@ CREATE CRE ~IS#I2~
 // Throne of Bhaal (25*) columns are left empty for now; the engine reads
 // missing trailing columns as empty.
 // -----------------------------------------------------------------------------
-APPEND ~PDIALOG.2DA~ ~%is_dv%        IS#I2P             IS#I2J            IS#I2D~
-  UNLESS ~^%is_dv%[ %TAB%]~
+// On EET lib/eet.tpa writes every table.
+ACTION_IF (NOT is_eet) BEGIN
+  APPEND ~PDIALOG.2DA~ ~%is_dv%        IS#I2P             IS#I2J            IS#I2D~
+    UNLESS ~^%is_dv%[ %TAB%]~
 
-// Banter file, keyed by script name (IS#I2B.DLG, bg2/dlg/banters.d).
-APPEND ~INTERDIA.2DA~ ~%is_dv%      IS#I2B~
-  UNLESS ~^%is_dv%[ %TAB%]~
+  // Banter file, keyed by script name (IS#I2B.DLG, bg2/dlg/banters.d).
+  APPEND ~INTERDIA.2DA~ ~%is_dv%      IS#I2B~
+    UNLESS ~^%is_dv%[ %TAB%]~
+END
 
 // -----------------------------------------------------------------------------
 // Spawn (once per game, guarded by IS#I2Spawned)

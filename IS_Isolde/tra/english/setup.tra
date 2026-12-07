@@ -42,3 +42,7 @@ Usable only by:
 @31   = ~This component requires Baldur's Gate II: Enhanced Edition.~
 @32   = ~Isolde Ashveil NPC for BG2:EE (Throne of Bhaal)~
 @33   = ~This component requires the Shadows of Amn component (Isolde Ashveil NPC for BG2:EE) to be installed first.~
+
+@34   = ~Isolde Ashveil NPC for EET (BG1, Siege of Dragonspear, Shadows of Amn and Throne of Bhaal)~
+@35   = ~This component requires the Enhanced Edition Trilogy (EET).~
+@36   = ~EET_end is already installed. Uninstall EET_end, install this component, and then install EET_end again: EET_end must be the last mod.~

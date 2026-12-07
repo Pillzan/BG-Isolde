@@ -1,0 +1,42 @@
+// Isolde Ashveil - EET component: NPC tables. Runs last in component 3, after
+// lib/bg1.tpa, lib/bg2.tpa and lib/tob.tpa, which leave these tables alone on
+// EET (ACTION_IF NOT is_eet).
+//
+// On EET one creature row key, IS#ISOL, serves every campaign. The engine picks
+// the table of the current campaign (CAMPAIGN.2DA):
+//
+//   Table      Post       Join       Dream
+//   BGDIALOG   IS#ISOLP   IS#ISOLJ   IS#ISOLD   (BG1)
+//   BDDIALOG   IS#ISOLP   IS#I2J     IS#ISOLD   (SoD)
+//   PDIALOG    IS#I2P     IS#I2J     IS#I2D     (SoA)
+//   25DIALOG   IS#I25P    IS#I25J    IS#I2D     (ToB)
+//
+//   Banters: BGBANTER and BDBANTER -> IS#ISOLB, INTERDIA -> IS#I2B,
+//            25BANTER -> IS#I25B.
+//
+// The engine reads missing trailing columns as empty. EET_end, installed after
+// this mod, merges the join files of the row key into IS#I2J (the SoA one) and
+// fills in missing rows. SoD's join column names IS#I2J, not IS#ISOLJ: EET_end
+// appends each (join file, campaign) pair of a row key to the first campaign's
+// join file and remaps every EXTERN into an appended file, so IS#ISOLJ listed
+// in both BGDIALOG and BDDIALOG would be appended twice. A join file equal to
+// IS#I2J is not appended. Her SoD interjections are therefore states of
+// IS#I2J (%is_sod_join%).
+
+APPEND ~BGDIALOG.2DA~ ~IS#ISOL          IS#ISOLP          IS#ISOLJ          IS#ISOLD~
+  UNLESS ~^IS#ISOL[ %TAB%]~
+APPEND ~BDDIALOG.2DA~ ~IS#ISOL          IS#ISOLP          IS#I2J            IS#ISOLD~
+  UNLESS ~^IS#ISOL[ %TAB%]~
+APPEND ~PDIALOG.2DA~  ~IS#ISOL          IS#I2P            IS#I2J            IS#I2D~
+  UNLESS ~^IS#ISOL[ %TAB%]~
+APPEND ~25DIALOG.2DA~ ~IS#ISOL          IS#I25P           IS#I25J           IS#I2D~
+  UNLESS ~^IS#ISOL[ %TAB%]~
+
+APPEND ~BGBANTER.2DA~ ~IS#ISOL  IS#ISOLB~
+  UNLESS ~^IS#ISOL[ %TAB%]~
+APPEND ~BDBANTER.2DA~ ~IS#ISOL  IS#ISOLB~
+  UNLESS ~^IS#ISOL[ %TAB%]~
+APPEND ~INTERDIA.2DA~ ~IS#ISOL  IS#I2B~
+  UNLESS ~^IS#ISOL[ %TAB%]~
+APPEND ~25BANTER.2DA~ ~IS#ISOL  IS#I25B~
+  UNLESS ~^IS#ISOL[ %TAB%]~

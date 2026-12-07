@@ -229,14 +229,18 @@ EXTEND_TOP ~IS#I2D.BCS~ ~IS_Isolde/tob/baf/i2d_tob.baf~
 // Rewrite them with the ToB columns (25POST, 25JOIN, 25DREAM, 25OVERRIDE and
 // the 25 banter file).
 // -----------------------------------------------------------------------------
-COPY_EXISTING ~PDIALOG.2DA~ ~override~
-  REPLACE_TEXTUALLY ~^%is_dv% .*$~
-    ~%is_dv%        IS#I2P             IS#I2J            IS#I2D         IS#I25P            IS#I25J               IS#I2D                IS#I225~
-  BUT_ONLY
+// On EET the ToB rows are 25DIALOG and 25BANTER (lib/eet.tpa); PDIALOG and
+// INTERDIA keep the SoA columns only.
+ACTION_IF (NOT is_eet) BEGIN
+  COPY_EXISTING ~PDIALOG.2DA~ ~override~
+    REPLACE_TEXTUALLY ~^%is_dv% .*$~
+      ~%is_dv%        IS#I2P             IS#I2J            IS#I2D         IS#I25P            IS#I25J               IS#I2D                IS#I225~
+    BUT_ONLY
 
-COPY_EXISTING ~INTERDIA.2DA~ ~override~
-  REPLACE_TEXTUALLY ~^%is_dv% .*$~ ~%is_dv%      IS#I2B    IS#I25B~
-  BUT_ONLY
+  COPY_EXISTING ~INTERDIA.2DA~ ~override~
+    REPLACE_TEXTUALLY ~^%is_dv% .*$~ ~%is_dv%      IS#I2B    IS#I25B~
+    BUT_ONLY
+END
 
 // -----------------------------------------------------------------------------
 // Creature for the Fate Spirit: IS#I2 raised to ToB. XP as the vanilla ToB

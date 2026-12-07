@@ -190,12 +190,16 @@ CREATE CRE ~IS#ISOL~
 // The engine reads missing trailing columns as empty, as with vanilla rows
 // such as TTXAN.
 // -----------------------------------------------------------------------------
-APPEND ~%is_bg1_pdialog%.2DA~ ~IS#ISOL          IS#ISOLP          IS#ISOLJ          IS#ISOLD~
-  UNLESS ~^IS#ISOL[ %TAB%]~
+// On EET lib/eet.tpa writes every table (BGDIALOG, BDDIALOG, PDIALOG,
+// 25DIALOG and the banter tables).
+ACTION_IF (NOT is_eet) BEGIN
+  APPEND ~%is_bg1_pdialog%.2DA~ ~IS#ISOL          IS#ISOLP          IS#ISOLJ          IS#ISOLD~
+    UNLESS ~^IS#ISOL[ %TAB%]~
 
-// Banter file, keyed by script name.
-APPEND ~%is_bg1_interdia%.2DA~ ~IS#ISOL        IS#ISOLB~
-  UNLESS ~^IS#ISOL[ %TAB%]~
+  // Banter file, keyed by script name.
+  APPEND ~%is_bg1_interdia%.2DA~ ~IS#ISOL        IS#ISOLB~
+    UNLESS ~^IS#ISOL[ %TAB%]~
+END
 
 // -----------------------------------------------------------------------------
 // Spawn (once per game, guarded by IS#Spawned) and, when she starts in

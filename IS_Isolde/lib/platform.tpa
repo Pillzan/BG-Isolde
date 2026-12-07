@@ -85,7 +85,7 @@ END
 
 // Elara's script name: ED#E2 in BG2:EE (components 1 and 2), ED#ELARA in
 // BG:EE and on EET.
-ACTION_IF (NOT is_eet AND (~%is_dv%~ STRING_EQUAL ~IS#I2~)) BEGIN
+ACTION_IF ((NOT is_eet) AND (~%is_dv%~ STRING_EQUAL ~IS#I2~)) BEGIN
   OUTER_SPRINT is_elara_dv ~ED#E2~
 END ELSE BEGIN
   OUTER_SPRINT is_elara_dv ~ED#ELARA~
