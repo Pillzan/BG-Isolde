@@ -60,6 +60,56 @@ for b in bad: print("check: " + b)
 sys.exit(1 if bad else 0)
 PY
 
+# Entry states of the quest NPCs' dialogues, read from the compiled DLG: only
+# states with a state trigger can open a dialogue (IF ~~ compiles to trigger
+# index -1). The triggered states must be exactly the intended openings, with
+# triggers exclusive on IS#BT, and the "after" state must cover every later
+# stage.
+python3 -I - "$GAME_DIR/override" <<'PY' || FAILED=1
+import re, struct, sys, os
+ov = sys.argv[1]
+bad = []
+# file: (opening stage, the "after" state covers stages above it)
+want = {"IS#BTSEX.DLG": 1, "IS#BTCAR.DLG": 3}
+def ev(trig, v):
+    terms = [t for t in re.split(r'\s*\n\s*|\s{2,}|(?<=\))\s+(?=!?\w+\()', trig.strip()) if t]
+    for t in terms:
+        m = re.fullmatch(r'Global(GT|LT)?\("IS#BT","GLOBAL",(\d+)\)', t)
+        if not m: return None
+        op, n = m.group(1), int(m.group(2))
+        if not (v == n if op is None else v > n if op == "GT" else v < n): return False
+    return True
+for f, stage in want.items():
+    p = os.path.join(ov, f)
+    if not os.path.exists(p):
+        bad.append("override/%s missing" % f); continue
+    d = open(p, "rb").read()
+    ns, so, nt, to, sto, nst = struct.unpack_from("<IIIIII", d, 8)
+    trigs = []
+    for i in range(ns):
+        ti = struct.unpack_from("<i", d, so + i * 16 + 12)[0]
+        if ti >= 0:
+            o, l = struct.unpack_from("<II", d, sto + ti * 8)
+            trigs.append((i, d[o:o + l].decode("latin1").strip()))
+    if len(trigs) != 2:
+        bad.append("%s has %d states with a trigger; want exactly 2 (the opening and the after state): %s" % (f, len(trigs), trigs))
+        continue
+    for i, t in trigs:
+        if ev(t, 0) is None:
+            bad.append("%s state %d has an unexpected trigger %r" % (f, i, t))
+    if any(ev(t, 0) is None for i, t in trigs): continue
+    for v in range(0, 11):
+        on = [i for i, t in trigs if ev(t, v)]
+        if len(on) > 1:
+            bad.append("%s: states %s can both open at IS#BT %d" % (f, on, v))
+        if v == stage and not on:
+            bad.append("%s: no state opens at IS#BT %d" % (f, v))
+        if v > stage and not on:
+            bad.append("%s: no after state opens at IS#BT %d" % (f, v))
+for b in bad: print("check: " + b)
+sys.exit(1 if bad else 0)
+PY
+
 # Decompile Isolde's override script, her joined dialogue and the quest NPCs'
 # dialogues (WeiDU writes .baf and .d next to them).
 for f in IS#ISOL.BCS IS#ISOLJ.DLG IS#BTSEX.DLG IS#BTCAR.DLG; do

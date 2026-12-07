@@ -81,7 +81,8 @@ THEN
 END
 
 // Beregost, the grave read (IS#BT 3): the carter waits on the north road.
-// He talks to the party himself (IS#BTCAR.DLG) and moves the quest to 4.
+// He has no script; the player clicks him to talk (IS#BTCAR.DLG), and his
+// story moves the quest to 4.
 IF
   AreaCheck("AR3300")
   InParty(Myself)
