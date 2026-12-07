@@ -58,7 +58,7 @@ python3 -I "$REPO_DIR/tools/tests/cre.py" "$OVR/IS#I2T.CRE" xp=2500000 class=8 l
   { echo "check: IS#I2T.CRE Cleric level is not 13"; FAILED=1; }
 
 # --- Final Mercy +5 ----------------------------------------------------------
-# Enchantment 5, melee THAC0 and damage bonus 5, the once-a-day ability kept,
+# Enchantment 5, melee THAC0 bonus 5 and damage bonus 6 (1d6+6), the once-a-day ability kept,
 # usable only by IS#I2 (opcode 319, parameter 2 = 11 for the script name).
 python3 -I - "$OVR/IS#MERC5.ITM" <<'PY' || FAILED=1
 import struct, sys
@@ -78,8 +78,8 @@ for h in range(hcnt):
     if d[o] == 1:
         if struct.unpack_from("<h", d, o + 0x14)[0] != 5:
             bad.append("melee THAC0 bonus is not 5")
-        if struct.unpack_from("<h", d, o + 0x1a)[0] != 5:
-            bad.append("melee damage bonus is not 5")
+        if struct.unpack_from("<h", d, o + 0x1a)[0] != 6:
+            bad.append("melee damage bonus is not 6")
 if 1 not in types:
     bad.append("no melee header")
 if 3 not in types:
@@ -95,6 +95,17 @@ for b in bad:
     print("check: IS#MERC5.ITM " + b)
 sys.exit(1 if bad else 0)
 PY
+# Its description states the damage the item deals: 1d6 +6.
+has "$REPO_DIR/IS_Isolde/tra/english/tob_isolde.tra" "Damage: 1d6 +6" \
+  "IS#MERC5 description (tob_isolde.tra @5001) does not say \"Damage: 1d6 +6\""
+hasnot "$REPO_DIR/IS_Isolde/tra/english/tob_isolde.tra" "Damage: 1d6 +5" \
+  "IS#MERC5 description (tob_isolde.tra @5001) still says \"Damage: 1d6 +5\""
+# Her lifespan agrees with SoA (@2520: "a century past you"), and the mortal
+# romance epilogue does not claim she never loses a mortal partner.
+hasnot "$REPO_DIR/IS_Isolde/tra/english/tob_talks.tra" "hundred years" \
+  "tob_talks.tra gives her a lifespan in hundreds of years (SoA @2520 says a century past you)"
+hasnot "$REPO_DIR/IS_Isolde/tra/english/tob_epilogue.tra" "never had to learn what it was to lose them" \
+  "tob_epilogue.tra @6503 says she never loses a mortal partner"
 
 # --- Scripts and dialogues ---------------------------------------------------
 for f in IS#I25P.DLG IS#I25J.DLG FATESP.DLG IS#I225.BCS AR4500.BCS IS#I2.BCS IS#I2D.BCS IS#ALDT.DLG IS#ALDT.BCS; do
@@ -551,6 +562,34 @@ if talk_entries.get(9):
         between = {T5(12, 0, 2), T5(12, 0, 3)}
         if len(between) != 1 or between & set(soa.values()) or between & {T5(12, 2, 20)}:
             fail("talk 5 between the letter and the rite (IS#I25Ald 2/3) needs its own line")
+# Romance talk 4 follows the same order: Aldren's ToB ending, the time between
+# Mortality's letter and rite, then the SoA outcome while IS#I25End is 0. Only
+# an outcome still open (quest below 10, or 11) calls his story unfinished.
+R4_LINES = {'e0': 'his story unfinished', 'e1': 'He is at rest now', 'e2': 'or will have it',
+            'e4': 'still down there in the dark'}
+r4 = [s for s in entries if 'Global("%s","GLOBAL",13)' % ROM in s['trig']]
+if len(r4) != 1: fail("romance talk 4 (IS#I25Rom 13) has %d entry states" % len(r4))
+else:
+    for q in range(14):
+        for e in range(5):
+            for a in ((0, 20) if e else (0, 2, 3)):
+                if e == 0 and a in (2, 3): want = 'e2'
+                elif e == 0: want = {10: 'e1', 12: 'e2', 13: 'e4'}.get(q, 'e0')
+                else: want = {1: 'e1', 2: 'e2', 3: 'e1', 4: 'e4'}[e]
+                for r in range(3):
+                    V = {ROM: 13, RACT: 1, "IS#I2Quest": q, END_: e, ALD: a}
+                    k, got = r4[0]['key'], None
+                    for _ in range(30):
+                        cur = S[k]
+                        reps = [tr for tr in cur['tr'] if tr['reply'] and ev(tr['t'], V, {}, {})]
+                        tt = reps or [tr for tr in cur['tr'] if ev(tr['t'], V, {}, {})]
+                        if len(tt) != 1 and not reps: got = "%d true transitions in state %d" % (len(tt), cur['n']); break
+                        tr = tt[r % len(tt)] if reps else tt[0]
+                        if tr['goto'] is None: got = RAW.get(cur['n'], ""); break
+                        k = tr['goto']
+                    if got is None or R4_LINES[want] not in got:
+                        fail("romance talk 4 (quest %d, IS#I25End %d, IS#I25Ald %d) does not end on the %s line%s" % (
+                            q, e, a, want, (": " + got) if got and 'true transitions' in got else ""))
 
 # Every end of the follow-up sets IS#I25Ald 20 and swaps the mace for IS#MERC5,
 # in dialogue and in script; IS#MERC5 is given nowhere else.
@@ -921,10 +960,13 @@ def check_end(name, init, V, eff, log):
         if t[0] == 'ald' and t[1] == 1:
             if t[4] < 4: fail("%s: Aldren's follow-up started before friendship talk 2" % name)
             if (q == 10 or unres) and not t[5]: fail("%s: Aldren's follow-up started before a rest in ToB" % name)
-    want_rc = 3 if against or init.get("IS#I2Recon") in (1, 2) else 0
+    # An SoA choice against her wish not yet reconciled (IS#I2Against 1 and
+    # IS#I2Recon below 3, 0 included) is carried over as a ready reconciliation.
+    carried = init.get("IS#I2Against", 0) == 1 and init.get("IS#I2Recon", 0) < 3
+    want_rc = 3 if against or carried else 0
     if V.get(RC, 0) != want_rc: fail("%s: ends at IS#I25Recon %d, expected %d" % (name, V.get(RC, 0), want_rc))
     if V.get(RC, 0) == 3 and V.get("IS#I2RomFreeze", 0): fail("%s: reconciled, but the romance is still frozen" % name)
-    if init.get("IS#I2Recon") in (1, 2) and (not log or log[0][0] != 'recon'):
+    if carried and (not log or log[0][0] != 'recon'):
         fail("%s: the carried-over reconciliation is not the first ToB talk" % name)
 
 def check_rom(name, init, V, log):
@@ -972,7 +1014,7 @@ def check_rom(name, init, V, log):
     if want: cov("SoA invitation re-offered")
     if 17 in vals or 19 in vals: cov("night invitation")
 
-RECON = [(0, 0, 0), (1, 1, 1), (2, 1, 1), (1, 0, 1), (2, 0, 1), (3, 0, 1)]  # IS#I2Recon, IS#I2RomFreeze, IS#I2Against
+RECON = [(0, 0, 0), (1, 1, 1), (2, 1, 1), (1, 0, 1), (2, 0, 1), (3, 0, 1), (0, 1, 1), (0, 0, 1)]  # IS#I2Recon, IS#I2RomFreeze, IS#I2Against
 QUEST = [0, 5, 10, 11, 12, 13]
 WISH = [(0, 0, 0), (0, 1, 2), (0, 3, 1), (1, 0, 0), (2, 0, 0)]           # IS#I2Wish, IS#WishRest, IS#WishLife
 combos = list(itertools.product([0, 7, 19, 20], [0, 13, 30, 59, 62], [0, 3, 5, 6], RECON, [0, 1, 4], [0, 1], [0, 1, 2]))
@@ -1052,6 +1094,41 @@ for v in READY[ROM]:
         if V.get(ROM) != ROM_DONE: fail("%s: the romance ends at IS#I25Rom %d, not %d" % (name, V.get(ROM, 0), ROM_DONE))
         cov("frozen while a romance item was ready")
 print("tob simulator: %d freeze runs" % (2 * len(READY[ROM])))
+# Invitation 6 in the final battle's area (AR6200), where the night block never
+# runs: it is never raised there (16, 18), and one left ready (17, 19) goes back
+# to waiting, so no talk stays ready. Outside AR6200 it is raised again and
+# starts on the next rest.
+for b in blocks:
+    t = b[0]
+    if re.search(r'IncrementGlobal\("%s","GLOBAL",1\)' % ROM, b[2]) and posv(ROM, t) & {16, 18} \
+            and '!AreaCheck("AR6200")' not in t:
+        fail("the raise block for invitation 6 (IS#I25Rom %s) does not exclude AR6200" % sorted(posv(ROM, t)))
+ar62 = 0
+for v in (16, 17, 18, 19):
+    V = {"IS#I2Quest": 10, "IS#Faith": 1, "Chapter": 10, "IS#I2Summoned": 2, START: 1, "IS#I25TimerOn": 1,
+         RACT: 1, ROM: v, "IS#I2RomFreeze": 0, RC: 0, "IS#I2Rested": 1, ALD: 20, END_: 1, FR: 14,
+         INV[0]: 4, INV[1]: 4, INV[2]: 4, INV[3]: 4, INV[4]: 1, INV[5]: 0 if v < 18 else 2}
+    L, eff, A = {'IS#I2': {}, 'IS#ALDT': {}}, {'merc5': 0, 'aldt': 0}, {'exists': False, 'gone': False, 'neutral': True}
+    name = "invitation 6 at IS#I25Rom %d in AR6200" % v
+    for area, want in (('AR6200', None), ('X', 'night')):
+        started = None
+        for n in range(20):
+            ctx = {'party': True, 'area': area, 'rest': True, 'me': 'IS#I2'}
+            fired = first(blocks, V, L['IS#I2'], ctx, L, 'IS#I2', eff, A)
+            if fired is None: break
+            run_actions(fired, V, L, 'IS#I2', eff, A)
+            if re.search(r'StartDialog(ue)?NoSet', fired): started = fired; break
+        ar62 += 1
+        if area == 'AR6200':
+            if started: fail("%s: a talk started there" % name)
+            elif fired is not None: fail("%s: the script never settled" % name)
+            stuck = [k for k, vals in READY.items() if V.get(k, 0) in vals]
+            if stuck: fail("%s: ends with %s ready and no talk can start" % (name, stuck))
+            if V.get(ROM) != v - v % 2: fail("%s: IS#I25Rom %d, expected %d" % (name, V.get(ROM, 0), v - v % 2))
+        elif not started or V.get(NIGHT) != 1 or V.get(ROM) != v - v % 2 + 1:
+            fail("%s: outside AR6200 the night invitation does not start on a rest (IS#I25Rom %d)" % (name, V.get(ROM, 0)))
+    cov("invitation 6 in AR6200")
+print("tob simulator: %d AR6200 runs" % ar62)
 print("tob simulator coverage: " + ", ".join("%s %d" % kv for kv in sorted(COV.items())))
 
 for b in bad[:40]:

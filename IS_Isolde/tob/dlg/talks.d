@@ -555,7 +555,8 @@ IF ~~ THEN BEGIN is_r3_c
   IF ~~ THEN EXIT
 END
 
-// --- Talk 4 (IS#I25Rom 13): making room (reacts to Aldren's ToB ending) -----
+// --- Talk 4 (IS#I25Rom 13): making room (reacts to Aldren's ToB ending, or
+// to the SoA outcome while nothing has happened in ToB: is_i25_r4_branch) ----
 IF ~Global("IS#I25Rom","GLOBAL",13)
 Global("IS#I2RomActive","GLOBAL",1)~ THEN BEGIN is_r4
   SAY @5580
@@ -566,33 +567,15 @@ END
 
 IF ~~ THEN BEGIN is_r4_a
   SAY @5584
-  IF ~Global("IS#I25End","GLOBAL",0)~ THEN GOTO is_r4_e0
-  IF ~OR(2)
-Global("IS#I25End","GLOBAL",1)
-Global("IS#I25End","GLOBAL",3)~ THEN GOTO is_r4_e1
-  IF ~Global("IS#I25End","GLOBAL",2)~ THEN GOTO is_r4_e2
-  IF ~GlobalGT("IS#I25End","GLOBAL",3)~ THEN GOTO is_r4_e4
-END
+%is_i25_r4_branch%END
 
 IF ~~ THEN BEGIN is_r4_b
   SAY @5585
-  IF ~Global("IS#I25End","GLOBAL",0)~ THEN GOTO is_r4_e0
-  IF ~OR(2)
-Global("IS#I25End","GLOBAL",1)
-Global("IS#I25End","GLOBAL",3)~ THEN GOTO is_r4_e1
-  IF ~Global("IS#I25End","GLOBAL",2)~ THEN GOTO is_r4_e2
-  IF ~GlobalGT("IS#I25End","GLOBAL",3)~ THEN GOTO is_r4_e4
-END
+%is_i25_r4_branch%END
 
 IF ~~ THEN BEGIN is_r4_c
   SAY @5586
-  IF ~Global("IS#I25End","GLOBAL",0)~ THEN GOTO is_r4_e0
-  IF ~OR(2)
-Global("IS#I25End","GLOBAL",1)
-Global("IS#I25End","GLOBAL",3)~ THEN GOTO is_r4_e1
-  IF ~Global("IS#I25End","GLOBAL",2)~ THEN GOTO is_r4_e2
-  IF ~GlobalGT("IS#I25End","GLOBAL",3)~ THEN GOTO is_r4_e4
-END
+%is_i25_r4_branch%END
 
 IF ~~ THEN BEGIN is_r4_e0
   SAY @5587

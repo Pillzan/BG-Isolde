@@ -157,8 +157,10 @@ END
 // - An SoA talk left ready (IS#I2Friend, IS#I2Rom or IS#I2After odd) is
 //   skipped: its counter goes to the next even value. The SoA talks live in
 //   IS#I2J, which is not her dialogue in ToB.
-// - An SoA reconciliation still pending (IS#I2Recon 1 or 2) readies the ToB
-//   reconciliation (IS#I25Recon 1), whether or not the romance is frozen.
+// - An SoA choice against her wish not yet reconciled (IS#I2Against 1 and
+//   IS#I2Recon below 3, including 0, not yet readied in SoA) readies the ToB
+//   reconciliation (IS#I25Recon 1), whether or not the romance is frozen. The
+//   warm answer then clears a freeze carried over from SoA.
 // - A rest recorded in SoA (IS#I2Rested 1) is cleared: what waits for a rest
 //   in ToB waits for a ToB rest.
 // - The romance: SoA invitations never offered (0) are skipped (4); one
@@ -172,9 +174,8 @@ END
 // =============================================================================
 IF
   Global("IS#I2TobStart","GLOBAL",0)
-  OR(2)
-    Global("IS#I2Recon","GLOBAL",1)
-    Global("IS#I2Recon","GLOBAL",2)
+  Global("IS#I2Against","GLOBAL",1)
+  GlobalLT("IS#I2Recon","GLOBAL",3)
   Global("IS#I25Recon","GLOBAL",0)
 THEN
   RESPONSE #100
@@ -324,6 +325,20 @@ IF
     Global("IS#I25Rom","GLOBAL",17)
     Global("IS#I25Rom","GLOBAL",19)
     Global("IS#I25Rom","GLOBAL",21)
+THEN
+  RESPONSE #100
+    IncrementGlobal("IS#I25Rom","GLOBAL",-1)
+END
+
+// Invitation 6 can only start on a rest outside AR6200 (the night block). One
+// left ready (17 or 19) when the party reaches the final battle's area goes
+// back to waiting (odd - 1), so it never blocks the other tracks there. No
+// timer reset: the raise block outside AR6200 raises it again.
+IF
+  AreaCheck("AR6200")
+  OR(2)
+    Global("IS#I25Rom","GLOBAL",17)
+    Global("IS#I25Rom","GLOBAL",19)
 THEN
   RESPONSE #100
     IncrementGlobal("IS#I25Rom","GLOBAL",-1)
@@ -767,7 +782,8 @@ IF
 END
 
 // Invitation 6 (Chapter 10+): first offer, then its second offer. Both then
-// wait for a rest (the night block near the top).
+// wait for a rest (the night block near the top), which never runs in AR6200,
+// so neither is raised there.
 IF
   InParty(Myself)
   RealGlobalTimerExpired("IS#I25Timer","GLOBAL")
@@ -777,6 +793,7 @@ IF
   Global("IS#I25Rom","GLOBAL",16)
   GlobalGT("Chapter","GLOBAL",9)
   Global("IS#I2Inv6","GLOBAL",0)
+  !AreaCheck("AR6200")
 %is_i25_no_recon%%is_i25_no_ald%%is_i25_no_romother%%is_i25_no_friend%%is_i25_no_soa%THEN
   RESPONSE #100
     IncrementGlobal("IS#I25Rom","GLOBAL",1)
@@ -790,6 +807,7 @@ IF
   Global("IS#I2RomTurn","GLOBAL",0)
   Global("IS#I25Rom","GLOBAL",18)
   Global("IS#I2Inv6","GLOBAL",2)
+  !AreaCheck("AR6200")
 %is_i25_no_recon%%is_i25_no_ald%%is_i25_no_romother%%is_i25_no_friend%%is_i25_no_soa%THEN
   RESPONSE #100
     IncrementGlobal("IS#I25Rom","GLOBAL",1)

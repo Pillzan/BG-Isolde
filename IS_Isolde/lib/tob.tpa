@@ -146,6 +146,32 @@ Global("IS#I2Quest","GLOBAL",12)~ THEN GOTO is_t5_mortal
 GlobalGT("IS#I2Quest","GLOBAL",12)~ THEN GOTO is_t5_accept
 ~~~~~
 
+// Romance talk 4's branch (tob/dlg/talks.d), the same after each of its
+// replies: Aldren's ToB ending first; while IS#I25End is 0, the time between
+// Mortality's letter and rite, then the SoA outcome (Rest, Mortality,
+// Acceptance), as talk 5 does. Only an outcome still open says his story is
+// unfinished. Exclusive triggers.
+OUTER_SPRINT is_i25_r4_branch ~~~~~  IF ~OR(2)
+Global("IS#I25End","GLOBAL",1)
+Global("IS#I25End","GLOBAL",3)~ THEN GOTO is_r4_e1
+  IF ~Global("IS#I25End","GLOBAL",2)~ THEN GOTO is_r4_e2
+  IF ~GlobalGT("IS#I25End","GLOBAL",3)~ THEN GOTO is_r4_e4
+  IF ~Global("IS#I25End","GLOBAL",0)
+OR(2)
+Global("IS#I25Ald","GLOBAL",2)
+Global("IS#I25Ald","GLOBAL",3)~ THEN GOTO is_r4_e2
+  IF ~%is_i25_t5_end0%
+Global("IS#I2Quest","GLOBAL",10)~ THEN GOTO is_r4_e1
+  IF ~%is_i25_t5_end0%
+Global("IS#I2Quest","GLOBAL",12)~ THEN GOTO is_r4_e2
+  IF ~%is_i25_t5_end0%
+GlobalGT("IS#I2Quest","GLOBAL",12)~ THEN GOTO is_r4_e4
+  IF ~%is_i25_t5_end0%
+GlobalLT("IS#I2Quest","GLOBAL",10)~ THEN GOTO is_r4_e0
+  IF ~%is_i25_t5_end0%
+Global("IS#I2Quest","GLOBAL",11)~ THEN GOTO is_r4_e0
+~~~~~
+
 // Order matters: IS#I25.d creates IS#I25J, which later files append to.
 COMPILE EVALUATE_BUFFER ~IS_Isolde/tob/dlg/IS#I25.d~
 COMPILE EVALUATE_BUFFER ~IS_Isolde/tob/dlg/talks.d~      // appends to IS#I25J
@@ -251,8 +277,9 @@ COPY_EXISTING ~IS#I2.CRE~ ~override/IS#I2T.CRE~
   BUT_ONLY
 
 // -----------------------------------------------------------------------------
-// Final Mercy +5: component 1's IS#MERC3 with enchantment 5 and melee THAC0 and
-// damage +5. The once-a-day Negative Plane Protection, the bonus damage
+// Final Mercy +5: component 1's IS#MERC3 with enchantment 5, melee THAC0 +5 and
+// damage +6 (1d6+6: the mod's maces keep the vanilla mace's inherent +1, as the
+// +1 deals 1d6+2 and the +3 deals 1d6+4). The once-a-day Negative Plane Protection, the bonus damage
 // against undead and the restriction to IS#I2 (opcode 319) are kept.
 // -----------------------------------------------------------------------------
 COPY_EXISTING ~IS#MERC3.ITM~ ~override/IS#MERC5.ITM~
@@ -265,7 +292,7 @@ COPY_EXISTING ~IS#MERC3.ITM~ ~override/IS#MERC5.ITM~
     READ_BYTE (is_ab_off + i * 0x38) is_ab_type
     PATCH_IF (is_ab_type = 1) BEGIN           // melee header only
       WRITE_SHORT (is_ab_off + i * 0x38 + 0x14) 5   // THAC0 bonus
-      WRITE_SHORT (is_ab_off + i * 0x38 + 0x1a) 5   // damage bonus
+      WRITE_SHORT (is_ab_off + i * 0x38 + 0x1a) 6   // damage bonus
     END
   END
   BUT_ONLY
