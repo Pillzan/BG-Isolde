@@ -80,6 +80,12 @@ I woke up and for a moment I did not know which of us was the ghost.~
 @5401 = ~He is alive. A mortal old man with bad knees, complaining about his walking stick in some Athkatlan temple garden. When this is over I am going to sit with him and listen to him complain for a whole afternoon. It is the most extravagant thing I can think of.~
 @5402 = ~He is still down there in the dark, keeping his promise. I chose that. Out here, with gods dying around us, it seems a small thing to have let one old man stay. Some nights it seems the largest thing I have ever done.~
 @5403 = ~Thank you for asking about him. Nobody out here knew him. It helps that somebody knows his name.~
+// Talk 5 after Aldren's ToB follow-up (IS#I25End, IS#I25Ald 2/3)
+@5404 = ~He is gone. He died an old man in a bed, with his spectacles on, and I said the rite for him, all of it, the third verse properly. I keep his letter in my armour. It is strange how much lighter the world feels with one more honest grave in it.~
+@5405 = ~He is alive. Kelemvor answered me, in that dream, and somewhere under Athkatla an old man woke up cold and hungry and furious about his knees. When this is over I am going to find him and listen to him complain for a whole afternoon. It is the most extravagant thing I can think of.~
+@5406 = ~He is at rest. It came late, and not in any way I ever imagined, a world away from the tomb where I left him. But the ledger is closed, and his name is in the right column. Some nights that is enough. Most nights.~
+@5407 = ~He is dead. An old man's death, in a bed, the way he wanted. I have his letter, and it asks me to say the rite for him, and I have not said it yet. I keep telling myself I am waiting for a quiet night. I am waiting until I can bear to close the book.~
+@5408 = ~He is still down there in the dark, keeping his promise, because that was the answer we gave him. Out here, with gods dying around us, it seems a small thing to have let one old man stay. Some nights it seems the largest thing I have ever done.~
 
 // --- Talk 6: her own death, and yours ---
 @5420 = ~Half-elves live long enough to bury nearly everyone and not long enough to stop minding. I made my peace with that years ago. Then I met you, and now I find I am doing the sums again.

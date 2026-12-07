@@ -287,7 +287,8 @@ def ev1(t, V, Lo, ctx):
     elif f in ('RealGlobalTimerExpired', 'True'): r = True
     elif f == 'CombatCounter': r = a == ['0']
     elif f == 'PartyRested': r = ctx.get('rest', False)
-    else: r = False                                  # HasItem, Dead, ...
+    elif f == 'Dead': r = a[0] in ctx.get('dead', ())
+    else: r = False                                  # HasItem, ...
     return r != neg
 def ev(ts, V, Lo, ctx):
     i = 0
@@ -311,6 +312,8 @@ def run_actions(s, V, L, owner, eff, A):
         elif f.startswith('CreateCreature') and a[0] == 'IS#ALDT':
             eff['aldt'] += 1; A['exists'] = True; A['gone'] = False
             if A.get('attack'): A['neutral'] = False
+            if A.get('attack') == 'kill':                # killed before his script ever runs
+                A['gone'] = A['dead'] = True
         elif f == 'DestroySelf' and owner == 'IS#ALDT': A['gone'] = True
         elif f == 'Enemy' and owner == 'IS#ALDT': A['neutral'] = False
 pos = lambda name, val, t: re.search(r'(?<![!tT])Global\("%s","GLOBAL",%d\)' % (name, val), t)
@@ -456,6 +459,77 @@ else:
     if 'SetGlobal("IS#I25AldT","GLOBAL",1)' not in a: fail("the block creating IS#ALDT does not set IS#I25AldT 1")
 if re.search(r'CreateCreature\w*\("IS#ALDT"', rd("AR4500.baf") + abaf):
     fail("IS#ALDT must be created by IS#I225.BCS only")
+# Aldren killed before his own script could end the follow-up: IS#I225 ends
+# it for him, or IS#I25Ald would stay 1 and block every track for good.
+fb = [(t, a) for t, p, a in blocks if 'Dead("IS#ALDT")' in t and 'SetGlobal("%s","GLOBAL",20)' % ALD in a]
+if len(fb) != 1 or not all(x in fb[0][0] for x in ('Global("%s","GLOBAL",1)' % ALD, 'Global("IS#I2Quest","GLOBAL",13)',
+                                                   'Global("IS#I25AldT","GLOBAL",1)')) \
+        or not all(x in fb[0][1] for x in ('SetGlobal("%s","GLOBAL",3)' % END_, 'SetGlobal("IS#Faith","GLOBAL",1)')):
+    fail("IS#I225.BCS has no fallback ending (IS#I25End 3, IS#Faith 1) for an IS#ALDT killed while IS#I25Ald is 1")
+# Mortality's letter: "exactly what I asked for" only when she wished for
+# Mortality (IS#I2Wish 2); SoA can reach 12 against her wish.
+def path_text(start, V, r=0):
+    out, k = "", start
+    for _ in range(30):
+        st = S.get(k)
+        if not st: break
+        if st['file'] == 'IS#I25J': out += RAW.get(st['n'], "")
+        reps = [tr for tr in st['tr'] if tr['reply'] and ev(tr['t'], V, {}, {})]
+        tt = reps or [tr for tr in st['tr'] if ev(tr['t'], V, {}, {})]
+        if not tt: break
+        tr = tt[r % len(tt)] if reps else tt[0]
+        if tr['goto'] is None: break
+        k = tr['goto']
+    return out
+for w in (0, 1, 2):
+    V = {ALD: 1, "IS#I2Quest": 12, "IS#I2Wish": w}
+    e = [s for s in entries if ev(s['t'], V, {}, {})]
+    if len(e) == 1:
+        said = 'exactly what I asked for' in path_text(e[0]['key'], V)
+        if said != (w == 2):
+            fail("Mortality's letter with IS#I2Wish %d %s she got exactly what she asked for" % (w, "says" if said else "does not say"))
+# Friendship talk 5 follows Aldren's follow-up: the ending (IS#I25End) first,
+# the time between the letter and the rite (IS#I25Ald 2/3), and the SoA
+# outcome (IS#I2Quest) only while nothing happened in ToB.
+def t5_end(V, r):
+    st = talk_entries.get(9, [None])[0]
+    if not st: return None
+    k = st['key']
+    for _ in range(30):
+        cur = S[k]
+        reps = [tr for tr in cur['tr'] if tr['reply'] and ev(tr['t'], V, {}, {})]
+        tt = reps or [tr for tr in cur['tr'] if ev(tr['t'], V, {}, {})]
+        if len(tt) != 1 and not reps: return "dead end %d" % cur['n']
+        tr = tt[r % len(tt)] if reps else tt[0]
+        if tr['goto'] is None: return cur['n']
+        k = tr['goto']
+if talk_entries.get(9):
+    T5 = lambda q, e, a, r=0: t5_end({FR: 9, "IS#I2Quest": q, END_: e, ALD: a}, r)
+    soa = {q: T5(q, 0, 0) for q in range(14)}
+    for q in range(14):
+        for e in range(5):
+            for a in ((0, 20) if e else (0, 2, 3)):
+                for r in range(3):
+                    got = T5(q, e, a, r)
+                    if isinstance(got, str): fail("talk 5 (quest %d, end %d): %s" % (q, e, got))
+    if any(isinstance(x, str) for x in soa.values()): pass
+    elif True:
+        for e in range(1, 5):
+            groups = {}
+            for q in range(14):
+                groups.setdefault(e == 2 and q == 12, set()).add(T5(q, e, 20))
+            for g in groups.values():
+                if len(g) != 1: fail("talk 5 with IS#I25End %d still depends on the SoA quest outcome" % e)
+            allowed = {1: {soa[10]}, 4: {soa[13]}}.get(e, set())
+            for q in range(14):
+                if T5(q, e, 20) in set(soa.values()) - allowed:
+                    fail("talk 5 with IS#I25End %d (quest %d) uses an SoA-outcome line that contradicts it" % (e, q))
+        if T5(12, 2, 20) == T5(3, 2, 20):
+            fail("talk 5 says the same after Mortality's death (quest 12) as after the vision's Mortality (he lives)")
+        between = {T5(12, 0, 2), T5(12, 0, 3)}
+        if len(between) != 1 or between & set(soa.values()) or between & {T5(12, 2, 20)}:
+            fail("talk 5 between the letter and the rite (IS#I25Ald 2/3) needs its own line")
+
 # Every end of the follow-up sets IS#I25Ald 20 and swaps the mace for IS#MERC5,
 # in dialogue and in script; IS#MERC5 is given nowhere else.
 acts = [(tr['act'], "%s state %d" % (s['file'], s['n'])) for s in S.values() for tr in s['tr']] + \
@@ -611,7 +685,7 @@ def first(bl, V, Lo, ctx, L, owner, eff, A):
                 run_actions(a, V, L, owner, eff, A); continue
             return a
     return None
-def run(V, pick, away=None, attack=False, limit=600):
+def run(V, pick, away=None, attack=None, limit=600):
     log, visits = [], {}
     L = {'IS#I2': {}, 'IS#ALDT': {}}
     eff = {'merc5': 0, 'aldt': 0}
@@ -621,7 +695,8 @@ def run(V, pick, away=None, attack=False, limit=600):
         party = not (away and away[0] <= n < away[1])
         rest, rest_next = rest_next and party, False
         if rest and V.get(START) == 1: V['_rested_tob'] = 1
-        ctx = {'party': party, 'area': area if party else 'X', 'rest': rest, 'me': 'IS#I2'}
+        ctx = {'party': party, 'area': area if party else 'X', 'rest': rest, 'me': 'IS#I2',
+               'dead': ('IS#ALDT',) if A.get('dead') else ()}
         fired = first(blocks, V, L['IS#I2'], ctx, L, 'IS#I2', eff, A)
         busy = fired is not None
         if fired is not None:
@@ -668,7 +743,7 @@ def check_end(name, init, V, eff, log):
         if t[0] == 'recon': cov("reconciliation talks")
     if V.get('_set_IS#I2Against'): cov("against her wish")
     if V.get('_set_IS#I2RomFreeze'): cov("romance frozen")
-    if eff['aldt'] and V.get(END_) == 3 and not any(t[3][0] == 'IS#ALDT' for t in log): cov("acceptance attacked")
+    if eff['aldt'] and V.get(END_) == 3 and not any(t[3][0] == 'IS#ALDT' for t in log): cov("acceptance attacked or killed")
     if V.get(ALD, 0) != 20: fail("%s: Aldren's follow-up ends at IS#I25Ald %d, not 20" % (name, V.get(ALD, 0))); return
     if eff['merc5'] != 1: fail("%s: IS#MERC5 given %d times, expected once" % (name, eff['merc5']))
     if eff['aldt'] != (1 if q == 13 else 0): fail("%s: IS#ALDT created %d times" % (name, eff['aldt']))
@@ -711,7 +786,8 @@ for i, (f, r, af, (rc, fz, ag), act, turn, oth) in enumerate(combos):
     init = dict(V)
     away = (10, 30) if i % 7 == 0 else None
     # The reply pick must not follow the quest (both cycle with i).
-    log, err, eff = run(V, i // len(QUEST), away, attack=(i % 11 == 0))
+    log, err, eff = run(V, i // len(QUEST), away,
+                        attack=None if i % 11 else ('attack' if (i // 11) % 2 else 'kill'))
     name = "carry-over %s" % {k: init[k] for k in ("IS#I2Friend", "IS#I2Rom", "IS#I2After", "IS#I2Recon", "IS#I2RomFreeze",
                                                     "IS#I2RomActive", "IS#I2RomTurn", "IS#I2Quest")}
     if err: fail("%s: %s" % (name, err)); continue
@@ -741,7 +817,7 @@ for q in range(0, 14):
                 V = {"IS#I2Quest": q, "IS#Faith": pick % 4, "Chapter": 8, "IS#I2Summoned": 2, "IS#I2RomActive": act,
                      "IS#I2Wish": wi[0], "IS#WishRest": wi[1], "IS#WishLife": wi[2]}
                 init = dict(V)
-                log, err, eff = run(V, pick, attack=(pick == 5))
+                log, err, eff = run(V, pick, attack='attack' if pick == 5 else ('kill' if pick == 4 and act else None))
                 runs += 1
                 name = "quest %d, wish %s, pick %d, romance %d" % (q, wi, pick, act)
                 if err: fail("%s: %s" % (name, err)); continue

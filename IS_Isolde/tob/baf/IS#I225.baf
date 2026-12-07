@@ -205,6 +205,22 @@ THEN
     SetGlobal("IS#I2RomFreeze","GLOBAL",1)
 END
 
+// Acceptance: "Aldren" was killed before his own script could end the
+// follow-up (it runs on his next tick, and a quick kill can beat it). End it
+// here as his attack block would: laid to rest by force. Without this,
+// IS#I25Ald would stay 1 and block every track for good.
+IF
+  Global("IS#I25Ald","GLOBAL",1)
+  Global("IS#I2Quest","GLOBAL",13)
+  Global("IS#I25AldT","GLOBAL",1)
+  Dead("IS#ALDT")
+THEN
+  RESPONSE #100
+    SetGlobal("IS#Faith","GLOBAL",1)
+    SetGlobal("IS#I25End","GLOBAL",3)
+    %is_i25_ald_done%
+END
+
 // Romance turn-taking, as in SoA: a romance item gives the turn to friendship
 // (IS#I2RomTurn 1), a friendship talk's replies give it back (0). If no
 // friendship talk can be raised (all done, or the next one waits for a later

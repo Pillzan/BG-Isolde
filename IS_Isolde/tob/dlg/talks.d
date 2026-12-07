@@ -25,6 +25,12 @@
 // IS#I2RomActive is 0. It leads to the stub state is_t_romstart, which sets
 // nothing; the romance component fills it.
 //
+// Talk 5 follows Aldren's ToB follow-up first: how it ended (IS#I25End 1-4;
+// 2 splits on IS#I2Quest 12, died a mortal man, or the vision's Mortality,
+// alive), or the time between Mortality's letter and rite (IS#I25Ald 2/3).
+// Only while nothing has happened in ToB (IS#I25End 0) does it fall back to
+// the SoA outcome (lib/tob.tpa builds the transitions).
+//
 // Talk 3 reacts to IS#Faith (0 Jergal, as she was before SoA or when met in
 // ToB; 1 Jergal; 2 Kelemvor; 3 doubt). Talk 5 reacts to IS#I2Quest (below 3
 // never found him, 3-9 found and undecided, 10 Rest, 11 Mortality pending,
@@ -184,36 +190,15 @@ END
 
 IF ~~ THEN BEGIN is_t5_a
   SAY @5394
-  IF ~GlobalLT("IS#I2Quest","GLOBAL",3)~ THEN GOTO is_t5_lost
-  IF ~GlobalGT("IS#I2Quest","GLOBAL",2)
-GlobalLT("IS#I2Quest","GLOBAL",10)~ THEN GOTO is_t5_open
-  IF ~Global("IS#I2Quest","GLOBAL",10)~ THEN GOTO is_t5_rest
-  IF ~Global("IS#I2Quest","GLOBAL",11)~ THEN GOTO is_t5_pending
-  IF ~Global("IS#I2Quest","GLOBAL",12)~ THEN GOTO is_t5_mortal
-  IF ~GlobalGT("IS#I2Quest","GLOBAL",12)~ THEN GOTO is_t5_accept
-END
+%is_i25_t5_branch%END
 
 IF ~~ THEN BEGIN is_t5_b
   SAY @5395
-  IF ~GlobalLT("IS#I2Quest","GLOBAL",3)~ THEN GOTO is_t5_lost
-  IF ~GlobalGT("IS#I2Quest","GLOBAL",2)
-GlobalLT("IS#I2Quest","GLOBAL",10)~ THEN GOTO is_t5_open
-  IF ~Global("IS#I2Quest","GLOBAL",10)~ THEN GOTO is_t5_rest
-  IF ~Global("IS#I2Quest","GLOBAL",11)~ THEN GOTO is_t5_pending
-  IF ~Global("IS#I2Quest","GLOBAL",12)~ THEN GOTO is_t5_mortal
-  IF ~GlobalGT("IS#I2Quest","GLOBAL",12)~ THEN GOTO is_t5_accept
-END
+%is_i25_t5_branch%END
 
 IF ~~ THEN BEGIN is_t5_c
   SAY @5396
-  IF ~GlobalLT("IS#I2Quest","GLOBAL",3)~ THEN GOTO is_t5_lost
-  IF ~GlobalGT("IS#I2Quest","GLOBAL",2)
-GlobalLT("IS#I2Quest","GLOBAL",10)~ THEN GOTO is_t5_open
-  IF ~Global("IS#I2Quest","GLOBAL",10)~ THEN GOTO is_t5_rest
-  IF ~Global("IS#I2Quest","GLOBAL",11)~ THEN GOTO is_t5_pending
-  IF ~Global("IS#I2Quest","GLOBAL",12)~ THEN GOTO is_t5_mortal
-  IF ~GlobalGT("IS#I2Quest","GLOBAL",12)~ THEN GOTO is_t5_accept
-END
+%is_i25_t5_branch%END
 
 IF ~~ THEN BEGIN is_t5_lost
   SAY @5397 = @5403
@@ -242,6 +227,32 @@ END
 
 IF ~~ THEN BEGIN is_t5_accept
   SAY @5402 = @5403
+  IF ~~ THEN EXIT
+END
+
+// After Aldren's follow-up in ToB (tob/dlg/aldren.d), by how it ended.
+IF ~~ THEN BEGIN is_t5_died
+  SAY @5404 = @5403
+  IF ~~ THEN EXIT
+END
+
+IF ~~ THEN BEGIN is_t5_lives
+  SAY @5405 = @5403
+  IF ~~ THEN EXIT
+END
+
+IF ~~ THEN BEGIN is_t5_laid
+  SAY @5406 = @5403
+  IF ~~ THEN EXIT
+END
+
+IF ~~ THEN BEGIN is_t5_letter
+  SAY @5407 = @5403
+  IF ~~ THEN EXIT
+END
+
+IF ~~ THEN BEGIN is_t5_spared
+  SAY @5408 = @5403
   IF ~~ THEN EXIT
 END
 

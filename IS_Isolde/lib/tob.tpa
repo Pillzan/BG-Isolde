@@ -89,6 +89,38 @@ OUTER_SPRINT is_i25_recon_replies ~~~~~%is_i25_recon_replies%  IF ~~ THEN REPLY 
 OUTER_SPRINT is_i25_recon_replies ~~~~~%is_i25_recon_replies%  IF ~~ THEN REPLY @5986 DO ~%is_i25_recon_cold%~ GOTO is_rc_c1%LNL%~~~~~
 OUTER_SPRINT is_i25_recon_replies ~~~~~%is_i25_recon_replies%  IF ~~ THEN REPLY @5987 DO ~%is_i25_recon_cold%~ GOTO is_rc_c2%LNL%~~~~~
 
+// Talk 5's branch (tob/dlg/talks.d), the same after each of its replies:
+// Aldren's ToB ending first, then the time between Mortality's letter and
+// rite, then the SoA outcome while IS#I25End is 0. Exclusive triggers.
+OUTER_SPRINT is_i25_t5_end0 ~~~~~Global("IS#I25End","GLOBAL",0)
+!Global("IS#I25Ald","GLOBAL",2)
+!Global("IS#I25Ald","GLOBAL",3)~~~~~
+OUTER_SPRINT is_i25_t5_branch ~~~~~  IF ~Global("IS#I25End","GLOBAL",1)~ THEN GOTO is_t5_rest
+  IF ~Global("IS#I25End","GLOBAL",2)
+Global("IS#I2Quest","GLOBAL",12)~ THEN GOTO is_t5_died
+  IF ~Global("IS#I25End","GLOBAL",2)
+!Global("IS#I2Quest","GLOBAL",12)~ THEN GOTO is_t5_lives
+  IF ~Global("IS#I25End","GLOBAL",3)~ THEN GOTO is_t5_laid
+  IF ~Global("IS#I25End","GLOBAL",4)~ THEN GOTO is_t5_spared
+  IF ~Global("IS#I25End","GLOBAL",0)
+OR(2)
+Global("IS#I25Ald","GLOBAL",2)
+Global("IS#I25Ald","GLOBAL",3)~ THEN GOTO is_t5_letter
+  IF ~%is_i25_t5_end0%
+GlobalLT("IS#I2Quest","GLOBAL",3)~ THEN GOTO is_t5_lost
+  IF ~%is_i25_t5_end0%
+GlobalGT("IS#I2Quest","GLOBAL",2)
+GlobalLT("IS#I2Quest","GLOBAL",10)~ THEN GOTO is_t5_open
+  IF ~%is_i25_t5_end0%
+Global("IS#I2Quest","GLOBAL",10)~ THEN GOTO is_t5_rest
+  IF ~%is_i25_t5_end0%
+Global("IS#I2Quest","GLOBAL",11)~ THEN GOTO is_t5_pending
+  IF ~%is_i25_t5_end0%
+Global("IS#I2Quest","GLOBAL",12)~ THEN GOTO is_t5_mortal
+  IF ~%is_i25_t5_end0%
+GlobalGT("IS#I2Quest","GLOBAL",12)~ THEN GOTO is_t5_accept
+~~~~~
+
 // Order matters: IS#I25.d creates IS#I25J, which later files append to.
 COMPILE EVALUATE_BUFFER ~IS_Isolde/tob/dlg/IS#I25.d~
 COMPILE EVALUATE_BUFFER ~IS_Isolde/tob/dlg/talks.d~      // appends to IS#I25J

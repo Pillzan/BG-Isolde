@@ -66,9 +66,25 @@ IF ~~ THEN BEGIN is_ald_rest_c
 END
 
 // --- Mortality, step 1: the letter ------------------------------------------------
+// SoA can reach Mortality against her wish (IS#I2Wish 1): then her grief does
+// not claim it was what she asked for.
 IF ~Global("IS#I25Ald","GLOBAL",1)
 Global("IS#I2Quest","GLOBAL",12)~ THEN BEGIN is_ald_mort1
-  SAY @5820 = @5821
+  SAY @5820
+  IF ~Global("IS#I2Wish","GLOBAL",2)~ THEN GOTO is_ald_mort1_wish
+  IF ~!Global("IS#I2Wish","GLOBAL",2)~ THEN GOTO is_ald_mort1_other
+END
+
+IF ~~ THEN BEGIN is_ald_mort1_other
+  SAY @5836
+  IF ~~ THEN REPLY @5822 DO ~SetGlobal("IS#I25Ald","GLOBAL",2) RealSetGlobalTimer("IS#I25Timer","GLOBAL",%is_tob_talk_delay%)~ GOTO is_ald_mort1_a
+  IF ~~ THEN REPLY @5823 DO ~SetGlobal("IS#I25Ald","GLOBAL",2) RealSetGlobalTimer("IS#I25Timer","GLOBAL",%is_tob_talk_delay%)~ GOTO is_ald_mort1_b
+  IF ~~ THEN REPLY @5824 DO ~SetGlobal("IS#I25Ald","GLOBAL",2) RealSetGlobalTimer("IS#I25Timer","GLOBAL",%is_tob_talk_delay%)~ GOTO is_ald_mort1_c
+  IF ~~ THEN REPLY @5825 DO ~SetGlobal("IS#I25Ald","GLOBAL",2) RealSetGlobalTimer("IS#I25Timer","GLOBAL",%is_tob_talk_delay%)~ GOTO is_ald_mort1_d
+END
+
+IF ~~ THEN BEGIN is_ald_mort1_wish
+  SAY @5821
   IF ~~ THEN REPLY @5822 DO ~SetGlobal("IS#I25Ald","GLOBAL",2) RealSetGlobalTimer("IS#I25Timer","GLOBAL",%is_tob_talk_delay%)~ GOTO is_ald_mort1_a
   IF ~~ THEN REPLY @5823 DO ~SetGlobal("IS#I25Ald","GLOBAL",2) RealSetGlobalTimer("IS#I25Timer","GLOBAL",%is_tob_talk_delay%)~ GOTO is_ald_mort1_b
   IF ~~ THEN REPLY @5824 DO ~SetGlobal("IS#I25Ald","GLOBAL",2) RealSetGlobalTimer("IS#I25Timer","GLOBAL",%is_tob_talk_delay%)~ GOTO is_ald_mort1_c
