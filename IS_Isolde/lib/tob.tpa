@@ -18,6 +18,15 @@
 // ToB banter files BSAREV25, BIMOEN25, BVICON25 and BJAHEI25 (and ED#E25B if
 // Elara's ToB component is installed), and component 1's IS#I2.BCS and
 // IS#I2D.BCS.
+//
+// On EET (component 3) the Fate Spirit and the pocket plane use
+// tob/dlg/eet_fatesp.d and tob/baf/eet_ar4500.baf (the Isolde who exists is
+// moved; IS#I2T only if she was never created), IS#I225.BCS gets
+// tob/baf/eet_tob_xp.baf, her fix-up and tob/baf/eet_tob_soa_close.baf on top,
+// and the ToB rows go into 25DIALOG.2DA and 25BANTER.2DA (lib/eet.tpa).
+// IS#I2T.CRE is copied from IS#I2.CRE, so its script name is IS#ISOL there.
+// EET's 25DIALOG.2DA has no override column: IS#I225 reaches a carried-in or
+// moved Isolde through the switch on top of IS#I2.BCS (tob/baf/i2_switch.baf).
 
 // -----------------------------------------------------------------------------
 // Scripts and dialogue
@@ -195,7 +204,14 @@ COMPILE EVALUATE_BUFFER ~IS_Isolde/tob/dlg/aldren.d~
 COPY ~IS_Isolde/tob/baf/aldt.baf~ ~override/IS#ALDT.BCS~
   EVALUATE_BUFFER
   COMPILE_BAF_TO_BCS
-COMPILE EVALUATE_BUFFER ~IS_Isolde/tob/dlg/fatesp.d~
+// The Fate Spirit's reply. On EET the Isolde who already exists is moved
+// instead, and she is offered whenever she is alive (tob/dlg/eet_fatesp.d,
+// tob/baf/eet_ar4500.baf); on BG2:EE IS#I2T is always created.
+ACTION_IF is_eet BEGIN
+  COMPILE EVALUATE_BUFFER ~IS_Isolde/tob/dlg/eet_fatesp.d~
+END ELSE BEGIN
+  COMPILE EVALUATE_BUFFER ~IS_Isolde/tob/dlg/fatesp.d~
+END
 
 // Banters (tob/dlg/banters.d): creates IS#I25B and appends the openings of
 // Sarevok, Imoen and Viconia to their own ToB banter files (BSAREV25, BIMOEN25,
@@ -214,9 +230,27 @@ END ELSE BEGIN
   PRINT @6100
 END
 COMPILE EVALUATE_BUFFER ~IS_Isolde/tob/baf/IS#I225.baf~
+// EET: the close of SoA talks left ready (tob/baf/eet_tob_soa_close.baf: EET_end
+// makes IS#I2J, with its SoA talk states, her ToB join file), her own fix-up
+// (shared with SoA's, bg2/baf/eet_fixup.baf), and the ToB XP floor with the
+// hold while AR4500 has not yet seen a moved Isolde, in that order on top
+// (each EXTEND_TOP goes above the one before).
+ACTION_IF is_eet BEGIN
+  EXTEND_TOP ~IS#I225.BCS~ ~IS_Isolde/tob/baf/eet_tob_soa_close.baf~
+  OUTER_SPRINT is_fx_flag  ~IS#EETTobMoved~
+  OUTER_SPRINT is_fx_dlg   ~IS#I25P~
+  OUTER_SPRINT is_fx_extra ~SetGlobal("IS#I2Spawned","GLOBAL",1)~
+  EXTEND_TOP ~IS#I225.BCS~ ~IS_Isolde/bg2/baf/eet_fixup.baf~ EVALUATE_BUFFER
+  EXTEND_TOP ~IS#I225.BCS~ ~IS_Isolde/tob/baf/eet_tob_xp.baf~
+END
 
-// Summoning: the pocket plane creates her once the Fate Spirit has been asked.
-EXTEND_TOP ~AR4500.BCS~ ~IS_Isolde/tob/baf/ar4500.baf~ EVALUATE_BUFFER
+// Summoning: the pocket plane creates her once the Fate Spirit has been asked
+// (on EET: moves her if she exists, else creates IS#I2T).
+ACTION_IF is_eet BEGIN
+  EXTEND_TOP ~AR4500.BCS~ ~IS_Isolde/tob/baf/eet_ar4500.baf~ EVALUATE_BUFFER
+END ELSE BEGIN
+  EXTEND_TOP ~AR4500.BCS~ ~IS_Isolde/tob/baf/ar4500.baf~ EVALUATE_BUFFER
+END
 // Safety net: an Isolde carried over from SoA gets the ToB override script
 // even if the engine did not set it from PDIALOG.2DA.
 EXTEND_TOP ~IS#I2.BCS~ ~IS_Isolde/tob/baf/i2_switch.baf~ EVALUATE_BUFFER

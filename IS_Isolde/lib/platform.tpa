@@ -62,6 +62,19 @@
 //                                                    SoA); a BG1 Isolde who
 //                                                    joined is moved instead
 //
+//   is_soa_only       (empty)                        " GlobalLT("Chapter",
+//                                                    "GLOBAL",20)": an SoA
+//                                                    state that shares a
+//                                                    counter value with a
+//                                                    ToB state of IS#I2J
+//                                                    (IS#I2RomOther 1: SoA's
+//                                                    and ToB's other-romance
+//                                                    talks) plays in SoA
+//                                                    only; EET_end merges
+//                                                    her ToB join file into
+//                                                    IS#I2J, SoA's states
+//                                                    first
+//
 // The empty value leaves the BG2:EE dialogue byte-identical.
 //
 // Source: EET's Modder's Notes and BG1 reference table (areas AR -> BG; a
@@ -118,6 +131,7 @@ ACTION_IF is_eet BEGIN
   OUTER_SPRINT is_bg1_interdia ~BGBANTER~
   OUTER_SPRINT is_sod_join     ~IS#I2J~
   OUTER_SPRINT is_i2_not_met_bg1 ~Global("IS#Spawned","GLOBAL",0)~
+  OUTER_SPRINT is_soa_only     ~ GlobalLT("Chapter","GLOBAL",%is_ch_8%)~
   OUTER_SPRINT is_sod_j_RASAAD  ~RASAADJ~
   OUTER_SPRINT is_sod_j_BAELOTH ~BAELOTHJ~
   OUTER_SPRINT is_sod_j_MINSC   ~MINSCJ~
@@ -142,6 +156,7 @@ END ELSE BEGIN
   OUTER_SPRINT is_bg1_interdia ~INTERDIA~
   OUTER_SPRINT is_sod_join     ~IS#ISOLJ~
   OUTER_SPRINT is_i2_not_met_bg1 ~~
+  OUTER_SPRINT is_soa_only     ~~
   OUTER_SPRINT is_sod_j_RASAAD  ~BDRASAAJ~
   OUTER_SPRINT is_sod_j_BAELOTH ~BDBAELOJ~
   OUTER_SPRINT is_sod_j_MINSC   ~BDMINSCJ~

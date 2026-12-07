@@ -862,8 +862,11 @@ IF ~~ THEN BEGIN is_m_s4d_2
 END
 
 // --- The "other romance" talk (IS#I2RomOther 1). Every reply only sets
-// IS#I2RomOther 2 and restarts the timer; no other romance global changes. ---
-IF ~Global("IS#I2RomOther","GLOBAL",1)~ THEN BEGIN is_m_o
+// IS#I2RomOther 2 and restarts the timer; no other romance global changes.
+// On EET this state is for SoA only (lib/platform.tpa, the SoA-only trigger): ToB's own other-romance
+// talk (tob/dlg/talks.d) shares the counter value, and EET_end puts it after
+// this one in IS#I2J. ---
+IF ~Global("IS#I2RomOther","GLOBAL",1)%is_soa_only%~ THEN BEGIN is_m_o
   SAY @2310
   IF ~~ THEN REPLY @2311 DO ~SetGlobal("IS#I2RomOther","GLOBAL",2) RealSetGlobalTimer("IS#I2TalkTimer","GLOBAL",%is_bg2_talk_delay%)~ GOTO is_m_oa
   IF ~~ THEN REPLY @2312 DO ~SetGlobal("IS#I2RomOther","GLOBAL",2) RealSetGlobalTimer("IS#I2TalkTimer","GLOBAL",%is_bg2_talk_delay%)~ GOTO is_m_ob

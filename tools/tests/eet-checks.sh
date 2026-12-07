@@ -11,7 +11,7 @@
 # name, the BG1 "_" dialogues, IMOEN2, the BG1 spawn in the script named by
 # BG4800.ARE, ToB chapter numbers, and that every EXTERN into her join files
 # resolves, the SoD rejoin blocks in BD0101/BD7100/BD3000 and IS#ISOLP's SoD
-# states (sod-gate.sh), and the SoD to SoA move (eet-soa-gate.py). Exit 0 = pass; otherwise prints "check: <reason>" lines and exits 1.
+# states (sod-gate.sh), the SoD to SoA move (eet-soa-gate.py) and ToB (eet-tob-gate.py). Exit 0 = pass; otherwise prints "check: <reason>" lines and exits 1.
 # With IS_CHECK_KEEP=DIR the decompiled files are copied to DIR for review.
 #
 # EET_end state is read from WeiDU.log, never assumed: when EET_end is installed
@@ -151,6 +151,11 @@ for f in $PATCHED; do
   g=$(find "$OV" -maxdepth 1 -type f -iname "$f" | head -1)
   [ -n "$g" ] && copy_up "$g" || fail "override/$f missing"
 done
+# EET's ToB start, which the mod does not patch: checked to never name her.
+for f in AR4000.BCS; do
+  g=$(find "$OV" -maxdepth 1 -type f -iname "$f" | head -1)
+  [ -n "$g" ] && copy_up "$g" || fail "override/$f missing"
+done
 # BG4800's area script, named in the ARE header (0x94) as lib/shared.tpa reads it.
 SPAWN_SCRIPT=$(python3 -I -c '
 import sys; d = open(sys.argv[1], "rb").read()
@@ -231,6 +236,9 @@ sod_move_block "$O/BD0101.baf" BD0101 'Global("IS#SoDMoved","GLOBAL",0)' 1
 sod_move_block "$O/BD7100.baf" BD7100 'GlobalLT("IS#SoDMoved","GLOBAL",3)' 3
 sod_move_block "$O/BD3000.baf" BD3000 'GlobalLT("IS#SoDMoved","GLOBAL",4)' 4
 sod_dialogue "$O/IS#ISOLP.d"
+
+# --- ToB on EET (lib/tob.tpa, lib/eet.tpa): Fate Spirit, AR4500, IS#I225 -------
+python3 -I "$REPO_DIR/tools/tests/eet-tob-gate.py" "$O" "$EETEND_AFTER" || FAILED=1
 
 # --- ToB chapters: vanilla 9 is 21 on EET -----------------------------------------
 has "$O/IS#I225.baf" "GlobalGT(\"Chapter\",\"GLOBAL\",21)" "IS#I225.BCS has no chapter 21 check"
