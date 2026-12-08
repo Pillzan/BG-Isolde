@@ -348,8 +348,9 @@ def lacks(trig, conds):
     return [c for c in conds if not re.search(r"(?<!!)" + re.escape(c), trig)]
 
 # The newer talks' start block (IS#TalkB) waits while talk 9 is ready, so it names
-# IS#Talk9 too, but it is not a talk 9 block (group-gate.py checks it).
-blocks = [b for b in re.findall(r"^IF\n(.*?)^END", baf, re.M | re.S) if "IS#Talk9" in b and "IS#TalkB" not in b]
+# IS#Talk9 too (as !Global), but it is not a talk 9 block (group-gate.py checks
+# it). A block that sets IS#Talk9 or starts on it is one, whatever else it names.
+blocks = [b for b in re.findall(r"^IF\n(.*?)^END", baf, re.M | re.S) if "IS#Talk9" in b and not ("IS#TalkB" in b and 'SetGlobal("IS#Talk9"' not in b and not re.search(r'(?<!!)Global\("IS#Talk9","GLOBAL",1\)', b))]
 if not any('SetGlobal("IS#Talk9","GLOBAL",1)' in b for b in blocks):
     bad.append("no script block makes talk 9 ready")
 if not any("StartDialog" in b for b in blocks):

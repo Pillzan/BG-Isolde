@@ -30,7 +30,7 @@
 @10043 = ~I'd like to hear about the elves' trees.~
 @10044 = ~Because a sailor is not going to let a man be buried alive for the sake of a neat seam. It is a very practical kind of kindness. Sailors were never sentimental about the sea, and I have always rather admired that.~
 @10045 = ~None of them and all of them. The dead do not mind. The rites are for the people standing at the edge, and different people need different edges. A good priest learns every custom and apologises for none.~
-@10046 = ~Then you have the right instinct, because the trees are the part I like best. They plant one for each death, and over a century a family's grove becomes a ledger anyone can read by walking. My father would have understood that, though he would have complained about the lack of corners.~
+@10046 = ~Then you have the right instinct, because the trees are the part I like best. They plant one for each death, and over a century a family's grove becomes a ledger anyone can read by walking.~
 @10047 = ~I have never had anyone to tell all this to who did not need to be consoled afterwards. It was a pleasure.~
 
 // --- Talk B4: Evelyn ---
@@ -39,8 +39,8 @@
 @10062 = ~I think the laughter is how she gets through it.~
 @10063 = ~Maybe you could try laughing a little.~
 @10064 = ~No. That surprised me, too. I had expected to disapprove. But a person who laughs near a grave is either hollow or healthy, and she is not hollow. Her laughter has weight in it, like a good bell.~
-@10065 = ~It may be. My father said that the ones who joke at funerals are usually the ones who loved the dead best and could not bear to do anything else with it. He said it is much rarer to find someone who weeps and laughs in the same hour. Those are the ones to keep close.~
-@10066 = ~(Her mouth twitches.) I laugh. In private, at poor jokes of my own, when nobody can hear me ruin the reputation. I am working up to doing it in company. It will take a few years. I will let you know.~
+@10065 = ~It may be. In my experience the ones who joke at funerals are often the ones who loved the dead best and could not bear to do anything else with it. It is rarer to find someone who weeps and laughs in the same hour. Those are the ones to keep close.~
+@10066 = ~(Her mouth twitches.) I laugh. In private, at poor jokes of my own, when nobody can hear me ruin my reputation. I am working up to doing it in company. It will take a few years. I will let you know.~
 @10067 = ~I am glad we met her. She keeps the road from feeling like a procession.~
 
 // --- Talk B5: a prayer for strangers ---
@@ -58,23 +58,23 @@
 @10101 = ~What stopped you?~
 @10102 = ~I'm glad you didn't leave.~
 @10103 = ~Sometimes quitting is the sane choice.~
-@10104 = ~The next morning someone had left a loaf of bread outside my door, with no note. Everyone in that street had someone to bury that week, and one of them thought of the gravedigger's daughter. I put my pack down. I do not think the bread was holy. It was very good bread.~
+@10104 = ~The next morning someone had left a loaf of bread outside my door, with no note. Everyone in that street had someone to bury that week, and one of them thought of me. I put my pack down. I do not think the bread was holy. It was very good bread.~
 @10105 = ~(She looks at her hands.) So am I, some days. Others I am not sure. But I would not trade the people I have sat with. Not even the ones I could not help. They are the reason I know how to sit with anyone.~
 @10106 = ~It often is. I would never tell another person to stay in the work, and I envy people who walk away clean. I only know that I could not. There are a great many doors I could use, and I keep ending up at the same one.~
 @10107 = ~You are the first I have told. I did not intend to. I think I was afraid that you would say something wise.~
 
 // --- Talk B7: the closest thing to family ---
-@10120 = ~You know what a funeral tells you about a person? Not who attended, but who stayed afterwards, to see the earth filled in. In my experience it is two, perhaps three, and they are always the family, whatever name the family has. I have stood at many graves and I have always known. I have been looking at the company I keep and thinking: if it were mine, I think I know who would stay.~
+@10120 = ~You know what a funeral tells you about a person? Not who attended, but who stayed afterwards, to see the earth filled in. In my experience it is two, perhaps three, and they are always the family, whatever name the family has. Looking at the company I keep, I think I know who would stay at mine.~
 @10121 = ~Then you have a family now.~
 @10122 = ~Must everything with you turn into a grave?~
 @10123 = ~I'd stay until the grass came in.~
-@10124 = ~I suppose I do. I did not look for one. I was raised with a shovel and a ledger, and a family was something that happened to other people. It is not what I expected, a family made of the people one happens to travel with. It is better, and more trouble.~
+@10124 = ~I suppose I do. I did not look for one. I was raised among the dead, and a family was something that happened to other people. It is not what I expected, a family made of the people one happens to travel with. It is better, and more trouble.~
 @10125 = ~You are right. It is rude to talk of graves among the living, and it is the only subject I know well enough to be sincere about. I will talk about the stew instead, which is also, I am told, a matter of life and death.~
 @10126 = ~(She looks at you for a long moment, and for once she has no dry answer ready.) Until the grass came in. Yes. That is generous of you, and I intend to hold you to it.~
 @10127 = ~I am not sentimental, whatever the black suggests. But I am glad to be counted among the people who would stay.~
 
 // --- Talk B8: the grave she would choose ---
-@10140 = ~Nobody has ever asked what I would want done with me, and a gravedigger's daughter has opinions on such things. So I will tell you. A plain grave. Dug square, because my father would have risen to correct it otherwise. Facing east. No "beloved" on the stone. Just my name and the years, and enough room around it for someone to sit.~
+@10140 = ~Nobody has ever asked what I would want done with me, and I have opinions on such things. So I will tell you. A plain grave. Dug square, because my father would have risen to correct it otherwise. Facing east. No "beloved" on the stone. Just my name and the years, and enough room around it for someone to sit.~
 @10141 = ~You'll need a much longer life before anyone digs it.~
 @10142 = ~Why room to sit?~
 @10143 = ~I'll make sure the corners are right.~

@@ -134,7 +134,7 @@ else:
     vals = sorted(int(v) for v in re.findall(CNT, blocks[begins[0]][1]))
     if vals != list(range(1, 16, 2)):
         fail("talkb_states: the start block does not name IS#TalkB 1, 3 ... 15: %s" % vals)
-    for g in BG1 + ("IsValidForPartyDialogue(Myself)", "IsValidForPartyDialogue(Player1)", "CombatCounter(0)", "!See([ENEMY])"):
+    for g in BG1 + ('!Global("IS#Talk9","GLOBAL",1)', "IsValidForPartyDialogue(Myself)", "IsValidForPartyDialogue(Player1)", "CombatCounter(0)", "!See([ENEMY])"):
         if g not in blocks[begins[0]][1]:
             fail("talkb_states: the start block has no %s" % g)
 
