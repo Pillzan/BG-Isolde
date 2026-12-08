@@ -6,7 +6,9 @@
 //
 // Each scene is a state of IS#ISOLJ that opens on IS#Story<n> 1 (and not on
 // EM#Story<n> 2, the Evelyn build's scene), both BG1 gates (CHAPTER below 8,
-// SOD_fromimport 0) and not while her own talk 9 is ready (IS#Talk9 1). Its
+// SOD_fromimport 0) and not while her own talk 9 is ready (IS#Talk9 1),
+// and only with Elara in the party and Evelyn out of it (a click on Isolde
+// after Elara left must not use the scene up). Its
 // first transition sets IS#Story<n> 2, so a scene never plays twice, however
 // the window is closed. WEIGHT #-1 puts it ahead of the ordinary talks and the
 // quest talks; the script never starts a scene while any talk 9 is ready.
@@ -17,7 +19,7 @@
 
 // --- Scene 1: the Nashkel mines ---
 
-CHAIN IF WEIGHT #-1 ~Global("IS#Story1","GLOBAL",1) !Global("EM#Story1","GLOBAL",2) !Global("IS#Talk9","GLOBAL",1) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN IS#ISOLJ is_story1
+CHAIN IF WEIGHT #-1 ~Global("IS#Story1","GLOBAL",1) !Global("EM#Story1","GLOBAL",2) !Global("IS#Talk9","GLOBAL",1) InParty("%is_elara_dv%") !InParty("EM#EVELY") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN IS#ISOLJ is_story1
   @10500 DO ~SetGlobal("IS#Story1","GLOBAL",2)~
   == ED#ELARJ @10501
   == IS#ISOLJ @10502
@@ -46,7 +48,7 @@ EXIT
 
 // --- Scene 2: Tazok's letters ---
 
-CHAIN IF WEIGHT #-1 ~Global("IS#Story2","GLOBAL",1) !Global("EM#Story2","GLOBAL",2) !Global("IS#Talk9","GLOBAL",1) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN IS#ISOLJ is_story2
+CHAIN IF WEIGHT #-1 ~Global("IS#Story2","GLOBAL",1) !Global("EM#Story2","GLOBAL",2) !Global("IS#Talk9","GLOBAL",1) InParty("%is_elara_dv%") !InParty("EM#EVELY") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN IS#ISOLJ is_story2
   @10530 DO ~SetGlobal("IS#Story2","GLOBAL",2)~
   == ED#ELARJ @10531
   == IS#ISOLJ @10532
@@ -75,7 +77,7 @@ EXIT
 
 // --- Scene 3: the Cloakwood mine ---
 
-CHAIN IF WEIGHT #-1 ~Global("IS#Story3","GLOBAL",1) !Global("EM#Story3","GLOBAL",2) !Global("IS#Talk9","GLOBAL",1) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN IS#ISOLJ is_story3
+CHAIN IF WEIGHT #-1 ~Global("IS#Story3","GLOBAL",1) !Global("EM#Story3","GLOBAL",2) !Global("IS#Talk9","GLOBAL",1) InParty("%is_elara_dv%") !InParty("EM#EVELY") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN IS#ISOLJ is_story3
   @10560 DO ~SetGlobal("IS#Story3","GLOBAL",2)~
   == ED#ELARJ @10561
   == IS#ISOLJ @10562
@@ -104,7 +106,7 @@ EXIT
 
 // --- Scene 4: first time in Baldur's Gate ---
 
-CHAIN IF WEIGHT #-1 ~Global("IS#Story4","GLOBAL",1) !Global("EM#Story4","GLOBAL",2) !Global("IS#Talk9","GLOBAL",1) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN IS#ISOLJ is_story4
+CHAIN IF WEIGHT #-1 ~Global("IS#Story4","GLOBAL",1) !Global("EM#Story4","GLOBAL",2) !Global("IS#Talk9","GLOBAL",1) InParty("%is_elara_dv%") !InParty("EM#EVELY") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN IS#ISOLJ is_story4
   @10590 DO ~SetGlobal("IS#Story4","GLOBAL",2)~
   == ED#ELARJ @10591
   == IS#ISOLJ @10592
@@ -133,7 +135,7 @@ EXIT
 
 // --- Scene 5: the arrest in Candlekeep ---
 
-CHAIN IF WEIGHT #-1 ~Global("IS#Story5","GLOBAL",1) !Global("EM#Story5","GLOBAL",2) !Global("IS#Talk9","GLOBAL",1) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN IS#ISOLJ is_story5
+CHAIN IF WEIGHT #-1 ~Global("IS#Story5","GLOBAL",1) !Global("EM#Story5","GLOBAL",2) !Global("IS#Talk9","GLOBAL",1) InParty("%is_elara_dv%") !InParty("EM#EVELY") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN IS#ISOLJ is_story5
   @10620 DO ~SetGlobal("IS#Story5","GLOBAL",2)~
   == ED#ELARJ @10621
   == IS#ISOLJ @10622
@@ -162,7 +164,7 @@ EXIT
 
 // --- Scene 6: the Bhaal reveal ---
 
-CHAIN IF WEIGHT #-1 ~Global("IS#Story6","GLOBAL",1) !Global("EM#Story6","GLOBAL",2) !Global("IS#Talk9","GLOBAL",1) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN IS#ISOLJ is_story6
+CHAIN IF WEIGHT #-1 ~Global("IS#Story6","GLOBAL",1) !Global("EM#Story6","GLOBAL",2) !Global("IS#Talk9","GLOBAL",1) InParty("%is_elara_dv%") !InParty("EM#EVELY") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN IS#ISOLJ is_story6
   @10650 DO ~SetGlobal("IS#Story6","GLOBAL",2)~
   == ED#ELARJ @10651
   == IS#ISOLJ @10652
@@ -192,7 +194,7 @@ EXIT
 
 // --- Scene 7: Sarevok unmasked ---
 
-CHAIN IF WEIGHT #-1 ~Global("IS#Story7","GLOBAL",1) !Global("EM#Story7","GLOBAL",2) !Global("IS#Talk9","GLOBAL",1) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN IS#ISOLJ is_story7
+CHAIN IF WEIGHT #-1 ~Global("IS#Story7","GLOBAL",1) !Global("EM#Story7","GLOBAL",2) !Global("IS#Talk9","GLOBAL",1) InParty("%is_elara_dv%") !InParty("EM#EVELY") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN IS#ISOLJ is_story7
   @10680 DO ~SetGlobal("IS#Story7","GLOBAL",2)~
   == ED#ELARJ @10681
   == IS#ISOLJ @10682
@@ -221,7 +223,7 @@ EXIT
 
 // --- Scene 8: before the last fight ---
 
-CHAIN IF WEIGHT #-1 ~Global("IS#Story8","GLOBAL",1) !Global("EM#Story8","GLOBAL",2) !Global("IS#Talk9","GLOBAL",1) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN IS#ISOLJ is_story8
+CHAIN IF WEIGHT #-1 ~Global("IS#Story8","GLOBAL",1) !Global("EM#Story8","GLOBAL",2) !Global("IS#Talk9","GLOBAL",1) InParty("%is_elara_dv%") !InParty("EM#EVELY") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN IS#ISOLJ is_story8
   @10710 DO ~SetGlobal("IS#Story8","GLOBAL",2)~
   == ED#ELARJ @10711
   == IS#ISOLJ @10712

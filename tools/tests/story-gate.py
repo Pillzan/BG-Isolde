@@ -169,38 +169,59 @@ if re.search(r'SetGlobal\("EM#Story', baf) or re.search(r'SetGlobal\("EM#Story',
 
 # --- story_raise -------------------------------------------------------------
 cities = ["%s%s" % (pre, c) for c in ("0100", "0200", "0300", "0600", "0700", "0800", "1100", "1300")]
+S6 = ['Global("IS#Story6","GLOBAL",2)', 'Global("IS#Story6","GLOBAL",3)']
+S7 = ['Global("IS#Story7","GLOBAL",2)', 'Global("IS#Story7","GLOBAL",3)']
 TABLE = {
     1: (['Global("CHAPTER","GLOBAL",3)'], []),
     2: (['Global("CHAPTER","GLOBAL",4)'], []),
     3: (['Global("CHAPTER","GLOBAL",5)'], []),
-    4: (['GlobalGT("CHAPTER","GLOBAL",4)'], [['AreaCheck("%s")' % c for c in cities]]),
+    4: (['Global("CHAPTER","GLOBAL",5)'], [['AreaCheck("%s")' % c for c in cities]]),
     5: (['Global("CHAPTER","GLOBAL",6)', 'GlobalGT("Teth","GLOBAL",0)'], []),
     6: (['Global("CHAPTER","GLOBAL",7)'],
         [['!InParty(%s)' % ELARA, 'Global("ED#ElaraTalk9","GLOBAL",2)'],
          ['!InParty("IS#ISOL")', 'Global("IS#Talk9","GLOBAL",2)'],
          ['!InParty("EM#EVELY")', 'Global("EM#Talk9","GLOBAL",2)']]),
-    7: (['GlobalGT("SarevokBehavior","GLOBAL",0)'], []),
-    8: (['Global("EnteredElderCity","GLOBAL",1)'], []),
+    7: (['GlobalGT("SarevokBehavior","GLOBAL",0)'], [S6]),
+    8: (['Global("EnteredElderCity","GLOBAL",1)'], [S6, S7]),
 }
 for n in range(1, 9):
     bl = raise_b.get(n, [])
-    if len(bl) != 1:
-        fail("story_raise: %d raise blocks for scene %d (want 1)" % (len(bl), n))
+    if len(bl) != (2 if n == 6 else 1):
+        fail("story_raise: %d raise blocks for scene %d (want %d)" % (len(bl), n, 2 if n == 6 else 1))
         continue
-    b = bl[0]
     want, wgroups = TABLE[n]
-    need = list(BG1) + ['InParty(Myself)', 'InParty(%s)' % ELARA, '!InParty("EM#EVELY")',
-                       IS % (n, "0"), '!' + EMS % n] + want
-    need += ['!' + IS % (k, "1") for k in range(1, n)]
-    for c in need:
-        if c not in b["conds"]:
-            fail("story_raise: scene %d raise block lacks %s" % (n, c))
-    got = sorted(sorted(g) for g in b["groups"])
-    if got != sorted(sorted(g) for g in wgroups):
-        fail("story_raise: scene %d raise block has OR groups %s, want %s" % (n, got, sorted(sorted(g) for g in wgroups)))
-    extra = [c for c in b["conds"] if c not in need]
-    if extra:
-        fail("story_raise: scene %d raise block has conditions outside the table: %s" % (n, extra))
+    variants = [(want, wgroups)]
+    if n == 6:
+        # The second way in: the palace event is near, no talk 9 needed.
+        variants = [(want, wgroups), (['Global("CHAPTER","GLOBAL",7)', 'GlobalGT("SarevokBehavior","GLOBAL",0)'], [])]
+    for b in bl:
+        # Which variant is this block? The one whose group count matches.
+        v = [x for x in variants if len(x[1]) == len(b["groups"])]
+        if not v:
+            fail("story_raise: scene %d raise block has %d OR groups" % (n, len(b["groups"])))
+            continue
+        want, wgroups = v[0]
+        need = list(BG1) + ['InParty(Myself)', 'InParty(%s)' % ELARA, '!InParty("EM#EVELY")',
+                           IS % (n, "0"), '!' + EMS % n] + want
+        need += ['!' + IS % (k, "1") for k in range(1, n)]
+        for c in need:
+            if c not in b["conds"]:
+                fail("story_raise: scene %d raise block lacks %s" % (n, c))
+        got = sorted(sorted(g) for g in b["groups"])
+        if got != sorted(sorted(g) for g in wgroups):
+            fail("story_raise: scene %d raise block has OR groups %s, want %s" % (n, got, sorted(sorted(g) for g in wgroups)))
+        extra = [c for c in b["conds"] if c not in need]
+        if extra:
+            fail("story_raise: scene %d raise block has conditions outside the table: %s" % (n, extra))
+    if n == 6 and len(set(len(b["groups"]) for b in bl)) != 2:
+        fail("story_raise: scene 6 needs one raise block with the three talk 9 groups and one without")
+
+# Scene 7 cannot raise while scene 6 is 0 or 1; scene 8 not while 6 or 7 is.
+for n, ks in ((7, (6,)), (8, (6, 7))):
+    for b in raise_b.get(n, []):
+        for k in ks:
+            if sorted(sorted(g) for g in b["groups"] if any("IS#Story%d" % k in x for x in g)) != [sorted(['Global("IS#Story%d","GLOBAL",2)' % k, 'Global("IS#Story%d","GLOBAL",3)' % k])]:
+                fail("story_ch7_order: scene %d can be raised while scene %d is 0 or 1" % (n, k))
 
 # --- story_once --------------------------------------------------------------
 SAFE = ["InParty(Myself)", "InParty(%s)" % ELARA, "!InParty(\"EM#EVELY\")",
@@ -229,7 +250,7 @@ if elarj is not None:
             fail("story_once: %d start states for scene %d in %s (want 1)" % (len(st), n, join))
             continue
         t, body = states[st[0]]
-        for c in list(BG1) + ['!' + EMS % n, '!Global("IS#Talk9","GLOBAL",1)']:
+        for c in list(BG1) + ['!' + EMS % n, '!Global("IS#Talk9","GLOBAL",1)', 'InParty("ED#ELARA")', '!InParty("EM#EVELY")']:
             if c not in t:
                 fail("story_once: the start state of scene %d lacks %s" % (n, c))
         # Every transition of the start state carries the action.
@@ -286,8 +307,8 @@ if story and others:
     first_other = min(b["i"] for b in others)
     if last_story > first_other:
         fail("story_top: a story block (block %d) comes after another block of IS#ISOL.baf (block %d)" % (last_story, first_other))
-if len(story) != 8 * 3 + 5:
-    fail("story_top: %d story blocks in IS#ISOL.baf (want 29: 8 raise, 8 start, 5 chapter drops, 8 Evelyn-played drops)" % len(story))
+if len(story) != 8 * 3 + 5 + 1:
+    fail("story_top: %d story blocks in IS#ISOL.baf (want 30: 9 raise, 8 start, 5 chapter drops, 8 Evelyn-played drops)" % len(story))
 
 # --- story_text --------------------------------------------------------------
 tra = rd(os.path.join(repo, "IS_Isolde", "tra", "english", "bg1_group.tra"))

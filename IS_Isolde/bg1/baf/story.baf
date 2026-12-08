@@ -21,6 +21,8 @@
 //    going on (no combat, no enemy in sight) and no talk 9 is ready (talk 9
 //    first). Starting it is StartDialogueNoSet(Player1); the first transition
 //    of the dialogue sets IS#Story<n> 2.
+//  - Scene 6 has two raise blocks (the second needs no talk 9: SarevokBehavior above
+//    0). Scenes 7 and 8 raise only once scene 6 (and 7) is played or dropped.
 //  - Scenes 1-5 are dropped (3) once the chapter is past them; every scene is
 //    dropped when the Evelyn build played it first (both were ready at once),
 //    or a ready scene nobody can play would keep the later ones from being
@@ -75,7 +77,7 @@ IF
   !Global("IS#Story1","GLOBAL",1)
   !Global("IS#Story2","GLOBAL",1)
   !Global("IS#Story3","GLOBAL",1)
-  GlobalGT("CHAPTER","GLOBAL",4)
+  Global("CHAPTER","GLOBAL",5)
   OR(8)
     AreaCheck("%is_ar%0100")
     AreaCheck("%is_ar%0200")
@@ -131,6 +133,24 @@ THEN
     SetGlobal("IS#Story6","GLOBAL",1)
 END
 
+// 6, second way: the palace scene is near (SarevokBehavior above 0), so the Bhaal scene
+// no longer waits for the talk 9s and plays before scene 7 can be raised
+IF
+  %is_story_raise%
+  Global("IS#Story6","GLOBAL",0)
+  !Global("EM#Story6","GLOBAL",2)
+  !Global("IS#Story1","GLOBAL",1)
+  !Global("IS#Story2","GLOBAL",1)
+  !Global("IS#Story3","GLOBAL",1)
+  !Global("IS#Story4","GLOBAL",1)
+  !Global("IS#Story5","GLOBAL",1)
+  Global("CHAPTER","GLOBAL",7)
+  GlobalGT("SarevokBehavior","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#Story6","GLOBAL",1)
+END
+
 // 7: Sarevok unmasked
 IF
   %is_story_raise%
@@ -143,6 +163,9 @@ IF
   !Global("IS#Story5","GLOBAL",1)
   !Global("IS#Story6","GLOBAL",1)
   GlobalGT("SarevokBehavior","GLOBAL",0)
+  OR(2)
+    Global("IS#Story6","GLOBAL",2)
+    Global("IS#Story6","GLOBAL",3)
 THEN
   RESPONSE #100
     SetGlobal("IS#Story7","GLOBAL",1)
@@ -161,6 +184,12 @@ IF
   !Global("IS#Story6","GLOBAL",1)
   !Global("IS#Story7","GLOBAL",1)
   Global("EnteredElderCity","GLOBAL",1)
+  OR(2)
+    Global("IS#Story6","GLOBAL",2)
+    Global("IS#Story6","GLOBAL",3)
+  OR(2)
+    Global("IS#Story7","GLOBAL",2)
+    Global("IS#Story7","GLOBAL",3)
 THEN
   RESPONSE #100
     SetGlobal("IS#Story8","GLOBAL",1)
