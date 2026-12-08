@@ -167,6 +167,12 @@ for n in BDDORNB BDNEERAB BDRASAAJ BDBAELOJ BDMINSCJ BDDORNJ BDNEERAJ DORNJ NEER
   g=$(find "$OV" -maxdepth 1 -type f -iname "$n.DLG" | head -1)
   [ -n "$g" ] && copy_up "$g"
 done
+# Elara's ToB files the rivalry checks read (rivals-gate.py): her ToB script and
+# join file, which EET_end merges into ED#E2J.
+for n in ED#E225.BCS ED#E25J.DLG ED#E2J.DLG; do
+  g=$(find "$OV" -maxdepth 1 -type f -iname "$n" | head -1)
+  [ -n "$g" ] && copy_up "$g"
+done
 (cd "$WORK" && ls out | sed 's|^|out/|' | tr '\n' '\0' |
   xargs -0 "$WEIDU" --game . --use-lang en_US --noautoupdate --nofrom --out out >"$WORK/decompile.log" 2>&1)
 for f in "$WORK"/out/*.BCS "$WORK"/out/*.DLG; do
@@ -283,6 +289,14 @@ python3 -I "$REPO_DIR/tools/tests/joke-gate.py" baf "$O/IS#I225.baf" tob || FAIL
 
 # --- Elara-Isolde rivalry (rivals-gate.py) --------------------------------------
 python3 -I "$REPO_DIR/tools/tests/rivals-gate.py" dlg-soa "$O/IS#I2B.d" "$O/ED#E2B.d" || FAILED=1
+# ToB: the freeze and the choice talk. Her ToB join file is IS#I25J (Elara's
+# ED#E25J) until EET_end merges it into IS#I2J (ED#E2J).
+python3 -I "$REPO_DIR/tools/tests/rivals-gate.py" baf-tob "$O/IS#I225.baf" "$O/ED#E225.baf" || FAILED=1
+if [ "$EETEND_AFTER" = 1 ]; then
+  python3 -I "$REPO_DIR/tools/tests/rivals-gate.py" dlg-tob "$O/IS#I2J.d" "$O/ED#E2J.d" IS#I2J ED#E2J || FAILED=1
+else
+  python3 -I "$REPO_DIR/tools/tests/rivals-gate.py" dlg-tob "$O/IS#I25J.d" "$O/ED#E25J.d" IS#I25J ED#E25J || FAILED=1
+fi
 
 # --- SoD to SoA (lib/eet.tpa): AR0800 spawn, arrest, K#TELBGT, reunion ----------
 python3 -I "$REPO_DIR/tools/tests/eet-soa-gate.py" "$O" || FAILED=1

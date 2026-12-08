@@ -1,0 +1,16 @@
+// Elara's side of the ToB rivalry, on top of ED#E225.BCS (EXTEND_TOP from
+// lib/tob.tpa). While the choice between her and Isolde is open (IS#RivFreeze
+// 1) her ToB romance talk is not left ready: odd - 1, as her own block for an
+// ended romance does. Above every block that raises ED#E2TobRom.
+IF
+  Global("IS#RivFreeze","GLOBAL",1)
+  OR(5)
+    Global("ED#E2TobRom","GLOBAL",1)
+    Global("ED#E2TobRom","GLOBAL",3)
+    Global("ED#E2TobRom","GLOBAL",5)
+    Global("ED#E2TobRom","GLOBAL",7)
+    Global("ED#E2TobRom","GLOBAL",9)
+THEN
+  RESPONSE #100
+    IncrementGlobal("ED#E2TobRom","GLOBAL",-1)
+END

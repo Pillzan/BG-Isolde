@@ -72,3 +72,30 @@
 @7057 = ~Then I shall know it, and put it where I keep the things I do not say. And I will tell you the same, in the same coin: I have seen who stands beside <CHARNAME> in a fight, and it is a comfort to me that it is you.~
 @7058 = ~We are very bad at this.~
 @7059 = ~Dreadful. Shall we go? There is a road, and it will not walk itself.~
+
+// =============================================================================
+// ToB: the choice (tob/dlg/rivals.d, is_riv_choice in IS#I25J), @7150-@7219.
+// Used: @7150-@7166.
+// =============================================================================
+// Isolde opens (every offer), then Elara, then Isolde asks (one of three).
+@7150 = ~A moment, both of you. There is a thing that has been walking beside us for some time, and I would rather name it than let it keep pace in silence.~
+@7151 = ~Isolde is right, and I would say it with her. We two have spoken of it, in our fashion, and neither of us will ask the other to step aside. So we put it to you, <CHARNAME>, since it is yours to answer.~
+@7152 = ~Elara and I both care for you. Say whom you choose, Elara or me or neither, and we will keep to the answer. Whatever you say, we stay.~
+@7153 = ~You asked for time, and we gave it. We ask again, and we ask you to answer when you can: Elara, me, or neither. The answer will be kept, and we both stay.~
+@7154 = ~This is the third time we ask, and there will not be a fourth: you have had the time you wished for. Elara, me, or neither. Whatever you say, we stay.~
+// The player's replies.
+@7155 = ~Elara.~
+@7156 = ~Isolde.~
+@7157 = ~Neither of you. I am sorry.~
+@7158 = ~Not yet. Give me a little more time.~
+// Elara chosen: Isolde's farewell, then one line from Elara.
+@7160 = ~Then it is Elara, and I thank you for saying it plainly. I will lay down what I had begun, and I will not make it harder by lingering over it. I am not leaving, <CHARNAME>: the road is long, and I would sooner walk it beside you as a friend than not walk it with you at all.~
+@7161 = ~Thank you, Isolde. That cost you more than you will say, and I will not forget how you bore it.~
+// Isolde chosen: Elara's farewell, then one line from Isolde.
+@7162 = ~Then I have my answer, and it is an honest one; I would not have had it otherwise. What I hoped for ends here, and I let it go without bitterness. I will stay at your side, <CHARNAME>, as your friend and your shield, for as long as you will have me.~
+@7163 = ~I shall try to deserve the grace with which you took that, Elara. It is more than I would have managed in your place.~
+// Neither: both farewells.
+@7164 = ~Neither, then. I hear it, and I will not argue with it. What I felt I will put away carefully, since I cannot throw it out, and I will stay: there is still the road, and there is still you.~
+@7165 = ~Then I lay mine down as well, and with no reproach to anyone. A promise is kept, and I promised to stand by you; that I will do, as your friend. I stay.~
+// Not yet: one line from Isolde.
+@7166 = ~Then take the time. We will ask again once you have slept on it, but I would not wait for ever.~

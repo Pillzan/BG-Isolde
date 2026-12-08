@@ -226,3 +226,4 @@ WINSKI.DLG
 # patched: WINSKI.DLG
 # patched: BDCUT61.BCS
 # patched: K#TELBGT.BCS
+# patched: ED#E225.BCS

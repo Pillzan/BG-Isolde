@@ -200,7 +200,7 @@ Global("IS#I2Quest","GLOBAL",11)~ THEN GOTO is_r4_e0
 // Romance jokes (bg2/dlg/jokes.d): every reply ends a joke this way.
 OUTER_SPRINT is_joke_next ~SetGlobal("IS#JokeNow","GLOBAL",0) IncrementGlobal("IS#Joke","GLOBAL",1) RealSetGlobalTimer("IS#JokeTimer","GLOBAL",%is_joke_delay%)~
 // "A ToB talk is ready", the 22 ready values as positive triggers, for the
-// block that drops a left-over IS#JokeNow; its OR adds two more triggers (see
+// block that drops a left-over IS#JokeNow; its OR adds three more triggers (see
 // tob/baf/IS#I225.baf).
 OUTER_SPRINT is_i25_joke_ready ~%is_i25_no_recon%%is_i25_no_ald%%is_i25_no_romother%%is_i25_no_rom%%is_i25_no_friend%~
 OUTER_PATCH_SAVE is_i25_joke_ready ~%is_i25_joke_ready%~ BEGIN
@@ -241,6 +241,10 @@ COMPILE EVALUATE_BUFFER ~IS_Isolde/tob/dlg/banters.d~
 OUTER_SPRINT is_i25_banter_next ~IncrementGlobal("IS#I25BElara","GLOBAL",1) RealSetGlobalTimer("IS#I25BElaraTimer","GLOBAL",%is_banter_delay%)~
 ACTION_IF (FILE_EXISTS_IN_GAME ~ED#E25B.DLG~) BEGIN
   COMPILE EVALUATE_BUFFER ~IS_Isolde/tob/dlg/elara.d~
+  // The rivalry: the choice talk between her and Elara (rivals.d), and Elara's
+  // side of the freeze on top of her ToB script (rivals_elara.baf).
+  COMPILE EVALUATE_BUFFER ~IS_Isolde/tob/dlg/rivals.d~
+  EXTEND_TOP ~ED#E225.BCS~ ~IS_Isolde/tob/baf/rivals_elara.baf~ EVALUATE_BUFFER
 END ELSE BEGIN
   PRINT @6100
 END

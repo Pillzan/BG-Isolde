@@ -47,3 +47,4 @@ IS#EP5C.2DA
 # patched: BVICON25.DLG
 # patched: BJAHEI25.DLG
 # patched: AR6200.BCS
+# patched: ED#E225.BCS

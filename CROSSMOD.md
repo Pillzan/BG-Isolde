@@ -58,12 +58,17 @@ All globals use the `GLOBAL` scope. Read them, do not write them.
 | `IS#I2KickedOut` | SoA | 1 while she is dismissed |
 | `IS#I2Friend` | SoA | Friendship counter: even = waiting, odd = talk ready, 20 = all done |
 | `IS#I2Rom` | SoA | Romance counter: even = waiting, odd = talk ready, 62 = SoA romance over |
-| `IS#I2RomActive` | SoA | 0 not started, 1 active, 4 dormant (every SoA invitation declined twice) |
+| `IS#I2RomActive` | SoA | 0 not started, 1 active, 2 ended, 4 dormant (every SoA invitation declined twice), 5 ended by the rivalry choice with Elara (ToB) |
 | `IS#I2Quest` | SoA | "The Unquiet Dead": 0 none, 1 clues heard, 2 crypt located, 3 Aldren met, 10 Rest, 11 Mortality pending, 12 Mortality done, 13 Acceptance |
 | `IS#Faith` | SoA | 1 Jergal, 2 Kelemvor, 3 doubt |
 | `IS#I2Summoned` | ToB | 0 never, 1 once the Fate Spirit has been asked to bring her, 2 met in ToB or in a ToB party (she can no longer be summoned) |
 | `IS#Joke` | SoA, ToB | Jokes of the romance heard: 0-11, one count for both campaigns |
 | `IS#I25Friend` | ToB | ToB friendship talk counter: even = waiting, odd = ready, 14 = done |
+| `IS#RivFreeze` | ToB | 1 while both ToB romances (hers and Elara's) are frozen until the player chooses between them |
+| `IS#RivTalk` | ToB | The choice talk: 0 not ready, 1 ready, 2 waiting for a rest ("not yet"), 3 done |
+| `IS#RivDefer` | ToB | "Not yet" answers given in the choice talk, 0-2 |
+| `IS#RivTimer` | ToB | Real-time timer from the freeze to the first offer of the choice talk |
+| `IS#RivChoice` | ToB | 0 none, 1 Elara, 2 Isolde, 3 neither (the one not chosen ends her romance and stays) |
 | `IS#I25Rom` | ToB | ToB romance counter: even = waiting, odd = ready, 22 = done |
 | `IS#I25Ald` | ToB | Aldren's follow-up: 0 not started, 20 = done |
 | `IS#I25End` | ToB | How Aldren's story ended: 1 at peace, 2 died a mortal man, 3 laid to rest, 4 spared again |

@@ -340,6 +340,119 @@ THEN
     IncrementGlobal("IS#I25Rom","GLOBAL",-1)
 END
 
+// A left-over IS#JokeNow (see the joke blocks at the end): the joke's dialogue
+// did not open. Drop it as soon as a talk is ready or the romance is frozen,
+// and in any case once IS#JokeLatch runs out (long enough for her to walk up),
+// so it can never take a later click or another talk's place. Above every
+// block that raises or starts a talk (above the RIVALRY section too);
+// Continue(), so nothing waits a pass.
+IF
+  Global("IS#JokeNow","GLOBAL",1)
+  OR(25)
+    Global("IS#I2RomFreeze","GLOBAL",1)
+    Global("IS#RivFreeze","GLOBAL",1)
+    RealGlobalTimerExpired("IS#JokeLatch","GLOBAL")
+%is_i25_joke_ready%THEN
+  RESPONSE #100
+    SetGlobal("IS#JokeNow","GLOBAL",0)
+    Continue()
+END
+
+// =============================================================================
+// RIVALRY WITH ELARA (rivals.d, rivals_elara.baf, text rivals.tra). While both
+// romances are active in ToB (ED#E2RomActive 1 and IS#I2RomActive 1) both
+// tracks freeze (IS#RivFreeze 1) until the player chooses in the choice talk
+// (is_riv_choice in IS#I25J): IS#RivChoice 1 Elara, 2 Isolde, 3 neither. The
+// choice sets IS#RivFreeze 0 and ends the romance of the one not chosen
+// (IS#I2RomActive 5, or ED#E2RomActive 2). Elara's script has the matching
+// rollback on top of ED#E225.BCS. IS#RivTalk: 0 not ready, 1 ready, 2 waiting
+// for a rest ("not yet", twice at most: IS#RivDefer), 3 done. These blocks sit
+// above every block that raises IS#I25Rom, as the other rollbacks do, and the
+// romance raise blocks wait for IS#RivFreeze 0 (so a freeze never ping-pongs).
+// =============================================================================
+// 1. Unfreeze: a romance ended some other way. A talk not yet played is
+// withdrawn (IS#RivTalk 0), so it cannot start on a click with one romance left.
+IF
+  Global("IS#RivFreeze","GLOBAL",1)
+  OR(2)
+    !Global("ED#E2RomActive","GLOBAL",1)
+    !Global("IS#I2RomActive","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#RivFreeze","GLOBAL",0)
+    SetGlobal("IS#RivTalk","GLOBAL",0)
+END
+
+// 2. Freeze safety: a romance item that was ready goes back to waiting (odd
+// - 1), as under IS#I2RomFreeze; the raise blocks cannot raise it again while
+// IS#RivFreeze is 1.
+IF
+  Global("IS#RivFreeze","GLOBAL",1)
+  OR(11)
+    Global("IS#I25Rom","GLOBAL",1)
+    Global("IS#I25Rom","GLOBAL",3)
+    Global("IS#I25Rom","GLOBAL",5)
+    Global("IS#I25Rom","GLOBAL",7)
+    Global("IS#I25Rom","GLOBAL",9)
+    Global("IS#I25Rom","GLOBAL",11)
+    Global("IS#I25Rom","GLOBAL",13)
+    Global("IS#I25Rom","GLOBAL",15)
+    Global("IS#I25Rom","GLOBAL",17)
+    Global("IS#I25Rom","GLOBAL",19)
+    Global("IS#I25Rom","GLOBAL",21)
+THEN
+  RESPONSE #100
+    IncrementGlobal("IS#I25Rom","GLOBAL",-1)
+END
+
+// 3. Freeze: both romances are active and nothing has been chosen.
+IF
+  Global("IS#RivChoice","GLOBAL",0)
+  Global("IS#RivFreeze","GLOBAL",0)
+  Global("ED#E2RomActive","GLOBAL",1)
+  Global("IS#I2RomActive","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#RivFreeze","GLOBAL",1)
+    RealSetGlobalTimer("IS#RivTimer","GLOBAL",%is_tob_talk_delay%)
+END
+
+// 4. Ready: the first offer, after the delay.
+IF
+  Global("IS#RivFreeze","GLOBAL",1)
+  Global("IS#RivTalk","GLOBAL",0)
+  RealGlobalTimerExpired("IS#RivTimer","GLOBAL")
+THEN
+  RESPONSE #100
+    SetGlobal("IS#RivTalk","GLOBAL",1)
+END
+
+// 5. Re-offer after "not yet": at the next rest.
+IF
+  Global("IS#RivTalk","GLOBAL",2)
+  Global("IS#I2Rested","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#RivTalk","GLOBAL",1)
+END
+
+// 6. Start the choice talk.
+IF
+  Global("IS#RivTalk","GLOBAL",1)
+  Global("IS#RivFreeze","GLOBAL",1)
+  InParty(Myself)
+  InParty("%is_elara_dv%")
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue("%is_elara_dv%")
+  IsValidForPartyDialogue(Player1)
+  CombatCounter(0)
+  !See([ENEMY])
+  !AreaCheck("AR6200")
+THEN
+  RESPONSE #100
+    StartDialogueNoSet(Player1)
+END
+
 // Invitation 6 can only start on a rest outside AR6200 (the night block). One
 // left ready (17 or 19) when the party reaches the final battle's area goes
 // back to waiting (odd - 1), so it never blocks the other tracks there. No
@@ -559,22 +672,6 @@ THEN
     SetGlobal("IS#I25Rom","GLOBAL",%is_i25_rom_done%)
 END
 
-// A left-over IS#JokeNow (see the joke blocks at the end): the joke's dialogue
-// did not open. Drop it as soon as a talk is ready or the romance is frozen,
-// and in any case once IS#JokeLatch runs out (long enough for her to walk up),
-// so it can never take a later click or another talk's place. Above every
-// block that raises or starts a talk; Continue(), so nothing waits a pass.
-IF
-  Global("IS#JokeNow","GLOBAL",1)
-  OR(24)
-    Global("IS#I2RomFreeze","GLOBAL",1)
-    RealGlobalTimerExpired("IS#JokeLatch","GLOBAL")
-%is_i25_joke_ready%THEN
-  RESPONSE #100
-    SetGlobal("IS#JokeNow","GLOBAL",0)
-    Continue()
-END
-
 // =============================================================================
 // RAISE BLOCKS, highest priority first:
 //   1. ToB reconciliation  (IS#I25Recon 2 -> 1)
@@ -711,6 +808,7 @@ IF
   RealGlobalTimerExpired("IS#I25Timer","GLOBAL")
   Global("IS#I2RomActive","GLOBAL",1)
   Global("IS#I2RomFreeze","GLOBAL",0)
+  Global("IS#RivFreeze","GLOBAL",0)
   Global("IS#I2RomTurn","GLOBAL",0)
   OR(2)
     Global("IS#I25Rom","GLOBAL",0)
@@ -726,6 +824,7 @@ IF
   RealGlobalTimerExpired("IS#I25Timer","GLOBAL")
   Global("IS#I2RomActive","GLOBAL",1)
   Global("IS#I2RomFreeze","GLOBAL",0)
+  Global("IS#RivFreeze","GLOBAL",0)
   Global("IS#I2RomTurn","GLOBAL",0)
   Global("IS#I25Rom","GLOBAL",4)
   OR(4)
@@ -744,6 +843,7 @@ IF
   RealGlobalTimerExpired("IS#I25Timer","GLOBAL")
   Global("IS#I2RomActive","GLOBAL",1)
   Global("IS#I2RomFreeze","GLOBAL",0)
+  Global("IS#RivFreeze","GLOBAL",0)
   Global("IS#I2RomTurn","GLOBAL",0)
   Global("IS#I25Rom","GLOBAL",6)
   Global("IS#I2Inv5","GLOBAL",0)
@@ -757,6 +857,7 @@ IF
   RealGlobalTimerExpired("IS#I25Timer","GLOBAL")
   Global("IS#I2RomActive","GLOBAL",1)
   Global("IS#I2RomFreeze","GLOBAL",0)
+  Global("IS#RivFreeze","GLOBAL",0)
   Global("IS#I2RomTurn","GLOBAL",0)
   Global("IS#I25Rom","GLOBAL",8)
   Global("IS#I2Inv5","GLOBAL",2)
@@ -772,6 +873,7 @@ IF
   RealGlobalTimerExpired("IS#I25Timer","GLOBAL")
   Global("IS#I2RomActive","GLOBAL",1)
   Global("IS#I2RomFreeze","GLOBAL",0)
+  Global("IS#RivFreeze","GLOBAL",0)
   Global("IS#I2RomTurn","GLOBAL",0)
   Global("IS#I25Rom","GLOBAL",10)
   Global("IS#I2Inv5","GLOBAL",1)
@@ -785,6 +887,7 @@ IF
   RealGlobalTimerExpired("IS#I25Timer","GLOBAL")
   Global("IS#I2RomActive","GLOBAL",1)
   Global("IS#I2RomFreeze","GLOBAL",0)
+  Global("IS#RivFreeze","GLOBAL",0)
   Global("IS#I2RomTurn","GLOBAL",0)
   Global("IS#I25Rom","GLOBAL",12)
   GlobalGT("Chapter","GLOBAL",%is_ch_8%)
@@ -798,6 +901,7 @@ IF
   RealGlobalTimerExpired("IS#I25Timer","GLOBAL")
   Global("IS#I2RomActive","GLOBAL",1)
   Global("IS#I2RomFreeze","GLOBAL",0)
+  Global("IS#RivFreeze","GLOBAL",0)
   Global("IS#I2RomTurn","GLOBAL",0)
   Global("IS#I25Rom","GLOBAL",14)
   GlobalGT("Chapter","GLOBAL",%is_ch_9%)
@@ -814,6 +918,7 @@ IF
   RealGlobalTimerExpired("IS#I25Timer","GLOBAL")
   Global("IS#I2RomActive","GLOBAL",1)
   Global("IS#I2RomFreeze","GLOBAL",0)
+  Global("IS#RivFreeze","GLOBAL",0)
   Global("IS#I2RomTurn","GLOBAL",0)
   Global("IS#I25Rom","GLOBAL",16)
   GlobalGT("Chapter","GLOBAL",%is_ch_9%)
@@ -829,6 +934,7 @@ IF
   RealGlobalTimerExpired("IS#I25Timer","GLOBAL")
   Global("IS#I2RomActive","GLOBAL",1)
   Global("IS#I2RomFreeze","GLOBAL",0)
+  Global("IS#RivFreeze","GLOBAL",0)
   Global("IS#I2RomTurn","GLOBAL",0)
   Global("IS#I25Rom","GLOBAL",18)
   Global("IS#I2Inv6","GLOBAL",2)
@@ -844,6 +950,7 @@ IF
   RealGlobalTimerExpired("IS#I25Timer","GLOBAL")
   Global("IS#I2RomActive","GLOBAL",1)
   Global("IS#I2RomFreeze","GLOBAL",0)
+  Global("IS#RivFreeze","GLOBAL",0)
   Global("IS#I2RomTurn","GLOBAL",0)
   Global("IS#I25Rom","GLOBAL",20)
   Global("IS#I2Inv6","GLOBAL",1)
@@ -1035,6 +1142,7 @@ IF
   RealGlobalTimerExpired("IS#JokeTimer","GLOBAL")
   Global("IS#I2RomActive","GLOBAL",1)
   Global("IS#I2RomFreeze","GLOBAL",0)
+  Global("IS#RivFreeze","GLOBAL",0)
   OR(2)
     Global("IS#I2Inv3","GLOBAL",1)
     Global("IS#I2Inv6","GLOBAL",1)

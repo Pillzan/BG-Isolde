@@ -1002,6 +1002,10 @@ def track_of(s, V):
 def play(fname, V, L, ctx, pick, eff, A, log, visits):
     c = lambda f: dict(ctx, me=OWNER[f], neutral=A['neutral'] if f == 'IS#ALDT' else True)
     es = [s for s in S.values() if s['file'] == fname and s['trig'].strip() and ev(s['t'], V, L[OWNER[fname]], c(fname))]
+    # The rivalry talk (IS#RivTalk 1, appended after every other talk) waits for
+    # a talk that is ready at the same time: the engine takes the first state.
+    if len(es) == 2 and sum(1 for s in es if pos("IS#RivTalk", 1, s['trig'])) == 1:
+        es = [s for s in es if not pos("IS#RivTalk", 1, s['trig'])]
     if len(es) != 1:
         return "a talk was started with %d matching %s states (IS#I25Friend %d, IS#I25Ald %d, IS#I25Recon %d)" % (
             len(es), fname, V.get(FR, 0), V.get(ALD, 0), V.get(RC, 0))
@@ -1020,6 +1024,15 @@ def play(fname, V, L, ctx, pick, eff, A, log, visits):
             tr = tt[0]
         run_actions(tr['act'], V, L, OWNER[st['file']], eff, A)
         if tr['goto'] is None: return None
+        if tr['goto'][0] == 'ED#E25J':
+            # Elara's side is not simulated. Her one line after the opening
+            # leads to the ask state of the current IS#RivDefer (three, in
+            # file order); her farewells end the talk.
+            asks = sorted(k for k, s in S.items() if s['file'] == fname and any('IS#RivChoice' in x['act'] for x in s['tr']))
+            if pos("IS#RivTalk", 1, st['trig']) and len(asks) == 3:
+                st = S[asks[min(V.get("IS#RivDefer", 0), 2)]]
+                continue
+            return None
         if tr['goto'] not in S: return "%s state %d leads to a missing state %s" % (st['file'], st['n'], tr['goto'])
         st = S[tr['goto']]
     return "a talk loops"
@@ -1108,7 +1121,8 @@ def check_end(name, init, V, eff, log):
     fa = {1: 1, 3: 1, 4: 3 if unres else init["IS#Faith"], 2: 2 if unres else init["IS#Faith"]}.get(e)
     if fa is not None and V.get("IS#Faith", 0) != fa:
         fail("%s: IS#Faith %d after IS#I25End %d, expected %d" % (name, V.get("IS#Faith", 0), e, fa))
-    if against and init.get("IS#I2RomActive") == 1 and not V.get('_set_IS#I2RomFreeze'):
+    # (Not when the rivalry choice has ended her romance first: IS#I2RomActive 5.)
+    if against and init.get("IS#I2RomActive") == 1 and V.get("IS#RivChoice", 0) not in (1, 3) and not V.get('_set_IS#I2RomFreeze'):
         fail("%s: a choice against her wish with the romance active does not freeze it" % name)
     for t in log:
         if t[0] == 'ald' and t[1] == 1:
@@ -1174,6 +1188,7 @@ WISH = [(0, 0, 0), (0, 1, 2), (0, 3, 1), (1, 0, 0), (2, 0, 0)]           # IS#I2
 combos = list(itertools.product([0, 7, 19, 20], [0, 13, 30, 59, 62], [0, 3, 5, 6], RECON, [0, 1, 4], [0, 1], [0, 1, 2]))
 INVP = list(itertools.product(range(4), repeat=4))                       # SoA invitations 1-4: 0, 1, 2 or 3
 OTHERS = [None, "AerieRomanceActive", "ED#E2RomActive", "HexxatRomanceActive", None]
+riv_ended, riv_choice = 0, {}
 for i, (f, r, af, (rc, fz, ag), act, turn, oth) in enumerate(combos):
     wi = WISH[i % len(WISH)]
     V = {"IS#I2Friend": f, "IS#I2Rom": r, "IS#I2After": af, "IS#I2Recon": rc, "IS#I2RomFreeze": fz, "IS#I2Against": ag,
@@ -1204,8 +1219,17 @@ for i, (f, r, af, (rc, fz, ag), act, turn, oth) in enumerate(combos):
         if e[0] == 'friend' and ((e[1] in (7, 9) and e[2] < 9) or (e[1] in (11, 13) and e[2] < 10)):
             fail("%s: friendship talk %d played in Chapter %d" % (name, (e[1] + 1) // 2, e[2]))
     check_end(name, init, V, eff, log)
-    check_rom(name, init, V, log)
+    # With Elara's romance active too, the player may end Isolde's romance in
+    # the rivalry talk (IS#RivChoice 1 or 3: IS#I2RomActive 5, no more items).
+    if V.get("IS#RivChoice", 0) in (1, 3):
+        if V.get(RACT) != 5 or V.get(ROM) != ROM_DONE: fail("%s: the rivalry choice %d left IS#I2RomActive %d, IS#I25Rom %d" % (name, V["IS#RivChoice"], V.get(RACT, 0), V.get(ROM, 0)))
+        riv_ended += 1
+    else:
+        check_rom(name, init, V, log)
+    if V.get("IS#RivChoice", 0): riv_choice[V["IS#RivChoice"]] = riv_choice.get(V["IS#RivChoice"], 0) + 1
 print("tob simulator: %d carry-over combinations" % len(combos))
+print("tob simulator: rivalry choices %s" % riv_choice)
+if len(riv_choice) != 3: fail("the simulator never played all three rivalry choices (%s)" % riv_choice)
 # Every quest outcome, wish, faith and reply: a single path through every talk,
 # talk 1's unresolved opening exactly when the quest is unresolved, and every
 # branch of Aldren's follow-up (Acceptance also with an attack on Aldren).
@@ -1494,7 +1518,7 @@ PY
 # top of AR6200.BCS that are mutually exclusive and, with her in the party,
 # exhaustive: no romance goes by IS#Faith (0 and 1 = EP1, 2 = EP2, 3 = EP3), an
 # active romance by IS#Faith (A = 0 or 1, B = 2, C = 3) and PlayerChoseEssence
-# (0 = EP4x, 1 = EP5x). IS#I2RomActive 2 and 4 count as no romance. IS#EP4 and
+# (0 = EP4x, 1 = EP5x). IS#I2RomActive 2, 4 and 5 count as no romance. IS#EP4 and
 # IS#EP5 without a suffix must not exist.
 for n in IS#EP1 IS#EP2 IS#EP3 IS#EP4A IS#EP4B IS#EP4C IS#EP5A IS#EP5B IS#EP5C; do
   f="$OVR/$n.2DA"
@@ -1632,5 +1656,18 @@ fi
 # --- Romance jokes (joke-gate.py) -------------------------------------------
 python3 -I "$REPO_DIR/tools/tests/joke-gate.py" dlg "$WORK/out/IS#I25J.d" "$REPO_DIR/IS_Isolde/tra/english/bg2_jokes.tra" 1 || FAILED=1
 python3 -I "$REPO_DIR/tools/tests/joke-gate.py" baf "$WORK/out/IS#I225.baf" tob || FAILED=1
+
+# --- Elara-Isolde rivalry (rivals-gate.py): ToB freeze and the choice talk ---------
+# Elara's ToB files exist only with her ToB component (ED#E25B.DLG is the test
+# lib/tob.tpa uses); without it the rivalry is not compiled and nothing is checked.
+if [ -f "$OVR/ED#E25B.DLG" ]; then
+  for f in ED#E25J.DLG ED#E225.BCS; do
+    [ -f "$OVR/$f" ] || { echo "check: override/$f missing"; FAILED=1; continue; }
+    cp "$OVR/$f" "$WORK/out/"
+    (cd "$WORK" && "$WEIDU" --use-lang en_US --out out --no-exit-pause "out/$f" >/dev/null 2>&1 </dev/null)
+  done
+  python3 -I "$REPO_DIR/tools/tests/rivals-gate.py" baf-tob "$WORK/out/IS#I225.baf" "$WORK/out/ED#E225.baf" || FAILED=1
+  python3 -I "$REPO_DIR/tools/tests/rivals-gate.py" dlg-tob "$WORK/out/IS#I25J.d" "$WORK/out/ED#E25J.d" IS#I25J ED#E25J || FAILED=1
+fi
 
 exit $FAILED

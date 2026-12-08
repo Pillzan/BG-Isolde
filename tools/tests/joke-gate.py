@@ -199,6 +199,8 @@ def check_baf(path, track):
         fail("IS#JokeNow is not cleared when IS#JokeLatch runs out")
     if not cleared(latched({"IS#I2RomFreeze": 1})):
         fail("IS#JokeNow is not cleared when the romance freezes")
+    if track == "tob" and not cleared(latched({"IS#RivFreeze": 1})):
+        fail("IS#JokeNow is not cleared when the rivalry freezes")
     for name, vals in ready.items():
         for v in vals:
             if not cleared(latched({name: v})):
