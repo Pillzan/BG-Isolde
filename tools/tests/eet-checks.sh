@@ -343,10 +343,23 @@ arc_player_states "$O/IS#I2B.d" 20 3 'IsValidForPartyDialogue("IS#ISOL")' 'See("
 arc_player_states "$O/IS#I2B.d" 30 2 'IsValidForPartyDialogue("IS#ISOL")' 'See("IS#ISOL")' '!StateCheck("IS#ISOL",STATE_SLEEPING)' 'CombatCounter(0)' '!See([ENEMY])' 'RealGlobalTimerExpired("IS#ArcTimer","GLOBAL")' || FAILED=1
 arc_timer "$O/IS#I2B.d" 20 3 || FAILED=1
 arc_timer "$O/IS#I2B.d" 30 2 || FAILED=1
-for f in BKELDOR BVALYGA BNALIA BANOMEN BCERND BMAZZY; do arc_min_gate "$O/$f.d" 20 || FAILED=1; done
+arc_player_states "$O/IS#I2B.d" 40 2 'IsValidForPartyDialogue("IS#ISOL")' 'See("IS#ISOL")' '!StateCheck("IS#ISOL",STATE_SLEEPING)' 'CombatCounter(0)' '!See([ENEMY])' 'RealGlobalTimerExpired("IS#ArcTimer","GLOBAL")' || FAILED=1
+arc_timer "$O/IS#I2B.d" 40 2 || FAILED=1
+for f in BKELDOR BVALYGA BNALIA BANOMEN BCERND BMAZZY BHAERDA BJAN BMINSC BAERIE; do arc_min_gate "$O/$f.d" 20 || FAILED=1; done
+(ACB_SOA=1; export ACB_SOA; arc_companion_banters 39 "$O/BHAERDA.d" Haerdalis 1 "$O/BJAN.d" Jan 1 "$O/BMINSC.d" Minsc 1 "$O/BVALYGA.d" Valygar 2 "$O/BAERIE.d" Aerie 1) || FAILED=1
 (ACB_SOA=1; export ACB_SOA; arc_companion_banters 19 "$O/BKELDOR.d" Keldorn 1 "$O/BVALYGA.d" Valygar 1 "$O/BNALIA.d" Nalia 1) || FAILED=1
 (ACB_SOA=1; export ACB_SOA; arc_companion_banters 29 "$O/BANOMEN.d" Anomen 1 "$O/BCERND.d" Cernd 1 "$O/BMAZZY.d" Mazzy 1) || FAILED=1
 arc_soa_text "$REPO_DIR/IS_Isolde/tra/english/bg2_arc.tra" || FAILED=1
+# Elara banters 9 (Isolde opens) and 10 (Elara opens) of the IS#I2BElara track:
+# never while both romances with the player are active.
+for pair in "IS#I2B 8" "ED#E2B 9"; do
+  set -- $pair
+  /usr/bin/perl -0777 -e '
+    local $/; my $t = <STDIN>; my $v = $ARGV[0]; my @m;
+    while ($t =~ /^IF (?:WEIGHT #-?\d+ [^~]*)?~([^~]*)~ THEN BEGIN\b/mg) { my $x = $1; push @m, $x if $x =~ /(?<!!)Global\("IS#I2BElara","GLOBAL",$v\)/ }
+    exit 1 unless @m == 1 && $m[0] =~ /OR\(2\)/ && index($m[0], q{!Global("IS#I2RomActive","GLOBAL",1)}) >= 0 && index($m[0], q{!Global("ED#E2RomActive","GLOBAL",1)}) >= 0' "$2" < "$O/$1.d" ||
+    { echo "check: Elara banter $(($2 + 1)) ($1): not exactly one opening state gated off while both romances are active"; FAILED=1; }
+done
 
 [ "$FAILED" = 0 ] && echo "eet-checks: all checks passed"
 exit $FAILED

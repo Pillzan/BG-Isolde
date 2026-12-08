@@ -3,13 +3,13 @@
 // exists (lib/bg2.tpa), with EVALUATE_BUFFER, after banters.d has created
 // IS#I2B.
 //
-// Eight banters in a fixed order, continuing their BG1 friendship; they
+// Ten banters in a fixed order, continuing their BG1 friendship; they
 // alternate who opens. Isolde's openings live in her banter file IS#I2B,
 // Elara's openings are appended to Elara's SoA banter file ED#E2B, so each
 // fires when the engine picks the one who speaks first. Elara's script name
 // is ED#E2.
 //
-//   IS#I2BElara       banters played, 0-8
+//   IS#I2BElara       banters played, 0-10
 //   IS#I2BElaraTimer  real-time delay between them (%is_banter_delay% s),
 //                     restarted by every opening line
 //
@@ -17,7 +17,11 @@
 // counters or IS#I2TalkTimer (bg2/baf/IS#I2.baf). Banters 1-6 can happen
 // any time; 7 (faith after the quest) waits until the quest is resolved
 // (IS#Faith set) or Chapter 4, so the sequence can never stall for good,
-// and 8 follows it.
+// and 8 follows it. 9 (a stone for the paupers' field, following banter 4) waits
+// for Chapter 5 and 10 (an hour of being no use) follows it; neither plays while
+// both romances with the player are active (IS#I2RomActive 1 and ED#E2RomActive
+// 1), and neither touches Elara's standing in her order, so they hold for a squire
+// (ED#E2Quest 2) and for a fallen paladin (3) alike.
 //
 // Flavour: ED#E2Quest 3 = Elara lost her hearing and fell; IS#I2Quest (the
 // Unquiet Dead); IS#Faith (1 Jergal, 2 Kelemvor, 3 doubt); both romances with
@@ -183,4 +187,46 @@ RealGlobalTimerExpired("IS#I2BElaraTimer","GLOBAL")~ THEN ~ED#E2B~ is_i2_elara8
   == ~IS#I2B~ @3457
   == ~ED#E2B~ @3458
   == ~IS#I2B~ @3459
+EXIT
+
+// --- 9 (Isolde opens): a stone for the paupers' field --------------------------
+// Follows banter 4. Not while both romances with the player are active.
+CHAIN IF ~IsValidForPartyDialogue("%is_elara_dv%")
+See("%is_elara_dv%")
+GlobalGT("Chapter","GLOBAL",%is_ch_4%)
+Global("IS#I2BElara","GLOBAL",8)
+RealGlobalTimerExpired("IS#I2BElaraTimer","GLOBAL")
+OR(2)
+  !Global("IS#I2RomActive","GLOBAL",1)
+  !Global("ED#E2RomActive","GLOBAL",1)~ THEN ~IS#I2B~ is_i2_elara9
+  @8100 DO ~%is_i2_banter_next%~
+  == ~ED#E2B~ @8101
+  == ~IS#I2B~ @8102
+  == ~ED#E2B~ @8103
+  == ~IS#I2B~ @8104
+  == ~ED#E2B~ @8105
+  == ~IS#I2B~ @8106
+  == ~ED#E2B~ @8107
+  == ~IS#I2B~ @8108
+EXIT
+
+// --- 10 (Elara opens): an hour of being no use ---------------------------------
+// Not while both romances with the player are active.
+CHAIN IF ~IsValidForPartyDialogue("%is_dv%")
+See("%is_dv%")
+Global("IS#I2BElara","GLOBAL",9)
+RealGlobalTimerExpired("IS#I2BElaraTimer","GLOBAL")
+OR(2)
+  !Global("IS#I2RomActive","GLOBAL",1)
+  !Global("ED#E2RomActive","GLOBAL",1)~ THEN ~ED#E2B~ is_i2_elara10
+  @8110 DO ~%is_i2_banter_next%~
+  == ~IS#I2B~ @8111
+  == ~ED#E2B~ @8112
+  == ~IS#I2B~ @8113
+  == ~ED#E2B~ @8114
+  == ~IS#I2B~ @8115
+  == ~ED#E2B~ @8116
+  == ~IS#I2B~ @8117
+  == ~ED#E2B~ @8118
+  == ~IS#I2B~ @8119
 EXIT

@@ -1,6 +1,10 @@
-// Life arc, stages 3 and 4 (SoA): five banters with the player (IS#I2B,
-// bg2/dlg/arc.d) and six with companions (Keldorn, Valygar, Nalia, Anomen, Cernd
-// and Mazzy; each opens in the companion's own banter file). Range @7600-@7899.
+// Life arc, stages 3-5 (SoA): seven banters with the player (IS#I2B,
+// bg2/dlg/arc.d) and eleven with companions (stage 3: Keldorn, Valygar, Nalia;
+// stage 4: Anomen, Cernd, Mazzy; stage 5: Haer'Dalis, Jan, Minsc, Valygar again,
+// Aerie; each opens in the companion's own banter file), plus two friendship
+// banters with Elara (bg2/dlg/elara.d, IS#I2BElara 8 and 9). Range @7600-@8199:
+// stage 3-4 @7600-@7899, stage 5 player @7900-@7919, stage 5 companions
+// @7940-@8039, Elara @8100-@8119.
 // The player banters have an opening, a question that ends in three replies (one
 // serious, one teasing, one light) and her three answers.
 // People of her Athkatla life named here, and nowhere else in the mod: Wenna (the
@@ -116,3 +120,105 @@
 @7803 = ~I stand at the back of things. Funerals. Doors. I learned it as a girl: to see everything and be in the way of nothing. You stand in front. We are doing the same work from opposite ends of the same room.~
 @7804 = ~Then you will see what I miss, and I will take what comes toward you. That is not a bad arrangement. (A small, fierce smile.) Do not mistake my height for my opinion of it. My opinion is a good deal larger.~
 @7805 = ~Noted, and accepted. I will stand where I can see you, Mazzy, and tell you when I dislike what I see.~
+
+// --- Stage 5, banter 1 (IS#Arc 40): a line with a season on it ---
+// Her first plan for her own life: not shared, nothing with the player in it.
+// Builds on Wenna (banter 20) and her grandson. Holds for every romance state.
+@7900 = ~(She holds a sheet of paper at arm's length, as one holds a bill.) A letter came from Wenna by a carter, written out by her grandson in a hand like a spider in boots. It says her bun has never been given to anyone, and that the recipe goes to whoever turns up at the oven before dawn every morning for a year. It says she has watched me repay the first bun for eighteen years, and that she would like to see what I do with the second.~
+@7901 = ~So I wrote a line on this page, <CHARNAME>, and I cannot decide whether it is ridiculous. It has a season in it. Not "tonight", not "by the tenday": a season, and a year, and a thing I want at the end. In the spring after next I shall learn to make a bun. Every plan I have made since I was seventeen carried someone else's date. A vigil, a burial, an errand from a priest. This is the first one where the date is mine and the thing at the end is something I would simply like to have. I am unreasonably nervous, as if the paper might change its mind.~
+@7902 = ~You have the look of someone who has thought about this for longer than a season, so tell me: what would you put on a line like that, if the thing at the end had to be something you wanted, and not something that needed doing?~
+@7903 = ~A quiet year somewhere I want to be. I have never let myself write that down.~
+@7904 = ~A recipe that begins at four in the morning is not a hobby. It is a penance.~
+@7905 = ~Does Wenna know how bad you intend to be at it?~
+@7906 = ~Then write it down and put a season next to it. The wish behaves better once it has a date. I will say only that mine is not grand. I should like to be good at something that is eaten the same day. (A faint smile.) Everything else I do is kept.~
+@7907 = ~(A dry breath.) Penance is for people who regret something, and I regret one bun. Four in the morning is the hour I have been awake at all my life. Nobody has ever before offered me an oven to stand beside in it.~
+@7908 = ~She does. She has made a list of my faults in advance, in the grandson's hand, and it is long. The first is that I will want to apologize to the dough. The second is that I count the ovens. She has given me a year to improve, and I find I intend to use it.~
+
+// --- Stage 5, banter 2 (IS#Arc 41): the cheese ---
+// Builds on Tobin's family and his daughter (banters 21, 22 and 31). Past tense:
+// she is not in Athkatla now, so it holds wherever the party is.
+@7910 = ~I have done something foolish with money, <CHARNAME>, and I mean to enjoy telling you. I bought a wheel of cheese. A large one, hard-rinded, from a dairyman who swore on his mother that it must not be touched for four years. I left it in Tobin's cellar, marked in chalk with my name and the year, and his daughter has appointed herself its guard. She has a stick.~
+@7911 = ~Do you see what I did? I paid in advance for a pleasure that is four years off, the shop kept the coin, and the cheese will go on ripening whether I am there or not. The dairyman asked, very kindly, whether I would like a younger wheel in case I was "away". I said no. It is the first bet I have placed on my own future without hedging, and it is a cheese.~
+@7912 = ~Four years is nothing to me, and it is also longer than I have ever waited for anything I wanted. So tell me, <CHARNAME>: what would you buy that only ripens if you trust yourself to come back for it?~
+@7913 = ~A cask of something strong, for the day this is over.~
+@7914 = ~You have bought a cheese on credit against your own survival. It is the most reckless thing I have heard you do.~
+@7915 = ~Does the cheese get a say in who is allowed to eat it?~
+@7916 = ~Then you have given your future self an errand. It is the kindest thing one can do for a stranger. I shall expect to be told the vintage.~
+@7917 = ~(A startled laugh.) Reckless would have been two wheels. I was talked out of the second by a six-year-old with a stick, who said one cheese was a plan and two was a hoard. I have thought about that remark more than I would like.~
+@7918 = ~The cheese gets no vote, but Tobin's daughter has taken one on the matter, and the result is that she eats it. I have accepted the outcome. She has the stick, and the better argument.~
+
+// --- Stage 5, Haer'Dalis (Haer'Dalis opens): the chorus, and a part with no lines ---
+// Self-contained: holds whether or not the player banters 40-41 have played.
+@7940 = ~Ah, my dark and tidy muse. I have been writing you a part for weeks, and you have ruined it. Every tale I know of a grave-keeper ends at the grave. Yet here you sit, buying things that spoil.~
+@7941 = ~You are welcome to the graveside scenes, Haer'Dalis. I can recommend a good one, with a lantern. I do not see what is wrong with my buying a loaf.~
+@7942 = ~It is not the loaf, it is the planning that offends me! A woman who writes things down with a season beside them is a woman with a second act, and I do not know what happens in it. In Sigil the chorus is the best part of any play: the neighbour who passes the window, the baker who says the kettle is on. They never die in the fifth act. They were never promised one.~
+@7943 = ~A chorus. (She weighs it.) I have stood at the front of other people's last scenes for ten years. I should like, for once, to be somebody with no lines at all, who comes in at the edge of the stage, eats something, and leaves.~
+@7944 = ~No lines! (He clutches his chest.) It is the most subversive ambition I have ever heard, and I intend to steal it. But I warn you, my dear: the audience will want a villain in the second act. Audiences are dreadful that way.~
+@7945 = ~Then give them one who is dull and keeps a shop. I will not be written into anything with a prophecy in it.~
+@7946 = ~A kettle, a window, a shop with no prophecy. (He is already scribbling.) Revolutionary. I shall call it "The Quiet Neighbour", and you will hate the reviews.~
+
+// --- Stage 5, Jan (Jan opens): a plan or a scheme ---
+@7960 = ~Isolde! A word, a gnome and a priestess, a most promising partnership. I have seen you at the edge of the camp writing things down with the look people get when they do sums on the future. Now, my cousin Reggie also made plans. Reggie's plan involved a small windmill, a very large turnip, and a loan against a cathedral roof. Eleven minutes later, there was no windmill.~
+@7961 = ~I am sorry for the windmill. What I have is a good deal smaller than Reggie's, and I am not sure it is a plan at all. How would a person tell the difference between a plan and a scheme? You seem the one to ask.~
+@7962 = ~Ha! The expertise! It is simple. If it needs a cousin, it is a scheme. If it needs an ordinary morning and a clean kettle, it is a plan. Schemes are more fun. Plans pay in porridge.~
+@7963 = ~Mine needs a morning, a clean kettle, and a great deal of flour. No cousins, thank the Scribe.~
+@7964 = ~Then it is a plan, and I congratulate you, and I regret it. A plan has one way of going wrong, which is slowly. A scheme goes wrong in dozens of lively ways, and each one makes a story. Tell me when it goes wrong, and I will see whether I can fit a cousin in.~
+@7965 = ~If it goes wrong slowly, I shall have plenty of time to write to you. I will put your name at the top of the list of people who are not to be involved.~
+@7966 = ~The top! Do you hear that? I am first on a list. Nobody has put me first on a list since a magistrate in a town I am not allowed to name.~
+
+// --- Stage 5, Minsc (Minsc opens): a sunflower seed and a promise with a date ---
+@7980 = ~Isolde! Boo says you are carrying a pot in your pack, and in the pot is dirt, and in the dirt is nothing. Minsc says this is a great mystery. Boo says it is a seed. Boo is right. Why does the quiet priestess carry a seed?~
+@7981 = ~Boo has sharper eyes than most rangers I know. It is a sunflower seed, Minsc. A farmer's wife in the market pressed it on me and said it forgives neglect. I have never grown anything. I buried things for a living, and it is a very different trade.~
+@7982 = ~A sunflower! Boo loves sunflower seeds above all things but Minsc. It follows the sun with its whole face, and when the sun is gone it stands in the dark and waits, because it knows the morning will come back. This is how a good hero greets the day.~
+@7983 = ~It is a plant that does as it is told, then. I could manage that.~
+@7984 = ~No! It does as IT pleases, and the sun is merely very persuasive. You water it, and stand back, and when it is as tall as Minsc, Boo will have the first seed. This is the oldest bargain in the world.~
+@7985 = ~That is a promise with a date on it, and I am out of practice with those. A summer, then. (A pause.) I think I can keep a summer.~
+@7986 = ~Minsc will keep it too, and Boo will remind us both. Boo is relentless, and sometimes hungry. Go forth and water!~
+
+// --- Stage 5, Valygar (Valygar opens): a cabin with a window ---
+// The second banter with Valygar (the first is stage 3, @7720). No ancestry.
+@8000 = ~Priestess. A matter of timber. I priced a cabin yesterday: a trapper's lease in the hills, two rooms, a stove, a single window. Do not look at me like that. I only priced it.~
+@8001 = ~You priced it. You, who sleep on bare ground to prove that you can. (A pause, and she is not teasing.) Did you ask about the window?~
+@8002 = ~I asked which way it looks. East, the man said. I did not think I would care.~
+@8003 = ~You care. I have a page of my own with a door drawn on it, and I drew the door twice, because the first one was too near the road.~
+@8004 = ~(He considers it, as he would a track.) A shelter should have two. One to come in by, and one to leave by in a hurry. That is how I was taught to build, and it is how I have lived.~
+@8005 = ~Then I shall give mine a second door, and keep a chair beside the first. I find the chair is the part I care about.~
+@8006 = ~A chair by a door is what a man sets out when he wants to be spoken to. (A pause.) Tell no one I asked about a window.~
+@8007 = ~I keep records for the dead, Valygar. They are very poor gossips, and so am I.~
+
+// --- Stage 5, Aerie (Aerie opens): a list with two lines ---
+@8020 = ~Isolde? Um... may I ask you something small? I have been trying to write down what I want, and I only have two lines. "A sky I can see all of." And "a bed that stays where it is." It is such a short list. I think it is meant to be longer, and I do not know where the rest of it goes.~
+@8021 = ~It is a good list, Aerie. Better than good: both lines are things you can check on waking. Mine had one line until lately, in bad handwriting, and I did not believe it.~
+@8022 = ~How did you make yourself believe it?~
+@8023 = ~I did not. I put a season next to it and let the calendar do the believing. It is the cheapest sort of faith there is. You write "spring", and spring comes whether you trust it or not.~
+@8024 = ~Spring. (A small, shy smile.) I could put "spring" next to "sky". Do you think the list will fill in, Isolde? Or will it stay two lines forever?~
+@8025 = ~It will fill. A list is like an inn: a room that is plainly kept draws guests. Things will drift in, and you will not be able to say when. Only keep it clean, and put a date on it.~
+@8026 = ~Then I will keep it clean. Thank you. I think... I think I will write it tonight, before I lose my nerve.~
+
+// --- Elara friendship 9 (IS#I2BElara 8, Isolde opens): a stone for the paupers' field ---
+// Follows Elara banter 4 (@3360-@3369: "I'll keep a little back, for a stone";
+// "your coin, my chisel"). Nothing about her order or the hearing, so it holds
+// for a squire and for a fallen paladin. Not while both romances are active.
+@8100 = ~Elara. Hold out your hands, and do not ask what it is until they are full. (She sets a slab of grey stone, the size of a prayer book, into Elara's palms.) You kept a little back, for a stone. I took it, and bought the slab, and I have been cutting it in the evenings after the watch.~
+@8101 = ~(She tilts it toward the lamp and reads aloud, slowly.) "Known to Jergal. Remembered by two." (She looks up.) Two?~
+@8102 = ~You and I. I cut it before I asked, which was presumptuous. If you object, I will take a chisel to the second line and call it weather.~
+@8103 = ~Do not touch a letter of it. (Her voice is not quite steady.) I kept thinking I ought to find the names. A whole field of people, and not one name to give them. But you were right, there are none, and so this is simply true, and written plainly.~
+@8104 = ~True is the only thing a stone is good for. People will bring flowers and say too much; the stone must hold its tongue and keep to the facts. That one is short, which is the best thing I have ever said in granite.~
+@8105 = ~Where will it go? We cannot stand it up in a trench.~
+@8106 = ~At the head of the field, by the gate where the carts turn. A sexton there owes me a favour and a bad winter, and I intend to collect on both. Until then it rides in your pack, which is why I am giving it to you. Mine is full of gravedigging tools and ill temper.~
+@8107 = ~(She weighs it in both hands, then tucks it away as she would a sleeping child.) It is heavier than it looks.~
+@8108 = ~Words usually are. Mind the corner. It is a lovely corner, and I am attached to it.~
+
+// --- Elara friendship 10 (IS#I2BElara 9, Elara opens): an hour of being no use ---
+// Light on purpose; holds for a squire and for a fallen paladin. Not while both
+// romances are active.
+@8110 = ~Isolde, may I propose something? An hour. One, every tenday, in which neither of us is of any use to anyone. No watch, no mending, no prayers said on someone else's behalf.~
+@8111 = ~(She considers it with deep suspicion.) And what do we do with the hour?~
+@8112 = ~Nothing. I think that is the point of it. I have been trying to picture it all morning, and I can only picture myself sharpening something.~
+@8113 = ~You are right to be afraid. I tried it once, in a cemetery. By the end of the hour I had rehung a gate, dug a drain and written a stranger's will.~
+@8114 = ~Then we shall be hopeless together, which is the best way. You must stop me if I start on the armour. I will stop you if you start on anyone's will.~
+@8115 = ~Agreed. (A pause.) And one rule, or the hour will be eaten by good intentions. Nobody may say "while we are here".~
+@8116 = ~"While we are here, we might as well..." Torm preserve us, that sentence has ruined whole afternoons. Agreed. When shall we begin?~
+@8117 = ~Whenever the camp goes quiet. I shall know it by the sound of you looking for something to polish.~
+@8118 = ~(She laughs.) I shall sit on my hands.~
+@8119 = ~Do. And if anyone asks, we are in strategic council.~
