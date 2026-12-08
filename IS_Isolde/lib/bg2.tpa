@@ -220,7 +220,7 @@ CREATE CRE ~IS#I2~
   WRITE_BYTE  0x2c 79           // metal: silver
   WRITE_BYTE  0x2d 63           // minor: light grey, silver trim
   WRITE_BYTE  0x2e 136          // major: black
-  WRITE_BYTE  0x2f 1            // skin: pale
+  WRITE_BYTE  0x2f 12           // skin: light
   WRITE_BYTE  0x30 66           // leather: charcoal
   WRITE_BYTE  0x31 21           // armor: dark grey
   WRITE_BYTE  0x32 136          // hair: black
