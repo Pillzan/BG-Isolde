@@ -3,10 +3,10 @@
 
 // --- 1 (Isolde opens): how Elara looks at <CHARNAME> ---------------------------
 @7000 = ~Elara. You are doing it again.~
-@7001 = ~Doing what? I was cleaning my mace.~
+@7001 = ~Doing what? I was cleaning my sword.~
 @7002 = ~You were looking at <CHARNAME> over the top of it. For a good while. I have buried people with less patience than that.~
 @7003 = ~I was only making sure <PRO_HESHE> had eaten. Someone has to.~
-@7004 = ~Of course. A paladin's duty. I only mention it because the mace is clean, and has been since the second bell.~
+@7004 = ~Of course. Duty. I only mention it because the blade is clean, and has been since the second bell.~
 @7005 = ~(A pause, and the faint sound of a polishing cloth falling still.) And you, who never looks at anyone? You count the steps between <CHARNAME> and the door whenever <PRO_HESHE> stands up.~
 @7006 = ~I count steps because I like to know where the dead may come from. That is not the same thing at all.~
 @7007 = ~No. Of course it is not.~
@@ -41,7 +41,7 @@
 @7030 = ~May I ask you something about your god? It is a delicate matter, and I do not mean it as an insult.~
 @7031 = ~Ask. Jergal has heard worse. Mostly from people who had no time left to apologise.~
 @7032 = ~Torm teaches that a vow is a promise made to the world: to stand where you said you would, when it costs you everything. Jergal keeps books and waits. Which of us, do you think, is more likely to still be standing next to <CHARNAME> in fifty years?~
-@7033 = ~Jergal's patience is not a lesser thing than your oaths. It is only quieter. I will be there in fifty years, and in a hundred. I am the one who is always there at the end, Elara. It is my whole vocation.~
+@7033 = ~Jergal's patience is not a lesser thing than your oaths. It is only quieter. I will be there long after the rest of us are weary. I am the one who is always there at the end, Elara. It is my whole vocation.~
 @7034 = ~And I will have kept my word through every day between. A vow is not a thing you wait out. It is a thing you do, each morning, whether or not you feel like it.~
 @7035 = ~That is a fine answer, and I shall not argue with it. But I will observe that a vow is easy to keep for those who have never yet buried anyone they loved.~
 @7036 = ~(Quietly.) That was unkind.~
@@ -55,7 +55,7 @@
 @7042 = ~I have never carried a prayer into a fight in my life. I carry a very sharp opinion. It does as much damage and is lighter to carry.~
 @7043 = ~Do not fuss. (She shakes out her hand; there is blood on the knuckles.) It is nothing.~
 @7044 = ~Give me that.~
-@7045 = ~It is nothing. A scratch from the last orc. I will not waste a blessing on...~
+@7045 = ~It is nothing. A scratch from the last orc. I will not waste a salve on...~
 @7046 = ~You will waste nothing. I shall waste it. Hold still. (A soft, grey light; the skin knits.) There. I will not have <CHARNAME> see you bleeding and think I did not notice.~
 @7047 = ~...You did that to look better in <CHARNAME>'s eyes?~
 @7048 = ~I did it because you were bleeding. The rest is a happy accident, and I will thank you not to examine it too closely.~

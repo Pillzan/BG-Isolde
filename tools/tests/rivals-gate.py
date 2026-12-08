@@ -16,6 +16,10 @@
 #
 #   rivals-gate.py banter-tob IS#I25B.d ED#E25B.d   (IS#I2B.d ED#E2B.d on EET after EET_end)
 #
+# baf-noelara IS#I225.baf: run by hand on a scratch install without Elara's ToB
+# component (DEVELOPMENT.md, "Rivalry with Elara"): the freeze and start blocks
+# hold False().
+#
 # dlg-tob: the choice talk in IS#I25J (IS#I2J on EET after EET_end) and Elara's
 # join file (ED#E25J, ED#E2J after EET_end): one state with trigger
 # IS#RivTalk 1, three answers with exactly the table's actions, "not yet" only
@@ -114,6 +118,9 @@ def check_baf_tob(isolde_path, elara_path):
     preds = [
         ("unfreeze", lambda c, a: G("IS#RivFreeze", 1) in c and orlist(c, ["!" + G("ED#E2RomActive", 1), "!" + G("IS#I2RomActive", 1)])
                                   and a == ['SetGlobal("IS#RivFreeze","GLOBAL",0)', 'SetGlobal("IS#RivTalk","GLOBAL",0)']),
+        ("unfreeze-away", lambda c, a: G("IS#RivFreeze", 1) in c
+                                  and any(orlist(c, ["!InParty(Myself)", '!InParty("%s")' % e]) for e in ("ED#E2", "ED#ELARA"))
+                                  and a == ['SetGlobal("IS#RivFreeze","GLOBAL",0)']),
         ("rollback", lambda c, a: G("IS#RivFreeze", 1) in c and orlist(c, ODD) and a == ['IncrementGlobal("IS#I25Rom","GLOBAL",-1)']),
         ("freeze", lambda c, a: all(x in c for x in (G("IS#RivChoice", 0), G("IS#RivFreeze", 0), G("ED#E2RomActive", 1), G("IS#I2RomActive", 1)))
                                 and G("IS#RivFreeze", 1).replace("Global", "SetGlobal").replace(",1)", ",1)") in a
@@ -135,7 +142,22 @@ def check_baf_tob(isolde_path, elara_path):
             fail("rivals: no freeze block (%s)" % ("no %s block in IS#I225" % name if not f else "%d %s blocks in IS#I225, expected 1" % (len(f), name))); return
         idx.append(f[0])
     if idx != sorted(idx):
-        fail("rivals: the six RIVALRY blocks of IS#I225 are not in order unfreeze, rollback, freeze, ready, re-offer, start")
+        fail("rivals: the seven RIVALRY blocks of IS#I225 are not in order unfreeze, unfreeze-away, rollback, freeze, ready, re-offer, start")
+    names = [n for n, _ in preds]
+    # The freeze means both women are present, in a build that installs the rivalry:
+    # the install-time switch (is_riv_on) expands to nothing here, to False() when
+    # Elara's ToB component is missing (checked on a scratch install by hand).
+    for nm in ("freeze", "start"):
+        c = bl[idx[names.index(nm)]][0]
+        if not ("InParty(Myself)" in c and any('InParty("%s")' % e in c for e in ("ED#E2", "ED#ELARA"))):
+            fail("rivals: the %s block of IS#I225 does not need both women in the party" % nm)
+        if "False()" in c:
+            fail("rivals: the %s block of IS#I225 holds False() in a build with Elara's ToB component" % nm)
+    night = find(lambda c, a: 'SetGlobal("IS#I2RomNight","GLOBAL",1)' in a and "PartyRested()" in c)
+    if len(night) != 1:
+        fail("rivals: %d night invitation blocks, expected 1" % len(night))
+    elif G("IS#RivFreeze", 0) not in bl[night[0]][0]:
+        fail("rivals: the night invitation block lacks IS#RivFreeze 0")
     raises = find(lambda c, a: 'IncrementGlobal("IS#I25Rom","GLOBAL",1)' in a)
     if not raises:
         fail("rivals: no block of IS#I225 raises IS#I25Rom")
@@ -177,7 +199,7 @@ def states(text):
         res[int(num)] = (trig.strip(), trs)
     return res
 
-def check_dlg_tob(is_path, ed_path, is_name, ed_name):
+def check_dlg_tob(is_path, ed_path, is_name, ed_name, baf_path=None):
     ist, est = states(read(is_path)), states(read(ed_path))
     talk = [n for n, (t, _) in ist.items() if G("IS#RivTalk", 1) in t]
     if len(talk) != 1:
@@ -237,6 +259,17 @@ def check_dlg_tob(is_path, ed_path, is_name, ed_name):
     trig = ist[talk[0]][0]
     if not re.search(r'InParty\("(?:ED#E2|ED#ELARA)"\)', trig) or not re.search(r'IsValidForPartyDialogue\("(?:ED#E2|ED#ELARA)"\)', trig):
         fail("rivals: the choice talk's opening lacks InParty and IsValidForPartyDialogue for Elara")
+    # the start block's conditions imply the opening's trigger (the talk always opens when it starts)
+    if baf_path:
+        sb = [c for c, a in blocks(baf_path) if a in (["StartDialogueNoSet(Player1)"], ["StartDialogNoSet(Player1)"]) and G("IS#RivTalk", 1) in c]
+        if len(sb) != 1:
+            fail("rivals: %d start blocks for the choice talk in IS#I225, expected 1" % len(sb))
+        else:
+            norm = lambda x: re.sub(r'"(?:ED#ELARA)"', '"ED#E2"', x.strip())
+            have = {norm(x) for x in sb[0]}
+            for x in (l.strip() for l in trig.splitlines() if l.strip()):
+                if norm(x) not in have:
+                    fail("rivals: the opening condition %s of the choice talk is not in the start block's conditions" % x)
     # the talk's own path: opening -> Elara's line -> the three asks
     t_trs = ist[talk[0]][1]
     ext = [re.match(r"EXTERN ~([^~]+)~ (\d+)", x[3]) for x in t_trs]
@@ -320,10 +353,21 @@ def check_ar6200(path):
         fail("rivals: %d no-answer blocks in AR6200, expected 1" % len(fb)); return
     fc, fa = bl[fb[0]]
     want_c = {G("IS#RivChoice", 0), G("ED#E2RomActive", 1), G("IS#I2RomActive", 1)}
+    # both women must be at the Throne: the fallback ends a romance only for a pair
+    for e in ("ED#E2", "ED#ELARA"):
+        if 'InParty("%s")' % e in fc:
+            want_c.add('InParty("%s")' % e)
+    for i in ("IS#I2", "IS#ISOL"):
+        if 'InParty("%s")' % i in fc:
+            want_c.add('InParty("%s")' % i)
+    if sum(1 for x in fc if x.startswith("InParty(")) != 2:
+        fail("rivals: the no-answer block of AR6200 does not need both women in the party")
+    if fb[0] != 0:
+        fail("rivals: the no-answer block is block %d of AR6200, expected block 0" % fb[0])
     want_a = {'SetGlobal("IS#RivChoice","GLOBAL",4)', 'SetGlobal("ED#E2RomActive","GLOBAL",2)',
               'SetGlobal("IS#I2RomActive","GLOBAL",5)', 'SetGlobal("IS#RivFreeze","GLOBAL",0)',
               'SetGlobal("IS#RivTalk","GLOBAL",3)'}
-    if set(fc) != want_c or len(fc) != 3:
+    if set(fc) != want_c or len(fc) != 5:
         fail("rivals: the no-answer block of AR6200 has conditions %s" % fc)
     if set(fa) != want_a or len(fa) != 5:
         fail("rivals: the no-answer block of AR6200 has actions %s" % fa)
@@ -354,15 +398,29 @@ def check_ar6200(path):
     if any(i < fb[0] and shown(a2) for i, (c2, a2) in enumerate(bl)):
         fail("rivals: an epilogue block is above the no-answer block")
 
+def check_baf_noelara(path):
+    """IS#I225 decompiled from an install without Elara's ToB component: the freeze
+    and start blocks hold False(), so the rivalry never fires and nothing freezes."""
+    bl = blocks(path)
+    fz = [c for c, a in bl if 'SetGlobal("IS#RivFreeze","GLOBAL",1)' in a and any(x.startswith('RealSetGlobalTimer("IS#RivTimer"') for x in a)]
+    st = [c for c, a in bl if a in (["StartDialogueNoSet(Player1)"], ["StartDialogNoSet(Player1)"]) and G("IS#RivTalk", 1) in c]
+    if len(fz) != 1 or len(st) != 1:
+        fail("rivals: %d freeze and %d start blocks in IS#I225, expected 1 and 1" % (len(fz), len(st))); return
+    for nm, c in (("freeze", fz[0]), ("start", st[0])):
+        if "False()" not in c:
+            fail("rivals: without Elara's ToB component the %s block of IS#I225 has no False()" % nm)
+
 mode = sys.argv[1] if len(sys.argv) > 1 else ""
 if mode == "dlg-soa" and len(sys.argv) == 4:
     check_dlg_soa(sys.argv[2], sys.argv[3])
 elif mode == "baf-tob" and len(sys.argv) == 4:
     check_baf_tob(sys.argv[2], sys.argv[3])
+elif mode == "baf-noelara" and len(sys.argv) == 3:
+    check_baf_noelara(sys.argv[2])
 elif mode == "banter-tob" and len(sys.argv) == 4:
     check_banter_tob(sys.argv[2], sys.argv[3])
-elif mode == "dlg-tob" and len(sys.argv) == 6:
-    check_dlg_tob(*sys.argv[2:6])
+elif mode == "dlg-tob" and len(sys.argv) in (6, 7):
+    check_dlg_tob(*sys.argv[2:7])
 elif mode == "ar6200" and len(sys.argv) == 3:
     check_ar6200(sys.argv[2])
 else:

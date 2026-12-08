@@ -1306,6 +1306,36 @@ for v in (16, 17, 18, 19):
         elif not started or V.get(NIGHT) != 1 or V.get(ROM) != v - v % 2 + 1:
             fail("%s: outside AR6200 the night invitation does not start on a rest (IS#I25Rom %d)" % (name, V.get(ROM, 0)))
     cov("invitation 6 in AR6200")
+# The rivalry freeze means both women are present: with Elara's romance active
+# and nothing chosen, the freeze comes only while both are in the party, and is
+# lifted when one leaves (no one is frozen for good, no talk starts). Only
+# with Elara's ToB component (the blocks are False() otherwise).
+if any('IS#RivFreeze' in b[0] and 'False()' not in b[0] for b in blocks):
+    riv_away = 0
+    for frz in (0, 1):
+        for party in (True, False):
+            V = {"IS#I2Quest": 10, "IS#Faith": 1, "Chapter": 10, "IS#I2Summoned": 2, START: 1, "IS#I25TimerOn": 1,
+                 RACT: 1, ROM: 4, "IS#I2RomFreeze": 0, RC: 0, "IS#I2Rested": 0, ALD: 20, END_: 1, FR: 14,
+                 "ED#E2RomActive": 1, "IS#RivFreeze": frz, "IS#RivTalk": 0,
+                 INV[0]: 4, INV[1]: 4, INV[2]: 4, INV[3]: 4, INV[4]: 4, INV[5]: 4}
+            L, eff, A = {'IS#I2': {}, 'IS#ALDT': {}}, {'merc5': 0, 'aldt': 0}, {'exists': False, 'gone': False, 'neutral': True}
+            name = "rivalry freeze %d, %s" % (frz, "both in the party" if party else "one woman away")
+            started, fl = False, []
+            for n in range(20):
+                ctx = {'party': party, 'area': 'X', 'rest': False, 'me': 'IS#I2'}
+                fired = first(blocks, V, L['IS#I2'], ctx, L, 'IS#I2', eff, A)
+                if fired is None: break
+                run_actions(fired, V, L, 'IS#I2', eff, A)
+                fl.append(fired)
+                if re.search(r'StartDialog(ue)?NoSet', fired): started = True; break
+            if started and not party: fail("%s: a talk started" % name)
+            if not started and party: fail("%s: the choice talk never started" % name)
+            if V.get("IS#RivFreeze") != (1 if party else 0): fail("%s: IS#RivFreeze ends at %d" % (name, V.get("IS#RivFreeze", 0)))
+            if V.get("IS#RivChoice", 0) or V.get("ED#E2RomActive") != 1:
+                fail("%s: a choice was made or Elara's romance changed (%s)" % (name, "; ".join(" ".join(x.split())[:80] for x in fl)))
+            if not party: riv_away += 1
+    cov("rivalry: one woman away, no freeze")
+    print("tob simulator: %d rivalry presence runs" % (4 if riv_away else 0))
 print("tob simulator: %d AR6200 runs" % ar62)
 print("tob simulator coverage: " + ", ".join("%s %d" % kv for kv in sorted(COV.items())))
 
@@ -1668,7 +1698,7 @@ if [ -f "$OVR/ED#E25B.DLG" ]; then
     (cd "$WORK" && "$WEIDU" --use-lang en_US --out out --no-exit-pause "out/$f" >/dev/null 2>&1 </dev/null)
   done
   python3 -I "$REPO_DIR/tools/tests/rivals-gate.py" baf-tob "$WORK/out/IS#I225.baf" "$WORK/out/ED#E225.baf" || FAILED=1
-  python3 -I "$REPO_DIR/tools/tests/rivals-gate.py" dlg-tob "$WORK/out/IS#I25J.d" "$WORK/out/ED#E25J.d" IS#I25J ED#E25J || FAILED=1
+  python3 -I "$REPO_DIR/tools/tests/rivals-gate.py" dlg-tob "$WORK/out/IS#I25J.d" "$WORK/out/ED#E25J.d" IS#I25J ED#E25J "$WORK/out/IS#I225.baf" || FAILED=1
   python3 -I "$REPO_DIR/tools/tests/rivals-gate.py" banter-tob "$WORK/out/IS#I25B.d" "$WORK/out/ED#E25B.d" || FAILED=1
   # The no-answer fallback and the epilogue blocks in the decompiled AR6200.
   python3 -I "$REPO_DIR/tools/tests/rivals-gate.py" ar6200 "$WORK/out/AR6200.baf" || FAILED=1

@@ -295,9 +295,9 @@ python3 -I "$REPO_DIR/tools/tests/rivals-gate.py" dlg-soa "$O/IS#I2B.d" "$O/ED#E
 # ED#E25J) until EET_end merges it into IS#I2J (ED#E2J).
 python3 -I "$REPO_DIR/tools/tests/rivals-gate.py" baf-tob "$O/IS#I225.baf" "$O/ED#E225.baf" || FAILED=1
 if [ "$EETEND_AFTER" = 1 ]; then
-  python3 -I "$REPO_DIR/tools/tests/rivals-gate.py" dlg-tob "$O/IS#I2J.d" "$O/ED#E2J.d" IS#I2J ED#E2J || FAILED=1
+  python3 -I "$REPO_DIR/tools/tests/rivals-gate.py" dlg-tob "$O/IS#I2J.d" "$O/ED#E2J.d" IS#I2J ED#E2J "$O/IS#I225.baf" || FAILED=1
 else
-  python3 -I "$REPO_DIR/tools/tests/rivals-gate.py" dlg-tob "$O/IS#I25J.d" "$O/ED#E25J.d" IS#I25J ED#E25J || FAILED=1
+  python3 -I "$REPO_DIR/tools/tests/rivals-gate.py" dlg-tob "$O/IS#I25J.d" "$O/ED#E25J.d" IS#I25J ED#E25J "$O/IS#I225.baf" || FAILED=1
 fi
 # The ToB banters stay in IS#I25B and ED#E25B (EET_end leaves them alone).
 python3 -I "$REPO_DIR/tools/tests/rivals-gate.py" banter-tob "$O/IS#I25B.d" "$O/ED#E25B.d" || FAILED=1

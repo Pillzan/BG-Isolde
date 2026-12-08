@@ -5,12 +5,16 @@
 // becomes 2 and Isolde's 5 (both count as no romance for the epilogue blocks).
 // IS#RivTalk 3 closes a choice talk still ready or deferred (1, 2), so it cannot
 // open after both romances have ended.
+// Both women must be at the Throne: if only one is, there is no rivalry to
+// settle and the one present keeps her romance epilogue.
 // No Continue(): the block runs alone in its pass, long before StartEndBios, and
 // the epilogue blocks see the new values in the next pass.
 IF
   Global("IS#RivChoice","GLOBAL",0)
   Global("ED#E2RomActive","GLOBAL",1)
   Global("IS#I2RomActive","GLOBAL",1)
+  InParty("%is_dv%")
+  InParty("%is_elara_dv%")
 THEN
   RESPONSE #100
     SetGlobal("IS#RivChoice","GLOBAL",4)

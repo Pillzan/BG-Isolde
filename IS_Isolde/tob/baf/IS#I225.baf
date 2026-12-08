@@ -129,6 +129,7 @@ IF
   InParty(Myself)
   Global("IS#I2RomActive","GLOBAL",1)
   Global("IS#I2RomFreeze","GLOBAL",0)
+  Global("IS#RivFreeze","GLOBAL",0)
   OR(2)
     Global("IS#I25Rom","GLOBAL",17)
     Global("IS#I25Rom","GLOBAL",19)
@@ -360,8 +361,8 @@ END
 
 // =============================================================================
 // RIVALRY WITH ELARA (rivals.d, rivals_elara.baf, text rivals.tra). While both
-// romances are active in ToB (ED#E2RomActive 1 and IS#I2RomActive 1) both
-// tracks freeze (IS#RivFreeze 1) until the player chooses in the choice talk
+// romances are active in ToB (ED#E2RomActive 1 and IS#I2RomActive 1) and both
+// women are in the party, both tracks freeze (IS#RivFreeze 1) until the player chooses in the choice talk
 // (is_riv_choice in IS#I25J): IS#RivChoice 1 Elara, 2 Isolde, 3 neither. The
 // choice sets IS#RivFreeze 0 and ends the romance of the one not chosen
 // (IS#I2RomActive 5, or ED#E2RomActive 2). Elara's script has the matching
@@ -369,6 +370,9 @@ END
 // for a rest ("not yet", twice at most: IS#RivDefer), 3 done. These blocks sit
 // above every block that raises IS#I25Rom, as the other rollbacks do, and the
 // romance raise blocks wait for IS#RivFreeze 0 (so a freeze never ping-pongs).
+// The freeze and the talk start also carry a switch lib/tob.tpa sets at install
+// time: empty, or False() when Elara's ToB component is not installed (then
+// there is no rivalry, the blocks never fire, and the romance is never frozen).
 // =============================================================================
 // 1. Unfreeze: a romance ended some other way. A talk not yet played is
 // withdrawn (IS#RivTalk 0), so it cannot start on a click with one romance left.
@@ -381,6 +385,22 @@ THEN
   RESPONSE #100
     SetGlobal("IS#RivFreeze","GLOBAL",0)
     SetGlobal("IS#RivTalk","GLOBAL",0)
+END
+
+// 1b. Unfreeze: one of the two women left the party. The freeze means both are
+// present, so Isolde's romance goes on and Elara's rollback lifts with it. Only
+// the freeze is cleared: a talk already ready (IS#RivTalk) stays as it is, since
+// its opening needs Elara in the party and the start block needs both. Block 3
+// freezes again when both are back and nothing has been chosen; its timer
+// restart delays only a first offer not yet ready (IS#RivTalk 0), by one delay.
+IF
+  Global("IS#RivFreeze","GLOBAL",1)
+  OR(2)
+    !InParty(Myself)
+    !InParty("%is_elara_dv%")
+THEN
+  RESPONSE #100
+    SetGlobal("IS#RivFreeze","GLOBAL",0)
 END
 
 // 2. Freeze safety: a romance item that was ready goes back to waiting (odd
@@ -405,8 +425,12 @@ THEN
     IncrementGlobal("IS#I25Rom","GLOBAL",-1)
 END
 
-// 3. Freeze: both romances are active and nothing has been chosen.
+// 3. Freeze: both romances are active, both women are in the party and nothing
+// has been chosen.
 IF
+  %is_riv_on%
+  InParty(Myself)
+  InParty("%is_elara_dv%")
   Global("IS#RivChoice","GLOBAL",0)
   Global("IS#RivFreeze","GLOBAL",0)
   Global("ED#E2RomActive","GLOBAL",1)
@@ -438,6 +462,7 @@ END
 
 // 6. Start the choice talk.
 IF
+  %is_riv_on%
   Global("IS#RivTalk","GLOBAL",1)
   Global("IS#RivFreeze","GLOBAL",1)
   InParty(Myself)
