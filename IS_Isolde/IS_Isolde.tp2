@@ -132,7 +132,8 @@
 BACKUP ~weidu_external/backup/IS_Isolde~
 SUPPORT ~See README.md~
 // v0.7.0: life arcs (new talks with the player and with companions in BG1, SoD,
-// SoA and ToB), 21 new SoA reactions, 10 ToB reactions, mature strings moved
+// SoA and ToB), 21 new SoA reactions, 10 ToB reactions, a fix for her line at
+// Korax, mature strings moved
 // to @9000-@9115.
 VERSION ~v0.7.0~
 ASK_EVERY_COMPONENT

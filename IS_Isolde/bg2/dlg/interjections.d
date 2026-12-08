@@ -1,13 +1,14 @@
 // Isolde's interjections into vanilla SoA conversations: eight at moments
-// about death and undeath (IS#I2I1-8) and ten on main-plot moments (IS#I2I9-18,
-// at the end of this file). Text: bg2_interjections.tra.
+// about death and undeath (IS#I2I1-8), ten on main-plot moments (IS#I2I9-18)
+// and eleven on side moments (IS#I2I19-29), both at the end of this file.
+// Text: bg2_interjections.tra.
 //
 // INTERJECT_COPY_TRANS (I_C_T) inserts her line after the given state and
 // copies that state's original transitions, so the vanilla conversation
 // continues unchanged, including any vanilla or other mod's interjection
 // that hangs off the same state. Her lines become states of IS#I2J (her
 // joined dialogue); the vanilla state only gains one transition into them.
-// Each fires once (WeiDU sets the named global IS#I2I1-18) and only while she
+// Each fires once (WeiDU sets the named global IS#I2I1-29) and only while she
 // is in the party and able to talk. All are from Chapter 2 onward, where she
 // can be in the party. State numbers were checked against the decompiled
 // BG2:EE dialogues. Elara Dawnshield (ED_Elara) uses BODHI 0, GAELAN 26,
