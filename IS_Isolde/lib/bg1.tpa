@@ -185,7 +185,7 @@ CREATE CRE ~IS#ISOL~
   WRITE_BYTE  0x272 3           // RACE: HALF_ELF
   WRITE_BYTE  0x273 8           // CLASS: FIGHTER_CLERIC
   WRITE_BYTE  0x275 2           // GENDER: FEMALE
-  WRITE_BYTE  0x27b 0x21        // ALIGNMENT: LAWFUL_NEUTRAL
+  WRITE_BYTE  0x27b 0x12        // ALIGNMENT: LAWFUL_NEUTRAL
   WRITE_ASCII 0x280 ~IS#ISOL~ #32  // script name / death variable
   WRITE_ASCII 0x2cc ~IS#ISOL~ #8   // dialogue
 

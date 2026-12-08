@@ -73,7 +73,7 @@ item_effects "$WORK/out/IS#MERC2.ITM" > "$WORK/merc2.fx"
 
 # Creature: Fighter 8 / Cleric 8 at 300000 XP, THAC0 13, saves 7/11/10/12/12 (see
 # lib/bg2.tpa), no default script (never DPLAYER2).
-python3 -I "$REPO_DIR/tools/tests/cre.py" "$GAME_DIR/override/IS#I2.CRE" xp=300000 class=8 alignment=0x21 \
+python3 -I "$REPO_DIR/tools/tests/cre.py" "$GAME_DIR/override/IS#I2.CRE" xp=300000 class=8 alignment=0x12 \
   level=8 thac0=13 saves=7/11/10/12/12 hp_max=60 script_name=IS#I2 dialog=IS#I2 override_script=IS#I2 \
   default_script= || { echo "check: IS#I2.CRE fields wrong"; FAILED=1; }
 # Second class level (Cleric) at 0x235, which cre.py does not read.

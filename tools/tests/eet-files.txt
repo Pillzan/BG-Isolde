@@ -222,9 +222,11 @@ WINSKI.DLG
 # patched: BDCAELAR.DLG
 # patched: BDCORWIB.DLG
 # patched: BDCORWIJ.DLG
+# patched: BDDORNB.DLG
 # patched: BDGLINTB.DLG
 # patched: BDGLINTJ.DLG
 # patched: BDMKHIIJ.DLG
+# patched: BDNEERAB.DLG
 # patched: BDVOGHIJ.DLG
 # patched: BDDIALOG.2DA
 # patched: CYTHAN.DLG

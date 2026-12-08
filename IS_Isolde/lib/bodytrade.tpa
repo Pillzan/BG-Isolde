@@ -59,7 +59,7 @@ CREATE CRE ~IS#BTSEX~
   WRITE_BYTE  0x272 1           // RACE: HUMAN
   WRITE_BYTE  0x273 155         // CLASS: INNOCENT
   WRITE_BYTE  0x275 1           // GENDER: MALE
-  WRITE_BYTE  0x27b 0x22        // ALIGNMENT: NEUTRAL_GOOD
+  WRITE_BYTE  0x27b 0x22        // ALIGNMENT: NEUTRAL
   WRITE_ASCII 0x280 ~IS#BTSEX~ #32 // script name / death variable
   WRITE_ASCII 0x2cc ~IS#BTSEX~ #8  // dialogue
 
@@ -115,7 +115,7 @@ CREATE CRE ~IS#BTCAR~
   WRITE_BYTE  0x272 1           // RACE: HUMAN
   WRITE_BYTE  0x273 155         // CLASS: INNOCENT
   WRITE_BYTE  0x275 1           // GENDER: MALE
-  WRITE_BYTE  0x27b 0x32        // ALIGNMENT: TRUE_NEUTRAL
+  WRITE_BYTE  0x27b 0x32        // ALIGNMENT: CHAOTIC_NEUTRAL
   WRITE_ASCII 0x280 ~IS#BTCAR~ #32 // script name / death variable
   WRITE_ASCII 0x2cc ~IS#BTCAR~ #8  // dialogue
 
@@ -252,7 +252,7 @@ CREATE CRE ~IS#BTFEN~
   WRITE_BYTE  0x272 1           // RACE: HUMAN
   WRITE_BYTE  0x273 4           // CLASS: THIEF
   WRITE_BYTE  0x275 1           // GENDER: MALE
-  WRITE_BYTE  0x27b 0x33        // ALIGNMENT: NEUTRAL_EVIL
+  WRITE_BYTE  0x27b 0x33        // ALIGNMENT: CHAOTIC_EVIL
   WRITE_ASCII 0x280 ~IS#BTFEN~ #32 // script name / death variable
   WRITE_ASCII 0x2cc ~IS#BTFEN~ #8  // dialogue
   WRITE_ASCII 0x34 ~IS#FENS~ #8    // small portrait
@@ -322,7 +322,7 @@ CREATE CRE ~IS#BTLDR~
   WRITE_BYTE  0x272 1           // RACE: HUMAN
   WRITE_BYTE  0x273 2           // CLASS: FIGHTER
   WRITE_BYTE  0x275 1           // GENDER: MALE
-  WRITE_BYTE  0x27b 0x33        // ALIGNMENT: NEUTRAL_EVIL
+  WRITE_BYTE  0x27b 0x33        // ALIGNMENT: CHAOTIC_EVIL
   WRITE_ASCII 0x280 ~IS#BTLDR~ #32 // script name / death variable
   WRITE_ASCII 0x2cc ~IS#BTLDR~ #8  // dialogue
   WRITE_ASCII 0x34 ~IS#CORLS~ #8   // small portrait
@@ -383,7 +383,7 @@ CREATE CRE ~IS#BTTHG~
   WRITE_BYTE  0x272 1           // RACE: HUMAN
   WRITE_BYTE  0x273 2           // CLASS: FIGHTER
   WRITE_BYTE  0x275 1           // GENDER: MALE
-  WRITE_BYTE  0x27b 0x33        // ALIGNMENT: NEUTRAL_EVIL
+  WRITE_BYTE  0x27b 0x33        // ALIGNMENT: CHAOTIC_EVIL
   WRITE_ASCII 0x280 ~IS#BTTHG~ #32 // script name / death variable
   WRITE_ASCII 0x2cc ~~ #8       // dialogue: none
   LPF ADD_CRE_EFFECT INT_VAR opcode = 233 target = 1 timing = 9 parameter1 = 2 parameter2 = 92 END // Axe

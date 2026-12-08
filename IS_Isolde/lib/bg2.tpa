@@ -261,7 +261,7 @@ CREATE CRE ~IS#I2~
   WRITE_BYTE  0x272 3           // RACE: HALF_ELF
   WRITE_BYTE  0x273 8           // CLASS: FIGHTER_CLERIC
   WRITE_BYTE  0x275 2           // GENDER: FEMALE
-  WRITE_BYTE  0x27b 0x21        // ALIGNMENT: LAWFUL_NEUTRAL
+  WRITE_BYTE  0x27b 0x12        // ALIGNMENT: LAWFUL_NEUTRAL
   WRITE_ASCIIE 0x280 ~%is_dv%~ #32 // script name / death variable (is_dv)
   WRITE_ASCII 0x2cc ~IS#I2~ #8     // dialogue
 
@@ -389,7 +389,7 @@ CREATE CRE ~IS#ALDR~
   WRITE_BYTE  0x272 1           // RACE: HUMAN
   WRITE_BYTE  0x273 3           // CLASS: CLERIC
   WRITE_BYTE  0x275 1           // GENDER: MALE
-  WRITE_BYTE  0x27b 0x21        // ALIGNMENT: LAWFUL_NEUTRAL
+  WRITE_BYTE  0x27b 0x12        // ALIGNMENT: LAWFUL_NEUTRAL
   WRITE_ASCII 0x280 ~IS#ALDR~ #32  // script name / death variable
   WRITE_ASCII 0x2cc ~IS#ALDR~ #8   // dialogue
   WRITE_ASCII 0x34 ~IS#ALDRS~ #8   // small portrait
@@ -448,7 +448,7 @@ CREATE CRE ~IS#NECR~
   WRITE_BYTE  0x272 1           // RACE: HUMAN
   WRITE_BYTE  0x273 1           // CLASS: MAGE
   WRITE_BYTE  0x275 1           // GENDER: MALE
-  WRITE_BYTE  0x27b 0x33        // ALIGNMENT: NEUTRAL_EVIL
+  WRITE_BYTE  0x27b 0x33        // ALIGNMENT: CHAOTIC_EVIL
   WRITE_ASCII 0x280 ~IS#NECR~ #32  // script name / death variable
   WRITE_ASCII 0x2cc ~IS#NECR~ #8   // dialogue
   WRITE_ASCII 0x34 ~IS#NECRS~ #8   // small portrait

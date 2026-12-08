@@ -1056,5 +1056,9 @@ python3 -I "$REPO_DIR/tools/tests/cre.py" "$GAME_DIR/override/IS#BTFEN.CRE" smal
 python3 -I "$REPO_DIR/tools/tests/cre.py" "$GAME_DIR/override/IS#BTLDR.CRE" small_portrait=IS#CORLS large_portrait=IS#CORLL \
   >/dev/null || { echo "check: IS#BTLDR.CRE portraits are not IS#CORLS/IS#CORLL"; FAILED=1; }
 
+# BG1 interjections never make her run the speaker's actions (Enemy(), LOCALS...),
+# and I_C_T2 sits only on states whose transitions share their actions.
+python3 -I "$REPO_DIR/tools/tests/ict-actions-check.py" "$O" "$REPO_DIR/IS_Isolde/bg1/dlg/interjections.d" IS#ISOLJ || FAILED=1
+
 [ "$FAILED" = 0 ] && echo "bg1-checks: ok"
 exit $FAILED
