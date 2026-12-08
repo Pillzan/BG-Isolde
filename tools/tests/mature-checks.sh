@@ -26,8 +26,16 @@ TOB=0
 MERGED=0
 if comp_logged 2 || comp_logged 3; then
   TOB=1
-  # After EET_end, IS#I25J.DLG is a 52-byte stub: its states were merged into IS#I2J.
-  [ -f "$GAME/override/IS#I25J.DLG" ] && [ "$(wc -c < "$GAME/override/IS#I25J.DLG")" -gt 200 ] && FILES="$FILES IS#I225.BCS IS#I25J.DLG" || { FILES="$FILES IS#I225.BCS"; MERGED=1; }
+  # After EET_end (logged after IS_Isolde component 3) IS#I25J.DLG is a stub: its
+  # states were merged into IS#I2J. Same signal as eet-checks.sh, not a file size.
+  ISOLDE_LINE=$(grep -ni '^~IS_ISOLDE/IS_ISOLDE.TP2~ #[0-9]* #3 ' "$GAME/WeiDU.log" | head -1 | cut -d: -f1)
+  EETEND_LINE=$(grep -ni '^~EET_END/EET_END.TP2~' "$GAME/WeiDU.log" | tail -1 | cut -d: -f1)
+  if [ -n "$ISOLDE_LINE" ] && [ -n "$EETEND_LINE" ] && [ "$EETEND_LINE" -gt "$ISOLDE_LINE" ]; then
+    FILES="$FILES IS#I225.BCS"; MERGED=1
+  else
+    [ -f "$GAME/override/IS#I25J.DLG" ] || { echo "mature-checks: IS#I25J.DLG missing and EET_end is not logged after IS_Isolde" >&2; exit 1; }
+    FILES="$FILES IS#I225.BCS IS#I25J.DLG"
+  fi
 fi
 
 for entry in chitin.key data lang; do ln -sf "$GAME/$entry" "$WORK/$entry"; done

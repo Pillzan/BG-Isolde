@@ -8,6 +8,7 @@ APPEND ~IS#I25J~
 // 3. Your Turn to Ask
 IF ~Global("IS#MaturePending","GLOBAL",3)
 Global("IS#I2RomActive","GLOBAL",1)
+Global("IS#I2RomFreeze","GLOBAL",0)
 Global("IS#RivFreeze","GLOBAL",0)
 GlobalGT("Chapter","GLOBAL",%is_ch_7%)
 !AreaCheck("AR6200")
@@ -59,6 +60,7 @@ END
 // 5. A Small Indulgence
 IF ~Global("IS#MaturePending","GLOBAL",5)
 Global("IS#I2RomActive","GLOBAL",1)
+Global("IS#I2RomFreeze","GLOBAL",0)
 Global("IS#RivFreeze","GLOBAL",0)
 GlobalGT("Chapter","GLOBAL",%is_ch_7%)
 !AreaCheck("AR6200")

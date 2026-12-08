@@ -9,7 +9,8 @@ import sys
 out = Path(sys.argv[1])
 tob, merged = int(sys.argv[2]), int(sys.argv[3])
 SOA, TOB = (1, 2, 4, 6), (3, 5)
-COMMON = ['Global("IS#I2RomActive","GLOBAL",1)', 'Global("IS#RivFreeze","GLOBAL",0)',
+COMMON = ['Global("IS#I2RomActive","GLOBAL",1)', 'Global("IS#I2RomFreeze","GLOBAL",0)',
+          'Global("IS#RivFreeze","GLOBAL",0)',
           'Gender(Player1,MALE)']
 EXTRA = {
     1: ['Global("IS#I2Inv3","GLOBAL",1)', 'GlobalGT("IS#I2Rom","GLOBAL",31)'],
@@ -70,6 +71,9 @@ def check(numbers, script, dialogue, label):
                 failed.append(f"scene {n}: no reply sets IS#Mature{n} to {v}")
     # A queued scene is dropped when Elara's is pending or the protagonist is not male.
     cancel = [b for b in bl if 'SetGlobal("IS#MaturePending","GLOBAL",0)' in b and 'GlobalGT("ED#MaturePending","GLOBAL",0)' in b]
+    drop = [b for b in bl if 'SetGlobal("IS#MaturePending","GLOBAL",0)' in b and '!Global("IS#I2RomActive","GLOBAL",1)' in b]
+    if not drop or not all('Global("IS#I2RomFreeze","GLOBAL",1)' in b.replace('!Global("IS#I2RomFreeze","GLOBAL",1)', '') for b in drop):
+        failed.append(f"{label}: the drop block for a lost romance does not also drop on IS#I2RomFreeze 1")
     if not cancel or not any('!Gender(Player1,MALE)' in b for b in cancel):
         failed.append(f"{label}: no cancel block for Elara's pending scene and the protagonist")
 

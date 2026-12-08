@@ -8,6 +8,7 @@ APPEND ~IS#I2J~
 // 1. Stay a Little Longer
 IF ~Global("IS#MaturePending","GLOBAL",1)
 Global("IS#I2RomActive","GLOBAL",1)
+Global("IS#I2RomFreeze","GLOBAL",0)
 Global("IS#RivFreeze","GLOBAL",0)
 GlobalGT("Chapter","GLOBAL",%is_mature_soa_min%)
 GlobalLT("Chapter","GLOBAL",%is_ch_8%)
@@ -63,6 +64,7 @@ END
 // 2. A Second Dance
 IF ~Global("IS#MaturePending","GLOBAL",2)
 Global("IS#I2RomActive","GLOBAL",1)
+Global("IS#I2RomFreeze","GLOBAL",0)
 Global("IS#RivFreeze","GLOBAL",0)
 GlobalGT("Chapter","GLOBAL",%is_mature_soa_min%)
 GlobalLT("Chapter","GLOBAL",%is_ch_8%)
@@ -119,6 +121,7 @@ END
 // 4. Leave It Unwritten
 IF ~Global("IS#MaturePending","GLOBAL",4)
 Global("IS#I2RomActive","GLOBAL",1)
+Global("IS#I2RomFreeze","GLOBAL",0)
 Global("IS#RivFreeze","GLOBAL",0)
 GlobalGT("Chapter","GLOBAL",%is_mature_soa_min%)
 GlobalLT("Chapter","GLOBAL",%is_ch_8%)
@@ -184,6 +187,7 @@ END
 // 6. A Private Arrangement
 IF ~Global("IS#MaturePending","GLOBAL",6)
 Global("IS#I2RomActive","GLOBAL",1)
+Global("IS#I2RomFreeze","GLOBAL",0)
 Global("IS#RivFreeze","GLOBAL",0)
 GlobalGT("Chapter","GLOBAL",%is_mature_soa_min%)
 GlobalLT("Chapter","GLOBAL",%is_ch_8%)

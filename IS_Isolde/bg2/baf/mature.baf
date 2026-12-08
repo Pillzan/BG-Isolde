@@ -5,14 +5,18 @@
 // queue or start while one of hers is pending (nor while a joke is
 // being started, IS#JokeNow 1), and a pending one of Isolde's
 // is dropped when Elara queues hers on the same rest.
+// A romance frozen after an outcome against her wish (IS#I2RomFreeze 1, set by
+// IS#I2.BCS while IS#I2RomActive stays 1) queues and starts nothing, and drops
+// a scene that was pending.
 
 // Drop a pending SoA scene when its romance, campaign or companion is lost.
 IF
   GlobalGT("IS#MaturePending","GLOBAL",0)
   !Global("IS#MaturePending","GLOBAL",3)
   !Global("IS#MaturePending","GLOBAL",5)
-  OR(5)
+  OR(6)
   !Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#I2RomFreeze","GLOBAL",1)
   !InParty(Myself)
   GlobalGT("Chapter","GLOBAL",%is_ch_7%)
   !Gender(Player1,MALE)
@@ -48,6 +52,7 @@ IF
   !Global("IS#MaturePending","GLOBAL",3)
   !Global("IS#MaturePending","GLOBAL",5)
   Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#I2RomFreeze","GLOBAL",0)
   Global("IS#RivFreeze","GLOBAL",0)
   GlobalGT("Chapter","GLOBAL",%is_mature_soa_min%)
   GlobalLT("Chapter","GLOBAL",%is_ch_8%)
@@ -71,6 +76,7 @@ IF
   GlobalLT("IS#Mature1","GLOBAL",2)
   Global("IS#MaturePending","GLOBAL",0)
   Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#I2RomFreeze","GLOBAL",0)
   Global("IS#RivFreeze","GLOBAL",0)
   GlobalGT("Chapter","GLOBAL",%is_mature_soa_min%)
   GlobalLT("Chapter","GLOBAL",%is_ch_8%)
@@ -94,6 +100,7 @@ IF
   GlobalLT("IS#Mature6","GLOBAL",2)
   Global("IS#MaturePending","GLOBAL",0)
   Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#I2RomFreeze","GLOBAL",0)
   Global("IS#RivFreeze","GLOBAL",0)
   GlobalGT("Chapter","GLOBAL",%is_mature_soa_min%)
   GlobalLT("Chapter","GLOBAL",%is_ch_8%)
@@ -119,6 +126,7 @@ IF
   GlobalLT("IS#Mature2","GLOBAL",2)
   Global("IS#MaturePending","GLOBAL",0)
   Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#I2RomFreeze","GLOBAL",0)
   Global("IS#RivFreeze","GLOBAL",0)
   GlobalGT("Chapter","GLOBAL",%is_mature_soa_min%)
   GlobalLT("Chapter","GLOBAL",%is_ch_8%)
@@ -143,6 +151,7 @@ IF
   GlobalLT("IS#Mature4","GLOBAL",2)
   Global("IS#MaturePending","GLOBAL",0)
   Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#I2RomFreeze","GLOBAL",0)
   Global("IS#RivFreeze","GLOBAL",0)
   GlobalGT("Chapter","GLOBAL",%is_mature_soa_min%)
   GlobalLT("Chapter","GLOBAL",%is_ch_8%)
