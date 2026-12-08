@@ -79,7 +79,7 @@ If you play Elara Dawnshield and Isolde together and both romances are active, t
 - **After the choice.** The one you did not choose ends her romance, says a short farewell and stays in the party. A closing banter follows. Her epilogue is the friendship one.
 - **No answer.** If you do not answer before the final battle, both romances end there, without a word, and both women get their friendship epilogues.
 
-None of this plays unless both romances are active and both women are in your party. With only one of the two mods, or only one romance, nothing changes. It works on Baldur's Gate II: Enhanced Edition and on EET. Install Elara first, then Isolde (see below).
+None of this plays unless both romances are active and both women are in your party. In Throne of Bhaal the pause on both romances lasts only while both are with you: if one of them is not in the party, the other's romance goes on, and an unanswered rivalry ends at the Throne only if both are there. With only one of the two mods, or only one romance, nothing changes. It works on Baldur's Gate II: Enhanced Edition and on EET. Install Elara first, then Isolde (see below).
 
 ## Siege of Dragonspear and the Enhanced Edition Trilogy
 

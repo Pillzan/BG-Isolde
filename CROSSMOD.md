@@ -69,7 +69,7 @@ All globals use the `GLOBAL` scope. Read them, do not write them.
 | `IS#I25BRival` | ToB | Rivalry banters with Elara before the choice, 0-4 |
 | `IS#I25BRivalTimer` | ToB | Real-time delay between them |
 | `IS#I25BRivalEnd` | ToB | The closing banter after the choice: 0 not played, 1 played |
-| `IS#RivFreeze` | ToB | 1 while both ToB romances (hers and Elara's) are frozen until the player chooses between them |
+| `IS#RivFreeze` | ToB | 1 while both ToB romances (hers and Elara's) are frozen until the player chooses between them; only while both women are in the party |
 | `IS#RivTalk` | ToB | The choice talk: 0 not ready, 1 ready, 2 waiting for a rest ("not yet"), 3 done |
 | `IS#RivDefer` | ToB | "Not yet" answers given in the choice talk, 0-2 |
 | `IS#RivTimer` | ToB | Real-time timer from the freeze to the first offer of the choice talk |
@@ -84,11 +84,13 @@ For the full list and what each value means, read the source: the `.d` and `.baf
 
 ## What this mod writes into Elara's resources
 
-This applies only when the Elara Dawnshield mod is installed before Isolde (see the installation notes in `README.md`). The rivalry (banters, the choice in Throne of Bhaal, the freeze) plays only while both romances are active (`ED#E2RomActive` 1 and `IS#I2RomActive` 1), both women are in the party, and both are valid for party dialogue. It is compiled only if `ED#E2B.DLG` (Shadows of Amn) or `ED#E25B.DLG` (Throne of Bhaal) exists.
+This applies only when the Elara Dawnshield mod is installed before Isolde (see the installation notes in `README.md`). The rivalry (banters, the choice in Throne of Bhaal, the freeze) plays only while both romances are active (`ED#E2RomActive` 1 and `IS#I2RomActive` 1), both women are in the party, and both are valid for party dialogue. The ToB freeze (`IS#RivFreeze` 1) holds only while both are in the party: if either leaves, it lifts and the romances go on, and it comes back when both are back and nothing was chosen. The rivalry is compiled only if `ED#E2B.DLG` (Shadows of Amn) or `ED#E25B.DLG` (Throne of Bhaal) exists; without Elara's ToB component the freeze and start blocks of `IS#I225.BCS` are compiled as `False()` and never fire.
 
 - **`ED#E2RomActive`.** The ToB choice, and the missing answer in `AR6200`, set it to 2 ("ended by the player") for Elara when she is not chosen or when nobody is. Isolde's own value for the same is `IS#I2RomActive` 5 ("ended by the rivalry choice"). Both values give the friendship variant of the epilogue.
 - **`ED#E225.BCS`.** Two changes. A block is put on top of the script (`EXTEND_TOP`, `tob/baf/rivals_elara.baf`): it holds Elara's `ED#E2TobRom` talk counter while `IS#RivFreeze` is 1, with the same rollback as her own block that drops a ready talk when `ED#E2RomActive` is above 1. And her three `ED#E2TobRom` raise blocks are patched in place (the script is decompiled and compiled again) so that each also requires `IS#RivFreeze` 0; the install stops if it does not find exactly three. While the freeze is on, Elara's ToB romance does not advance.
-- **`AR6200.BCS`.** Isolde puts a block on top of the area script: if the choice is still open when the final battle begins, it sets `IS#RivChoice` 4, `ED#E2RomActive` 2, `IS#I2RomActive` 5, `IS#RivFreeze` 0 and `IS#RivTalk` 3, so both epilogues are the friendship variants.
+- **`AR6200.BCS`.** Isolde puts a block on top of the area script: if the choice is still open when the final battle begins, it sets `IS#RivChoice` 4, `ED#E2RomActive` 2, `IS#I2RomActive` 5, `IS#RivFreeze` 0 and `IS#RivTalk` 3, so both epilogues are the friendship variants. It does this only if both women are in the party at the Throne; if only one is, nothing changes and the one present keeps her romance epilogue.
 - **Dialogue files.** Banters and the choice talk are appended to `ED#E2B.DLG` (SoA banters), `ED#E25B.DLG` (ToB banters) and `ED#E25J.DLG` (Elara's ToB join file: her side of the choice talk and her farewell) with `CHAIN` and `EXTERN`. On EET these references are rewritten by `EET_end` like all others, so install before `EET_end`.
+
+The choice talk's own state lives in `IS#I25J` (`IS#I2J` on EET after `EET_end`): one state with trigger `IS#RivTalk` 1, then three ask states; Elara's lines are in `ED#E25J`. Choosing Elara leaves `ED#E2RomActive` at 1 and sets `IS#I2RomActive` to 5; choosing Isolde sets `ED#E2RomActive` to 2; neither sets both.
 
 Do not write `IS#I2RomActive` or any of the `IS#Riv*` globals from another mod. If your mod changes Elara's `ED#E2RomActive`, a value above 1 stops the rivalry.
