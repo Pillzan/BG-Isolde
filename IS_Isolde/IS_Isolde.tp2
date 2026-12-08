@@ -137,7 +137,7 @@ SUPPORT ~See README.md~
 // to @9000-@9115.
 // v0.7.1: Davaeorn's Enemy() stays with him (I_C_T2), alignment Lawful
 // Neutral (0x12) for Isolde and Father Aldren.
-VERSION ~v0.7.1~
+VERSION ~v0.7.2~
 ASK_EVERY_COMPONENT
 
 AUTO_TRA ~IS_Isolde/tra/%s~
