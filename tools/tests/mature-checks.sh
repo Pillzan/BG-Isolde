@@ -26,7 +26,8 @@ TOB=0
 MERGED=0
 if comp_logged 2 || comp_logged 3; then
   TOB=1
-  [ -f "$GAME/override/IS#I25J.DLG" ] && FILES="$FILES IS#I225.BCS IS#I25J.DLG" || { FILES="$FILES IS#I225.BCS"; MERGED=1; }
+  # After EET_end, IS#I25J.DLG is a 52-byte stub: its states were merged into IS#I2J.
+  [ -f "$GAME/override/IS#I25J.DLG" ] && [ "$(wc -c < "$GAME/override/IS#I25J.DLG")" -gt 200 ] && FILES="$FILES IS#I225.BCS IS#I25J.DLG" || { FILES="$FILES IS#I225.BCS"; MERGED=1; }
 fi
 
 for entry in chitin.key data lang; do ln -sf "$GAME/$entry" "$WORK/$entry"; done
