@@ -1023,5 +1023,21 @@ arc_floor "$WORK/out/IS#I2.baf" 40 'GlobalGT("Chapter","GLOBAL",5)' 'GlobalGT("I
 arc_no_set "$WORK/out/IS#I2.baf" 50 || FAILED=1
 arc_no_set "$WORK/out/IS#I2.baf" 10 || FAILED=1
 
+for f in BVALYGA BNALIA BCERND BMAZZY; do
+  cp "$GAME_DIR/override/$f.DLG" "$WORK/out/" 2>/dev/null || { echo "check: override/$f.DLG missing"; FAILED=1; continue; }
+  (cd "$WORK" && "$WEIDU" --use-lang en_US --out out --no-exit-pause "out/$f.DLG" >/dev/null 2>&1 </dev/null)
+  [ -s "$WORK/out/$f.d" ] || { echo "check: could not decompile $f.DLG"; FAILED=1; }
+done
+arc_min_gate "$WORK/out/IS#I2B.d" 20 || FAILED=1
+arc_open_free "$WORK/out/IS#I2B.d" || FAILED=1
+arc_player_states "$WORK/out/IS#I2B.d" 20 3 'IsValidForPartyDialogue("IS#I2")' 'See("IS#I2")' '!StateCheck("IS#I2",STATE_SLEEPING)' 'CombatCounter(0)' '!See([ENEMY])' 'RealGlobalTimerExpired("IS#ArcTimer","GLOBAL")' || FAILED=1
+arc_player_states "$WORK/out/IS#I2B.d" 30 2 'IsValidForPartyDialogue("IS#I2")' 'See("IS#I2")' '!StateCheck("IS#I2",STATE_SLEEPING)' 'CombatCounter(0)' '!See([ENEMY])' 'RealGlobalTimerExpired("IS#ArcTimer","GLOBAL")' || FAILED=1
+arc_timer "$WORK/out/IS#I2B.d" 20 3 || FAILED=1
+arc_timer "$WORK/out/IS#I2B.d" 30 2 || FAILED=1
+for f in BKELDOR BVALYGA BNALIA BANOMEN BCERND BMAZZY; do arc_min_gate "$WORK/out/$f.d" 20 || FAILED=1; done
+(ACB_SOA=1; ACB_DV=IS#I2; export ACB_SOA ACB_DV; arc_companion_banters 19 "$WORK/out/BKELDOR.d" Keldorn 1 "$WORK/out/BVALYGA.d" Valygar 1 "$WORK/out/BNALIA.d" Nalia 1) || FAILED=1
+(ACB_SOA=1; ACB_DV=IS#I2; export ACB_SOA ACB_DV; arc_companion_banters 29 "$WORK/out/BANOMEN.d" Anomen 1 "$WORK/out/BCERND.d" Cernd 1 "$WORK/out/BMAZZY.d" Mazzy 1) || FAILED=1
+arc_soa_text "$REPO_DIR/IS_Isolde/tra/english/bg2_arc.tra" || FAILED=1
+
 [ "$FAILED" = 0 ] && echo "bg2-checks: ok"
 exit $FAILED

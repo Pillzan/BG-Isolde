@@ -1,0 +1,114 @@
+// Life arc, stages 3 and 4 (SoA): five banters with the player (IS#I2B,
+// bg2/dlg/arc.d) and six with companions (Keldorn, Valygar, Nalia, Anomen, Cernd
+// and Mazzy; each opens in the companion's own banter file). Range @7600-@7899.
+// The player banters have an opening, a question that ends in three replies (one
+// serious, one teasing, one light) and her three answers.
+// People of her Athkatla life named here, and nowhere else in the mod: Wenna (the
+// baker in the Temple District, near seventy, who gave her a second bun at nine)
+// and Tobin (a ropemaker, once the corpse in the street's funeral games, with a
+// six-year-old daughter, a wife, a goose).
+
+// --- Stage 3, banter 1 (IS#Arc 20): Wenna ---
+@7600 = ~(She is brushing flour from her sleeve, and has been for some time.) I went to the bakery in the Temple District again. Wenna's. She caught me at nine with a stolen bun under my shirt and, instead of calling the watch, gave me a second one and said the first was a loan and I would know when to repay it. I have been repaying it for eighteen years.~
+@7601 = ~She is near seventy now. She used to carry flour sacks up the cellar stairs on one shoulder and sing at them. Today she held on to the counter while she counted my change, and counted it twice, and was cross with herself for the second time. Her grandson stood behind her with his hands half raised, ready to catch, pretending to stretch.~
+@7602 = ~I do this work for a living, <CHARNAME>; I know what the beginning of needing a chair looks like. I did not expect to see it on the woman who taught me to steal. Have you ever gone back to a place and found that the people had aged more than the walls?~
+@7603 = ~Go and see her often. That is all anyone wants.~
+@7604 = ~Eighteen years of interest on one bun. That is usury.~
+@7605 = ~Did she know you at once?~
+@7606 = ~I will. It is the sensible answer, and the one I have been dodging, which is why it stings to hear it said so plainly. I bought a loaf I did not need and stayed for tea. It was the best hour of my week, and I walked out feeling as though I had stolen it.~
+@7607 = ~(A dry breath, nearly a laugh.) At that rate I shall be paying her in cinnamon rolls into the next decade. I shall bring flour and stand where she can see me and let her scold. She likes to scold. It is how she tells the shop it is still hers.~
+@7608 = ~At once. Before my hood was down. She said, "There she is," exactly as she did when I was nine, and for a moment the shop was the size it used to be. Then she reached for the counter. Both things happened in one breath, and I did not know which to look at.~
+
+// --- Stage 3, banter 2 (IS#Arc 21): Tobin ---
+@7610 = ~(She is turning a small, badly carved wooden figure over in her fingers.) Tobin made this. You would not know him; he was the boy on my street who was always the corpse in our funeral games, because he could lie still for an hour if someone promised him a sweet. He is a ropemaker now. He has a daughter, a bad knee, and a way of rubbing the back of his neck that is exactly his father's.~
+@7611 = ~His girl is six. I found her in the yard under a blanket, being mourned by two cousins and a very bewildered goose. I stood at the gate and nobody noticed me, and I felt something I have no good word for. Some games do not retire. They are inherited, like the nose.~
+@7612 = ~We are the grown-ups now, <CHARNAME>. The ones who are meant to know things. Tobin poured the tea like a man with opinions about tea, and I stood in his kitchen and felt like a visiting child, and we are of an age. Do you ever look at the people you grew up beside and wonder who handed them the keys?~
+@7613 = ~Maybe they had the keys all along, and so do you.~
+@7614 = ~Did you give the goose notes on its eulogy?~
+@7615 = ~What does the little figure turn out to be?~
+@7616 = ~Perhaps. I use plenty of keys; I just do not carry them as if they were mine. Tobin does. He wears his like a man with a shop to open at dawn, and I envy it more than I would say in front of him.~
+@7617 = ~I corrected her pronunciation of "deceased", and she corrected my tone. The goose had no notes. I am told I am welcome back, so long as I agree not to bring the mace to the table.~
+@7618 = ~Me. (She holds it up: a stick of a person in a black blob of cloth, with a ridiculous club.) He says the mace was his daughter's idea. I find that I am touched, and that I have decided I cannot leave it anywhere.~
+
+// --- Stage 3, banter 3 (IS#Arc 22): supper ---
+@7620 = ~I was fed again, <CHARNAME>. Tobin's wife made a stew so thorough that I began to suspect I was being fattened for a ritual. Nine people at the table, a goose underneath it, and every one of them had known me at some age. No two at the same age. It was like being read aloud by a very large family.~
+@7621 = ~They told stories. Wenna's one about the bun, which is longer than I remember it, and one about a bucket and a visiting priest of Waukeen, which I do not remember at all. Everyone at that table had gone grey or heavy or loud, the way people do when they are busy living, and I came in with very nearly the face I left with. They kept looking at it. They were fond. They were also, I think, a little afraid, the way one is of a house one grew up in when it turns out to be still standing.~
+@7622 = ~I do not know what to do with that look. I am not offended; I simply have nowhere to stand in it. How does one keep one's place in a room where the people one loves are moving on and one is not?~
+@7623 = ~By staying in the room. Go to the next supper.~
+@7624 = ~Offer to do the washing up. Nobody fears the one with the plates.~
+@7625 = ~What did you tell them about the road?~
+@7626 = ~That is blunt, and probably all of it. I said I would come on the first of the month, and Tobin's wife wrote it on the wall in chalk where I cannot pretend I have not seen it. I walked back at dusk with a full stomach and an appointment, which are two things I seldom carry.~
+@7627 = ~(A faint smile.) I did. I counted the spoons twice while drying them, and the cousin watched me do it for rather a long while and said nothing. It turns out nobody is afraid of the person holding the plates. I may make a profession of it.~
+@7628 = ~That I carry a mace for the exercise. Wenna had already told them I was a priest of Jergal, so half the table crossed themselves in the wrong direction. The children were allowed one finger each on the mace. (A pause.) They asked whether I would come again, the way people ask who do not expect a yes. I said yes before I could think better of it.~
+
+// --- Stage 4, banter 1 (IS#Arc 30): birthdays ---
+@7650 = ~(She is writing in her book, then stops with the pen lifted.) It occurs to me, <CHARNAME>, that I do not know when anyone in this company was born. Not the day, not the season, not the year. I know who takes honey in tea, who sleeps with a hand on a weapon, and who hums when they think they are alone. Never the one fact a ledger asks for first.~
+@7651 = ~I do not think that is an accident. A birthday is a number, and a number can be set beside the usual life of its kind, and then there is a sum at the foot of the page. I do that for a living, with strangers. I would rather not do it with the people I travel with.~
+@7652 = ~But I notice I have been doing it with you, by not asking. So I am asking, in the interest of honest bookkeeping. When were you born? If you do not know, say that. It is also an answer.~
+@7653 = ~I'll tell you. Write it down; I'd like it kept.~
+@7654 = ~Is that how you decide whom to bury first?~
+@7655 = ~Why does the number bother you so?~
+@7656 = ~(She writes, and does not look up.) There. In the margin, not the ledger. The margin is where I keep things that are still going on. I want it understood that I do not mean to do anything with it. I will certainly do something with it. I will certainly buy a cake.~
+@7657 = ~First, the ones who ask the most questions about their own funerals. (A faint, dry smile.) No. Numbers are for cakes. A priest of Jergal who bakes would be remembered for a generation, and I would sooner be remembered for a cake than for a sermon.~
+@7658 = ~"Bother" is too strong. It crowds me. I am twenty-seven, which by my mother's calendar is barely out of the nursery and by Athkatla's is a spinster. Whichever number I look at, the people beside me are not on the same page. I would rather not learn exactly how far apart.~
+
+// --- Stage 4, banter 2 (IS#Arc 31): the living column ---
+@7660 = ~I have started a new column. (She turns her book to show a ruled page in her small neat hand.) Not for the dead. For the living. I put down what a stone would never say. Wenna's hands, which shake when she tells the bun story and are perfectly steady when she cuts bread. Tobin's neck-rub. The way the goose follows his daughter at a respectful distance, like an escort.~
+@7661 = ~I told myself it was a precaution. Sixty years from now someone will ask what these people were like, and I mean to answer truthfully and in detail, since I shall be the only one who can. That is bookkeeping, and I am good at it. But this morning I caught myself writing a line about a stranger's laugh, and I stopped, because that is not bookkeeping. That is paying attention.~
+@7662 = ~You have a page too, you know. It is mostly blank. I would like to fix that without turning you into a case study. Give me one small true thing about yourself, <CHARNAME>. Not a deed. Something no chronicle would bother to keep.~
+@7663 = ~I'll tell you things as I think of them. Leave the page open.~
+@7664 = ~I sleep badly and hog the blanket.~
+@7665 = ~Why a new column? What is wrong with the old one?~
+@7666 = ~Then I shall leave it open and take what comes. It is a new sensation, a ledger that is not finished by the time I pick up the pen.~
+@7667 = ~Written. "Sleeps badly; takes the blanket." It is more use than any battle record, and I can verify it at any camp. (A beat.) I did not expect to mind so much if I could not write it down.~
+@7668 = ~Because the old one is complete before anyone opens it. It is the neatest ledger in the world: names and dates, and every story left out. I have grown tired of the stories being left out.~
+
+// --- Stage 3, Keldorn (Keldorn opens): sitting with an old comrade ---
+@7700 = ~Priestess, a thing to put to someone of your calling. I called on an old comrade in the Bridge District yesterday; we served together on my first campaign. He did not know me until I spoke. He asked the year, twice, and I answered both times as if it were the first. Beyond that I did not know what to say, and that is not a condition I am accustomed to.~
+@7701 = ~You answered as if it were the first time. That was exactly right, Sir Keldorn. Most visitors correct them, and the correction is for the visitor's comfort, not theirs. Is it the forgetting that troubles you, or the visiting?~
+@7702 = ~The visiting. A blade I understand. But a man who was the finest swordsman in the room looks at his own hands as though they had been lent to him, and I do not know what I am for, in that room.~
+@7703 = ~You are for sitting down. As a girl I kept a graveyard gate, and the old were my regulars. They do not want advice, and they do not want cheer. They want somebody to take the other chair and not look at the door. Bring something to eat. Say the name of whoever stood beside him in the line.~
+@7704 = ~The name of the man beside him in the line. (A pause.) Torm teaches us to defend the weak, priestess; he does not teach us to sit with them. I will go back tomorrow with honey cakes, which he used to steal from my pack. I thank you.~
+@7705 = ~Then tell him one of the old stories, and get the date wrong on purpose. Nothing wakes an old soldier like a bad date.~
+
+// --- Stage 3, Valygar (Valygar opens): being known in a city ---
+@7720 = ~You know this city. Half the street greets you by a name I have not heard, and you answer each of them. I have been watching, as I watch most things. How do you bear it?~
+@7721 = ~Bear what? I had thought it a pleasant thing, to be known.~
+@7722 = ~It is a pleasant way to be tracked. (A pause.) I do not mean that unkindly. Where I come from, to be known is to have a name that walks into every room ahead of you. I have tried to be a man no tree remembers.~
+@7723 = ~The trees remember, Valygar. So does Athkatla. But a place that knows you will also notice when you do not come home, and I have found that more useful than I expected. I have answered to my father's name and to "the elf girl", and neither was ever quite mine.~
+@7724 = ~And that is a comfort?~
+@7725 = ~Most days. On others it is a leash. Most comforts are, if you stand in the wrong place. But nobody on these streets who greets me wants anything except to know whether I have eaten.~
+@7726 = ~Hm. A leash held by someone fond. (He considers it.) I shall think on that. Not for long.~
+
+// --- Stage 3, Nalia (Nalia opens): a jar of plums ---
+@7740 = ~Isolde, forgive me, I do not mean to pry, but you have carried that jar of preserves in your pack for three days, and it is the only thing in there that is not black. I find it terribly touching. Are you saving it for something?~
+@7741 = ~I do not know yet. A woman named Wenna gave it to me. She keeps the bakery in the Temple District, and she has fed me since I was nine, and I have never told her that I do not eat plums. I was too polite then. Now I am too fond.~
+@7742 = ~You took a whole jar of plums you will not eat, to spare her feelings?~
+@7743 = ~Her hands shake now. She would have heard a refusal as a verdict on her hands. So I said thank you, and I have been trying for three days to work out how a person returns a jar of plums to the world.~
+@7744 = ~Oh! I know! Eat the first spoonful at once, politely, and tell her it was wonderful. Then give the rest to someone who loves plums and say it came from her. It is not dishonest if it is kind. (Brightly.) I did it with a tapestry once.~
+@7745 = ~That is far more sensible than my plan, which was to leave it on a grave. (A pause.) The dead do not mind plums, Nalia. But Wenna would ask after the jar. Very well. One spoonful, and a convincing face.~
+
+// --- Stage 4, Anomen (Anomen opens): a short life and a long one ---
+@7760 = ~Priestess, I am told your people live thrice the span of mine. I have been considering this with great bitterness. I mean to do a great many things, and I have perhaps forty years to do them in, and you have a century to spare. It strikes me as ill-distributed.~
+@7761 = ~It is ill-distributed, and nobody asked me. But I should not be sure it is the better bargain, Anomen. A short road makes every step count. A long one lets a person put off a great deal and call it patience.~
+@7762 = ~Put off! I have never put off a deed in my life. (He hesitates.) ...Not one that anyone would see me doing, at any rate.~
+@7763 = ~Then fill your forty years, and you will be remembered for them. The people who are remembered are rarely the ones who had the most time. They are the ones who were kind to a particular person on a particular day. Everyone recalls that, down to the weather.~
+@7764 = ~Kind to a particular person. (A beat.) It is not the glorious answer I had hoped for. It has the unpleasant distinction of being correct.~
+@7765 = ~I am right about very few things, but I have read a great many stones, and that one I am sure of. If you like, I will write down what you do, accurately, for whoever asks. Without flattery.~
+@7766 = ~Flattery has never been required of the truth, priestess. I shall endeavor to give you something to record that does not need it.~
+
+// --- Stage 4, Cernd (Cernd opens): the yew ---
+@7780 = ~Friend Isolde, I walked among the old trees in the Graveyard District this morning. There is a yew on the eastern path that is older than the city's walls, I think, and it let me stand under it without remark. Do you know it?~
+@7781 = ~I sweep the leaves from under it, which is not the same as tending it. It has seen out every gravedigger in the district. A half-elf has a different sort of patience from a human's, Cernd, and I am only now learning what mine is for.~
+@7782 = ~A yew teaches the long view. It grows slowly, it lets the world come to it, and in some groves the yews are older than the memory of whoever planted them. A druid learns to plant what he will not see grown, and to call that a gift.~
+@7783 = ~All my life I have been the one who arrives after the planting, to write down what was lost. I do not know how to be the one who plants.~
+@7784 = ~Then begin small. A seed does not ask whether the sower will be there to see it. Put it near a friend, and let the tree remember you both. Some day another will rest in that shade, and neither of you will be unremembered.~
+@7785 = ~(Slowly.) A seed, near a friend. I will think about it, Cernd. I make no promises. A gravedigger's child distrusts anything that insists on growing.~
+
+// --- Stage 4, Mazzy (Mazzy opens): the back of the room and the wall ---
+@7800 = ~You watch the rest of us a long time when you think no one sees, Isolde. I know that look. You are measuring something that cannot be measured, or measuring it very exactly and hating the answer.~
+@7801 = ~Caught by the best eyes in the party. I am a half-elf, Mazzy, and your people live long as well. I wondered whether it gets easier, going on after the others.~
+@7802 = ~It does not get easier. It gets familiar. (She squares her shoulders, though she is already standing very straight.) Arvoreen asks his defenders to hold the wall, not to be spared the sight of what comes at it. I do not choose companions by how long they will last. If I did, I would have none, and the wall would be bare.~
+@7803 = ~I stand at the back of things. Funerals. Doors. I learned it as a girl: to see everything and be in the way of nothing. You stand in front. We are doing the same work from opposite ends of the same room.~
+@7804 = ~Then you will see what I miss, and I will take what comes toward you. That is not a bad arrangement. (A small, fierce smile.) Do not mistake my height for my opinion of it. My opinion is a good deal larger.~
+@7805 = ~Noted, and accepted. I will stand where I can see you, Mazzy, and tell you when I dislike what I see.~

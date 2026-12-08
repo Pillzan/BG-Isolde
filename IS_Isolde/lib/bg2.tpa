@@ -6,7 +6,8 @@
 //   IS#I2.CRE    creature            IS#I2.DLG   pre-join dialogue
 //   IS#I2P.DLG   post dialogue       IS#I2J.DLG  joined dialogue (talks, quest
 //   IS#I2D.BCS   dream script (rests)            and romance are appended)
-//   IS#I2B.DLG   banters (bg2/dlg/banters.d, elara.d; text bg2_banters.tra)
+//   IS#I2B.DLG   banters (bg2/dlg/banters.d, elara.d; text bg2_banters.tra) and the
+//                life-arc banters of stages 3-4 (bg2/dlg/arc.d; text bg2_arc.tra)
 //   IS#I2.BCS    override script: talk timer (bg2/baf/IS#I2.baf)
 //
 // "The Unquiet Dead" (bg2/dlg/quest.d, text bg2_quest.tra):
@@ -116,6 +117,12 @@ COPY ~IS_Isolde/bg2/baf/necr.baf~ ~override/IS#NECR.BCS~
 // their own banter files (BKELDOR, BMINSC, BIMOEN2, BANOMEN, BVICONI, BEDWIN;
 // BJAHEIR, BAERIE and BKORGAN gain the companions' replies).
 COMPILE EVALUATE_BUFFER ~IS_Isolde/bg2/dlg/banters.d~
+
+// Life arc, stages 3 and 4 (bg2/dlg/arc.d, text bg2_arc.tra): five banters with
+// the player appended to IS#I2B (IS#Arc 20-22 and 30-31) and six with companions
+// that open in BKELDOR, BVALYGA, BNALIA, BANOMEN, BCERND and BMAZZY. The counter
+// IS#Arc is raised by the floors in bg2/baf/IS#I2.baf.
+COMPILE EVALUATE_BUFFER ~IS_Isolde/bg2/dlg/arc.d~
 
 // Banters with Elara Dawnshield, only if her mod's SoA component (ED_Elara)
 // is already installed. Elara's own lines go into her banter file ED#E2B. A

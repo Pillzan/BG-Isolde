@@ -132,18 +132,56 @@ arc_companion_banters() {
   while [ $# -ge 3 ]; do
     acb_f=$1; acb_n=$2; acb_k=$3; shift 3
     if [ ! -f "$acb_f" ]; then echo "check: $acb_n: $acb_f was not decompiled"; acb_bad=1; continue; fi
-    ACB_SOD=${ACB_SOD:-0} ACB_HOST=${ACB_HOST:-0} ACB_N="IS#ArcB$acb_n$acb_k" ACB_G=$acb_gate /usr/bin/perl -0777 -e '
+    ACB_SOA=${ACB_SOA:-0} ACB_DV=${ACB_DV:-IS#ISOL} ACB_SOD=${ACB_SOD:-0} ACB_HOST=${ACB_HOST:-0} ACB_N="IS#ArcB$acb_n$acb_k" ACB_G=$acb_gate /usr/bin/perl -0777 -e '
       local $/; my $t = <STDIN>; my $n = $ENV{ACB_N}; my $g = $ENV{ACB_G}; my $bad = 0; my @m;
       while ($t =~ /^IF (?:WEIGHT #-?\d+ [^~]*)?~([^~]*)~ THEN BEGIN\b/mg) { my $x = $1; push @m, $x if $x =~ /(?<!!)Global\("\Q$n\E","GLOBAL",0\)/ }
       if (@m != 1) { print "check: $n: found " . scalar(@m) . " opening states, want 1\n"; exit 1 }
       my $open; while ($t =~ /^IF (?:WEIGHT #-?\d+ [^~]*)?~([^~]*)~ THEN BEGIN\b(.*?)^END\b/mgs) { $open = $2 if $1 =~ /(?<!!)Global\("\Q$n\E","GLOBAL",0\)/ }
-      my @gates = $ENV{ACB_SOD} ? ("GlobalGT(\"CHAPTER\",\"GLOBAL\",7)", "GlobalLT(\"CHAPTER\",\"GLOBAL\",13)")
+      my $dv = $ENV{ACB_DV} || "IS#ISOL";
+      my @gates = $ENV{ACB_SOA} ? ("InParty(\"$dv\")")
+                : $ENV{ACB_SOD} ? ("GlobalGT(\"CHAPTER\",\"GLOBAL\",7)", "GlobalLT(\"CHAPTER\",\"GLOBAL\",13)")
                                 : ("GlobalLT(\"CHAPTER\",\"GLOBAL\",8)", "Global(\"SOD_fromimport\",\"GLOBAL\",0)");
-      for my $r ("GlobalGT(\"IS#Arc\",\"GLOBAL\",$g)", "IsValidForPartyDialogue(\"IS#ISOL\")", "See(\"IS#ISOL\")", @gates) {
+      for my $r ("GlobalGT(\"IS#Arc\",\"GLOBAL\",$g)", "IsValidForPartyDialogue(\"$dv\")", "See(\"$dv\")", @gates) {
         next if index($m[0], $r) >= 0; print "check: $n: trigger lacks $r\n"; $bad = 1 }
       unless ($t =~ /SetGlobal\("\Q$n\E","GLOBAL",1\)/) { print "check: $n: never set to 1\n"; $bad = 1 }
       if ($ENV{ACB_HOST} ? (defined $open && $open =~ /SetGlobal\("IS#Arc"/) : $t =~ /SetGlobal\("IS#Arc"/) { print "check: a companion banter sets IS#Arc\n"; $bad = 1 }
       exit $bad' < "$acb_f" || acb_bad=1
   done
   [ "$acb_bad" = 0 ] || { echo "check: IS#Arc companion banters are missing or ungated"; return 1; }
+}
+
+# arc_timer FILE.d START COUNT: for each of the player banters IS#Arc
+# START..START+COUNT-1 the opening state's trigger reads the real-time timer
+# RealGlobalTimerExpired("IS#ArcTimer","GLOBAL") and the state's own block
+# restarts it with RealSetGlobalTimer("IS#ArcTimer",...), so the next banter of
+# the stage (or the next stage) waits for the timer the previous one set.
+arc_timer() {
+  at_file=$1; at_start=$2; at_count=$3
+  [ -f "$at_file" ] || { echo "check: IS#Arc timer: $at_file was not decompiled"; return 1; }
+  /usr/bin/perl -0777 -e '
+    my ($start, $count) = @ARGV[0, 1]; local $/; my $t = <STDIN>; my $bad = 0; my @states;
+    while ($t =~ /^IF (?:WEIGHT #-?\d+ [^~]*)?~([^~]*)~ THEN BEGIN\b(.*?)^END\b/mgs) { push @states, [$1, $2] }
+    for my $v ($start .. $start + $count - 1) {
+      my @m = grep { $_->[0] =~ /(?<!!)Global\("IS#Arc","GLOBAL",$v\)/ } @states;
+      if (@m != 1) { print "check: IS#Arc $v: found " . scalar(@m) . " opening states, want 1\n"; $bad = 1; next }
+      unless ($m[0][0] =~ /RealGlobalTimerExpired\("IS#ArcTimer","GLOBAL"\)/) { print "check: IS#Arc $v: no RealGlobalTimerExpired(\"IS#ArcTimer\")\n"; $bad = 1 }
+      # (the decompiler writes the delay as a name, SIX_HOURS for 1800, or as a number)
+      unless ($m[0][1] =~ /RealSetGlobalTimer\("IS#ArcTimer","GLOBAL",[A-Z_0-9]+\)/) { print "check: IS#Arc $v: the state does not restart IS#ArcTimer\n"; $bad = 1 }
+    }
+    exit $bad' "$at_start" "$at_count" < "$at_file" ||
+    { echo "check: $(basename "$at_file"): IS#Arc banters $at_start..$((at_start + at_count - 1)) are not all gated and restarted by IS#ArcTimer"; return 1; }
+}
+
+# arc_soa_text FILE.tra: the SoA arc text (bg2_arc.tra) stays off the subjects
+# that Isolde's talks own (Aldren and the crypt night, her father's tally) and
+# off vanilla states that differ between games: Anomen's rank (knight, squire)
+# and Valygar's Lavok ancestry (Lavok, Planar Sphere). Whole words, case
+# ignored, comment lines skipped.
+arc_soa_text() {
+  [ -f "$1" ] || { echo "check: $1 missing"; return 1; }
+  ast_bad=0
+  for w in Aldren crypt tally knight squire Lavok Planar Sphere; do
+    ! /usr/bin/grep -v '^//' "$1" | /usr/bin/grep -qiw -- "$w" || { echo "check: bg2_arc.tra mentions \"$w\""; ast_bad=1; }
+  done
+  return $ast_bad
 }
