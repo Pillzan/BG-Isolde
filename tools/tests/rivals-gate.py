@@ -118,8 +118,10 @@ def check_baf_tob(isolde_path, elara_path):
     preds = [
         ("unfreeze", lambda c, a: G("IS#RivFreeze", 1) in c and orlist(c, ["!" + G("ED#E2RomActive", 1), "!" + G("IS#I2RomActive", 1)])
                                   and a == ['SetGlobal("IS#RivFreeze","GLOBAL",0)', 'SetGlobal("IS#RivTalk","GLOBAL",0)']),
-        ("unfreeze-away", lambda c, a: G("IS#RivFreeze", 1) in c
-                                  and any(orlist(c, ["!InParty(Myself)", '!InParty("%s")' % e]) for e in ("ED#E2", "ED#ELARA"))
+        # Isolde's script runs only while she is in the party: her block lifts the
+        # freeze for Elara's absence only (Elara's script lifts it for hers).
+        ("unfreeze-away", lambda c, a: G("IS#RivFreeze", 1) in c and "InParty(Myself)" in c and "!InParty(Myself)" not in c
+                                  and any('!InParty("%s")' % e in c for e in ("ED#E2", "ED#ELARA")) and len(c) == 3
                                   and a == ['SetGlobal("IS#RivFreeze","GLOBAL",0)']),
         ("rollback", lambda c, a: G("IS#RivFreeze", 1) in c and orlist(c, ODD) and a == ['IncrementGlobal("IS#I25Rom","GLOBAL",-1)']),
         ("freeze", lambda c, a: all(x in c for x in (G("IS#RivChoice", 0), G("IS#RivFreeze", 0), G("ED#E2RomActive", 1), G("IS#I2RomActive", 1)))
@@ -172,9 +174,14 @@ def check_baf_tob(isolde_path, elara_path):
     if not eb:
         fail("rivals: ED#E225 has no blocks"); return
     c, a = eb[0]
+    if not (G("IS#RivFreeze", 1) in c and "InParty(Myself)" in c and len(c) == 3
+            and any('!InParty("%s")' % i in c for i in ("IS#I2", "IS#ISOL"))
+            and a == ['SetGlobal("IS#RivFreeze","GLOBAL",0)']):
+        fail("rivals: the first block of ED#E225 is not the unfreeze for Isolde's absence (IS#RivFreeze 1, InParty(Myself), !InParty Isolde)")
+    c, a = eb[1] if len(eb) > 1 else ([], [])
     if not (G("IS#RivFreeze", 1) in c and orlist(c, [G("ED#E2TobRom", v) for v in (1, 3, 5, 7, 9)])
             and a == ['IncrementGlobal("ED#E2TobRom","GLOBAL",-1)']):
-        fail("rivals: the first block of ED#E225 is not the IS#RivFreeze rollback")
+        fail("rivals: the second block of ED#E225 is not the IS#RivFreeze rollback")
     raises = [b for b in eb if 'IncrementGlobal("ED#E2TobRom","GLOBAL",1)' in b[1]]
     if len(raises) != 3:
         fail("rivals: %d ED#E225 blocks raise ED#E2TobRom, expected 3" % len(raises))
@@ -360,8 +367,9 @@ def check_ar6200(path):
     for i in ("IS#I2", "IS#ISOL"):
         if 'InParty("%s")' % i in fc:
             want_c.add('InParty("%s")' % i)
-    if sum(1 for x in fc if x.startswith("InParty(")) != 2:
-        fail("rivals: the no-answer block of AR6200 does not need both women in the party")
+    if sorted(x for x in fc if x.startswith("InParty(")) not in (['InParty("ED#E2")', 'InParty("IS#I2")'], ['InParty("ED#ELARA")', 'InParty("IS#I2")'],
+                                                                   ['InParty("ED#E2")', 'InParty("IS#ISOL")'], ['InParty("ED#ELARA")', 'InParty("IS#ISOL")']):
+        fail("rivals: the no-answer block of AR6200 does not need Isolde and Elara, one InParty each, in the party")
     if fb[0] != 0:
         fail("rivals: the no-answer block is block %d of AR6200, expected block 0" % fb[0])
     want_a = {'SetGlobal("IS#RivChoice","GLOBAL",4)', 'SetGlobal("ED#E2RomActive","GLOBAL",2)',
@@ -424,6 +432,6 @@ elif mode == "dlg-tob" and len(sys.argv) in (6, 7):
 elif mode == "ar6200" and len(sys.argv) == 3:
     check_ar6200(sys.argv[2])
 else:
-    print("usage: rivals-gate.py dlg-soa IS#I2B.d ED#E2B.d | baf-tob IS#I225.baf ED#E225.baf | dlg-tob IS.d ED.d IS_NAME ED_NAME | banter-tob IS.d ED.d | ar6200 AR6200.baf"); sys.exit(2)
+    print("usage: rivals-gate.py dlg-soa IS#I2B.d ED#E2B.d | baf-tob IS#I225.baf ED#E225.baf | baf-noelara IS#I225.baf | dlg-tob IS.d ED.d IS_NAME ED_NAME [IS#I225.baf] | banter-tob IS.d ED.d | ar6200 AR6200.baf"); sys.exit(2)
 for b in bad: print("check: " + b)
 sys.exit(1 if bad else 0)

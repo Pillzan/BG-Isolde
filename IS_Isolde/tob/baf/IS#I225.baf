@@ -387,17 +387,18 @@ THEN
     SetGlobal("IS#RivTalk","GLOBAL",0)
 END
 
-// 1b. Unfreeze: one of the two women left the party. The freeze means both are
-// present, so Isolde's romance goes on and Elara's rollback lifts with it. Only
+// 1b. Unfreeze: Elara left the party. The freeze means both are present, so
+// Isolde's romance goes on and Elara's rollback lifts with it. This script runs
+// only while Isolde is in the party (or in the pocket plane), so Elara's script
+// (rivals_elara.baf) lifts the freeze when Isolde is the one who is away. Only
 // the freeze is cleared: a talk already ready (IS#RivTalk) stays as it is, since
 // its opening needs Elara in the party and the start block needs both. Block 3
 // freezes again when both are back and nothing has been chosen; its timer
 // restart delays only a first offer not yet ready (IS#RivTalk 0), by one delay.
 IF
   Global("IS#RivFreeze","GLOBAL",1)
-  OR(2)
-    !InParty(Myself)
-    !InParty("%is_elara_dv%")
+  InParty(Myself)
+  !InParty("%is_elara_dv%")
 THEN
   RESPONSE #100
     SetGlobal("IS#RivFreeze","GLOBAL",0)

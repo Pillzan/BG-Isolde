@@ -359,7 +359,7 @@ def ev1(t, V, Lo, ctx):
     elif f == 'GlobalGT': r = g(a[0], a[1]) > int(a[2])
     elif f == 'GlobalLT': r = g(a[0], a[1]) < int(a[2])
     elif f == 'GlobalsLT': r = g(a[0]) < g(a[1])
-    elif f == 'InParty': r = ctx.get('party', True) and (a[0] != 'Myself' or ctx.get('me', 'IS#I2') == 'IS#I2')
+    elif f == 'InParty': r = ctx.get('party', True) and a[0] not in ctx.get('away', ()) and (a[0] != 'Myself' or ctx.get('me', 'IS#I2') == 'IS#I2')
     elif f == 'IsValidForPartyDialogue': r = a[0] == 'Player1' or ctx.get('party', True)
     elif f == 'AreaCheck': r = ctx.get('area', 'X') == a[0]
     elif f == 'Allegiance': r = (a[1] == 'NEUTRAL') == ctx.get('neutral', True)
@@ -1310,19 +1310,23 @@ for v in (16, 17, 18, 19):
 # and nothing chosen, the freeze comes only while both are in the party, and is
 # lifted when one leaves (no one is frozen for good, no talk starts). Only
 # with Elara's ToB component (the blocks are False() otherwise).
+ELARA_DV = re.search(r'InParty\("(ED#E2|ED#ELARA)"\)', "".join(b[0] for b in blocks)).group(1)
 if any('IS#RivFreeze' in b[0] and 'False()' not in b[0] for b in blocks):
     riv_away = 0
     for frz in (0, 1):
         for party in (True, False):
+          # False: Elara is away and Isolde present (her script runs).
+          # Isolde away: her script does not run, Elara's block lifts the freeze
+          # (checked by rivals-gate.py baf-tob on ED#E225).
             V = {"IS#I2Quest": 10, "IS#Faith": 1, "Chapter": 10, "IS#I2Summoned": 2, START: 1, "IS#I25TimerOn": 1,
                  RACT: 1, ROM: 4, "IS#I2RomFreeze": 0, RC: 0, "IS#I2Rested": 0, ALD: 20, END_: 1, FR: 14,
                  "ED#E2RomActive": 1, "IS#RivFreeze": frz, "IS#RivTalk": 0,
                  INV[0]: 4, INV[1]: 4, INV[2]: 4, INV[3]: 4, INV[4]: 4, INV[5]: 4}
             L, eff, A = {'IS#I2': {}, 'IS#ALDT': {}}, {'merc5': 0, 'aldt': 0}, {'exists': False, 'gone': False, 'neutral': True}
-            name = "rivalry freeze %d, %s" % (frz, "both in the party" if party else "one woman away")
+            name = "rivalry freeze %d, %s" % (frz, "both in the party" if party else "Elara away")
             started, fl = False, []
             for n in range(20):
-                ctx = {'party': party, 'area': 'X', 'rest': False, 'me': 'IS#I2'}
+                ctx = {'party': True, 'away': () if party else (ELARA_DV,), 'area': 'X', 'rest': False, 'me': 'IS#I2'}
                 fired = first(blocks, V, L['IS#I2'], ctx, L, 'IS#I2', eff, A)
                 if fired is None: break
                 run_actions(fired, V, L, 'IS#I2', eff, A)

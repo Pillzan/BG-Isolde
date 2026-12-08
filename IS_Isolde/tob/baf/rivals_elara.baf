@@ -1,5 +1,20 @@
 // Elara's side of the ToB rivalry, on top of ED#E225.BCS (EXTEND_TOP from
-// lib/tob.tpa). While the choice between her and Isolde is open (IS#RivFreeze
+// lib/tob.tpa). Two blocks, in this order.
+//
+// 1. Isolde is out of the party (dismissed to the pocket plane, dead, left): her
+// own script no longer runs, so Elara's lifts the freeze (IS#RivFreeze 0) and
+// Elara's romance goes on. Above the rollback, so the freeze is gone before the
+// rollback is tried again.
+IF
+  Global("IS#RivFreeze","GLOBAL",1)
+  InParty(Myself)
+  !InParty("%is_dv%")
+THEN
+  RESPONSE #100
+    SetGlobal("IS#RivFreeze","GLOBAL",0)
+END
+
+// 2. The rollback. While the choice between her and Isolde is open (IS#RivFreeze
 // 1) her ToB romance talk is not left ready: odd - 1, as her own block for an
 // ended romance does. Above every block that raises ED#E2TobRom.
 IF
