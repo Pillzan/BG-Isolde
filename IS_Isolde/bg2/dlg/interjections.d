@@ -92,14 +92,14 @@ I_C_T ~ARAN~ 12 IS#I2I10
   == ~IS#I2J~ IF ~IsValidForPartyDialogue("%is_dv%")~ THEN @8210
 END
 
-// 11. PPIRENI1 2: Spellhold, the coordinator meets the party at the gate:
+// 11. PPIRENI1 2: Spellhold, Irenicus meets the party at the gate:
 //     "you have been observed since you arrived on the isle" (GOTO 3).
 I_C_T ~PPIRENI1~ 2 IS#I2I11
   == ~IS#I2J~ IF ~IsValidForPartyDialogue("%is_dv%")~ THEN @8220
 END
 
 // 12. PPSAEM 9: Saemon on the voyage to Spellhold: squalls, reefs, pirates
-//     (EXTERN PPBODHI3 8).
+//     (EXTERN PPBODHI3 8). Bodhi is aboard and in the scene; her line says so.
 I_C_T ~PPSAEM~ 9 IS#I2I12
   == ~IS#I2J~ IF ~IsValidForPartyDialogue("%is_dv%")~ THEN @8230
 END
