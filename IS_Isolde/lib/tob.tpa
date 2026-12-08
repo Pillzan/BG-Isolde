@@ -22,7 +22,7 @@
 // ToB banter files BSAREV25, BIMOEN25, BVICON25, BJAHEI25, BKELDO25, BEDWIN25
 // and BMINSC25 (and ED#E25B if
 // Elara's ToB component is installed), GROMNIR, SARMEL01, YAGA01, SENDAI,
-// ABAZIGAL, BALTH, MELISS01, SOLAR, FINMEL01 and ILLASERA.DLG (one interjection
+// ABAZIGAL, BALTH, FINSOL01, FINMEL01 and ILLASERA.DLG (one interjection
 // each), and component 1's IS#I2.BCS and IS#I2D.BCS.
 //
 // On EET (component 3) the Fate Spirit and the pocket plane use
@@ -246,7 +246,7 @@ COMPILE EVALUATE_BUFFER ~IS_Isolde/tob/dlg/arc.d~
 // Reactions in vanilla ToB scenes (tob/dlg/interjections.d; tob_interjections.tra
 // @8800-@8999): ten I_C_T lines, each a state of IS#I25J (her ToB join file, which
 // EET_end merges into IS#I2J on EET). Patched in place: GROMNIR, SARMEL01, YAGA01,
-// SENDAI, ABAZIGAL, BALTH, MELISS01, SOLAR, FINMEL01 and ILLASERA.DLG. After
+// SENDAI, ABAZIGAL, BALTH, FINSOL01, FINMEL01 and ILLASERA.DLG. After
 // IS#I25.d, which creates IS#I25J.
 COMPILE EVALUATE_BUFFER ~IS_Isolde/tob/dlg/interjections.d~
 

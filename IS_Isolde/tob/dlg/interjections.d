@@ -19,21 +19,25 @@
 // anything on her. tools/tests/tob-ict-gate.py asserts this on the installed
 // game. The unsafe neighbours were left alone, for example GROMNIR 6-7
 // (cutscene, Enemy(), journal), YAGA01 1/3/5 (SetGlobal, EscapeArea()), SENDAI
-// 14-16 (cutscenes, journal, Kill), ABAZIGAL 2 (Enemy()), MELISS01 12/14 (the
-// IncrementGlobal replies), SOLAR 67 (journal and cutscene), FINMEL01 0
-// (SetGlobal) and 2-3 (Enemy()), ILLASERA 8 (Enemy()). Elara Dawnshield
+// 14-16 (cutscenes, journal, Kill), ABAZIGAL 2 (Enemy()), BALTH 25 (Enemy(),
+// journal), FINSOL01 3 (cutscene), FINMEL01 0 (SetGlobal) and 2-3 (Enemy()),
+// ILLASERA 8 (Enemy()). Elara Dawnshield
 // (ED_Elara) hooks none of these dialogues, so no I_C_T chains.
 //
 // The lines hold at any IS#Arc stage, any romance state and any quest outcome:
 // they say nothing about Aldren, her nightly count of the party, or whether she
 // has put it down (stage 6, tob/dlg/arc.d).
 //
-// Staging notes (read from the decompiled dialogues and the cutscene scripts of
-// BG2:EE): the Solar's "education" visits (CUT217A for SOLAR 17-30, CUT235A for
-// SOLAR 49-58) move the party to AR4500 and set Player2-6 to SEQ_SLEEP, so no
-// SOLAR state before 59 is hooked. The Melissan scene (CUT243A, then CUT243B
-// starting MELISS01 and SOLAR 62-67) puts the whole party in the pocket plane
-// without sleeping, so MELISS01 9 and SOLAR 66 are spoken with her awake.
+// Staging notes (cutscene scripts of BG2:EE decompiled and traced): the Solar's
+// "education" visits (CUT217A, CUT235A) set Player2-6 to SEQ_SLEEP, and the whole
+// Melissan scene (CUT243A: Player2-6 PlayDeadInterruptible until CUT243E/F wake
+// them with SEQ_AWAKE; SOLAR 59-67, MELISS01) is the PC's private vision with the
+// companions lying down. None of those states is hooked. At the Throne
+// (CUT233B/D start FINMEL01, CUT233G starts FINSOL01) the party is jumped to
+// standing points facing north with no PlayDead or sleep sequence, and the vanilla
+// FINSOL01 itself has companion branches (state 27), so FINMEL01 1 and FINSOL01 15
+// are spoken with her standing there. Balthazar's talk (BALTH) starts from his
+// script in Amkethran, not from a cutscene.
 
 // 1. GROMNIR 4: Saradush, Gromnir's keep: he will "never meet with this
 //    Bhaalspawn", Melissan wants Bhaalspawn turned against Bhaalspawn
@@ -76,17 +80,18 @@ I_C_T ~BALTH~ 29 IS#I25I6
   == ~IS#I25J~ IF ~IsValidForPartyDialogue("%is_dv%")~ THEN @8850
 END
 
-// 7. MELISS01 9: Melissan's reveal, the summoned spirit in the pocket plane:
-//    she "masqueraded as the protector of Bhaalspawn" and led the last of
-//    them to Saradush (one player reply, GOTO 10).
-I_C_T ~MELISS01~ 9 IS#I25I7
+// 7. BALTH 20: Balthazar: "Melissan is the puppet master pulling your strings
+//    in this staged production" (two player replies, GOTO 21, no actions). Her
+//    reveal as the players first hear it; same talk as hook 6, a few exchanges
+//    earlier.
+I_C_T ~BALTH~ 20 IS#I25I7
   == ~IS#I25J~ IF ~IsValidForPartyDialogue("%is_dv%")~ THEN @8860
 END
 
-// 8. SOLAR 66: the Solar, with Melissan gone: "Return to your pocket plane...
-//    and when you are ready, you will need to end its existence" (GOTO 67;
-//    the journal entry and cutscenes are in state 67, not copied).
-I_C_T ~SOLAR~ 66 IS#I25I8
+// 8. FINSOL01 15: the Solar at the Throne after Melissan's fall: "You... would be
+//    made a mortal... free to continue your life with a destiny of your own
+//    choosing" (one player reply, GOTO 16, no actions).
+I_C_T ~FINSOL01~ 15 IS#I25I8
   == ~IS#I25J~ IF ~IsValidForPartyDialogue("%is_dv%")~ THEN @8870
 END
 

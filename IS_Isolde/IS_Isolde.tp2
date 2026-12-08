@@ -96,8 +96,8 @@
 //                 AR6200.BCS (the ending: one epilogue), component 1's
 //                 IS#I2.BCS and IS#I2D.BCS (switch to IS#I225, rest record),
 //                 BSAREV25, BIMOEN25, BVICON25 and BJAHEI25.DLG (banters),
-//                 GROMNIR, SARMEL01, YAGA01, SENDAI, ABAZIGAL, BALTH, MELISS01,
-//                 SOLAR, FINMEL01 and ILLASERA.DLG (one interjection each), and,
+//                 GROMNIR, SARMEL01, YAGA01, SENDAI, ABAZIGAL, BALTH, FINSOL01,
+//                 FINMEL01 and ILLASERA.DLG (one interjection each), and,
 //                 with Elara Dawnshield's ToB component installed first,
 //                 ED#E25B.DLG.
 //

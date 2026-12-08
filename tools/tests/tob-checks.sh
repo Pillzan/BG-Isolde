@@ -182,7 +182,7 @@ done
 # @8800-@8890): ten vanilla ToB dialogues each gain one I_C_T transition into her
 # join file IS#I25J (tob-ict-gate.py checks the hooks, that no hooked state runs
 # an action, and the texts).
-ICT_DLGS="GROMNIR SARMEL01 YAGA01 SENDAI ABAZIGAL BALTH MELISS01 SOLAR FINMEL01 ILLASERA"
+ICT_DLGS="GROMNIR SARMEL01 YAGA01 SENDAI ABAZIGAL BALTH FINSOL01 FINMEL01 ILLASERA"
 for f in $ICT_DLGS; do
   cp "$OVR/$f.DLG" "$WORK/out/" 2>/dev/null || { echo "check: override/$f.DLG missing"; FAILED=1; continue; }
   (cd "$WORK" && "$WEIDU" --use-lang en_US --out out --no-exit-pause "out/$f.DLG" >/dev/null 2>&1 </dev/null)
