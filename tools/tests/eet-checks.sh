@@ -301,6 +301,8 @@ else
 fi
 # The ToB banters stay in IS#I25B and ED#E25B (EET_end leaves them alone).
 python3 -I "$REPO_DIR/tools/tests/rivals-gate.py" banter-tob "$O/IS#I25B.d" "$O/ED#E25B.d" || FAILED=1
+# The no-answer fallback above both mods' epilogue blocks in AR6200.
+python3 -I "$REPO_DIR/tools/tests/rivals-gate.py" ar6200 "$O/AR6200.baf" || FAILED=1
 
 # --- SoD to SoA (lib/eet.tpa): AR0800 spawn, arrest, K#TELBGT, reunion ----------
 python3 -I "$REPO_DIR/tools/tests/eet-soa-gate.py" "$O" || FAILED=1

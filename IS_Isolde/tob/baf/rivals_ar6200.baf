@@ -1,0 +1,18 @@
+// The Throne of Bhaal (AR6200): the rivalry between Elara and Isolde never got an
+// answer (IS#RivChoice 0, both romances still running), so neither wins. Put on
+// top of the area script, above both mods' epilogue blocks (ED#EP*, IS#EP*), so
+// that when they run both read a friendship, not a romance: Elara's romance
+// becomes 2 and Isolde's 5 (both count as no romance for the epilogue blocks).
+// No Continue(): the block runs alone in its pass, long before StartEndBios, and
+// the epilogue blocks see the new values in the next pass.
+IF
+  Global("IS#RivChoice","GLOBAL",0)
+  Global("ED#E2RomActive","GLOBAL",1)
+  Global("IS#I2RomActive","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#RivChoice","GLOBAL",4)
+    SetGlobal("ED#E2RomActive","GLOBAL",2)
+    SetGlobal("IS#I2RomActive","GLOBAL",5)
+    SetGlobal("IS#RivFreeze","GLOBAL",0)
+END

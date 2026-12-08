@@ -26,6 +26,16 @@
 # opens 0 and 2, Elara 1 and 3) and the three closing openings (IS#I25BRivalEnd 0:
 # RivChoice 1 Isolde opens, 2 Elara opens, 3 Isolde opens; none for 4).
 #
+#   rivals-gate.py ar6200 AR6200.baf
+#
+# ar6200: the no-answer fallback in the decompiled AR6200 script: one block with
+# exactly IS#RivChoice 0 and both romances active, setting IS#RivChoice 4,
+# ED#E2RomActive 2, IS#I2RomActive 5 and IS#RivFreeze 0, no Continue(), above every
+# TextScreen("ED#EP*") and TextScreen("IS#EP*") block; and the epilogue blocks
+# that need a romance (IS#EP4*/5*, ED#EP3/4/7/8) all need it active (1), the others
+# need it not 1, so the four outcomes are: Elara chosen, Isolde chosen, neither
+# and no answer, each ending in a friendship epilogue for the loser.
+#
 # Prints "check: rivals: <reason>" lines and exits 1 on failure.
 import re, sys
 
@@ -302,6 +312,47 @@ def check_banter_tob(is_path, ed_path):
     if n != 3:
         fail("rivals: IS#I25BRivalEnd is set %d times, expected 3" % n)
 
+def check_ar6200(path):
+    bl = blocks(path)
+    shown = lambda a: re.findall(r'TextScreen\("((?:IS|ED)#EP\w+)"\)', " ".join(a))
+    fb = [i for i, (c, a) in enumerate(bl) if 'SetGlobal("IS#RivChoice","GLOBAL",4)' in a]
+    if len(fb) != 1:
+        fail("rivals: %d no-answer blocks in AR6200, expected 1" % len(fb)); return
+    fc, fa = bl[fb[0]]
+    want_c = {G("IS#RivChoice", 0), G("ED#E2RomActive", 1), G("IS#I2RomActive", 1)}
+    want_a = {'SetGlobal("IS#RivChoice","GLOBAL",4)', 'SetGlobal("ED#E2RomActive","GLOBAL",2)',
+              'SetGlobal("IS#I2RomActive","GLOBAL",5)', 'SetGlobal("IS#RivFreeze","GLOBAL",0)'}
+    if set(fc) != want_c or len(fc) != 3:
+        fail("rivals: the no-answer block of AR6200 has conditions %s" % fc)
+    if set(fa) != want_a or len(fa) != 4:
+        fail("rivals: the no-answer block of AR6200 has actions %s" % fa)
+    eps = {}
+    for i, (c, a) in enumerate(bl):
+        for n in shown(a):
+            eps.setdefault(n, []).append((i, c))
+    isol = ["IS#EP1", "IS#EP2", "IS#EP3", "IS#EP4A", "IS#EP4B", "IS#EP4C", "IS#EP5A", "IS#EP5B", "IS#EP5C"]
+    # Elara's v0.4.0 has ED#EP1-4 only; EP5-8 (the collector, v0.5.0 on) are
+    # checked where they exist.
+    elar = ["ED#EP%d" % n for n in range(1, 9)]
+    for n in isol + elar:
+        if n in elar[4:] and n not in eps:
+            continue
+        if len(eps.get(n, [])) != 1:
+            fail("rivals: %d AR6200 blocks show %s, expected 1" % (len(eps.get(n, [])), n)); continue
+        i, c = eps[n][0]
+        if i < fb[0]:
+            fail("rivals: the %s block is above the no-answer block" % n)
+        g = G("IS#I2RomActive", 1) if n.startswith("IS#") else G("ED#E2RomActive", 1)
+        romance = n[:6] in ("IS#EP4", "IS#EP5") or n in ("ED#EP3", "ED#EP4", "ED#EP7", "ED#EP8")
+        if romance and g not in c:
+            fail("rivals: the %s block does not need %s" % (n, g))
+        if not romance and "!" + g not in c:
+            fail("rivals: the %s block does not need !%s" % (n, g))
+    if any("Continue()" in x for x in fa):
+        fail("rivals: the no-answer block of AR6200 has Continue()")
+    if any(i < fb[0] and shown(a2) for i, (c2, a2) in enumerate(bl)):
+        fail("rivals: an epilogue block is above the no-answer block")
+
 mode = sys.argv[1] if len(sys.argv) > 1 else ""
 if mode == "dlg-soa" and len(sys.argv) == 4:
     check_dlg_soa(sys.argv[2], sys.argv[3])
@@ -311,7 +362,9 @@ elif mode == "banter-tob" and len(sys.argv) == 4:
     check_banter_tob(sys.argv[2], sys.argv[3])
 elif mode == "dlg-tob" and len(sys.argv) == 6:
     check_dlg_tob(*sys.argv[2:6])
+elif mode == "ar6200" and len(sys.argv) == 3:
+    check_ar6200(sys.argv[2])
 else:
-    print("usage: rivals-gate.py dlg-soa IS#I2B.d ED#E2B.d | baf-tob IS#I225.baf ED#E225.baf | dlg-tob IS.d ED.d IS_NAME ED_NAME | banter-tob IS.d ED.d"); sys.exit(2)
+    print("usage: rivals-gate.py dlg-soa IS#I2B.d ED#E2B.d | baf-tob IS#I225.baf ED#E225.baf | dlg-tob IS.d ED.d IS_NAME ED_NAME | banter-tob IS.d ED.d | ar6200 AR6200.baf"); sys.exit(2)
 for b in bad: print("check: " + b)
 sys.exit(1 if bad else 0)

@@ -441,3 +441,10 @@ COPY ~IS_Isolde/tob/epilogue.2da~ ~override/IS#EP5C.2DA~
 
 // Epilogue blocks: on top, so the vanilla EndCredits block cannot run first.
 EXTEND_TOP ~AR6200.BCS~ ~IS_Isolde/tob/baf/ar6200.baf~ EVALUATE_BUFFER
+
+// No answer to the rivalry by the Throne (tob/baf/rivals_ar6200.baf): a friendship
+// for both. After the line above so it lands on top, above both mods' epilogue
+// blocks (Elara's are already there). Needs Elara's ToB component, like the rest.
+ACTION_IF (FILE_EXISTS_IN_GAME ~ED#E25B.DLG~) BEGIN
+  EXTEND_TOP ~AR6200.BCS~ ~IS_Isolde/tob/baf/rivals_ar6200.baf~ EVALUATE_BUFFER
+END

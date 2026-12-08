@@ -1669,6 +1669,8 @@ if [ -f "$OVR/ED#E25B.DLG" ]; then
   python3 -I "$REPO_DIR/tools/tests/rivals-gate.py" baf-tob "$WORK/out/IS#I225.baf" "$WORK/out/ED#E225.baf" || FAILED=1
   python3 -I "$REPO_DIR/tools/tests/rivals-gate.py" dlg-tob "$WORK/out/IS#I25J.d" "$WORK/out/ED#E25J.d" IS#I25J ED#E25J || FAILED=1
   python3 -I "$REPO_DIR/tools/tests/rivals-gate.py" banter-tob "$WORK/out/IS#I25B.d" "$WORK/out/ED#E25B.d" || FAILED=1
+  # The no-answer fallback and the epilogue blocks in the decompiled AR6200.
+  python3 -I "$REPO_DIR/tools/tests/rivals-gate.py" ar6200 "$WORK/out/AR6200.baf" || FAILED=1
 fi
 
 exit $FAILED
