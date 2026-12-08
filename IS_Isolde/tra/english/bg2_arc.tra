@@ -44,15 +44,15 @@
 // --- Stage 4, banter 1 (IS#Arc 30): translating "soon" ---
 // A habit she lives with, not a sum: it holds before and after the romance talk
 // where she does the arithmetic on the player (@2520).
-@7650 = ~(She is mending a strap, and stops mid-stitch.) I caught myself again today, <CHARNAME>. The innkeeper said she would have a room for us "in a couple of years, once the roof is done", and I nodded, and the whole time I was translating. A couple of years, to me, is a season that goes by while I am looking elsewhere. To her it is a decent middle of a life. I have done this since I was a girl, and I have never told anyone I do it.~
+@7650 = ~(She is mending a strap, and stops mid-stitch.) I caught myself again today, <CHARNAME>. The innkeeper said she would have a room for us "in a couple of years, once the roof is done", and I nodded, and the whole time I was translating. A couple of years, to me, is a season that goes by while I am looking elsewhere. To her it is a decent stretch of a life. I have done this since I was a girl, and I have never told anyone I do it.~
 @7651 = ~It is a small habit, and not a sad one. I have my boots resoled rather than replaced; I learn the cobbler's name and expect to need him again. And I keep my own "soon" short, because I discovered that mine frightens people. A half-elf's "soon" is a season. A human's is a week. Everyone is kinder to me if I say "by the tenday".~
 @7652 = ~But a longer house has less company in it than it looks. So tell me, <CHARNAME>: when you make a plan, how far ahead do you see? A season, a year? I should like to know what the road looks like from where you stand.~
 @7653 = ~Honestly, no further than the next fight.~
-@7654 = ~You have your boots resoled. Show-off.~
-@7655 = ~Then let us plan something that takes a long time.~
-@7656 = ~(A dry breath.) That is the most honest answer I have heard on the subject, and it suits me. I shall do the long view for both of us, and you may do the next fight. Between us it ought to come out about right.~
-@7657 = ~It is the only vanity a gravedigger's daughter can afford. (A faint smile.) The trick is to buy the good boots before you have decided whether you will be wearing them in ten years. Most of the best things are bought that way.~
-@7658 = ~(She looks at you a moment longer than she needs to.) I would like that. I will not hurry you. Bring me something that takes a while, and I shall mind it.~
+@7654 = ~Boots resoled and a long view. You are the thriftiest woman alive.~
+@7655 = ~I'll keep up my end of the long view.~
+@7656 = ~(A dry breath.) That is the most honest answer I have heard on the subject, and it suits me. I shall take the long view and you may take the next fight. Between the two, the road is adequately covered.~
+@7657 = ~Thrift is the one virtue that improves with age. (A faint smile.) The trick is to buy the good pair before you have decided whether you will still be wearing it in ten years. Most of the best things are bought that way.~
+@7658 = ~Then we shall both be at it. It is dull work, mostly, and I am glad of the company.~
 
 // --- Stage 4, banter 2 (IS#Arc 31): a letter for a child ---
 // Off her ledger and the page of the living (the romance shows that): the object
@@ -64,7 +64,7 @@
 @7664 = ~A very long, very rude letter, to be read at the worst moment.~
 @7665 = ~Do I get one of those letters?~
 @7666 = ~Advice that waits is the best kind. It does not nag; it sits in a drawer until the person is ready, and then it looks like wisdom. I am going to steal that.~
-@7667 = ~(A startled laugh.) The best letters are. Nobody remembers the polite ones. Draft it, and I shall see that it is delivered at the correct moment, which I promise will arrive.~
+@7667 = ~(A startled laugh.) The best letters are. Nobody remembers the polite ones. Draft it, and I shall see that it is delivered at the right moment.~
 @7668 = ~You do. It is short, and sealed, and I shall not tell you what it says. I rather hope you will forget I wrote it, and be pleasantly surprised.~
 
 // --- Stage 3, Keldorn (Keldorn opens): sitting with an old comrade ---
