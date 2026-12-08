@@ -26,7 +26,9 @@
 // The talk's first state (the only one with this trigger). It comes after the
 // friendship and romance talks: one that is ready at the same time is played
 // first, and this one follows (it stays ready until answered).
-CHAIN IF ~Global("IS#RivTalk","GLOBAL",1)~ THEN ~IS#I25J~ is_riv_choice
+CHAIN IF ~Global("IS#RivTalk","GLOBAL",1)
+InParty("%is_elara_dv%")
+IsValidForPartyDialogue("%is_elara_dv%")~ THEN ~IS#I25J~ is_riv_choice
   @7150
   == ~ED#E25J~ @7151
 END

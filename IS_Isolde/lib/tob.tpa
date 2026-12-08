@@ -244,6 +244,18 @@ ACTION_IF (FILE_EXISTS_IN_GAME ~ED#E25B.DLG~) BEGIN
   // The rivalry: the choice talk between her and Elara (rivals.d), and Elara's
   // side of the freeze on top of her ToB script (rivals_elara.baf).
   COMPILE EVALUATE_BUFFER ~IS_Isolde/tob/dlg/rivals.d~
+  // Her three ED#E2TobRom raise blocks wait for IS#RivFreeze 0, so the freeze
+  // does not hold her other tracks (a block that fires stops the blocks below
+  // it); patched in place, and the install fails unless exactly three match.
+  COPY_EXISTING ~ED#E225.BCS~ ~override~
+    DECOMPILE_AND_PATCH BEGIN
+      COUNT_REGEXP_INSTANCES ~THEN[^A-Za-z]+RESPONSE[^A-Za-z]+IncrementGlobal("ED#E2TobRom","GLOBAL",1)[^A-Za-z]+END~ is_riv_n
+      PATCH_IF (is_riv_n != 3) BEGIN
+        PATCH_FAIL ~IS_Isolde: ED#E225.BCS has %is_riv_n% ED#E2TobRom raise blocks, expected 3 (an Elara version this mod does not know)~
+      END
+      REPLACE_TEXTUALLY ~\(THEN[^A-Za-z]+RESPONSE[^A-Za-z]+IncrementGlobal("ED#E2TobRom","GLOBAL",1)[^A-Za-z]+END\)~ ~Global("IS#RivFreeze","GLOBAL",0) \1~
+    END
+    BUT_ONLY
   EXTEND_TOP ~ED#E225.BCS~ ~IS_Isolde/tob/baf/rivals_elara.baf~ EVALUATE_BUFFER
 END ELSE BEGIN
   PRINT @6100

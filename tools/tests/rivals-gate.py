@@ -137,6 +137,12 @@ def check_baf_tob(isolde_path, elara_path):
     if not (G("IS#RivFreeze", 1) in c and orlist(c, [G("ED#E2TobRom", v) for v in (1, 3, 5, 7, 9)])
             and a == ['IncrementGlobal("ED#E2TobRom","GLOBAL",-1)']):
         fail("rivals: the first block of ED#E225 is not the IS#RivFreeze rollback")
+    raises = [b for b in eb if 'IncrementGlobal("ED#E2TobRom","GLOBAL",1)' in b[1]]
+    if len(raises) != 3:
+        fail("rivals: %d ED#E225 blocks raise ED#E2TobRom, expected 3" % len(raises))
+    for c, a in raises:
+        if G("IS#RivFreeze", 0) not in c:
+            fail("rivals: an ED#E225 block that raises ED#E2TobRom lacks IS#RivFreeze 0")
     for i, (c, a) in enumerate(eb):
         if i and 'IncrementGlobal("ED#E2TobRom","GLOBAL",1)' in a: break
     else:
@@ -208,6 +214,10 @@ def check_dlg_tob(is_path, ed_path, is_name, ed_name):
         for nm, n in re.findall(r'EXTERN ~([^~]+)~ (\d+)', txt):
             if nm == tname and int(n) not in tst:
                 fail("rivals: %s has an EXTERN into %s state %s that does not exist" % (src, tname, n))
+    # the opening needs Elara in the party and able to talk
+    trig = ist[talk[0]][0]
+    if not re.search(r'InParty\("(?:ED#E2|ED#ELARA)"\)', trig) or not re.search(r'IsValidForPartyDialogue\("(?:ED#E2|ED#ELARA)"\)', trig):
+        fail("rivals: the choice talk's opening lacks InParty and IsValidForPartyDialogue for Elara")
     # the talk's own path: opening -> Elara's line -> the three asks
     t_trs = ist[talk[0]][1]
     ext = [re.match(r"EXTERN ~([^~]+)~ (\d+)", x[3]) for x in t_trs]
