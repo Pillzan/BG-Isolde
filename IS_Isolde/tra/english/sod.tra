@@ -219,3 +219,39 @@
 @995 = ~When M'Khiin dies, you say yours. The long one. And somebody says "run well." Quietly. Wolves hear.~
 @996 = ~I will say both, in that order, and I will keep my voice down for the wolves.~
 @997 = ~Hm. Priestess not so grim. M'Khiin will keep the secret.~
+
+// --- Life arc, stage 2 (bg1/dlg/sod_arc.d): she counts the dead after the
+// battles. Player banters IS#Arc 10-11 (@7500-@7518), one with Jaheira
+// (@7520-@7527). Reserved range @7500-@7599. ---
+
+// Banter 1 (IS#Arc 10)
+@7500 = ~(She stands a little apart from the others, her thumb moving along her fingertips one after another, then stopping.) Sixty-one. Forty of theirs, nineteen of ours, and two I could not tell apart in the dust. Do not look at me like that. Somebody ought to know the figure.~
+@7501 = ~At the temple I kept the register: a name, a trade, a street, the hour. Here nobody has a street. The crusaders are a number under one banner and the others are a number under another, and I find I keep counting well past the point where it does anyone good.~
+@7502 = ~The strange part is that it steadies me. A sum does not change once I have it. It is the only thing on this road that holds still.~
+@7503 = ~(Gently.) Does the number help them?~
+@7504 = ~Sixty-one. Do you keep a figure for the rest of us as well?~
+@7505 = ~Then keep it in your head, and do not let it keep you.~
+@7506 = ~No. It helps me, and I would be a poor priest if I let you mistake the two. The dead need a name and a word. The number is for whoever has to stand in that field afterwards and still be upright.~
+@7507 = ~(A flicker of a smile.) That is another sum, and I do it in the evening. It comes out the same every time. I mean to keep it that way.~
+@7508 = ~(A dry breath, almost a laugh.) It is sound advice. It is precisely the advice I give, which is how I know how seldom it works. Tomorrow I shall count again, and I shall mind it a little more.~
+
+// Banter 2 (IS#Arc 11, chapter 10 or later, and the timer)
+@7510 = ~I did a foolish thing this morning. I tried to name yesterday's dead. The sum came at once, to the head, but I could find only one face. (She frowns at her own hands.) One.~
+@7511 = ~At the temple I never lost a name. I could tell you who lay in which row in which year, and what they were buried in. Here I have kept the figures and let the names go, and I did not notice until I reached for one and found nothing there.~
+@7512 = ~That is the wrong way round for a priestess of Jergal. He keeps his ledger by name. I am beginning to keep mine by the heap.~
+@7513 = ~Tell me the one you do remember.~
+@7514 = ~You are marching through a war. The names will come back when it stops.~
+@7515 = ~Then count something else for a while.~
+@7516 = ~(She is quiet for a moment.) A crusader with a gap in his front teeth. He gave me his water skin before the fight and I did not ask what he was called. I have nothing to say over him but "the one with the water skin." I mean to learn the rest. I only wanted one other person to know that I have lost them.~
+@7517 = ~Perhaps. I should like to believe it. But habits are houses, and I am afraid this one is filling with sums and leaving no room for anyone to live in it. I shall keep looking in the corners, all the same.~
+@7518 = ~I tried that in the night. I counted the rations. Nine days, if we are careful. It was no comfort at all, and it did not distract me from anything, which I resent.~
+
+// Jaheira (Isolde opens, IS#ISOLB; Jaheira answers from her SoD join file)
+@7520 = ~Jaheira. You walk the field after a fight as I do, and you have walked it for far longer. Do you count them?~
+@7521 = ~Of course I count. Anyone who tells you otherwise has never stood in one. For years I counted, and it never once made them fewer.~
+@7522 = ~Then how do you carry it? I keep the number as though it were a lamp. You speak of it as though it were a stone.~
+@7523 = ~It is a stone. I stopped saying the figure aloud, and it did not go away. It sat there, like something swallowed. I cannot recommend it.~
+@7524 = ~That is an exact description of what I am trying to avoid.~
+@7525 = ~Then you are wiser than I was, and slower to arrive. Write it down, if you must. A number on paper does not sit in the stomach.~
+@7526 = ~Paper. I keep poor accounts of everything except the dead. Very well, I shall try it tonight. Thank you, Jaheira.~
+@7527 = ~Hmph. Do not thank me. Take my spare ink, and do not waste it on flattery.~

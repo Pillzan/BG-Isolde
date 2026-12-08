@@ -15,8 +15,9 @@
 // in the party, on the march (bg1/dlg/sod.d, sod_flirt.d). Nothing brings her
 // back after the arrest (chapter 13). Points: lib/config.tpa (is_sod_*).
 //
-// In the party she has nine banters with SoD's companions (Rasaad, Baeloth,
-// Minsc, Dorn, Neera, and Corwin, Glint, Voghiln, M'Khiin), eight with Elara
+// In the party she has ten banters with SoD's companions (Rasaad, Baeloth,
+// Minsc, Dorn, Neera, Corwin, Glint, Voghiln, M'Khiin and, for the life arc,
+// Jaheira), two life-arc banters with the player (bg1/dlg/sod_arc.d), eight with Elara
 // Dawnshield (only if ED#ELARB exists; the later six follow the campaign by
 // bd_plot) and ten interjections in SoD scenes the party cannot miss, four of
 // them with an Elara branch (bg1/dlg/sod_banters.d, sod_elara.d,
@@ -45,6 +46,7 @@
 //   BDRASAAJ, BDBAELOJ, BDMINSCJ, BDDORNJ, BDNEERAJ.DLG  the companions'
 //                           lines in her banters (EET: RASAADJ, BAELOTHJ,
 //                           MINSCJ, DORNJ, NEERAJ; is_sod_j_<NAME>)
+//   BDJAHEIJ.DLG (EET: JAHEIRAJ)  Jaheira's lines in her life-arc banter
 //   BDCORWIJ, BDGLINTJ, BDVOGHIJ, BDMKHIIJ.DLG  the same for SoD's own
 //                           companions (the same names on BG:EE and EET)
 //   BDLIIA, BDBENCE, BDCAELAR, BDHEPHER.DLG  the interjections
@@ -119,6 +121,9 @@ ACTION_FOR_EACH is_sod_bfile IN BDDORNB BDNEERAB BDCORWIB BDGLINTB BEGIN
   END
 END
 COMPILE EVALUATE_BUFFER ~IS_Isolde/bg1/dlg/sod_banters.d~
+// Life arc, stage 2: two banters with the player (IS#Arc 10-11) and one with
+// Jaheira, in IS#ISOLB and Jaheira's SoD join file (%is_sod_j_JAHEIRA%).
+COMPILE EVALUATE_BUFFER ~IS_Isolde/bg1/dlg/sod_arc.d~
 // With Elara Dawnshield (ED_Elara) installed first, as for the BG1 banters
 // (lib/bg1.tpa; on EET her component 3 is installed before this one).
 ACTION_IF (FILE_EXISTS_IN_GAME ~ED#ELARB.DLG~) BEGIN

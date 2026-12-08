@@ -97,16 +97,17 @@ arc_open_free() {
 
 # arc_spacing FILE.d CHAPTER...: the player banters IS#Arc 0..N-1 are spaced by
 # chapter: banter i (i >= 1) has GlobalGT("CHAPTER","GLOBAL",CHAPTER[i-1]) in its
-# trigger, and every banter has the real-time timer gate.
+# trigger, and every banter has the real-time timer gate. With AS_BASE=N in the
+# environment the banters are IS#Arc N..N+len (a later stage, SoD: AS_BASE=10).
 arc_spacing() {
   as_file=$1; shift
   [ -f "$as_file" ] || { echo "check: IS#Arc spacing: $as_file was not decompiled"; return 1; }
-  AS_CH=$(printf '%s\t' "$@") /usr/bin/perl -0777 -e '
-    my @ch = grep { length } split /\t/, $ENV{AS_CH}; local $/; my $t = <STDIN>; my $bad = 0;
+  AS_BASE=${AS_BASE:-0} AS_CH=$(printf '%s\t' "$@") /usr/bin/perl -0777 -e '
+    my @ch = grep { length } split /\t/, $ENV{AS_CH}; my $base = $ENV{AS_BASE}; local $/; my $t = <STDIN>; my $bad = 0;
     my %trig;
     while ($t =~ /^IF (?:WEIGHT #-?\d+ [^~]*)?~([^~]*)~ THEN BEGIN\b/mg) { my $x = $1; $trig{$1} = $x if $x =~ /(?<!!)Global\("IS#Arc","GLOBAL",(\d+)\)/ }
     for my $i (0 .. @ch) {
-      my $x = $trig{$i}; next unless defined $x;
+      my $x = $trig{$base + $i}; next unless defined $x;
       print "check: IS#Arc $i: no RealGlobalTimerExpired(\"IS#ArcTimer\")\n", $bad = 1 unless $x =~ /RealGlobalTimerExpired\("IS#ArcTimer","GLOBAL"\)/;
       next if $i == 0;
       my $c = $ch[$i - 1];
@@ -121,21 +122,27 @@ arc_spacing() {
 # Global("IS#ArcB<NAME><N>","GLOBAL",0), GlobalGT("IS#Arc","GLOBAL",GATE), her
 # party and chapter gates, and a SetGlobal of its own global to 1. Nothing in
 # FILE.d sets IS#Arc (companion banters never change the counter). Arguments
-# after GATE are triples FILE NAME N.
+# after GATE are triples FILE NAME N. With ACB_SOD=1 in the environment the
+# banters are SoD's: CHAPTER above 7 and below 13 instead of below 8 and
+# SOD_fromimport 0. With ACB_HOST=1 the file also holds player banters that
+# raise IS#Arc (IS#ISOLB, where Isolde opens the banter): then only the
+# banter's opening state is checked for not touching the counter.
 arc_companion_banters() {
   acb_gate=$1; shift; acb_bad=0
   while [ $# -ge 3 ]; do
     acb_f=$1; acb_n=$2; acb_k=$3; shift 3
     if [ ! -f "$acb_f" ]; then echo "check: $acb_n: $acb_f was not decompiled"; acb_bad=1; continue; fi
-    ACB_N="IS#ArcB$acb_n$acb_k" ACB_G=$acb_gate /usr/bin/perl -0777 -e '
+    ACB_SOD=${ACB_SOD:-0} ACB_HOST=${ACB_HOST:-0} ACB_N="IS#ArcB$acb_n$acb_k" ACB_G=$acb_gate /usr/bin/perl -0777 -e '
       local $/; my $t = <STDIN>; my $n = $ENV{ACB_N}; my $g = $ENV{ACB_G}; my $bad = 0; my @m;
       while ($t =~ /^IF (?:WEIGHT #-?\d+ [^~]*)?~([^~]*)~ THEN BEGIN\b/mg) { my $x = $1; push @m, $x if $x =~ /(?<!!)Global\("\Q$n\E","GLOBAL",0\)/ }
       if (@m != 1) { print "check: $n: found " . scalar(@m) . " opening states, want 1\n"; exit 1 }
-      for my $r ("GlobalGT(\"IS#Arc\",\"GLOBAL\",$g)", "IsValidForPartyDialogue(\"IS#ISOL\")", "See(\"IS#ISOL\")",
-                 "GlobalLT(\"CHAPTER\",\"GLOBAL\",8)", "Global(\"SOD_fromimport\",\"GLOBAL\",0)") {
+      my $open; while ($t =~ /^IF (?:WEIGHT #-?\d+ [^~]*)?~([^~]*)~ THEN BEGIN\b(.*?)^END\b/mgs) { $open = $2 if $1 =~ /(?<!!)Global\("\Q$n\E","GLOBAL",0\)/ }
+      my @gates = $ENV{ACB_SOD} ? ("GlobalGT(\"CHAPTER\",\"GLOBAL\",7)", "GlobalLT(\"CHAPTER\",\"GLOBAL\",13)")
+                                : ("GlobalLT(\"CHAPTER\",\"GLOBAL\",8)", "Global(\"SOD_fromimport\",\"GLOBAL\",0)");
+      for my $r ("GlobalGT(\"IS#Arc\",\"GLOBAL\",$g)", "IsValidForPartyDialogue(\"IS#ISOL\")", "See(\"IS#ISOL\")", @gates) {
         next if index($m[0], $r) >= 0; print "check: $n: trigger lacks $r\n"; $bad = 1 }
       unless ($t =~ /SetGlobal\("\Q$n\E","GLOBAL",1\)/) { print "check: $n: never set to 1\n"; $bad = 1 }
-      if ($t =~ /SetGlobal\("IS#Arc"/) { print "check: a companion banter file sets IS#Arc\n"; $bad = 1 }
+      if ($ENV{ACB_HOST} ? (defined $open && $open =~ /SetGlobal\("IS#Arc"/) : $t =~ /SetGlobal\("IS#Arc"/) { print "check: a companion banter sets IS#Arc\n"; $bad = 1 }
       exit $bad' < "$acb_f" || acb_bad=1
   done
   [ "$acb_bad" = 0 ] || { echo "check: IS#Arc companion banters are missing or ungated"; return 1; }

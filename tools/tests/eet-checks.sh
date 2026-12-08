@@ -164,7 +164,7 @@ print(d[0x94:0x9c].split(b"\0", 1)[0].decode("latin-1").upper())' "$OV/BG4800.AR
 # Companion files her SoD banters CHAIN into (where they exist): the SoD names,
 # EET_end's merged BG1 names, and the banter files of Dorn, Neera, Corwin and
 # Glint, and the join files of SoD's own companions.
-for n in BDDORNB BDNEERAB BDCORWIB BDGLINTB BDCORWIJ BDGLINTJ BDVOGHIJ BDMKHIIJ BDRASAAJ BDBAELOJ BDMINSCJ BDDORNJ BDNEERAJ DORNJ NEERAJ RASAADJ BAELOTHJ MINSCJ BDORN_ BNEERA_; do
+for n in BDDORNB BDNEERAB BDCORWIB BDGLINTB BDCORWIJ BDGLINTJ BDVOGHIJ BDMKHIIJ BDRASAAJ BDBAELOJ BDMINSCJ BDDORNJ BDNEERAJ DORNJ NEERAJ RASAADJ BAELOTHJ MINSCJ JAHEIRAJ BDORN_ BNEERA_; do
   g=$(find "$OV" -maxdepth 1 -type f -iname "$n.DLG" | head -1)
   [ -n "$g" ] && copy_up "$g"
 done
@@ -202,6 +202,7 @@ done
 
 . "$REPO_DIR/tools/tests/chapter-gate.sh"
 . "$REPO_DIR/tools/tests/sod-gate.sh"
+. "$REPO_DIR/tools/tests/arc-gate.sh"
 
 # --- BG1 paths ------------------------------------------------------------------
 has() { /usr/bin/grep -qiF "$2" "$1" 2>/dev/null || fail "$3"; }
@@ -265,6 +266,12 @@ ELARA=0; [ -f "$O/ED#ELARB.d" ] && ELARA=1
 # Elara's SoD join file on EET is ED#E2J (patched, so decompiled above).
 sod_interjections "$O" IS#I2J "$([ "$ELARA" = 1 ] && echo ED#E2J)"
 sod_banters "$O" "$ELARA" eet
+# Life arc stage 2 (SoD): two player banters, IS#Arc 10-11, and one with Jaheira
+# (EET's SoD join file for her is JAHEIRAJ).
+arc_player_states "$O/IS#ISOLB.d" 10 2 'IsValidForPartyDialogue("IS#ISOL")' 'See("IS#ISOL")' '!StateCheck("IS#ISOL",STATE_SLEEPING)' 'CombatCounter(0)' '!See([ENEMY])' 'GlobalGT("CHAPTER","GLOBAL",7)' 'GlobalLT("CHAPTER","GLOBAL",13)' 'RealGlobalTimerExpired("IS#ArcTimer","GLOBAL")' || FAILED=1
+(AS_BASE=10; export AS_BASE; arc_spacing "$O/IS#ISOLB.d" 9) || FAILED=1
+(ACB_SOD=1; ACB_HOST=1; export ACB_SOD ACB_HOST; arc_companion_banters 9 "$O/IS#ISOLB.d" Jaheira 1) || FAILED=1
+sod_arc_jaheira "$O" JAHEIRAJ
 
 # --- Every transfer in the decompiled dialogues resolves -------------------------
 # EXTERN ~FILE~ STATE (also the "+ cond + @n EXTERN" form) and GOTO STATE must

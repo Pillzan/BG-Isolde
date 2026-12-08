@@ -54,7 +54,9 @@
 //                     banters with: the BDDIALOG.2DA column on BG:EE; EET's
 //                     own BDDIALOG.2DA names the BG1/SoA join files and
 //                     leaves the BD...J ones as empty stubs. NAME is
-//                     RASAAD, BAELOTH, MINSC, DORN, NEERA.)
+//                     RASAAD, BAELOTH, MINSC, DORN, NEERA; and JAHEIRA, for
+//                     the life-arc banter: BDJAHEIJ on BG:EE, JAHEIRAJ on
+//                     EET, whose BDDIALOG.2DA names it for her.)
 //   is_elara_sod_join ED#ELARJ                      ED#E2J (Elara's SoD join
 //                                                    file, as ed_sod_join in
 //                                                    ED_Elara's platform.tpa:
@@ -148,6 +150,7 @@ ACTION_IF is_eet BEGIN
   OUTER_SPRINT is_sod_j_MINSC   ~MINSCJ~
   OUTER_SPRINT is_sod_j_DORN    ~DORNJ~
   OUTER_SPRINT is_sod_j_NEERA   ~NEERAJ~
+  OUTER_SPRINT is_sod_j_JAHEIRA ~JAHEIRAJ~
   OUTER_PATCH_SAVE is_spawn_area ~%is_spawn_area%~ BEGIN
     REPLACE_TEXTUALLY CASE_INSENSITIVE ~^AR\([0-9][0-9][0-9][0-9]\)$~ ~BG\1~
   END
@@ -174,4 +177,5 @@ END ELSE BEGIN
   OUTER_SPRINT is_sod_j_MINSC   ~BDMINSCJ~
   OUTER_SPRINT is_sod_j_DORN    ~BDDORNJ~
   OUTER_SPRINT is_sod_j_NEERA   ~BDNEERAJ~
+  OUTER_SPRINT is_sod_j_JAHEIRA ~BDJAHEIJ~
 END

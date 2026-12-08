@@ -81,7 +81,7 @@ S0101=$(area_script BD0101); S7100=$(area_script BD7100); S3000=$(area_script BD
 for f in IS#ISOL.BCS IS#ISOLP.DLG IS#ISOLJ.DLG IS#ISOLB.DLG "$S0101.BCS" "$S7100.BCS" "$S3000.BCS" \
          BDLIIA.DLG BDBENCE.DLG BDCAELAR.DLG BDHEPHER.DLG BDDORNB.DLG BDNEERAB.DLG \
          BDRASAAJ.DLG BDBAELOJ.DLG BDMINSCJ.DLG BDDORNJ.DLG BDNEERAJ.DLG \
-         BDCORWIB.DLG BDGLINTB.DLG BDCORWIJ.DLG BDGLINTJ.DLG BDVOGHIJ.DLG BDMKHIIJ.DLG; do
+         BDCORWIB.DLG BDGLINTB.DLG BDCORWIJ.DLG BDGLINTJ.DLG BDVOGHIJ.DLG BDMKHIIJ.DLG BDJAHEIJ.DLG; do
   [ -f "$OV/$f" ] && cp "$OV/$f" "$WORK/out/$f" || fail "override/$f missing"
 done
 # Elara's banter file (ED_Elara, if installed): the SoD banters with her.
@@ -109,6 +109,14 @@ sod_flirt "$O/IS#ISOLP.d" "$O/IS#ISOLJ.d" "$O/IS#ISOL.baf"
 sod_interjections "$O" IS#ISOLJ "$([ "$ELARA" = 1 ] && echo ED#ELARJ)"
 sod_banters "$O" "$ELARA" bd
 sod_dangling "$O"
+# Life arc stage 2: two player banters at IS#Arc 10-11 in IS#ISOLB (SoD
+# chapters, spaced by the real-time timer and chapter 10+ for the second), and
+# one with Jaheira, who has none of her own in SoD yet.
+arc_player_states "$O/IS#ISOLB.d" 10 2 'IsValidForPartyDialogue("IS#ISOL")' 'See("IS#ISOL")' '!StateCheck("IS#ISOL",STATE_SLEEPING)' 'CombatCounter(0)' '!See([ENEMY])' 'GlobalGT("CHAPTER","GLOBAL",7)' 'GlobalLT("CHAPTER","GLOBAL",13)' 'RealGlobalTimerExpired("IS#ArcTimer","GLOBAL")' || FAILED=1
+(AS_BASE=10; export AS_BASE; arc_spacing "$O/IS#ISOLB.d" 9) || FAILED=1
+arc_open_free "$O/IS#ISOLB.d" || FAILED=1
+(ACB_SOD=1; ACB_HOST=1; export ACB_SOD ACB_HOST; arc_companion_banters 9 "$O/IS#ISOLB.d" Jaheira 1) || FAILED=1
+sod_arc_jaheira "$O" BDJAHEIJ
 
 [ "$FAILED" = 0 ] && echo "sod-checks: all checks passed"
 exit $FAILED
