@@ -3,6 +3,8 @@
 // top of the area script, above both mods' epilogue blocks (ED#EP*, IS#EP*), so
 // that when they run both read a friendship, not a romance: Elara's romance
 // becomes 2 and Isolde's 5 (both count as no romance for the epilogue blocks).
+// IS#RivTalk 3 closes a choice talk still ready or deferred (1, 2), so it cannot
+// open after both romances have ended.
 // No Continue(): the block runs alone in its pass, long before StartEndBios, and
 // the epilogue blocks see the new values in the next pass.
 IF
@@ -15,4 +17,5 @@ THEN
     SetGlobal("ED#E2RomActive","GLOBAL",2)
     SetGlobal("IS#I2RomActive","GLOBAL",5)
     SetGlobal("IS#RivFreeze","GLOBAL",0)
+    SetGlobal("IS#RivTalk","GLOBAL",3)
 END

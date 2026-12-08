@@ -30,7 +30,7 @@
 #
 # ar6200: the no-answer fallback in the decompiled AR6200 script: one block with
 # exactly IS#RivChoice 0 and both romances active, setting IS#RivChoice 4,
-# ED#E2RomActive 2, IS#I2RomActive 5 and IS#RivFreeze 0, no Continue(), above every
+# ED#E2RomActive 2, IS#I2RomActive 5, IS#RivFreeze 0 and IS#RivTalk 3 (the choice talk is closed), no Continue(), above every
 # TextScreen("ED#EP*") and TextScreen("IS#EP*") block; and the epilogue blocks
 # that need a romance (IS#EP4*/5*, ED#EP3/4/7/8) all need it active (1), the others
 # need it not 1, so the four outcomes are: Elara chosen, Isolde chosen, neither
@@ -321,10 +321,11 @@ def check_ar6200(path):
     fc, fa = bl[fb[0]]
     want_c = {G("IS#RivChoice", 0), G("ED#E2RomActive", 1), G("IS#I2RomActive", 1)}
     want_a = {'SetGlobal("IS#RivChoice","GLOBAL",4)', 'SetGlobal("ED#E2RomActive","GLOBAL",2)',
-              'SetGlobal("IS#I2RomActive","GLOBAL",5)', 'SetGlobal("IS#RivFreeze","GLOBAL",0)'}
+              'SetGlobal("IS#I2RomActive","GLOBAL",5)', 'SetGlobal("IS#RivFreeze","GLOBAL",0)',
+              'SetGlobal("IS#RivTalk","GLOBAL",3)'}
     if set(fc) != want_c or len(fc) != 3:
         fail("rivals: the no-answer block of AR6200 has conditions %s" % fc)
-    if set(fa) != want_a or len(fa) != 4:
+    if set(fa) != want_a or len(fa) != 5:
         fail("rivals: the no-answer block of AR6200 has actions %s" % fa)
     eps = {}
     for i, (c, a) in enumerate(bl):
