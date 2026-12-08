@@ -125,6 +125,10 @@ COMPILE EVALUATE_BUFFER ~IS_Isolde/bg2/dlg/banters.d~
 OUTER_SPRINT is_i2_banter_next ~IncrementGlobal("IS#I2BElara","GLOBAL",1) RealSetGlobalTimer("IS#I2BElaraTimer","GLOBAL",%is_banter_delay%)~
 ACTION_IF (FILE_EXISTS_IN_GAME ~ED#E2B.DLG~) BEGIN
   COMPILE EVALUATE_BUFFER ~IS_Isolde/bg2/dlg/elara.d~
+  // The rivalry banters (rivals.d): IS#I2BRival and IS#I2BRivalTimer, same
+  // pattern as above.
+  OUTER_SPRINT is_i2_rival_next ~IncrementGlobal("IS#I2BRival","GLOBAL",1) RealSetGlobalTimer("IS#I2BRivalTimer","GLOBAL",%is_banter_delay%)~
+  COMPILE EVALUATE_BUFFER ~IS_Isolde/bg2/dlg/rivals.d~
 END ELSE BEGIN
   PRINT @3
 END

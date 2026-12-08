@@ -281,6 +281,9 @@ fi
 python3 -I "$REPO_DIR/tools/tests/joke-gate.py" baf "$O/IS#I2.baf" soa || FAILED=1
 python3 -I "$REPO_DIR/tools/tests/joke-gate.py" baf "$O/IS#I225.baf" tob || FAILED=1
 
+# --- Elara-Isolde rivalry (rivals-gate.py) --------------------------------------
+python3 -I "$REPO_DIR/tools/tests/rivals-gate.py" dlg-soa "$O/IS#I2B.d" "$O/ED#E2B.d" || FAILED=1
+
 # --- SoD to SoA (lib/eet.tpa): AR0800 spawn, arrest, K#TELBGT, reunion ----------
 python3 -I "$REPO_DIR/tools/tests/eet-soa-gate.py" "$O" || FAILED=1
 
