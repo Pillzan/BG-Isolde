@@ -178,6 +178,18 @@ for f in IS#I2J.DLG IS#I2B.DLG IS#I2P.DLG IS#I25B.DLG; do
   (cd "$WORK" && "$WEIDU" --use-lang en_US --out out --no-exit-pause "out/$f" >/dev/null 2>&1 </dev/null)
 done
 
+# The ToB interjections IS#I25I1-10 (tob/dlg/interjections.d, tob_interjections.tra
+# @8800-@8890): ten vanilla ToB dialogues each gain one I_C_T transition into her
+# join file IS#I25J (tob-ict-gate.py checks the hooks, that no hooked state runs
+# an action, and the texts).
+ICT_DLGS="GROMNIR SARMEL01 YAGA01 SENDAI ABAZIGAL BALTH MELISS01 SOLAR FINMEL01 ILLASERA"
+for f in $ICT_DLGS; do
+  cp "$OVR/$f.DLG" "$WORK/out/" 2>/dev/null || { echo "check: override/$f.DLG missing"; FAILED=1; continue; }
+  (cd "$WORK" && "$WEIDU" --use-lang en_US --out out --no-exit-pause "out/$f.DLG" >/dev/null 2>&1 </dev/null)
+  [ -s "$WORK/out/$f.d" ] || { echo "check: could not decompile $f.DLG"; FAILED=1; }
+done
+python3 -I "$REPO_DIR/tools/tests/tob-ict-gate.py" "$WORK/out" "$REPO_DIR/IS_Isolde/tra/english/tob_interjections.tra" IS#I25J || FAILED=1
+
 # Aldren in ToB (IS#ALDT.CRE): his own script, dialogue and script name;
 # neutral and undead like IS#ALDR, but with no minimum-HP effect (opcode 208),
 # so the optional fight can end.

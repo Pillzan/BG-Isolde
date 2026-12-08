@@ -95,7 +95,9 @@
 //                 AR4500.BCS (pocket plane: creates IS#I2T; IS#I225 makes IS#ALDT),
 //                 AR6200.BCS (the ending: one epilogue), component 1's
 //                 IS#I2.BCS and IS#I2D.BCS (switch to IS#I225, rest record),
-//                 BSAREV25, BIMOEN25, BVICON25 and BJAHEI25.DLG (banters), and,
+//                 BSAREV25, BIMOEN25, BVICON25 and BJAHEI25.DLG (banters),
+//                 GROMNIR, SARMEL01, YAGA01, SENDAI, ABAZIGAL, BALTH, MELISS01,
+//                 SOLAR, FINMEL01 and ILLASERA.DLG (one interjection each), and,
 //                 with Elara Dawnshield's ToB component installed first,
 //                 ED#E25B.DLG.
 //
@@ -156,6 +158,7 @@ LANGUAGE ~English~ ~english~
   ~IS_Isolde/tra/english/tob_aldren.tra~
   ~IS_Isolde/tra/english/tob_banters.tra~
   ~IS_Isolde/tra/english/tob_arc.tra~
+  ~IS_Isolde/tra/english/tob_interjections.tra~
   ~IS_Isolde/tra/english/tob_epilogue.tra~
   ~IS_Isolde/tra/english/rivals.tra~
   ~IS_Isolde/tra/english/bg1_flirt.tra~
