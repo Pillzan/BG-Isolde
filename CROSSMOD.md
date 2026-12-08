@@ -41,13 +41,19 @@ All globals use the `GLOBAL` scope. Read them, do not write them.
 | `IS#Joined` | BG1 | 1 once she has joined the party at least once |
 | `IS#KickedOut` | BG1, SoD | 1 while she is dismissed and waiting |
 | `IS#Talk` | BG1 | Friendship talk counter: even = waiting, odd = a talk is ready, 16 = all done |
+| `IS#TalkB` | BG1 | Her eight talks of v0.8.0, beside `IS#Talk`: even = waiting, odd = a talk is ready, 16 = all eight done. Talk n is ready at 2n-1. The same talk timer as `IS#Talk` |
 | `IS#Warmth` | BG1 | Warm replies the player picked in her talks: 0-4 |
 | `IS#Promise` | BG1 | 1 if the player promised to go to Athkatla with her |
 | `IS#Flirt` | BG1 | Flirting replies the player picked in her talks: 0-4 |
+| `IS#FlirtTalk` | BG1 | Her four flirt conversations of v0.8.0: even = waiting, odd = one is ready (conversation n at 2n-1), 8 = all four done. It is not a count of flirt replies; `IS#Flirt` stays 0-4 and keeps its meaning |
+| `IS#Flirt2` | BG1 | Times the player kept the flirt going in those conversations (once per conversation, not in the fourth): 0-3. A seed for later games; nothing in BG1 reads it |
 | `IS#Talk9` | BG1 | The Chapter 7 talk: 0 not ready, 1 ready, 2 played |
 | `IS#FlirtEnd` | BG1; read in SoD and, on EET, SoA | How the BG1 flirting ended: 0 never came to a head, 1 confirmed, 2 kept as friendship |
 | `IS#BT` | BG1 | "The Body Trade": 0 no quest, 1-9 the stages, 10 done (see `DEVELOPMENT.md`) |
 | `IS#BTLeader` | BG1 | Outcome: 0 the gang leader died in the fight, 1 handed to the Flaming Fist, 2 killed after surrender, 3 left tied |
+| `IS#BElara2` | BG1 | Her five later banters with Elara (banters 9-13 in the sequence), once `IS#BElara` is 8: 0-5 |
+| `IS#BTease` | BG1 | The tease with Elara, played after `IS#BElara2` is 5: 0 not yet, 1 played |
+| `IS#Story1` to `IS#Story8` | BG1 | The eight story scenes with Elara: 0 not yet, 1 ready, 2 played, 3 dropped (the chapter moved on, or Evelyn's build played it). Scenes 1-8: the Nashkel mines, Tazok's letters, the Cloakwood mine, the first time in the city of Baldur's Gate, the arrest in Candlekeep, the Bhaal reveal, Sarevok unmasked, the Undercity |
 | `IS#SoDMet` | SoD | 1 after the reunion in SoD, after any SoD dismissal, or if she was in the party when SoD began |
 | `IS#SoDFlirt` | SoD | 1 once her follow-up to the BG1 flirting has been seen |
 | `IS#SoDMoved` | SoD | 0 not placed, 1 Ducal Palace, 2-4 the camp where she was sent or waits |
@@ -78,6 +84,10 @@ All globals use the `GLOBAL` scope. Read them, do not write them.
 | `IS#I25Rom` | ToB | ToB romance counter: even = waiting, odd = ready, 22 = done |
 | `IS#I25Ald` | ToB | Aldren's follow-up: 0 not started, 20 = done |
 | `IS#I25End` | ToB | How Aldren's story ended: 1 at peace, 2 died a mortal man, 3 laid to rest, 4 spared again |
+
+`IS#TalkB`, `IS#FlirtTalk`, `IS#Flirt2`, `IS#BElara2`, `IS#BTease` and `IS#Story1` to `IS#Story8` (v0.8.0) are stable names with the ranges above. `IS#Flirt` stays 0-4 and `IS#FlirtEnd` stays 0-2: the new flirt conversations never write either of them, and never write `IS#Talk` or `IS#Talk9`. A mod that wants to start its own BG1 talk with her should wait while `IS#Talk` or `IS#TalkB` is odd, or `IS#FlirtTalk` is odd, as her own blocks do. Her internal helpers `IS#FTimer`, `IS#FTimerStarted` and `IS#F4Started` are not part of the contract. The two talks about Elara and Evelyn (`IS#TalkB` 3 and 7) read `ED#ElaraTalkTimerStarted` and `EM#TalkTimerStarted` (that companion has been in the party) and are skipped, not delayed, when those are 0.
+
+The story scenes are written to coexist with the Evelyn Mercer mod's own version (`EM#Story1` to `EM#Story8`, same meanings), played when Evelyn is in the party instead of Isolde. The rule between the builds: a scene raises only while the other build's `Story<n>` is not 2, and a ready scene (1) drops to 3 as soon as the other build's value is 2, so each scene plays at most once per game and scenes 6-8 are never blocked by a scene the other build already played. The scenes need Isolde and Elara in the party and Evelyn not; scene 5 raises on `Teth` above 0 in Chapter 6, scene 7 on `SarevokBehavior` above 0 and scene 8 on `EnteredElderCity` 1. Read these globals, do not write them.
 
 Global names of one-time banters and interjections follow `IS#B<Name>` / `IS#I<Name>` (BG1), `IS#SoDB<Name>` (SoD), `IS#I2B<Name>` / `IS#I2I<n>` (SoA) and `IS#I25B<Name>` / `IS#I25I<n>` (ToB, the reactions to the main plot). The life-arc banters that a companion speaks to her are played once each: `IS#ArcB<Name><n>`, where `<n>` is unique to that banter across all games (Minsc has three, 1 in BG1, 2 in SoA and 3 in ToB). `IS#Arc` is her life-arc counter, read-only for other mods: 0-3 Baldur's Gate, 10-11 Siege of Dragonspear, 20-41 Shadows of Amn, 50-53 Throne of Bhaal (53 = the last arc banter has played); it only rises. The Elara banters are counted by `IS#BElara` (BG1), `IS#BElaraSoD` (the eight in SoD, a counter of their own, 0-8; the later six follow `bd_plot`) and `IS#I25BElara` (ToB).
 
