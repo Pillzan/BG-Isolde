@@ -352,6 +352,16 @@ for f in BKELDOR BVALYGA BNALIA BANOMEN BCERND BMAZZY BHAERDA BJAN BMINSC BAERIE
 (ACB_SOA=1; export ACB_SOA; arc_companion_banters 19 "$O/BKELDOR.d" Keldorn 1 "$O/BVALYGA.d" Valygar 1 "$O/BNALIA.d" Nalia 1) || FAILED=1
 (ACB_SOA=1; export ACB_SOA; arc_companion_banters 29 "$O/BANOMEN.d" Anomen 1 "$O/BCERND.d" Cernd 1 "$O/BMAZZY.d" Mazzy 1) || FAILED=1
 arc_soa_text "$REPO_DIR/IS_Isolde/tra/english/bg2_arc.tra" || FAILED=1
+# Life arc stage 6 (ToB half of the EET install): her banters stay in IS#I25B, the
+# companions' ToB banter files are patched in place (BKELDO25, BEDWIN25, BMINSC25).
+arc_min_gate "$O/IS#I25B.d" 50 || FAILED=1
+arc_open_free "$O/IS#I25B.d" || FAILED=1
+arc_player_states "$O/IS#I25B.d" 50 3 'IsValidForPartyDialogue("IS#ISOL")' 'See("IS#ISOL")' '!StateCheck("IS#ISOL",STATE_SLEEPING)' 'CombatCounter(0)' '!See([ENEMY])' 'RealGlobalTimerExpired("IS#ArcTimer","GLOBAL")' || FAILED=1
+arc_timer "$O/IS#I25B.d" 50 3 || FAILED=1
+for f in BKELDO25 BEDWIN25 BMINSC25; do arc_min_gate "$O/$f.d" 50 || FAILED=1; done
+(ACB_SOA=1; export ACB_SOA; arc_companion_banters 52 "$O/BKELDO25.d" Keldorn 1 "$O/BEDWIN25.d" Edwin 1 "$O/BMINSC25.d" Minsc 1) || FAILED=1
+arc_tob_text "$REPO_DIR/IS_Isolde/tra/english/tob_arc.tra" || FAILED=1
+arc_tob_romance "$O/IS#I25B.d" || FAILED=1
 # Elara banters 9 (Isolde opens) and 10 (Elara opens) of the IS#I2BElara track:
 # never while both romances with the player are active.
 for pair in "IS#I2B 8" "ED#E2B 9"; do

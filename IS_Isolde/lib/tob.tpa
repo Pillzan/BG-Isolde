@@ -10,14 +10,16 @@
 //   IS#I225.BCS   ToB override script
 //   IS#MERC5.ITM  Final Mercy +5, restricted to the script name IS#I2 (IS#ISOL
 //                 on EET, component 3)
-//   IS#I25B.DLG   ToB banters (tob/dlg/banters.d, elara.d; tob_banters.tra)
+//   IS#I25B.DLG   ToB banters (tob/dlg/banters.d, arc.d, elara.d; tob_banters.tra,
+//                 tob_arc.tra)
 //   IS#ALDT.CRE   "Aldren" in the pocket plane (Acceptance follow-up), a copy
 //   IS#ALDT.DLG   of component 1's IS#ALDR; dialogue in tob/dlg/aldren.d,
 //   IS#ALDT.BCS   script tob/baf/aldt.baf
 //
 // Patched in place and restored on uninstall: PDIALOG.2DA and INTERDIA.2DA
 // (her rows, added by component 1), FATESP.DLG, AR4500.BCS, AR6200.BCS, the
-// ToB banter files BSAREV25, BIMOEN25, BVICON25 and BJAHEI25 (and ED#E25B if
+// ToB banter files BSAREV25, BIMOEN25, BVICON25, BJAHEI25, BKELDO25, BEDWIN25
+// and BMINSC25 (and ED#E25B if
 // Elara's ToB component is installed), and component 1's IS#I2.BCS and
 // IS#I2D.BCS.
 //
@@ -232,6 +234,12 @@ END
 // Sarevok, Imoen and Viconia to their own ToB banter files (BSAREV25, BIMOEN25,
 // BVICON25); BJAHEI25 gains Jaheira's replies. Each plays once (IS#I25B<Name>).
 COMPILE EVALUATE_BUFFER ~IS_Isolde/tob/dlg/banters.d~
+
+// Life-arc banters (stage 6, tob/dlg/arc.d; tob_arc.tra @8500-@8799): three with the
+// player appended to IS#I25B (IS#Arc 50-52) and three CHAINs that open in
+// BKELDO25, BEDWIN25 and BMINSC25 (IS#ArcB<Name>1). After banters.d, which
+// creates IS#I25B.
+COMPILE EVALUATE_BUFFER ~IS_Isolde/tob/dlg/arc.d~
 
 // Banters with Elara Dawnshield, only if her mod's ToB component (ED_Elara) is
 // already installed. Elara's own lines go into her ToB banter file ED#E25B. A

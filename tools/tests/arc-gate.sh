@@ -185,3 +185,30 @@ arc_soa_text() {
   done
   return $ast_bad
 }
+
+# arc_tob_text FILE.tra: the ToB arc text (tob_arc.tra) stays inside @8500-@8799
+# and off the subjects Isolde's talks own and the vanilla states that differ
+# between games (see arc_soa_text), and has no mature-scene wording.
+arc_tob_text() {
+  [ -f "$1" ] || { echo "check: $1 missing"; return 1; }
+  att_bad=0
+  /usr/bin/awk '/^@[0-9]+ *=/ { n = substr($1, 2) + 0; if (n < 8500 || n > 8799) { print "check: tob_arc.tra: @" n " is outside @8500-@8799"; bad = 1 } } END { exit bad }' "$1" || att_bad=1
+  for w in Aldren crypt tally knight squire Lavok Planar Sphere rain; do
+    ! /usr/bin/grep -v '^//' "$1" | /usr/bin/grep -qiw -- "$w" || { echo "check: tob_arc.tra mentions \"$w\""; att_bad=1; }
+  done
+  return $att_bad
+}
+
+# arc_tob_romance FILE.d: in the decompiled IS#I25B, the last player banter (IS#Arc 52) has a
+# romance variant: a transition that needs both Global("IS#I2RomActive","GLOBAL",1)
+# and Global("IS#RivFreeze","GLOBAL",0) (and an unfrozen romance), and an unconditional
+# fallback transition to a state of its own. The opener itself reads neither.
+arc_tob_romance() {
+  [ -f "$1" ] || { echo "check: $1 was not decompiled"; return 1; }
+  /usr/bin/perl -0777 -e '
+    local $/; my $t = <STDIN>; my $n = 0;
+    while ($t =~ /^\s*IF ~([^~]*)~ THEN (?:REPLY [^\n]*?)?(?:DO ~[^~]*~ )?GOTO/mg) { my $c = $1;
+      $n++ if $c =~ /(?<!!)Global\("IS#I2RomActive","GLOBAL",1\)/ && $c =~ /(?<!!)Global\("IS#RivFreeze","GLOBAL",0\)/ && $c =~ /(?<!!)Global\("IS#I2RomFreeze","GLOBAL",0\)/ }
+    exit($n >= 3 ? 0 : 1)' < "$1" ||
+    { echo "check: $(basename "$1"): the stage 6 romance variant (IS#I2RomActive 1, IS#RivFreeze 0, IS#I2RomFreeze 0 on three replies) is missing"; return 1; }
+}

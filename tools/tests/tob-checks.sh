@@ -1377,7 +1377,7 @@ has "$TPA" 'COMPILE EVALUATE_BUFFER ~IS_Isolde/tob/dlg/banters.d~' "tob.tpa does
 has "$TPA" 'PRINT @6100' "tob.tpa has no PRINT @6100 when ED#E25B.DLG is missing"
 has "$TPA" 'IS#I25BElaraTimer' "tob.tpa does not define the Elara banter timer"
 mkdir -p "$WORK/van"
-for f in IS#I25B ED#E25B BSAREV25 BIMOEN25 BVICON25 BJAHEI25; do
+for f in IS#I25B ED#E25B BSAREV25 BIMOEN25 BVICON25 BJAHEI25 BKELDO25 BEDWIN25 BMINSC25; do
   cp "$OVR/$f.DLG" "$WORK/out/" 2>/dev/null || { echo "check: override/$f.DLG missing"; FAILED=1; continue; }
   (cd "$WORK" && "$WEIDU" --use-lang en_US --out out --no-exit-pause "out/$f.DLG" >/dev/null 2>&1 </dev/null)
   [ -s "$WORK/out/$f.d" ] || { echo "check: could not decompile $f.DLG"; FAILED=1; }
@@ -1730,5 +1730,17 @@ fi
 arc_floor "$WORK/out/IS#I225.baf" 50 || FAILED=1
 for v in 10 20 30 40; do arc_no_set "$WORK/out/IS#I225.baf" $v || FAILED=1; done
 arc_no_set "$WORK/out/IS#I2.baf" 50 || FAILED=1
+# Stage 6 (tob/dlg/arc.d, tob_arc.tra @8500-@8799): three player banters in IS#I25B
+# (IS#Arc 50-52, each raising by one, timer-gated), three companion banters in the
+# companions' own ToB banter files (Keldorn, Edwin, Minsc: gate above 52, after
+# she has stopped counting), a romance variant in the last one.
+arc_min_gate "$WORK/out/IS#I25B.d" 50 || FAILED=1
+arc_open_free "$WORK/out/IS#I25B.d" || FAILED=1
+arc_player_states "$WORK/out/IS#I25B.d" 50 3 'IsValidForPartyDialogue("IS#I2")' 'See("IS#I2")' '!StateCheck("IS#I2",STATE_SLEEPING)' 'CombatCounter(0)' '!See([ENEMY])' 'RealGlobalTimerExpired("IS#ArcTimer","GLOBAL")' || FAILED=1
+arc_timer "$WORK/out/IS#I25B.d" 50 3 || FAILED=1
+for f in BKELDO25 BEDWIN25 BMINSC25; do arc_min_gate "$WORK/out/$f.d" 50 || FAILED=1; done
+(ACB_SOA=1; ACB_DV=IS#I2; export ACB_SOA ACB_DV; arc_companion_banters 52 "$WORK/out/BKELDO25.d" Keldorn 1 "$WORK/out/BEDWIN25.d" Edwin 1 "$WORK/out/BMINSC25.d" Minsc 1) || FAILED=1
+arc_tob_text "$REPO_DIR/IS_Isolde/tra/english/tob_arc.tra" || FAILED=1
+arc_tob_romance "$WORK/out/IS#I25B.d" || FAILED=1
 
 exit $FAILED
