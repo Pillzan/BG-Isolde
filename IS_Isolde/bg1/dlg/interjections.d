@@ -27,9 +27,30 @@ I_C_T ~%is_dlg_MULAHE%~ 3 IS#IMulahey
   == ~IS#ISOLJ~ IF ~IsValidForPartyDialogue("IS#ISOL") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN @620
 END
 
-// Korax, the talking ghoul in the catacombs, asks to be friends.
-I_C_T ~%is_dlg_KORAX%~ 0 IS#IKorax
-  == ~IS#ISOLJ~ IF ~IsValidForPartyDialogue("IS#ISOL") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN @630
+// Korax, the talking ghoul (area AR3500), asks to be
+// friends. Not a plain I_C_T: KORAX state 0 is the player's choice, and its
+// replies run Enemy() and EscapeArea() (decompiled; Elara's wave 1 skipped it
+// for the same reason). I_C_T copies those replies with their actions into her
+// state, so she would run them: Enemy() on Isolde, or EscapeArea() sending her
+// away. KORAX states 1, 2 and 3 all run actions on Korax himself (Enemy(),
+// EscapeArea(), and a timer, ChangeEnemyAlly and CHARM_KORAX), and AR3500 has no
+// other ghoul or undead with a dialogue, so there is no safer state to hook.
+// Instead the same hook is built by hand: a transition on top of KORAX 0 sends
+// the party to her state, which shows the same three replies (the vanilla
+// strrefs) without any action and sends them to KORAX 1, 2 and 3. Those states
+// run the same actions on Korax, so the outcome of each reply is unchanged.
+// tools/tests/chapter-gate.sh (gate_korax) checks this.
+APPEND ~IS#ISOLJ~
+IF ~~ THEN BEGIN IS#IKoraxLine
+  SAY @630
+  IF ~~ THEN REPLY #204634 EXTERN ~%is_dlg_KORAX%~ 1
+  IF ~~ THEN REPLY #204636 EXTERN ~%is_dlg_KORAX%~ 2
+  IF ~~ THEN REPLY #204638 EXTERN ~%is_dlg_KORAX%~ 3
+END
+END
+
+EXTEND_TOP ~%is_dlg_KORAX%~ 0 #0
+  IF ~Global("IS#IKorax","GLOBAL",0) IsValidForPartyDialogue("IS#ISOL") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN DO ~SetGlobal("IS#IKorax","GLOBAL",1)~ EXTERN ~IS#ISOLJ~ IS#IKoraxLine
 END
 
 // The ghost of Ulcaster asks for his school's lost tomes.

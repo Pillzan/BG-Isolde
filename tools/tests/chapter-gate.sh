@@ -80,6 +80,18 @@ gate_all() {
 # else, and the vanilla transition of state 1 still sets it too. DELTAN2 state 0
 # (the rescue: items, journal, DestroySelf()) must be untouched, with its two
 # vanilla transitions and no added one.
+#
+# One more transition is allowed in her states: Elara's own interjection. When
+# Elara (v0.10 and later) is installed first, she has an I_C_T on the same
+# vanilla state (WINSKI, ANGELO, ENDER, CYTHAN, PRISM and DELTAN2, her
+# ED#ElaraI<Name> globals), so the state already holds her transition when
+# Isolde's I_C_T copies the state's transitions into her own state. That is
+# normal I_C_T chaining: Isolde speaks, then Elara's line follows, and Elara's
+# played-once SetGlobal runs on whoever speaks, which is harmless. Accepted is
+# exactly that transition: the trigger Global("ED#ElaraI<Name>","GLOBAL",0), the
+# single action SetGlobal("ED#ElaraI<Name>","GLOBAL",1), an EXTERN into Elara's
+# join file, and an identical transition in the vanilla state itself. Every other
+# action is still an error.
 gate_ict_actions() {
   python3 -I - "$1" "$2" <<'EOF2' || fail "main-story interjections: vanilla actions"
 import re, sys, os
@@ -99,16 +111,26 @@ for dlg, g in (("NIMBUL", "Nimbul"), ("WINSKI", "Winski"), ("GORION3", "Gorion")
     hits = [x for trs in st.values() for x in trs if 'SetGlobal("IS#I%s","GLOBAL",1)' % g in x]
     if len(hits) != 1:
         bad.append("%s has %d transitions into her IS#I%s line, expected 1" % (dlg, len(hits), g)); continue
+    ek = "ED#ElaraI" + ("Cythandria" if g == "Cythan" else g)
+    def elara(x, ek=ek):
+        """Elara's played-once interjection transition (see the header)."""
+        c = " ".join(x.split())
+        return (re.search(r'^IF ~[^~]*Global\("%s","GLOBAL",0\)[^~]*~ THEN DO ~SetGlobal\("%s","GLOBAL",1\) ?~ EXTERN ~(ED#ELARJ|ED#E2J)~ \d+$' % (ek, ek), c) is not None
+                and 'IsValidForPartyDialogue("ED#ELARA")' in c)
+    ev = [" ".join(x.split()) for trs in st.values() for x in trs if elara(x)]
     m = re.search(r'EXTERN ~(IS#ISOLJ|IS#I2J)~ (\d+)', hits[0])
     if not m or m.group(2) not in isolde:
         bad.append("%s: the interjection does not lead into %s" % (dlg, join)); continue
     if dlg == "DELTAN2":
         allowed = ['SetGlobal("EltanMove","GLOBAL",2)']
-        got = [" ".join(re.findall(r'\bDO ~(.*?)~', x, re.S)).split() for x in isolde[m.group(2)]]
+        got = [" ".join(re.findall(r'\bDO ~(.*?)~', x, re.S)).split() for x in isolde[m.group(2)] if not elara(x)]
         if got != [allowed]:
             bad.append("DELTAN2: her state %s of %s must have one transition that only sets EltanMove 2, has %s" % (m.group(2), join, got))
     for x in isolde[m.group(2)]:
-        if re.search(r'\bDO ~', x) and dlg != "DELTAN2":
+        if elara(x):
+            if " ".join(x.split()) not in ev:
+                bad.append("%s: her state %s of %s has an Elara transition that the vanilla dialogue does not: %s" % (dlg, m.group(2), join, " ".join(x.split())))
+        elif re.search(r'\bDO ~', x) and dlg != "DELTAN2":
             bad.append("%s: her state %s of %s has an action: %s" % (dlg, m.group(2), join, " ".join(x.split())))
 st = states("DELTAN2")
 eltan = st.get("0", [])
@@ -122,7 +144,7 @@ for x in eltan:
             bad.append("DELTAN2 state 0: a transition has %s %d times: %s" % (a, x.count(a), " ".join(x.split())))
 harbor = st.get("1", [])
 mine = [x for x in harbor if 'SetGlobal("IS#IEltan","GLOBAL",1)' in x]
-vanilla = [x for x in harbor if x not in mine]
+vanilla = [x for x in harbor if x not in mine and 'SetGlobal("ED#ElaraIEltan","GLOBAL",1)' not in x]
 if len(mine) != 1:
     bad.append("DELTAN2 state 1 has %d transitions into her line, expected 1" % len(mine))
 if len(vanilla) != 1 or 'SetGlobal("EltanMove","GLOBAL",2)' not in vanilla[0] or "EXTERN" in vanilla[0]:
@@ -130,6 +152,55 @@ if len(vanilla) != 1 or 'SetGlobal("EltanMove","GLOBAL",2)' not in vanilla[0] or
 for label, trs in isolde.items():
     if any('"MISC55"' in x or '"SCRL2R"' in x for x in trs):
         bad.append("%s state %s hands out Eltan's items" % (join, label))
+for b in bad:
+    print("check: " + b)
+sys.exit(1 if bad else 0)
+EOF2
+}
+
+# gate_korax OUTDIR JOIN: Korax's interjection must not copy his actions.
+# KORAX state 0 is the player's choice, and its replies run Enemy() and
+# EscapeArea() (states 1, 2 and 3 run Enemy(), EscapeArea(), SetGlobalTimer,
+# ChangeEnemyAlly and ApplySpell on Korax himself). Plain I_C_T would copy those
+# actions into her state, where she would run them. So her state (the one that
+# the IS#IKorax transition of KORAX 0 leads to in JOIN) has no action of any
+# kind and its replies go to KORAX 1, 2 and 3, which still run them on Korax.
+# KORAX 0 itself keeps its three vanilla replies and their actions.
+gate_korax() {
+  python3 -I - "$1" "$2" <<'EOF2' || fail "Korax interjection: copies Korax's actions"
+import re, sys, os
+out, join = sys.argv[1], sys.argv[2]
+bad = []
+def states(name):
+    p = os.path.join(out, name + ".d")
+    if not os.path.exists(p):
+        bad.append("%s.d was not decompiled" % name); return {}
+    t = re.sub(r'/\*.*?\*/', '', open(p, encoding="latin-1").read(), flags=re.S)
+    return {label: [x for x in re.split(r"(?m)^\s+(?=IF ~)", body) if x.startswith("IF ~")]
+            for label, body in re.findall(r"^IF (?:WEIGHT #-?\d+\s*)?~[^~]*~ THEN BEGIN (\d+)[^\n]*\n(.*?)^END$", t, re.M | re.S)}
+korax, isolde = states("KORAX"), states(join)
+hits = [x for x in korax.get("0", []) if 'SetGlobal("IS#IKorax","GLOBAL",1)' in x]
+vanilla = [x for x in korax.get("0", []) if x not in hits]
+if len(hits) != 1:
+    bad.append("KORAX state 0 has %d transitions into her line, expected 1" % len(hits))
+else:
+    m = re.search(r'EXTERN ~(?:IS#ISOLJ|IS#I2J)~ (\d+)', hits[0])
+    if not m or m.group(1) not in isolde:
+        bad.append("KORAX 0: the interjection does not lead into %s" % join)
+    else:
+        trs = isolde[m.group(1)]
+        for x in trs:
+            c = " ".join(x.split())
+            if re.search(r'\bDO ~', c) or re.search(r'Enemy\(|EscapeArea\(|ChangeEnemyAlly\(|ApplySpell\(', c):
+                bad.append("her state %s of %s has an action: %s" % (m.group(1), join, c))
+        goto = sorted(re.findall(r'EXTERN ~KORAX~ (\d+)', " ".join(trs)))
+        if goto != ["1", "2", "3"] or len(trs) != 3:
+            bad.append("her state %s of %s must have three replies, to KORAX 1, 2 and 3, has %s" % (m.group(1), join, [" ".join(x.split()) for x in trs]))
+body = " ".join(" ".join(vanilla).split())
+if len(vanilla) != 3 or body.count("Enemy()") != 1 or body.count("EscapeArea()") != 1:
+    bad.append("KORAX state 0 lost its three vanilla replies with Enemy() and EscapeArea(): %s" % body)
+if "Enemy()" not in " ".join(" ".join(korax.get("1", [])).split()) or "EscapeArea()" not in " ".join(" ".join(korax.get("2", [])).split()):
+    bad.append("KORAX states 1 and 2 no longer run Enemy() and EscapeArea() themselves")
 for b in bad:
     print("check: " + b)
 sys.exit(1 if bad else 0)

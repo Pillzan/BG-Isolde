@@ -171,6 +171,7 @@ O="$WORK/out"
 [ -f "$O/$SPAWN_SCRIPT.baf" ] || fail "could not decompile $SPAWN_SCRIPT.BCS"
 gate_all "$O" "$O/$SPAWN_SCRIPT.baf" "$O/BASSIL.d" "$O/BRAGE.d" "$O/MULAHE.d" "$O/KORAX.d" "$O/ULCAST.d" "$O/DAVAEO.d" "$O/NEB.d" "$O/SAREVO.d" "$O/NIMBUL.d" "$O/WINSKI.d" "$O/GORION3.d" "$O/ANGELO.d" "$O/ENDER.d" "$O/CYTHAN.d" "$O/PRISM.d" "$O/DELTAN2.d"
 gate_ict_actions "$O" IS#ISOLJ
+gate_korax "$O" IS#ISOLJ
 gate_talk_states "$O/IS#ISOLJ.d"
 gate_flirt "$O/IS#ISOLJ.d"
 gate_talk9 "$O/IS#ISOL.baf" "$O/IS#ISOLJ.d"
