@@ -311,6 +311,13 @@ python3 -I "$REPO_DIR/tools/tests/eet-soa-gate.py" "$O" || FAILED=1
 # --- Life-arc counter IS#Arc: floors 20/30/40 in IS#I2 (chapters +12), 50 in
 # IS#I225 only, 10 in the three SoD area scripts ---
 . "$REPO_DIR/tools/tests/arc-gate.sh"
+# Life arc stage 1 (BG1 half of the EET install): her four player banters and the
+# four companion banters; Minsc's BG1 file is BMINSC_ on EET.
+arc_min_gate "$O/IS#ISOLB.d" 0 || FAILED=1
+arc_player_states "$O/IS#ISOLB.d" 0 4 'IsValidForPartyDialogue("IS#ISOL")' 'See("IS#ISOL")' '!StateCheck("IS#ISOL",STATE_SLEEPING)' 'CombatCounter(0)' '!See([ENEMY])' "$CH8" "$SOD0" || FAILED=1
+arc_spacing "$O/IS#ISOLB.d" 1 2 4 || FAILED=1
+arc_open_free "$O/IS#ISOLB.d" || FAILED=1
+arc_companion_banters -1 "$O/BKHALI.d" Khalid 1 "$O/BMINSC_.d" Minsc 1 "$O/BDYNAH.d" Dynaheir 1 "$O/BAJANT.d" Ajantis 1 || FAILED=1
 arc_floor "$O/IS#I2.baf" 20 'GlobalGT("Chapter","GLOBAL",13)' || FAILED=1
 arc_floor "$O/IS#I2.baf" 30 'GlobalGT("Chapter","GLOBAL",15)' 'GlobalGT("IS#Arc","GLOBAL",22)' || FAILED=1
 arc_floor "$O/IS#I2.baf" 40 'GlobalGT("Chapter","GLOBAL",17)' 'GlobalGT("IS#Arc","GLOBAL",31)' || FAILED=1

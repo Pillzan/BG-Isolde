@@ -38,7 +38,10 @@ arc_min_gate() {
   /usr/bin/awk -v min="$2" '
     { s = $0
       while (match(s, /Global(GT|LT)?\("IS#Arc","GLOBAL",-?[0-9]+\)/)) {
+        # SetGlobal(...) and IncrementGlobal(...) end in "Global(": not a read.
+        pre = (RSTART > 1) ? substr(s, RSTART - 1, 1) : ""
         m = substr(s, RSTART, RLENGTH); s = substr(s, RSTART + RLENGTH)
+        if (pre ~ /[A-Za-z]/) continue
         n = m; sub(/^.*,/, "", n); sub(/\)$/, "", n)
         if (m ~ /^Global\(/ && n + 0 < min) bad = 1
         if (m ~ /^GlobalGT\(/ && n + 1 < min) bad = 1
@@ -90,4 +93,50 @@ arc_open_free() {
       if ($trig =~ /IS#(?:I2RomActive|I2RomFreeze|RivFreeze|I2Quest)/) { print "check: an arc banter opens on the romance or her quest: ", join(" ", split /\s+/, $trig), "\n"; $bad = 1 } }
     exit $bad' < "$1" ||
     { echo "check: $(basename "$1"): an arc banter opener reads the romance or her quest"; return 1; }
+}
+
+# arc_spacing FILE.d CHAPTER...: the player banters IS#Arc 0..N-1 are spaced by
+# chapter: banter i (i >= 1) has GlobalGT("CHAPTER","GLOBAL",CHAPTER[i-1]) in its
+# trigger, and every banter has the real-time timer gate.
+arc_spacing() {
+  as_file=$1; shift
+  [ -f "$as_file" ] || { echo "check: IS#Arc spacing: $as_file was not decompiled"; return 1; }
+  AS_CH=$(printf '%s\t' "$@") /usr/bin/perl -0777 -e '
+    my @ch = grep { length } split /\t/, $ENV{AS_CH}; local $/; my $t = <STDIN>; my $bad = 0;
+    my %trig;
+    while ($t =~ /^IF (?:WEIGHT #-?\d+ [^~]*)?~([^~]*)~ THEN BEGIN\b/mg) { my $x = $1; $trig{$1} = $x if $x =~ /(?<!!)Global\("IS#Arc","GLOBAL",(\d+)\)/ }
+    for my $i (0 .. @ch) {
+      my $x = $trig{$i}; next unless defined $x;
+      print "check: IS#Arc $i: no RealGlobalTimerExpired(\"IS#ArcTimer\")\n", $bad = 1 unless $x =~ /RealGlobalTimerExpired\("IS#ArcTimer","GLOBAL"\)/;
+      next if $i == 0;
+      my $c = $ch[$i - 1];
+      print "check: IS#Arc $i: no GlobalGT(CHAPTER,$c)\n", $bad = 1 unless $x =~ /GlobalGT\("CHAPTER","GLOBAL",$c\)/;
+    }
+    exit $bad' < "$as_file" ||
+    { echo "check: $(basename "$as_file"): IS#Arc banters are not spaced by chapter and timer"; return 1; }
+}
+
+# arc_companion_banters GATE FILE.d NAME N ...: each companion arc banter is a
+# state of the decompiled FILE.d with an opening trigger that has
+# Global("IS#ArcB<NAME><N>","GLOBAL",0), GlobalGT("IS#Arc","GLOBAL",GATE), her
+# party and chapter gates, and a SetGlobal of its own global to 1. Nothing in
+# FILE.d sets IS#Arc (companion banters never change the counter). Arguments
+# after GATE are triples FILE NAME N.
+arc_companion_banters() {
+  acb_gate=$1; shift; acb_bad=0
+  while [ $# -ge 3 ]; do
+    acb_f=$1; acb_n=$2; acb_k=$3; shift 3
+    if [ ! -f "$acb_f" ]; then echo "check: $acb_n: $acb_f was not decompiled"; acb_bad=1; continue; fi
+    ACB_N="IS#ArcB$acb_n$acb_k" ACB_G=$acb_gate /usr/bin/perl -0777 -e '
+      local $/; my $t = <STDIN>; my $n = $ENV{ACB_N}; my $g = $ENV{ACB_G}; my $bad = 0; my @m;
+      while ($t =~ /^IF (?:WEIGHT #-?\d+ [^~]*)?~([^~]*)~ THEN BEGIN\b/mg) { my $x = $1; push @m, $x if $x =~ /(?<!!)Global\("\Q$n\E","GLOBAL",0\)/ }
+      if (@m != 1) { print "check: $n: found " . scalar(@m) . " opening states, want 1\n"; exit 1 }
+      for my $r ("GlobalGT(\"IS#Arc\",\"GLOBAL\",$g)", "IsValidForPartyDialogue(\"IS#ISOL\")", "See(\"IS#ISOL\")",
+                 "GlobalLT(\"CHAPTER\",\"GLOBAL\",8)", "Global(\"SOD_fromimport\",\"GLOBAL\",0)") {
+        next if index($m[0], $r) >= 0; print "check: $n: trigger lacks $r\n"; $bad = 1 }
+      unless ($t =~ /SetGlobal\("\Q$n\E","GLOBAL",1\)/) { print "check: $n: never set to 1\n"; $bad = 1 }
+      if ($t =~ /SetGlobal\("IS#Arc"/) { print "check: a companion banter file sets IS#Arc\n"; $bad = 1 }
+      exit $bad' < "$acb_f" || acb_bad=1
+  done
+  [ "$acb_bad" = 0 ] || { echo "check: IS#Arc companion banters are missing or ungated"; return 1; }
 }

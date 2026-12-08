@@ -74,11 +74,12 @@ ACTION_IF (is_korax_n != 3) BEGIN
 END
 
 // Order matters: IS#ISOL.d creates IS#ISOLJ, which the others append to, and
-// banters.d creates IS#ISOLB.
+// banters.d creates IS#ISOLB, which arc.d (the life arc) appends to.
 COMPILE EVALUATE_BUFFER ~IS_Isolde/bg1/dlg/IS#ISOL.d~
                         ~IS_Isolde/bg1/dlg/talks.d~
                         ~IS_Isolde/bg1/dlg/talk9.d~
                         ~IS_Isolde/bg1/dlg/banters.d~
+                        ~IS_Isolde/bg1/dlg/arc.d~
                         ~IS_Isolde/bg1/dlg/interjections.d~
 
 // Banters with Elara Dawnshield, only if her mod (ED_Elara) is already
