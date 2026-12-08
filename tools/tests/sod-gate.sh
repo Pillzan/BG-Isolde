@@ -120,30 +120,44 @@ sod_dialogue() {
 # --- SoD banters and interjections (bg1/dlg/sod_banters.d, sod_elara.d,
 # sod_interjections.d) ------------------------------------------------------
 
-# sod_interjections OUTDIR JOIN: six I_C_T lines into SoD scenes. For each
-# (scene file, state, global, phrase): the decompiled scene has, in that state,
-# a transition guarded by Global(<global>,0), InParty("IS#ISOL") and
+# sod_interjections OUTDIR JOIN [ELARAJOIN]: ten I_C_T lines into SoD scenes
+# (eleven transitions: the Skie scene has two states, BDBENCE 33 and 39). For
+# each (scene file, state, global, phrase): the decompiled scene has, in that
+# state, a transition guarded by Global(<global>,0), InParty("IS#ISOL") and
 # IsValidForPartyDialogue("IS#ISOL") that sets the global to 1 and goes
 # EXTERN to JOIN (IS#ISOLJ on BG:EE, IS#I2J on EET: the file EET_end merges
-# join files into), and JOIN has a state with her line.
+# join files into), and JOIN has a state with her line. IS#SoDI7-IS#SoDI10
+# (and 8B) also have an Elara branch when ELARAJOIN (ED#ELARJ on BG:EE, ED#E2J
+# on EET) is given, that is, when ED_Elara is installed: her state in JOIN
+# goes, if Elara and Isolde are both in the party and can talk, EXTERN to a
+# state of ELARAJOIN with Elara's line, whose transition goes EXTERN back to
+# a state of JOIN with Isolde's reply; and without ELARAJOIN there is no
+# transition into any ED# file.
 sod_interjections() {
   r=$(perl -e '
-    my ($o, $join) = @ARGV;
+    my ($o, $join, $ej) = @ARGV;
     sub slurp { my $f = shift; open my $h, "<", $f or return undef; local $/; my $t = <$h>; return $t }
     sub states { my $t = shift; my %s;
       while ($t =~ /THEN BEGIN (\w+)\n(.*?)(?=^IF |\z)/msg) { $s{$1} = $2 } return %s }
     my $jt = slurp("$o/$join.d");
     print "nojoin\n" and exit unless defined $jt;
     my %js = states($jt);
+    my %es; if (length $ej) { my $et = slurp("$o/$ej.d"); %es = states($et) if defined $et; }
+    # file, state, global, Isolde phrase, Elara phrase, Isolde reply phrase
     my @spec = (
       ["BDLIIA", 2, "IS#SoDI1", "A poison that clever"],
       ["BDCAELAR", 26, "IS#SoDI2", "She is not lying"],
       ["BDBENCE", 55, "IS#SoDI3", "Fire in a camp"],
       ["BDCAELAR", 50, "IS#SoDI4", "Everyone who ever filled a mass grave"],
       ["BDHEPHER", 19, "IS#SoDI5", "A soul paid for a soul"],
-      ["BDBENCE", 6, "IS#SoDI6", "I have laid out a great many dead"]);
+      ["BDBENCE", 6, "IS#SoDI6", "I have laid out a great many dead"],
+      ["BDBENCE", 19, "IS#SoDI7", "Surrounded forts are rarely quiet", "We will find them, Corporal", "Every one who can be reached"],
+      ["BDBENCE", 33, "IS#SoDI8", "A girl alone on a road", "Torm guard her", "Swiftly, then, and without a banner"],
+      ["BDBENCE", 39, "IS#SoDI8B", "A girl alone on a road", "Torm guard her", "Swiftly, then, and without a banner"],
+      ["BDBENCE", 102, "IS#SoDI9", "Before that door opens", "Shields to the front", "Together, then"],
+      ["BDCAELAR", 53, "IS#SoDI10", "I cannot stop now", "She is still afraid", "I know. That is what makes the sentence"]);
     for my $s (@spec) {
-      my ($d, $n, $g, $phrase) = @$s;
+      my ($d, $n, $g, $phrase, $ep, $rp) = @$s;
       my $t = slurp("$o/$d.d");
       if (!defined $t) { print "missing $d.d\n"; next }
       my %st = states($t);
@@ -160,17 +174,46 @@ sod_interjections() {
       if (!defined $tr) { print "notrans $d $n $g\n"; next }
       print "trigger $d $n $g\n" unless $tr =~ /InParty\("IS#ISOL"\)/ && $tr =~ /IsValidForPartyDialogue\("IS#ISOL"\)/;
       print "noline $d $n $g\n" unless defined $js{$to} && $js{$to} =~ /\Q$phrase\E/;
-      print "ok $g\n";
-    }' "$1" "$2" 2>&1)
+      my $bad = 0;
+      if (defined $ep) {
+        # Isolde: her line, then (Elara and Isolde in the party, both can talk)
+        # EXTERN to Elara in ELARAJOIN; Elara: her line, then EXTERN back to
+        # JOIN, a state with Isolde reply.
+        if (length $ej) {
+          my $found = 0;
+          while (defined $js{$to} && $js{$to} =~ /IF ~([^~]*)~ THEN EXTERN ~\Q$ej\E~ (\w+)/g) {
+            my ($c, $k) = ($1, $2);
+            next unless $c =~ /InParty\("ED#ELARA"\)/ && $c =~ /IsValidForPartyDialogue\("ED#ELARA"\)/
+                     && $c =~ /InParty\("IS#ISOL"\)/ && $c =~ /IsValidForPartyDialogue\("IS#ISOL"\)/;
+            next unless defined $es{$k} && $es{$k} =~ /\Q$ep\E/;
+            while ($es{$k} =~ /IF ~([^~]*)~ THEN EXTERN ~\Q$join\E~ (\w+)/g) {
+              my ($c2, $k2) = ($1, $2);
+              next unless $c2 =~ /InParty\("ED#ELARA"\)/ && $c2 =~ /IsValidForPartyDialogue\("ED#ELARA"\)/
+                       && $c2 =~ /InParty\("IS#ISOL"\)/ && $c2 =~ /IsValidForPartyDialogue\("IS#ISOL"\)/;
+              $found = 1 if defined $js{$k2} && index($js{$k2}, $rp) >= 0;
+            }
+          }
+          print "noelara $d $n $g\n" unless $found;
+        } else {
+          # No Elara mod: no transition from her state to any ED# file.
+          print "elaraleak $d $n $g\n" if defined $js{$to} && $js{$to} =~ /EXTERN ~ED#/;
+        }
+      }
+      print "ok $g\n" unless $bad;
+    }' "$1" "$2" "${3:-}" 2>&1)
   echo "$r" | grep -q '^nojoin' && { fail "SoD interjections: $2.d was not decompiled"; return; }
-  for g in 1 2 3 4 5 6; do
+  for g in 1 2 3 4 5 6 7 8 8B 9 10; do
     echo "$r" | grep -q "^ok IS#SoDI$g\$" || fail "SoD interjection IS#SoDI$g: $(echo "$r" | grep -i "IS#SoDI$g\|^missing\|^nostate" | head -3 | tr '\n' ' ')"
+    echo "$r" | grep -q "^\(noelara\|elaraleak\|noline\|notrans\) .* IS#SoDI$g\$" && fail "SoD interjection IS#SoDI$g: $(echo "$r" | grep " IS#SoDI$g\$" | head -3 | tr '\n' ' ')"
   done
   echo "$r" | grep -q '^trigger ' && fail "SoD interjection without InParty and IsValidForPartyDialogue for IS#ISOL: $(echo "$r" | grep '^trigger ')"
 }
 
-# sod_banters OUTDIR ELARA STYLE: the five banters with SoD companions (guard
-# IS#SoDB<Name>) and, when ELARA is 1, the two with Elara (own counter IS#BElaraSoD 0 and 1, independent of the BG1 series IS#BElara).
+# sod_banters OUTDIR ELARA STYLE: the nine banters with SoD companions (guard
+# IS#SoDB<Name>) and, when ELARA is 1, the eight with Elara (own counter
+# IS#BElaraSoD 0-7, independent of the BG1 series IS#BElara; the first two are
+# after the parley, bd_plot > 174, the six later ones follow the campaign:
+# chapter and bd_plot lower bounds per banter, see sod_elara.d).
 # The companions answer from their SoD join files: STYLE bd is BG:EE's
 # (BDRASAAJ, BDBAELOJ, BDMINSCJ, BDDORNJ, BDNEERAJ), STYLE eet is EET's own
 # BDDIALOG.2DA (RASAADJ, BAELOTHJ, MINSCJ, DORNJ, NEERAJ: BDDORNJ and the like
@@ -191,7 +234,11 @@ sod_banters() {
                ["Baeloth", "BAELOTH", "Baeloth. You have spent a quarter"],
                ["Minsc", "MINSC", "Minsc, how is Boo"],
                ["Dorn", "IS#ISOL", "You spent the night kneeling over crusaders"],
-               ["Neera", "IS#ISOL", "Priestess! Question!"]) {
+               ["Neera", "IS#ISOL", "Priestess! Question!"],
+               ["Corwin", "IS#ISOL", "I have been meaning to ask. You write every name"],
+               ["Glint", "IS#ISOL", "A question of mathematics"],
+               ["Voghiln", "VOGHILN", "You know a great many songs"],
+               ["MKhiin", "MKHIIN", "When one of your people dies"]) {
       my ($n, $who, $phrase) = @$c;
       my $other = $who;   # the one the opener must see: the companion, or her
       push @spec, [$n, $phrase, [qr/Global\("IS#SoDB$n","GLOBAL",0\)/, qr/IsValidForPartyDialogue\("$other"\)/, qr/See\("$other"\)/, $sod],
@@ -202,13 +249,32 @@ sod_banters() {
                    qr/IncrementGlobal\("IS#BElaraSoD","GLOBAL",1\)/];
       push @spec, ["Elara10", "may I ask you to teach me something", [qr/Global\("IS#BElaraSoD","GLOBAL",1\)/, qr/IsValidForPartyDialogue\("IS#ISOL"\)/, qr/See\("IS#ISOL"\)/, $sod, qr/GlobalGT\("bd_plot","GLOBAL",174\)/i],
                    qr/IncrementGlobal\("IS#BElaraSoD","GLOBAL",1\)/];
+      # The six that follow the campaign: counter value, who must be valid and
+      # visible, CHAPTER above C (and below 13), bd_plot above P (below U).
+      for my $e (["Elara11", "You have scrubbed that tabard", 2, "ED#ELARA", 8, 279],
+                 ["Elara12", "how do you sleep", 3, "IS#ISOL", 9, 300],
+                 ["Elara13", "where do you wish to lie", 4, "ED#ELARA", 10, 405],
+                 ["Elara14", "I do not like this place", 5, "IS#ISOL", 10, 479],
+                 ["Elara15", "Do you feel it, Elara", 6, "ED#ELARA", 11, 500],
+                 ["Elara16", "what will you do first", 7, "IS#ISOL", 11, 585, 591]) {
+        my ($n, $phrase, $c, $who, $ch, $pl, $pu) = @$e;
+        my @t = (qr/Global\("IS#BElaraSoD","GLOBAL",$c\)/, qr/IsValidForPartyDialogue\("$who"\)/, qr/See\("$who"\)/,
+                 qr/GlobalGT\("CHAPTER","GLOBAL",$ch\)/, qr/GlobalLT\("CHAPTER","GLOBAL",13\)/,
+                 qr/GlobalGT\("bd_plot","GLOBAL",$pl\)/i, qr/RealGlobalTimerExpired\("IS#BElaraTimer","GLOBAL"\)/);
+        push @t, qr/GlobalLT\("bd_plot","GLOBAL",$pu\)/i if defined $pu;
+        push @spec, [$n, $phrase, \@t, qr/IncrementGlobal\("IS#BElaraSoD","GLOBAL",1\)/];
+      }
     }
     # The answer of the companion is in the SoD join file.
     my %join = $style eq "eet"
-      ? (Rasaad => "RASAADJ", Baeloth => "BAELOTHJ", Minsc => "MINSCJ", Dorn => "DORNJ", Neera => "NEERAJ")
-      : (Rasaad => "BDRASAAJ", Baeloth => "BDBAELOJ", Minsc => "BDMINSCJ", Dorn => "BDDORNJ", Neera => "BDNEERAJ");
+      ? (Rasaad => "RASAADJ", Baeloth => "BAELOTHJ", Minsc => "MINSCJ", Dorn => "DORNJ", Neera => "NEERAJ",
+         Corwin => "BDCORWIJ", Glint => "BDGLINTJ", Voghiln => "BDVOGHIJ", MKhiin => "BDMKHIIJ")
+      : (Rasaad => "BDRASAAJ", Baeloth => "BDBAELOJ", Minsc => "BDMINSCJ", Dorn => "BDDORNJ", Neera => "BDNEERAJ",
+         Corwin => "BDCORWIJ", Glint => "BDGLINTJ", Voghiln => "BDVOGHIJ", MKhiin => "BDMKHIIJ");
     my %reply = (Rasaad => "The dawn exercises", Baeloth => "one must look glorious in battle", Minsc => "Boo is thinking, priestess",
-                 Dorn => "They carried the Shining Lady", Neera => "I haven\x27t named him yet");
+                 Dorn => "They carried the Shining Lady", Neera => "I haven\x27t named him yet",
+                 Corwin => "She writes badly and often", Glint => "I was hoping to negotiate",
+                 Voghiln => "my people have more songs for the dead", MKhiin => "Goblin dead go running");
     for my $n (sort keys %join) {
       my $t = $text{"$o/$join{$n}.d"};
       print "nojoin $n $join{$n}\n" and next unless defined $t;
@@ -232,12 +298,12 @@ sod_banters() {
       }
       print "missing $n\n" unless $found;
     }' "$1" "$2" "$3" 2>&1)
-  for n in Rasaad Baeloth Minsc Dorn Neera; do
+  for n in Rasaad Baeloth Minsc Dorn Neera Corwin Glint Voghiln MKhiin; do
     echo "$r" | grep -q "^ok $n\$" || fail "SoD banter $n: $(echo "$r" | grep " $n\$\| $n " | head -3 | tr '\n' ' ')"
     echo "$r" | grep -q "^reply $n\$" || fail "SoD banter $n: the companion's answer is not in the SoD join file ($style): $(echo "$r" | grep "^no[a-z]* $n " | tr '\n' ' ')"
   done
   if [ "$2" = 1 ]; then
-    for n in Elara9 Elara10; do
+    for n in Elara9 Elara10 Elara11 Elara12 Elara13 Elara14 Elara15 Elara16; do
       echo "$r" | grep -q "^ok $n\$" || fail "SoD banter $n: $(echo "$r" | grep " $n\$\| $n " | head -3 | tr '\n' ' ')"
     done
   fi
