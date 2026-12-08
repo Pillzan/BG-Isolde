@@ -83,6 +83,10 @@ Global names of one-time banters and interjections follow `IS#B<Name>` / `IS#I<N
 
 For the full list and what each value means, read the source: the `.d` and `.baf` files under `IS_Isolde/bg1`, `bg2` and `tob`.
 
+## Optional mature romance dialogue
+
+Component 4 appends scenes to Isolde's joined dialogues IS#I2J and IS#I25J and puts blocks on top of her override scripts IS#I2 and IS#I225. It patches no other mod's files. It keeps `IS#MaturePending` (the queued scene: 1, 2, 4 or 6 in SoA, 3 or 5 in ToB) and `IS#Mature1` to `IS#Mature6` (2 played, 3 declined). It reads Elara's `ED#MaturePending`: while Elara has a scene queued, Isolde's scenes wait, so the two mods never offer two scenes on the same rest. Other mods should leave these globals alone.
+
 ## What this mod writes into Elara's resources
 
 This applies only when the Elara Dawnshield mod is installed before Isolde (see the installation notes in `README.md`). The rivalry (banters, the choice in Throne of Bhaal, the freeze) plays only while both romances are active (`ED#E2RomActive` 1 and `IS#I2RomActive` 1), both women are in the party, and both are valid for party dialogue. The ToB freeze (`IS#RivFreeze` 1) holds only while both are in the party: if either leaves, it lifts and the romances go on, and it comes back when both are back and nothing was chosen. The rivalry is compiled only if `ED#E2B.DLG` (Shadows of Amn) or `ED#E25B.DLG` (Throne of Bhaal) exists; without Elara's ToB component the freeze and start blocks of `IS#I225.BCS` are compiled as `False()` and never fire.

@@ -1,0 +1,101 @@
+// Optional component 4 (lib/mature.tpa), on top of IS#I225.BCS. Scene 3
+// follows an accepted invitation 6 (IS#I2Inv6 1, no rest needed); scene 5
+// comes after a rest once invitation 5 is accepted. While both romances run,
+// nothing is offered until the rivalry choice is made. Male protagonist only;
+// Elara's pending scenes come first, as in SoA.
+
+// A pending SoA scene expires in ToB.
+IF
+  GlobalGT("IS#MaturePending","GLOBAL",0)
+  !Global("IS#MaturePending","GLOBAL",3)
+  !Global("IS#MaturePending","GLOBAL",5)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#MaturePending","GLOBAL",0)
+    Continue()
+END
+
+IF
+  GlobalGT("IS#MaturePending","GLOBAL",0)
+  OR(5)
+  !Global("IS#I2RomActive","GLOBAL",1)
+  !InParty(Myself)
+  AreaCheck("AR6200")
+  !Gender(Player1,MALE)
+  GlobalGT("ED#MaturePending","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#MaturePending","GLOBAL",0)
+    Continue()
+END
+
+IF
+  GlobalGT("IS#MaturePending","GLOBAL",0)
+  Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#RivFreeze","GLOBAL",0)
+  GlobalGT("Chapter","GLOBAL",%is_ch_7%)
+  !AreaCheck("AR6200")
+  OR(2)
+  !Global("ED#E2RomActive","GLOBAL",1)
+  !Global("IS#RivChoice","GLOBAL",0)
+  Global("ED#MaturePending","GLOBAL",0)
+  InParty(Myself)
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  Gender(Player1,MALE)
+  CombatCounter(0)
+  !See([ENEMY])
+  Global("IS#JokeNow","GLOBAL",0)
+THEN
+  RESPONSE #100
+    StartDialogueNoSet(Player1)
+END
+
+// 3. Your Turn to Ask
+IF
+  GlobalLT("IS#Mature3","GLOBAL",2)
+  Global("IS#MaturePending","GLOBAL",0)
+  Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#RivFreeze","GLOBAL",0)
+  GlobalGT("Chapter","GLOBAL",%is_ch_7%)
+  !AreaCheck("AR6200")
+  OR(2)
+  !Global("ED#E2RomActive","GLOBAL",1)
+  !Global("IS#RivChoice","GLOBAL",0)
+  Global("ED#MaturePending","GLOBAL",0)
+  Global("IS#I2Inv6","GLOBAL",1)
+  InParty(Myself)
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  Gender(Player1,MALE)
+  CombatCounter(0)
+  !See([ENEMY])
+THEN
+  RESPONSE #100
+    SetGlobal("IS#MaturePending","GLOBAL",3)
+END
+
+// 5. A Small Indulgence
+IF
+  PartyRested()
+  GlobalLT("IS#Mature5","GLOBAL",2)
+  Global("IS#MaturePending","GLOBAL",0)
+  Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#RivFreeze","GLOBAL",0)
+  GlobalGT("Chapter","GLOBAL",%is_ch_7%)
+  !AreaCheck("AR6200")
+  OR(2)
+  !Global("ED#E2RomActive","GLOBAL",1)
+  !Global("IS#RivChoice","GLOBAL",0)
+  Global("ED#MaturePending","GLOBAL",0)
+  Global("IS#I2Inv5","GLOBAL",1)
+  InParty(Myself)
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  Gender(Player1,MALE)
+  CombatCounter(0)
+  !See([ENEMY])
+THEN
+  RESPONSE #100
+    SetGlobal("IS#MaturePending","GLOBAL",5)
+END

@@ -75,8 +75,11 @@ def check_dlg(path, tra_path, copies):
     if copies == 1 and jokes:
         # Weight order: a ready talk's state must come before every joke, so a
         # click or a StartDialogue never gets a joke instead of a talk.
+        # Component 4's scene openings (IS#MaturePending) are started only
+        # while IS#JokeNow is 0, when no joke state can be true.
         later = [n for n, s in st.items() if s["trig"] and n not in jokes and n > min(jokes)
-                 and re.search(r"IS#I2(5)?(Friend|Rom|After|Clue|Recon|Ald)", " ".join(s["trig"]))]
+                 and re.search(r"IS#I2(5)?(Friend|Rom|After|Clue|Recon|Ald)", " ".join(s["trig"]))
+                 and "IS#MaturePending" not in " ".join(s["trig"])]
         if later:
             fail("talk states %s come after the first joke state %d" % (later[:5], min(jokes)))
 
@@ -205,7 +208,10 @@ def check_baf(path, track):
         for v in vals:
             if not cleared(latched({name: v})):
                 fail("IS#JokeNow is not cleared when %s %d is ready" % (name, v))
+    # A block that waits for IS#JokeNow 0 (component 4's scene starts) cannot
+    # take a latched joke's place, wherever it is.
     talk = [i for i, b in enumerate(blocks) if i != start and "PartyRested()" not in b[0]
+            and 'Global("IS#JokeNow","GLOBAL",0)' not in b[0]
             and (("IsValidForPartyDialogue(Myself)" in b[0] and any(a.startswith("StartDialog") for a in b[1]))
                  or any('RealGlobalTimerExpired("IS#I2%sTimer' % ("Talk" if track == "soa" else "5") in x for x in b[0]))]
     if talk and max(clear) > min(talk):
