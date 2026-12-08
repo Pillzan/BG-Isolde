@@ -169,6 +169,7 @@ LANGUAGE ~English~ ~english~
   ~IS_Isolde/tra/english/tob_epilogue.tra~
   ~IS_Isolde/tra/english/rivals.tra~
   ~IS_Isolde/tra/english/bg1_flirt.tra~
+  ~IS_Isolde/tra/english/bg1_group.tra~
 
 // -----------------------------------------------------------------------------
 BEGIN @1

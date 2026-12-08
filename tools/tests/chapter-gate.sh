@@ -347,7 +347,9 @@ sod0 = 'Global("SOD_fromimport","GLOBAL",0)'
 def lacks(trig, conds):
     return [c for c in conds if not re.search(r"(?<!!)" + re.escape(c), trig)]
 
-blocks = [b for b in re.findall(r"^IF\n(.*?)^END", baf, re.M | re.S) if "IS#Talk9" in b]
+# The newer talks' start block (IS#TalkB) waits while talk 9 is ready, so it names
+# IS#Talk9 too, but it is not a talk 9 block (group-gate.py checks it).
+blocks = [b for b in re.findall(r"^IF\n(.*?)^END", baf, re.M | re.S) if "IS#Talk9" in b and "IS#TalkB" not in b]
 if not any('SetGlobal("IS#Talk9","GLOBAL",1)' in b for b in blocks):
     bad.append("no script block makes talk 9 ready")
 if not any("StartDialog" in b for b in blocks):

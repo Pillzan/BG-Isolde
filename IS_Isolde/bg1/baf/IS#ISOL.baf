@@ -6,6 +6,8 @@
 //
 //   IS#Talk       even = waiting, odd = talk ready, 16 = all done
 //   IS#TalkTimer  real-time delay between talks (%is_talk_delay% s)
+//   IS#TalkB      her eight newer talks (bg1/dlg/talks_group.d), same timer,
+//                 scheduled below the old raise blocks
 //   IS#Arc        life-arc counter (DEVELOPMENT.md): stage 1 (BG1) starts at
 //                 0 and needs no floor; the floors are 10 (SoD area scripts,
 //                 bg1/baf/sod_move.baf), 20, 30, 40 (IS#I2) and 50 (IS#I225)
@@ -118,6 +120,256 @@ THEN
     IncrementGlobal("IS#Talk","GLOBAL",1)
 END
 
+// Her eight newer talks with the player (bg1/dlg/talks_group.d, text bg1_group.tra):
+//
+//   IS#TalkB  even = waiting, odd = talk ready, 16 = all eight done
+//
+// They share IS#TalkTimer with the old talks and never take a turn from
+// them: a B talk is raised only when the old counter is even and cannot move
+// on by itself, that is when
+//   - IS#Talk is 16 (all eight old talks are done);
+//   - CHAPTER is below 3 and IS#Talk is 6 (the old talk 4 needs CHAPTER 3);
+//   - CHAPTER is below 5 and IS#Talk is 12 (the old talk 7 needs CHAPTER 5).
+// Talks B1-B3 can come in any chapter, B4-B6 need CHAPTER above 2, B7-B8 above 4.
+// B2 is about Elara and B4 about Evelyn, so they need ED#ElaraTalkTimerStarted /
+// EM#TalkTimerStarted (the other mods' "has been in the party" globals, only
+// read here). When the partner has never joined at the turn of her talk, a skip
+// block moves the counter on by 2 without any dialogue (the timer stays expired, so the next talk is raised at once).
+// These blocks come after the old raise blocks above, and the start block comes
+// after the old talks' start block at the end of the script.
+
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  RealGlobalTimerExpired("IS#TalkTimer","GLOBAL")
+  Global("IS#Talk","GLOBAL",16)
+  OR(2)
+    Global("IS#TalkB","GLOBAL",0)
+    Global("IS#TalkB","GLOBAL",4)
+THEN
+  RESPONSE #100
+    IncrementGlobal("IS#TalkB","GLOBAL",1)
+END
+
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  RealGlobalTimerExpired("IS#TalkTimer","GLOBAL")
+  GlobalLT("CHAPTER","GLOBAL",3)
+  Global("IS#Talk","GLOBAL",6)
+  OR(2)
+    Global("IS#TalkB","GLOBAL",0)
+    Global("IS#TalkB","GLOBAL",4)
+THEN
+  RESPONSE #100
+    IncrementGlobal("IS#TalkB","GLOBAL",1)
+END
+
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  RealGlobalTimerExpired("IS#TalkTimer","GLOBAL")
+  GlobalLT("CHAPTER","GLOBAL",5)
+  Global("IS#Talk","GLOBAL",12)
+  OR(2)
+    Global("IS#TalkB","GLOBAL",0)
+    Global("IS#TalkB","GLOBAL",4)
+THEN
+  RESPONSE #100
+    IncrementGlobal("IS#TalkB","GLOBAL",1)
+END
+
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  RealGlobalTimerExpired("IS#TalkTimer","GLOBAL")
+  Global("ED#ElaraTalkTimerStarted","GLOBAL",1)
+  Global("IS#Talk","GLOBAL",16)
+  Global("IS#TalkB","GLOBAL",2)
+THEN
+  RESPONSE #100
+    IncrementGlobal("IS#TalkB","GLOBAL",1)
+END
+
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  RealGlobalTimerExpired("IS#TalkTimer","GLOBAL")
+  Global("ED#ElaraTalkTimerStarted","GLOBAL",1)
+  GlobalLT("CHAPTER","GLOBAL",3)
+  Global("IS#Talk","GLOBAL",6)
+  Global("IS#TalkB","GLOBAL",2)
+THEN
+  RESPONSE #100
+    IncrementGlobal("IS#TalkB","GLOBAL",1)
+END
+
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  RealGlobalTimerExpired("IS#TalkTimer","GLOBAL")
+  Global("ED#ElaraTalkTimerStarted","GLOBAL",1)
+  GlobalLT("CHAPTER","GLOBAL",5)
+  Global("IS#Talk","GLOBAL",12)
+  Global("IS#TalkB","GLOBAL",2)
+THEN
+  RESPONSE #100
+    IncrementGlobal("IS#TalkB","GLOBAL",1)
+END
+
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  RealGlobalTimerExpired("IS#TalkTimer","GLOBAL")
+  GlobalGT("CHAPTER","GLOBAL",2)
+  Global("IS#Talk","GLOBAL",16)
+  OR(2)
+    Global("IS#TalkB","GLOBAL",8)
+    Global("IS#TalkB","GLOBAL",10)
+THEN
+  RESPONSE #100
+    IncrementGlobal("IS#TalkB","GLOBAL",1)
+END
+
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  RealGlobalTimerExpired("IS#TalkTimer","GLOBAL")
+  GlobalGT("CHAPTER","GLOBAL",2)
+  GlobalLT("CHAPTER","GLOBAL",5)
+  Global("IS#Talk","GLOBAL",12)
+  OR(2)
+    Global("IS#TalkB","GLOBAL",8)
+    Global("IS#TalkB","GLOBAL",10)
+THEN
+  RESPONSE #100
+    IncrementGlobal("IS#TalkB","GLOBAL",1)
+END
+
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  RealGlobalTimerExpired("IS#TalkTimer","GLOBAL")
+  GlobalGT("CHAPTER","GLOBAL",2)
+  Global("EM#TalkTimerStarted","GLOBAL",1)
+  Global("IS#Talk","GLOBAL",16)
+  Global("IS#TalkB","GLOBAL",6)
+THEN
+  RESPONSE #100
+    IncrementGlobal("IS#TalkB","GLOBAL",1)
+END
+
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  RealGlobalTimerExpired("IS#TalkTimer","GLOBAL")
+  GlobalGT("CHAPTER","GLOBAL",2)
+  Global("EM#TalkTimerStarted","GLOBAL",1)
+  GlobalLT("CHAPTER","GLOBAL",5)
+  Global("IS#Talk","GLOBAL",12)
+  Global("IS#TalkB","GLOBAL",6)
+THEN
+  RESPONSE #100
+    IncrementGlobal("IS#TalkB","GLOBAL",1)
+END
+
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  RealGlobalTimerExpired("IS#TalkTimer","GLOBAL")
+  GlobalGT("CHAPTER","GLOBAL",4)
+  Global("IS#Talk","GLOBAL",16)
+  OR(2)
+    Global("IS#TalkB","GLOBAL",12)
+    Global("IS#TalkB","GLOBAL",14)
+THEN
+  RESPONSE #100
+    IncrementGlobal("IS#TalkB","GLOBAL",1)
+END
+
+// Skipped when Elara (B2) or Evelyn (B4) has never joined at the talk's turn.
+
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  RealGlobalTimerExpired("IS#TalkTimer","GLOBAL")
+  Global("ED#ElaraTalkTimerStarted","GLOBAL",0)
+  Global("IS#Talk","GLOBAL",16)
+  Global("IS#TalkB","GLOBAL",2)
+THEN
+  RESPONSE #100
+    IncrementGlobal("IS#TalkB","GLOBAL",2)
+END
+
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  RealGlobalTimerExpired("IS#TalkTimer","GLOBAL")
+  Global("ED#ElaraTalkTimerStarted","GLOBAL",0)
+  GlobalLT("CHAPTER","GLOBAL",3)
+  Global("IS#Talk","GLOBAL",6)
+  Global("IS#TalkB","GLOBAL",2)
+THEN
+  RESPONSE #100
+    IncrementGlobal("IS#TalkB","GLOBAL",2)
+END
+
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  RealGlobalTimerExpired("IS#TalkTimer","GLOBAL")
+  Global("ED#ElaraTalkTimerStarted","GLOBAL",0)
+  GlobalLT("CHAPTER","GLOBAL",5)
+  Global("IS#Talk","GLOBAL",12)
+  Global("IS#TalkB","GLOBAL",2)
+THEN
+  RESPONSE #100
+    IncrementGlobal("IS#TalkB","GLOBAL",2)
+END
+
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  RealGlobalTimerExpired("IS#TalkTimer","GLOBAL")
+  GlobalGT("CHAPTER","GLOBAL",2)
+  Global("EM#TalkTimerStarted","GLOBAL",0)
+  Global("IS#Talk","GLOBAL",16)
+  Global("IS#TalkB","GLOBAL",6)
+THEN
+  RESPONSE #100
+    IncrementGlobal("IS#TalkB","GLOBAL",2)
+END
+
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  RealGlobalTimerExpired("IS#TalkTimer","GLOBAL")
+  GlobalGT("CHAPTER","GLOBAL",2)
+  Global("EM#TalkTimerStarted","GLOBAL",0)
+  GlobalLT("CHAPTER","GLOBAL",5)
+  Global("IS#Talk","GLOBAL",12)
+  Global("IS#TalkB","GLOBAL",6)
+THEN
+  RESPONSE #100
+    IncrementGlobal("IS#TalkB","GLOBAL",2)
+END
+
 // Talk 9 (bg1/dlg/talk9.d): her answer to the Bhaal reveal, and the peak of the
 // flirt track. Chapter 7 only, whatever the other talks are at. It has its own
 // timer (IS#Talk9Timer, %is_talk9_delay% s) that starts on her first pass in
@@ -182,6 +434,31 @@ IF
   IsValidForPartyDialogue(Player1)
   GlobalLT("CHAPTER","GLOBAL",8)
   Global("SOD_fromimport","GLOBAL",0)
+  CombatCounter(0)
+  !See([ENEMY])
+THEN
+  RESPONSE #100
+    StartDialogueNoSet(Player1)
+END
+
+// A newer talk (IS#TalkB) is ready: start it once it is safe to talk. Talk 9
+// and the old talks go first (the old start block above).
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  !Global("IS#Talk9","GLOBAL",1)
+  OR(8)
+    Global("IS#TalkB","GLOBAL",1)
+    Global("IS#TalkB","GLOBAL",3)
+    Global("IS#TalkB","GLOBAL",5)
+    Global("IS#TalkB","GLOBAL",7)
+    Global("IS#TalkB","GLOBAL",9)
+    Global("IS#TalkB","GLOBAL",11)
+    Global("IS#TalkB","GLOBAL",13)
+    Global("IS#TalkB","GLOBAL",15)
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
   CombatCounter(0)
   !See([ENEMY])
 THEN

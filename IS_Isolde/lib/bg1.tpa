@@ -77,6 +77,7 @@ END
 // banters.d creates IS#ISOLB, which arc.d (the life arc) appends to.
 COMPILE EVALUATE_BUFFER ~IS_Isolde/bg1/dlg/IS#ISOL.d~
                         ~IS_Isolde/bg1/dlg/talks.d~
+                        ~IS_Isolde/bg1/dlg/talks_group.d~
                         ~IS_Isolde/bg1/dlg/talk9.d~
                         ~IS_Isolde/bg1/dlg/banters.d~
                         ~IS_Isolde/bg1/dlg/arc.d~
