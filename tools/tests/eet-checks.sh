@@ -299,6 +299,8 @@ python3 -I "$REPO_DIR/tools/tests/joke-gate.py" baf "$O/IS#I225.baf" tob || FAIL
 
 # --- Elara-Isolde rivalry (rivals-gate.py) --------------------------------------
 python3 -I "$REPO_DIR/tools/tests/rivals-gate.py" dlg-soa "$O/IS#I2B.d" "$O/ED#E2B.d" || FAILED=1
+# The ten SoA main-plot interjections IS#I2I9-18 (their DLGs are in eet-files.txt).
+python3 -I "$REPO_DIR/tools/tests/soa-ict-gate.py" "$O" "$REPO_DIR/IS_Isolde/tra/english/bg2_interjections.tra" || FAILED=1
 # ToB: the freeze and the choice talk. Her ToB join file is IS#I25J (Elara's
 # ED#E25J) until EET_end merges it into IS#I2J (ED#E2J).
 python3 -I "$REPO_DIR/tools/tests/rivals-gate.py" baf-tob "$O/IS#I225.baf" "$O/ED#E225.baf" || FAILED=1

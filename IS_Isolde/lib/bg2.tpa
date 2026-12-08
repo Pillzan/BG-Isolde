@@ -142,7 +142,9 @@ END ELSE BEGIN
 END
 
 // Interjections: one I_C_T each into BODHI, GAAL, PPIRENI2, LASSAL, BODHI2,
-// KAMIR, BHCRYPT and HLKANG; her lines are appended to IS#I2J.
+// KAMIR, BHCRYPT and HLKANG, and ten on main-plot moments in GAELAN, ARAN,
+// PPIRENI1 (two), PPSAEM, UDSILVER, UDPHAE01, UDARDUL, SUELHAN and SUELLE; her
+// lines are appended to IS#I2J.
 COMPILE EVALUATE_BUFFER ~IS_Isolde/bg2/dlg/interjections.d~
 
 // Override script: schedules the talks of every track and creates the

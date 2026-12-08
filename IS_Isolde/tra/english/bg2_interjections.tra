@@ -1,6 +1,7 @@
 // Isolde's interjections into vanilla SoA conversations
 // (bg2/dlg/interjections.d). Range @3900-@4099: interjection N uses
-// @3900 + 10*(N-1). Text only.
+// @3900 + 10*(N-1). Interjections 9-18 (main-plot moments) use @8200-@8290:
+// interjection N uses @8200 + 10*(N-9). Text only.
 
 // --- 1. BODHI 6: Bodhi's first offer ---
 @3900 = ~(Isolde leans close to you, her voice very low.) <CHARNAME>. Watch her when she speaks. Her chest never rises; she does not breathe. Whatever she is offering, she is not offering it as one of the living. Be very careful what you buy from the dead.~
@@ -25,3 +26,33 @@
 
 // --- 8. HLKANG 0: Kangaxx rises ---
 @3970 = ~A lich. Of course it's a lich. Someone scattered a skull in pieces because they could not destroy it, and we put it back together like a child's puzzle. (She raises Final Mercy.) Aldren would have had words about this. So will I.~
+
+// --- 9. GAELAN 24: Gaelan Bayle, "friends" who can cross the Cowled Wizards ---
+@8200 = ~(Isolde keeps her eyes on his hands, not his face.) Notice what he is selling, <CHARNAME>: a friend with a price and no name. I grew up in this city, and I can tell you what sort of "group" crosses the Cowled Wizards for gold. Ask him who, slowly, and see how little he wants to say. A man who will not name his friends is usually selling someone else's.~
+
+// --- 10. ARAN 12: Aran Linvail, the tombs beneath the Graveyard District ---
+@8210 = ~(Quietly, to you.) "A network of tombs beneath the graves." I know some of those cellars, <CHARNAME>. The gravedigger's daughter learns them the way other girls learn the market stalls. Others my father told me never to enter, which, to a child, is the same as an invitation. If there are blue doors, I want to see them before anyone opens them. Stone remembers what is done to it.~
+
+// --- 11. PPIRENI1 2: Spellhold, "you have been observed since you arrived" ---
+@8220 = ~(She murmurs it without moving her lips.) He tells you at once that you are watched. That is not a courtesy, <CHARNAME>; it is a leash. I have used the same trick on the grieving: speak softly, speak first, and let them be grateful for being managed. Keep your hand from your sword, and your eye on the doors. A man who announces he is watching is checking whether you will notice.~
+
+// --- 12. PPSAEM 9: Saemon on the voyage to Spellhold ---
+@8230 = ~(Isolde tests the deck with one boot, as if it might object.) Squalls, reefs and pirates, listed like the courses of a meal. I come from a city of stone, <CHARNAME>. Everything I trust holds still. If this ship goes down, I should like it noted that I objected, politely, at the outset, and that I can count everyone aboard, which is more than the captain seems able to say.~
+
+// --- 13. PPIRENI1 10: Spellhold, Dili "cast from her family for her talents" ---
+@8240 = ~(Her voice stays level; her hand tightens on the strap of her pack.) "Cast from her family." He offers it as a point in the asylum's favour, as though the family were weather. I know a little about children who are left. Later, it is never the talent they ask about. It is whether they were the reason. Be kind to that girl, <CHARNAME>, whatever else he is selling.~
+
+// --- 14. UDSILVER 10: Adalon, guardian of the elven ruins ---
+@8250 = ~(Isolde studies the dragon the way she would an old and much-visited gravestone.) A guardian who says "the first" as if she has been counting for centuries. I know the habit, though not the length of it. My years run longer than most people's here, and I should like to ask her how one keeps a watch that long without being worn smooth. If she is in the mood to be asked.~
+
+// --- 15. UDPHAE01 13: Phaere in Ust Natha, "only the strong survive" ---
+@8260 = ~(A breath of a laugh, kept well behind her teeth.) "Only the strong survive." It is wonderful how often people say that while standing on a heap of the weak and calling it a staircase. I shall smile and nod when it is needed, <CHARNAME>. But I have noted that she offers slaves as one offers a second helping, and I do not forget a menu.~
+
+// --- 16. UDARDUL 10: Matron Ardulace wants the blood of "the neighbor races" ---
+@8270 = ~(Under her breath, with great composure.) "The neighbor races." I am half of one of them, which makes me, I suppose, a bargain. Do not look at me like that, <CHARNAME>; I mean to keep it in my veins. She wants a most powerful member of the noble races, and I have never been the most powerful member of anything. It is a rare comfort.~
+
+// --- 17. SUELHAN 3: Elhan in besieged Suldanessellar ---
+@8280 = ~(She nods once, a little relieved.) "Their safety must take priority." That I can follow. The part of any siege that never reaches the songs is who gets carried out, in what order, and by whom. You take the fighting, <CHARNAME>, and I shall take the carrying. I am better at it than I look, and I have a great deal of practice with people who can no longer walk.~
+
+// --- 18. SUELLE 20: Ellesime, Irenicus and the Tree of Life ---
+@8290 = ~(She looks up into the branches, then back at you.) Something that has stood for thousands of years, and one man has put his hand through it like a curtain. I always assumed, being half of the long-lived people, that old things were safe because they were old. It seems they are safe only while someone stands in front of them. Let us be that someone. I would like there to be a tree to visit in forty years.~

@@ -65,8 +65,10 @@
 //   IS#I2B.DLG    banters. Patched in place: BKELDOR, BJAHEIR, BMINSC,
 //                 BIMOEN2, BAERIE, BANOMEN, BVICONI, BEDWIN and BKORGAN.DLG
 //                 (banters); BODHI, GAAL, PPIRENI2, LASSAL, BODHI2, KAMIR,
-//                 BHCRYPT and HLKANG.DLG (one interjection each); with
-//                 Elara Dawnshield (ED_Elara) installed first: ED#E2B.DLG.
+//                 BHCRYPT and HLKANG.DLG (one interjection each); GAELAN,
+//                 ARAN, PPIRENI1 (two), PPSAEM, UDSILVER, UDPHAE01, UDARDUL,
+//                 SUELHAN and SUELLE.DLG (main-plot interjections, one each);
+//                 with Elara Dawnshield (ED_Elara) installed first: ED#E2B.DLG.
 //   IS#MERC3.ITM  Final Mercy +3, swapped in when the quest ends
 //   IS#MERC2.ITM  Final Mercy +1, restricted to the script name IS#I2 (IS#ISOL
 //                 on EET, component 3; built by IS_MERCY_ITEM, which also

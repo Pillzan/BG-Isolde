@@ -899,7 +899,7 @@ cp "$GAME_DIR/override/PDIALOG.2DA" "$GAME_DIR/override/INTERDIA.2DA" "$WORK/out
 # BG2:EE test game has ED_Elara installed), the nine vanilla banter files and
 # the eight interjection targets.
 BANTER_DLGS="IS#I2B ED#E2B BKELDOR BJAHEIR BMINSC BIMOEN2 BAERIE BANOMEN BVICONI BEDWIN BKORGAN"
-IJ_DLGS="BODHI GAAL PPIRENI2 LASSAL BODHI2 KAMIR BHCRYPT HLKANG"
+IJ_DLGS="BODHI GAAL PPIRENI2 LASSAL BODHI2 KAMIR BHCRYPT HLKANG GAELAN ARAN PPIRENI1 PPSAEM UDSILVER UDPHAE01 UDARDUL SUELHAN SUELLE"
 for f in $BANTER_DLGS $IJ_DLGS; do
   cp "$GAME_DIR/override/$f.DLG" "$WORK/out/" 2>/dev/null || { echo "check: override/$f.DLG missing"; FAILED=1; continue; }
   (cd "$WORK" && "$WEIDU" --use-lang en_US --out out --no-exit-pause "out/$f.DLG" >/dev/null 2>&1 </dev/null)
@@ -1017,6 +1017,9 @@ for n, f in IJ.items():
 for b in bad: print("check: " + b)
 sys.exit(1 if bad else 0)
 PY
+
+# The ten main-plot interjections IS#I2I9-18 (soa-ict-gate.py).
+python3 -I "$REPO_DIR/tools/tests/soa-ict-gate.py" "$WORK/out" "$REPO_DIR/IS_Isolde/tra/english/bg2_interjections.tra" || FAILED=1
 
 # --- Romance jokes (joke-gate.py) -------------------------------------------
 python3 -I "$REPO_DIR/tools/tests/joke-gate.py" dlg "$WORK/out/IS#I2J.d" "$REPO_DIR/IS_Isolde/tra/english/bg2_jokes.tra" 1 || FAILED=1
