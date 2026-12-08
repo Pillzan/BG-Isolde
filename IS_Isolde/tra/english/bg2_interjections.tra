@@ -1,6 +1,9 @@
 // Isolde's interjections into vanilla SoA conversations
 // (bg2/dlg/interjections.d). Range @3900-@4099: interjection N uses
-// @3900 + 10*(N-1). Text only.
+// @3900 + 10*(N-1). Interjections 9-18 (main-plot moments) use @8200-@8290:
+// interjection N uses @8200 + 10*(N-9). Interjections 19-29
+// (side-quest moments) use @8350-@8450: interjection N uses @8350 + 10*(N-19).
+// Text only.
 
 // --- 1. BODHI 6: Bodhi's first offer ---
 @3900 = ~(Isolde leans close to you, her voice very low.) <CHARNAME>. Watch her when she speaks. Her chest never rises; she does not breathe. Whatever she is offering, she is not offering it as one of the living. Be very careful what you buy from the dead.~
@@ -25,3 +28,66 @@
 
 // --- 8. HLKANG 0: Kangaxx rises ---
 @3970 = ~A lich. Of course it's a lich. Someone scattered a skull in pieces because they could not destroy it, and we put it back together like a child's puzzle. (She raises Final Mercy.) Aldren would have had words about this. So will I.~
+
+// --- 9. GAELAN 24: Gaelan Bayle, "friends" who can cross the Cowled Wizards ---
+@8200 = ~Notice what he is selling, <CHARNAME>: a friend with a price and no name. I grew up in this city, and I can tell you what sort of "group" crosses the Cowled Wizards for gold. Ask him who, slowly, and see how little he wants to say. A man who will not name his friends is usually selling someone else's.~
+
+// --- 10. ARAN 12: Aran Linvail, the tombs beneath the Graveyard District ---
+@8210 = ~(Quietly, to you.) "A network of tombs beneath the graves." I know some of those cellars, <CHARNAME>. The gravedigger's daughter learns them the way other girls learn the market stalls. Others my father told me never to enter, which, to a child, is the same as an invitation. Whatever is down there, I want to see the doors before anyone opens them. Stone remembers what is done to it.~
+
+// --- 11. PPIRENI1 2: Spellhold, "you have been observed since you arrived" ---
+@8220 = ~(She murmurs it without moving her lips.) He tells you at once that you are watched. That is not a courtesy, <CHARNAME>; it is a leash. I have used the same trick on the grieving: speak softly, speak first, and let them be grateful for being managed. Keep your hand from your weapon, and your eye on the doors.~
+
+// --- 12. PPSAEM 9: Saemon on the voyage to Spellhold ---
+@8230 = ~(Isolde tests the deck with one boot, as if it might object.) Squalls, reefs and pirates, listed like the courses of a meal. I come from a city of stone, <CHARNAME>. Everything I trust holds still. I have counted everyone aboard, and one of them does not breathe. If this ship goes down, I should like it noted that I objected, politely, at the outset.~
+
+// --- 13. PPIRENI1 10: Spellhold, Dili "cast from her family for her talents" ---
+@8240 = ~"Cast from her family." He offers it as a point in the asylum's favour, as though the family were weather. (Her voice stays level; her hand tightens on the strap of her pack.) I know a little about children who are left. Later, it is never the talent they ask about. It is whether they were the reason. Be kind to that girl, <CHARNAME>, whatever else he is selling.~
+
+// --- 14. UDSILVER 10: Adalon, guardian of the elven ruins ---
+@8250 = ~(Isolde studies the dragon the way she would an old and much-visited gravestone.) A guardian who says "the first" as if she has been counting for centuries. I know the habit, though not the length of it. My years run longer than most people's here, and I should like to ask her how one keeps a watch that long without being worn smooth. If she is in the mood to be asked.~
+
+// --- 15. UDPHAE01 13: Phaere in Ust Natha, "only the strong survive" ---
+@8260 = ~(A breath of a laugh, kept well behind her teeth.) "Only the strong survive." It is wonderful how often people say that while standing on a heap of the weak and calling it a staircase. I shall smile and nod when it is needed, <CHARNAME>. But I have noted that she offers slaves as one offers a second helping.~
+
+// --- 16. UDARDUL 10: Matron Ardulace wants the blood of "the neighbor races" ---
+@8270 = ~(Under her breath, with great composure.) "The neighbor races." I am half of one of them, which makes me, I suppose, a bargain. I mean to keep it in my blood, thank you. She wants a most powerful member of the noble races, and I have never been the most powerful member of anything. It is a rare comfort.~
+
+// --- 17. SUELHAN 3: Elhan in besieged Suldanessellar ---
+@8280 = ~That I can follow: "their safety must take priority." (She nods once, a little relieved.) The part of any siege that never reaches the songs is who gets carried out, in what order, and by whom. You take the fighting, <CHARNAME>, and I shall take the carrying. I am better at it than I look, and I have a great deal of practice with people who cannot be hurried.~
+
+// --- 18. SUELLE 20: Ellesime, Irenicus and the Tree of Life ---
+@8290 = ~(She looks up into the branches, then back at you.) Something that has stood for thousands of years, and one man has put his hand through it like a curtain. I always assumed, being half of the long-lived people, that old things were safe because they were old. It seems they are safe only while someone stands in front of them. Let us be that someone. I would like there to be a tree to visit in forty years.~
+
+// --- 19. UHMAY01 12: Imnesvale, the mayor: the ranger has vanished (after the bodies that disappear) ---
+@8350 = ~Skins inside out, bodies gone, and the ranger who should have noticed vanished along with them. A village that small knows its dead by name, <CHARNAME>. Somebody there counted the missing days ago, and I should like to hear their numbers before the mayor's.~
+
+// --- 20. SHAGHO02 7: the Temple of Amaunator: shade wolves defile the prophetess's remains ---
+@8360 = ~They are asking for a burial, not payment, and I know that tone from the families on the other side of the shovel. Bring her bones out of that lair and I will see her laid right, whatever name is carved over the door. Amaunator may have gone quiet, but the work never needed him.~
+
+// --- 21. KPCAPT01 7: Captain Arat outside the de'Arnise keep: his men, "if he still lives within" ---
+@8370 = ~These men have held a wall for tendays with nothing to hold it for, <CHARNAME>. Notice how they stand easier now that someone with a plan has arrived. Whatever we find inside, let us come back out and tell them quickly. Waiting is the hardest duty there is, and I am fairly good at it.~
+
+// --- 22. FUAGNON 6: the de'Arnise funeral: "under a calm tree, not monuments" ---
+@8380 = ~He is right about the tree. I have laid a great many rich men under a great deal of marble, and the stone is for the visitors; the dead have never once asked for it. A calm tree and a friend who remembers the unpaid keg is the better arrangement. I would not say so to the other mourners, though.~
+
+// --- 23. INSPECT 9: the Bridge District inspector: the killer takes paupers in the alleys ---
+@8390 = ~Paupers, in the alleys where they sleep. Do you know who attends the funerals of people like that, <CHARNAME>? The gravedigger, and a priest if the parish remembers to send one. I buried a good many of them in my own district. Whoever he is, he picks people nobody will come looking for, and I should like to prove him wrong.~
+
+// --- 24. TRSKIN01 1: Trademeet, Raissa after the skin dancers, before her restoration ---
+@8400 = ~Be gentle with her, <CHARNAME>. Taken apart and put back, and what she says is that it was horrible, which is exactly right. Give her a blanket and a seat before you give her questions. What a person needs afterwards is to be treated as one person again.~
+
+// --- 25. FIRKRA01 5: Lord Firkraag offers 10,000 gold for the Windspear Hills ---
+@8410 = ~Ten thousand gold for ogres and trolls, from a man who says battle is not his strong point. Generous employers are common, <CHARNAME>; ones who can say who they hired before us are not. Before we answer, I should like to know how many swords went up those hills ahead of us, and where they are buried.~
+
+// --- 26. SAHKNG01 36: the Sahuagin king asks for the rebel's heart ---
+@8420 = ~A heart, on request. People who are sent for a heart are seldom told the whole story, <CHARNAME>. I should like to meet the rebel before I agree to carry anything of his anywhere, and hear his version before the king's. The platter is already laid, and I would rather not be on it.~
+
+// --- 27. LESTER 1: the Graveyard District: Lester's ghost complains of his funeral ---
+@8430 = ~He has a fair complaint. Selling a man's clothes and closing the casket is a poor send-off, and swamp flowers are an insult to anyone who is not a frog. Do not fear him, <CHARNAME>. The dead who shout about their funeral are the easy ones; they only want it done properly.~
+
+// --- 28. SCSAIN 3: Lathander's temple: the beauty of dawn "in every nook and cranny" ---
+@8440 = ~Dawn in every nook and cranny. A handsome ambition, and nobody ever commissions the dusk, which has more patience and better manners. I have always found Lathander's priests insufferably cheerful, <CHARNAME>, but I have never found them dishonest. Let us ask what the commission will cost before anyone has heard how much they want it.~
+
+// --- 29. HMELVIN 4: the Order of the Radiant Heart: Melvin was cleaning fish a week ago ---
+@8450 = ~A week ago he was gutting fish, and now he is the Order's squire. I would very much like to hear their examination, <CHARNAME>. Either the Order judges character better than the rest of us, or it will train anyone who can hold a knife. In both cases the fish were probably relieved.~

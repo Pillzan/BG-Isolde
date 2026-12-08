@@ -65,8 +65,13 @@
 //   IS#I2B.DLG    banters. Patched in place: BKELDOR, BJAHEIR, BMINSC,
 //                 BIMOEN2, BAERIE, BANOMEN, BVICONI, BEDWIN and BKORGAN.DLG
 //                 (banters); BODHI, GAAL, PPIRENI2, LASSAL, BODHI2, KAMIR,
-//                 BHCRYPT and HLKANG.DLG (one interjection each); with
-//                 Elara Dawnshield (ED_Elara) installed first: ED#E2B.DLG.
+//                 BHCRYPT and HLKANG.DLG (one interjection each); GAELAN,
+//                 ARAN, PPIRENI1 (two), PPSAEM, UDSILVER, UDPHAE01, UDARDUL,
+//                 SUELHAN and SUELLE.DLG (main-plot interjections, one each);
+//                 UHMAY01, SHAGHO02, KPCAPT01, FUAGNON, INSPECT, TRSKIN01,
+//                 FIRKRA01, SAHKNG01, LESTER, SCSAIN and HMELVIN.DLG (side-quest
+//                 interjections, one each);
+//                 with Elara Dawnshield (ED_Elara) installed first: ED#E2B.DLG.
 //   IS#MERC3.ITM  Final Mercy +3, swapped in when the quest ends
 //   IS#MERC2.ITM  Final Mercy +1, restricted to the script name IS#I2 (IS#ISOL
 //                 on EET, component 3; built by IS_MERCY_ITEM, which also
@@ -90,7 +95,9 @@
 //                 AR4500.BCS (pocket plane: creates IS#I2T; IS#I225 makes IS#ALDT),
 //                 AR6200.BCS (the ending: one epilogue), component 1's
 //                 IS#I2.BCS and IS#I2D.BCS (switch to IS#I225, rest record),
-//                 BSAREV25, BIMOEN25, BVICON25 and BJAHEI25.DLG (banters), and,
+//                 BSAREV25, BIMOEN25, BVICON25 and BJAHEI25.DLG (banters),
+//                 GROMNIR, SARMEL01, YAGA01, SENDAI, ABAZIGAL, BALTH, FINSOL01,
+//                 FINMEL01 and ILLASERA.DLG (one interjection each), and,
 //                 with Elara Dawnshield's ToB component installed first,
 //                 ED#E25B.DLG.
 //
@@ -124,7 +131,11 @@
 
 BACKUP ~weidu_external/backup/IS_Isolde~
 SUPPORT ~See README.md~
-VERSION ~v0.6.0~
+// v0.7.0: life arcs (new talks with the player and with companions in BG1, SoD,
+// SoA and ToB), 21 new SoA reactions, 10 ToB reactions, a fix for her line at
+// Korax, mature strings moved
+// to @9000-@9115.
+VERSION ~v0.7.0~
 ASK_EVERY_COMPONENT
 
 AUTO_TRA ~IS_Isolde/tra/%s~
@@ -134,6 +145,7 @@ LANGUAGE ~English~ ~english~
   ~IS_Isolde/tra/english/bg1_isolde.tra~
   ~IS_Isolde/tra/english/bg1_talks.tra~
   ~IS_Isolde/tra/english/bg1_banters.tra~
+  ~IS_Isolde/tra/english/bg1_arc.tra~
   ~IS_Isolde/tra/english/bg1_interjections.tra~
   ~IS_Isolde/tra/english/bg1_quest.tra~
   ~IS_Isolde/tra/english/sod.tra~
@@ -142,6 +154,7 @@ LANGUAGE ~English~ ~english~
   ~IS_Isolde/tra/english/bg2_quest.tra~
   ~IS_Isolde/tra/english/bg2_romance.tra~
   ~IS_Isolde/tra/english/bg2_banters.tra~
+  ~IS_Isolde/tra/english/bg2_arc.tra~
   ~IS_Isolde/tra/english/bg2_interjections.tra~
   ~IS_Isolde/tra/english/bg2_jokes.tra~
   ~IS_Isolde/tra/english/bg2_eet.tra~
@@ -149,6 +162,8 @@ LANGUAGE ~English~ ~english~
   ~IS_Isolde/tra/english/tob_talks.tra~
   ~IS_Isolde/tra/english/tob_aldren.tra~
   ~IS_Isolde/tra/english/tob_banters.tra~
+  ~IS_Isolde/tra/english/tob_arc.tra~
+  ~IS_Isolde/tra/english/tob_interjections.tra~
   ~IS_Isolde/tra/english/tob_epilogue.tra~
   ~IS_Isolde/tra/english/rivals.tra~
   ~IS_Isolde/tra/english/bg1_flirt.tra~

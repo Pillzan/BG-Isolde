@@ -899,7 +899,7 @@ cp "$GAME_DIR/override/PDIALOG.2DA" "$GAME_DIR/override/INTERDIA.2DA" "$WORK/out
 # BG2:EE test game has ED_Elara installed), the nine vanilla banter files and
 # the eight interjection targets.
 BANTER_DLGS="IS#I2B ED#E2B BKELDOR BJAHEIR BMINSC BIMOEN2 BAERIE BANOMEN BVICONI BEDWIN BKORGAN"
-IJ_DLGS="BODHI GAAL PPIRENI2 LASSAL BODHI2 KAMIR BHCRYPT HLKANG"
+IJ_DLGS="BODHI GAAL PPIRENI2 LASSAL BODHI2 KAMIR BHCRYPT HLKANG GAELAN ARAN PPIRENI1 PPSAEM UDSILVER UDPHAE01 UDARDUL SUELHAN SUELLE UHMAY01 SHAGHO02 KPCAPT01 FUAGNON INSPECT TRSKIN01 FIRKRA01 SAHKNG01 LESTER SCSAIN HMELVIN"
 for f in $BANTER_DLGS $IJ_DLGS; do
   cp "$GAME_DIR/override/$f.DLG" "$WORK/out/" 2>/dev/null || { echo "check: override/$f.DLG missing"; FAILED=1; continue; }
   (cd "$WORK" && "$WEIDU" --use-lang en_US --out out --no-exit-pause "out/$f.DLG" >/dev/null 2>&1 </dev/null)
@@ -967,11 +967,11 @@ for name, where in (("Imoen", "BIMOEN2"), ("Jaheira", "IS#I2B")):
     if t.count('!Global("IS#I2Reunion","GLOBAL",1)') < 1 or len(re.findall(r'(?<!!)Global\("IS#I2Reunion","GLOBAL",1\)', t)) < 1:
         fail("the %s banter has no line for each of IS#I2Reunion 1 and not 1 (in %s)" % (name, where))
 
-# Elara: eight banters in order, alternating who opens: Isolde (IS#I2B) at
-# IS#I2BElara 0, 2, 4, 6 and Elara (ED#E2B) at 1, 3, 5, 7. Each needs the
+# Elara: ten banters in order, alternating who opens: Isolde (IS#I2B) at
+# IS#I2BElara 0, 2, 4, 6, 8 and Elara (ED#E2B) at 1, 3, 5, 7, 9. Each needs the
 # real-time timer expired and the other one able to talk, and its opening
 # line raises the counter and restarts the timer.
-for k in range(8):
+for k in range(10):
     f, partner = ("IS#I2B", "ED#E2") if k % 2 == 0 else ("ED#E2B", "IS#I2")
     g = 'Global("IS#I2BElara","GLOBAL",%d)' % k
     st = [s for s in (states(f) or []) if g in s[0]]
@@ -984,7 +984,18 @@ for k in range(8):
     if 'IncrementGlobal("IS#I2BElara","GLOBAL",1)' not in body or 'RealSetGlobalTimer("IS#I2BElaraTimer","GLOBAL",' not in body:
         fail("Elara banter %d: the opening line does not raise IS#I2BElara and restart IS#I2BElaraTimer" % (k + 1))
 n = alltext.count('IncrementGlobal("IS#I2BElara","GLOBAL",1)')
-if n != 8: fail("IS#I2BElara is raised %d times, expected 8 (once per banter)" % n)
+if n != 10: fail("IS#I2BElara is raised %d times, expected 10 (once per banter)" % n)
+# Banters 9 and 10 (the friendship after the track's first eight) never play
+# while both romances with the player are active, and 9 waits for Chapter 5.
+for k in (8, 9):
+    f = "IS#I2B" if k % 2 == 0 else "ED#E2B"
+    g = 'Global("IS#I2BElara","GLOBAL",%d)' % k
+    st = [s for s in (states(f) or []) if g in s[0]]
+    if len(st) != 1: continue
+    for need in ('OR(2)', '!Global("IS#I2RomActive","GLOBAL",1)', '!Global("ED#E2RomActive","GLOBAL",1)'):
+        if need not in st[0][0]: fail("Elara banter %d: trigger lacks %s (not while both romances are active)" % (k + 1, need))
+    if k == 8 and 'GlobalGT("Chapter","GLOBAL",4)' not in st[0][0]:
+        fail("Elara banter 9: trigger lacks GlobalGT(Chapter, 4)")
 # The Elara banters never touch a joined-talk track.
 for k in ("IS#I2Friend", "IS#I2Rom\"", "IS#I2After", "IS#I2TalkTimer"):
     if k in text("ED#E2B") or k in text("IS#I2B"):
@@ -1007,12 +1018,44 @@ for b in bad: print("check: " + b)
 sys.exit(1 if bad else 0)
 PY
 
+# The SoA interjections IS#I2I9-29: main plot and side quests (soa-ict-gate.py).
+python3 -I "$REPO_DIR/tools/tests/soa-ict-gate.py" "$WORK/out" "$REPO_DIR/IS_Isolde/tra/english/bg2_interjections.tra" || FAILED=1
+
 # --- Romance jokes (joke-gate.py) -------------------------------------------
 python3 -I "$REPO_DIR/tools/tests/joke-gate.py" dlg "$WORK/out/IS#I2J.d" "$REPO_DIR/IS_Isolde/tra/english/bg2_jokes.tra" 1 || FAILED=1
 python3 -I "$REPO_DIR/tools/tests/joke-gate.py" baf "$WORK/out/IS#I2.baf" soa || FAILED=1
 
 # --- Elara-Isolde rivalry (rivals-gate.py) ----------------------------------
 python3 -I "$REPO_DIR/tools/tests/rivals-gate.py" dlg-soa "$WORK/out/IS#I2B.d" "$WORK/out/ED#E2B.d" || FAILED=1
+
+# --- Life-arc counter IS#Arc: the SoA floors 20, 30, 40 in IS#I2.BCS. Chapters
+# are SoA's own here (is_ch_n = n). The ToB floor (50) is in IS#I225 only.
+. "$REPO_DIR/tools/tests/arc-gate.sh"
+arc_floor "$WORK/out/IS#I2.baf" 20 'GlobalGT("Chapter","GLOBAL",1)' || FAILED=1
+arc_floor "$WORK/out/IS#I2.baf" 30 'GlobalGT("Chapter","GLOBAL",3)' 'GlobalGT("IS#Arc","GLOBAL",22)' || FAILED=1
+arc_floor "$WORK/out/IS#I2.baf" 40 'GlobalGT("Chapter","GLOBAL",5)' 'GlobalGT("IS#Arc","GLOBAL",31)' || FAILED=1
+arc_no_set "$WORK/out/IS#I2.baf" 50 || FAILED=1
+arc_no_set "$WORK/out/IS#I2.baf" 10 || FAILED=1
+
+for f in BVALYGA BNALIA BCERND BMAZZY BHAERDA BJAN; do
+  cp "$GAME_DIR/override/$f.DLG" "$WORK/out/" 2>/dev/null || { echo "check: override/$f.DLG missing"; FAILED=1; continue; }
+  (cd "$WORK" && "$WEIDU" --use-lang en_US --out out --no-exit-pause "out/$f.DLG" >/dev/null 2>&1 </dev/null)
+  [ -s "$WORK/out/$f.d" ] || { echo "check: could not decompile $f.DLG"; FAILED=1; }
+done
+arc_min_gate "$WORK/out/IS#I2B.d" 20 || FAILED=1
+arc_open_free "$WORK/out/IS#I2B.d" || FAILED=1
+arc_player_states "$WORK/out/IS#I2B.d" 20 3 'IsValidForPartyDialogue("IS#I2")' 'See("IS#I2")' '!StateCheck("IS#I2",STATE_SLEEPING)' 'CombatCounter(0)' '!See([ENEMY])' 'RealGlobalTimerExpired("IS#ArcTimer","GLOBAL")' || FAILED=1
+arc_player_states "$WORK/out/IS#I2B.d" 30 2 'IsValidForPartyDialogue("IS#I2")' 'See("IS#I2")' '!StateCheck("IS#I2",STATE_SLEEPING)' 'CombatCounter(0)' '!See([ENEMY])' 'RealGlobalTimerExpired("IS#ArcTimer","GLOBAL")' || FAILED=1
+arc_timer "$WORK/out/IS#I2B.d" 20 3 || FAILED=1
+arc_timer "$WORK/out/IS#I2B.d" 30 2 || FAILED=1
+arc_player_states "$WORK/out/IS#I2B.d" 40 2 'IsValidForPartyDialogue("IS#I2")' 'See("IS#I2")' '!StateCheck("IS#I2",STATE_SLEEPING)' 'CombatCounter(0)' '!See([ENEMY])' 'RealGlobalTimerExpired("IS#ArcTimer","GLOBAL")' || FAILED=1
+arc_timer "$WORK/out/IS#I2B.d" 40 2 || FAILED=1
+for f in BKELDOR BVALYGA BNALIA BANOMEN BCERND BMAZZY BHAERDA BJAN BMINSC BAERIE; do arc_min_gate "$WORK/out/$f.d" 20 || FAILED=1; done
+(ACB_SOA=1; ACB_DV=IS#I2; export ACB_SOA ACB_DV; arc_companion_banters 39 "$WORK/out/BHAERDA.d" Haerdalis 1 "$WORK/out/BJAN.d" Jan 1 "$WORK/out/BMINSC.d" Minsc 2 "$WORK/out/BVALYGA.d" Valygar 2 "$WORK/out/BAERIE.d" Aerie 1) || FAILED=1
+(ACB_SOA=1; ACB_DV=IS#I2; export ACB_SOA ACB_DV; arc_companion_banters 19 "$WORK/out/BKELDOR.d" Keldorn 1 "$WORK/out/BVALYGA.d" Valygar 1 "$WORK/out/BNALIA.d" Nalia 1) || FAILED=1
+arc_unique_globals "$WORK/out" || FAILED=1
+(ACB_SOA=1; ACB_DV=IS#I2; export ACB_SOA ACB_DV; arc_companion_banters 29 "$WORK/out/BANOMEN.d" Anomen 1 "$WORK/out/BCERND.d" Cernd 1 "$WORK/out/BMAZZY.d" Mazzy 1) || FAILED=1
+arc_soa_text "$REPO_DIR/IS_Isolde/tra/english/bg2_arc.tra" || FAILED=1
 
 [ "$FAILED" = 0 ] && echo "bg2-checks: ok"
 exit $FAILED

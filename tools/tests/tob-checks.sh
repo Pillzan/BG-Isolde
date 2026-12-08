@@ -178,6 +178,18 @@ for f in IS#I2J.DLG IS#I2B.DLG IS#I2P.DLG IS#I25B.DLG; do
   (cd "$WORK" && "$WEIDU" --use-lang en_US --out out --no-exit-pause "out/$f" >/dev/null 2>&1 </dev/null)
 done
 
+# The ToB interjections IS#I25I1-10 (tob/dlg/interjections.d, tob_interjections.tra
+# @8800-@8890): ten vanilla ToB dialogues each gain one I_C_T transition into her
+# join file IS#I25J (tob-ict-gate.py checks the hooks, that no hooked state runs
+# an action, and the texts).
+ICT_DLGS="GROMNIR SARMEL01 YAGA01 SENDAI ABAZIGAL BALTH FINSOL01 FINMEL01 ILLASERA"
+for f in $ICT_DLGS; do
+  cp "$OVR/$f.DLG" "$WORK/out/" 2>/dev/null || { echo "check: override/$f.DLG missing"; FAILED=1; continue; }
+  (cd "$WORK" && "$WEIDU" --use-lang en_US --out out --no-exit-pause "out/$f.DLG" >/dev/null 2>&1 </dev/null)
+  [ -s "$WORK/out/$f.d" ] || { echo "check: could not decompile $f.DLG"; FAILED=1; }
+done
+python3 -I "$REPO_DIR/tools/tests/tob-ict-gate.py" "$WORK/out" "$REPO_DIR/IS_Isolde/tra/english/tob_interjections.tra" IS#I25J || FAILED=1
+
 # Aldren in ToB (IS#ALDT.CRE): his own script, dialogue and script name;
 # neutral and undead like IS#ALDR, but with no minimum-HP effect (opcode 208),
 # so the optional fight can end.
@@ -1191,7 +1203,7 @@ OTHERS = [None, "AerieRomanceActive", "ED#E2RomActive", "HexxatRomanceActive", N
 riv_ended, riv_choice = 0, {}
 for i, (f, r, af, (rc, fz, ag), act, turn, oth) in enumerate(combos):
     wi = WISH[i % len(WISH)]
-    V = {"IS#I2Friend": f, "IS#I2Rom": r, "IS#I2After": af, "IS#I2Recon": rc, "IS#I2RomFreeze": fz, "IS#I2Against": ag,
+    V = {"IS#Arc": 50, "IS#I2Friend": f, "IS#I2Rom": r, "IS#I2After": af, "IS#I2Recon": rc, "IS#I2RomFreeze": fz, "IS#I2Against": ag,
          "IS#I2RomActive": act, "IS#I2RomTurn": turn, "IS#I2RomOther": oth, "IS#I2Quest": QUEST[i % len(QUEST)],
          "IS#Faith": i % 4, "Chapter": 8, "IS#I2Summoned": 2, "IS#I2Met": 1, "IS#I2Rested": i % 2,
          "IS#I2Wish": wi[0], "IS#WishRest": wi[1], "IS#WishLife": wi[2]}
@@ -1238,7 +1250,7 @@ for q in range(0, 14):
     for pick in range(6):
         for wi in WISH:
             for act in (0, 1):
-                V = {"IS#I2Quest": q, "IS#Faith": pick % 4, "Chapter": 8, "IS#I2Summoned": 2, "IS#I2RomActive": act,
+                V = {"IS#Arc": 50, "IS#I2Quest": q, "IS#Faith": pick % 4, "Chapter": 8, "IS#I2Summoned": 2, "IS#I2RomActive": act,
                      "IS#I2Wish": wi[0], "IS#WishRest": wi[1], "IS#WishLife": wi[2]}
                 init = dict(V)
                 log, err, eff = run(V, pick, attack='attack' if pick == 5 else ('kill' if pick == 4 and act else None))
@@ -1256,7 +1268,7 @@ print("tob simulator: %d quest and reply runs" % runs)
 # the reconciliation plays, and the romance resumes and finishes.
 for v in READY[ROM]:
     for pick in (0, 5):
-        V = {"IS#I2Quest": 10, "IS#Faith": 1, "Chapter": 10, "IS#I2Summoned": 2, START: 1, "IS#I25TimerOn": 1,
+        V = {"IS#Arc": 50, "IS#I2Quest": 10, "IS#Faith": 1, "Chapter": 10, "IS#I2Summoned": 2, START: 1, "IS#I25TimerOn": 1,
              RACT: 1, ROM: v, "IS#I2RomFreeze": 1, RC: 2, "IS#I2Rested": 1, ALD: 20, END_: 1, FR: 14,
              INV[0]: 4, INV[1]: 4, INV[2]: 2 if v == 5 else 4, INV[3]: 4,
              INV[4]: 0 if v < 9 else (2 if v == 9 else (1 if pick == 0 else 3)),
@@ -1283,7 +1295,7 @@ for b in blocks:
         fail("the raise block for invitation 6 (IS#I25Rom %s) does not exclude AR6200" % sorted(posv(ROM, t)))
 ar62 = 0
 for v in (16, 17, 18, 19):
-    V = {"IS#I2Quest": 10, "IS#Faith": 1, "Chapter": 10, "IS#I2Summoned": 2, START: 1, "IS#I25TimerOn": 1,
+    V = {"IS#Arc": 50, "IS#I2Quest": 10, "IS#Faith": 1, "Chapter": 10, "IS#I2Summoned": 2, START: 1, "IS#I25TimerOn": 1,
          RACT: 1, ROM: v, "IS#I2RomFreeze": 0, RC: 0, "IS#I2Rested": 1, ALD: 20, END_: 1, FR: 14,
          INV[0]: 4, INV[1]: 4, INV[2]: 4, INV[3]: 4, INV[4]: 1, INV[5]: 0 if v < 18 else 2}
     L, eff, A = {'IS#I2': {}, 'IS#ALDT': {}}, {'merc5': 0, 'aldt': 0}, {'exists': False, 'gone': False, 'neutral': True}
@@ -1318,7 +1330,7 @@ if any('IS#RivFreeze' in b[0] and 'False()' not in b[0] for b in blocks):
           # False: Elara is away and Isolde present (her script runs).
           # Isolde away: her script does not run, Elara's block lifts the freeze
           # (checked by rivals-gate.py baf-tob on ED#E225).
-            V = {"IS#I2Quest": 10, "IS#Faith": 1, "Chapter": 10, "IS#I2Summoned": 2, START: 1, "IS#I25TimerOn": 1,
+            V = {"IS#Arc": 50, "IS#I2Quest": 10, "IS#Faith": 1, "Chapter": 10, "IS#I2Summoned": 2, START: 1, "IS#I25TimerOn": 1,
                  RACT: 1, ROM: 4, "IS#I2RomFreeze": 0, RC: 0, "IS#I2Rested": 0, ALD: 20, END_: 1, FR: 14,
                  "ED#E2RomActive": 1, "IS#RivFreeze": frz, "IS#RivTalk": talk,
                  INV[0]: 4, INV[1]: 4, INV[2]: 4, INV[3]: 4, INV[4]: 4, INV[5]: 4}
@@ -1377,7 +1389,7 @@ has "$TPA" 'COMPILE EVALUATE_BUFFER ~IS_Isolde/tob/dlg/banters.d~' "tob.tpa does
 has "$TPA" 'PRINT @6100' "tob.tpa has no PRINT @6100 when ED#E25B.DLG is missing"
 has "$TPA" 'IS#I25BElaraTimer' "tob.tpa does not define the Elara banter timer"
 mkdir -p "$WORK/van"
-for f in IS#I25B ED#E25B BSAREV25 BIMOEN25 BVICON25 BJAHEI25; do
+for f in IS#I25B ED#E25B BSAREV25 BIMOEN25 BVICON25 BJAHEI25 BKELDO25 BEDWIN25 BMINSC25; do
   cp "$OVR/$f.DLG" "$WORK/out/" 2>/dev/null || { echo "check: override/$f.DLG missing"; FAILED=1; continue; }
   (cd "$WORK" && "$WEIDU" --use-lang en_US --out out --no-exit-pause "out/$f.DLG" >/dev/null 2>&1 </dev/null)
   [ -s "$WORK/out/$f.d" ] || { echo "check: could not decompile $f.DLG"; FAILED=1; }
@@ -1723,5 +1735,25 @@ if [ -f "$OVR/ED#E25B.DLG" ]; then
   # The no-answer fallback and the epilogue blocks in the decompiled AR6200.
   python3 -I "$REPO_DIR/tools/tests/rivals-gate.py" ar6200 "$WORK/out/AR6200.baf" || FAILED=1
 fi
+
+# --- Life-arc counter IS#Arc: the ToB floor 50 in IS#I225.BCS only; the SoA
+# floors (20-40) are in IS#I2.BCS, which this script's ToB copy also runs on EET.
+. "$REPO_DIR/tools/tests/arc-gate.sh"
+arc_floor "$WORK/out/IS#I225.baf" 50 || FAILED=1
+for v in 10 20 30 40; do arc_no_set "$WORK/out/IS#I225.baf" $v || FAILED=1; done
+arc_no_set "$WORK/out/IS#I2.baf" 50 || FAILED=1
+# Stage 6 (tob/dlg/arc.d, tob_arc.tra @8500-@8799): three player banters in IS#I25B
+# (IS#Arc 50-52, each raising by one, timer-gated), three companion banters in the
+# companions' own ToB banter files (Keldorn, Edwin, Minsc: gate above 52, after
+# she has stopped counting), a romance variant in the last one.
+arc_min_gate "$WORK/out/IS#I25B.d" 50 || FAILED=1
+arc_open_free "$WORK/out/IS#I25B.d" || FAILED=1
+arc_player_states "$WORK/out/IS#I25B.d" 50 3 'IsValidForPartyDialogue("IS#I2")' 'See("IS#I2")' '!StateCheck("IS#I2",STATE_SLEEPING)' 'CombatCounter(0)' '!See([ENEMY])' 'RealGlobalTimerExpired("IS#ArcTimer","GLOBAL")' || FAILED=1
+arc_timer "$WORK/out/IS#I25B.d" 50 3 || FAILED=1
+for f in BKELDO25 BEDWIN25 BMINSC25; do arc_min_gate "$WORK/out/$f.d" 50 || FAILED=1; done
+(ACB_SOA=1; ACB_DV=IS#I2; export ACB_SOA ACB_DV; arc_companion_banters 52 "$WORK/out/BKELDO25.d" Keldorn 2 "$WORK/out/BEDWIN25.d" Edwin 1 "$WORK/out/BMINSC25.d" Minsc 3) || FAILED=1
+arc_tob_text "$REPO_DIR/IS_Isolde/tra/english/tob_arc.tra" || FAILED=1
+arc_tob_romance "$WORK/out/IS#I25B.d" || FAILED=1
+arc_unique_globals "$WORK/out" || FAILED=1
 
 exit $FAILED

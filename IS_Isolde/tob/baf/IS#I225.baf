@@ -12,6 +12,7 @@
 //   IS#I25Timer       one real-time timer for every ToB track
 //                     (is_tob_talk_delay seconds, lib/config.tpa)
 //   IS#I25TimerOn     1 once the first ToB timer has been started
+//   IS#Arc            life-arc counter, raised to 50 here (see IS#I2.baf)
 //   IS#I25Friend      friendship talks: even = waiting, odd = ready
 //                     (1,3,...,13), 14 = done
 //   IS#I25Rom         romance items (talks, re-offers, invitations 5-6):
@@ -301,6 +302,16 @@ THEN
   RESPONSE #100
     SetGlobal("IS#I25TimerOn","GLOBAL",1)
     RealSetGlobalTimer("IS#I25Timer","GLOBAL",%is_tob_talk_delay%)
+END
+
+// Life arc floor (IS#Arc, see DEVELOPMENT.md): stage 6, Throne of Bhaal. Only
+// raises, so a save from before the arcs, or an Isolde first met in ToB, starts
+// here. One SetGlobal, no Continue(). The SoA floors (20-40) are in IS#I2.
+IF
+  GlobalLT("IS#Arc","GLOBAL",50)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#Arc","GLOBAL",50)
 END
 
 // A choice against her wish (IS#I2Against 1) freezes an active romance until

@@ -474,3 +474,16 @@ for b in bad:
 sys.exit(1 if bad else 0)
 EOF2
 }
+
+# sod_arc_jaheira OUTDIR JOINFILE: the life-arc banter with Jaheira (stage 2,
+# bg1/dlg/sod_arc.d). Isolde opens it in IS#ISOLB (arc_companion_banters checks
+# the opening state); Jaheira answers from her SoD join file JOINFILE
+# (BDJAHEIJ on BG:EE, JAHEIRAJ on EET): the lines are in it.
+sod_arc_jaheira() {
+  sj_o=$1; sj_j=$2
+  [ -f "$sj_o/$sj_j.d" ] || { fail "SoD arc banter with Jaheira: $sj_j.d was not decompiled"; return; }
+  for sj_p in "Anyone who tells you otherwise has never stood in one" "A number on paper does not sit in the stomach" "do not waste it on flattery"; do
+    grep -qF "$sj_p" "$sj_o/$sj_j.d" || fail "SoD arc banter with Jaheira: $sj_j.d lacks \"$sj_p\""
+  done
+  return 0
+}

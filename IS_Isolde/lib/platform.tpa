@@ -22,8 +22,9 @@
 //                     (BG1 dialogues the mod patches: BASSIL, BRAGE, MULAHE,
 //                     KORAX, ULCAST, DAVAEO, NEB, SAREVO, NIMBUL, WINSKI,
 //                     GORION3, ANGELO, ENDER, CYTHAN, PRISM, DELTAN2 and the
-//                     companion banter files BIMOEN, BXZAR, BJAHEI, BVICON; on
-//                     EET only NEB changes, to NEB_)
+//                     companion banter files BIMOEN, BXZAR, BJAHEI, BVICON and,
+//                     for the life arc, BKHALI, BMINSC, BDYNAH, BAJANT; on
+//                     EET NEB changes, to NEB_, and BMINSC, to BMINSC_)
 //   is_ch_<n>         n                              n + 12
 //                     (n = 1..10: vanilla BG2 chapter n; EET counts the
 //                     BG1 and SoD chapters first)
@@ -53,7 +54,9 @@
 //                     banters with: the BDDIALOG.2DA column on BG:EE; EET's
 //                     own BDDIALOG.2DA names the BG1/SoA join files and
 //                     leaves the BD...J ones as empty stubs. NAME is
-//                     RASAAD, BAELOTH, MINSC, DORN, NEERA.)
+//                     RASAAD, BAELOTH, MINSC, DORN, NEERA; and JAHEIRA, for
+//                     the life-arc banter: BDJAHEIJ on BG:EE, JAHEIRAJ on
+//                     EET, whose BDDIALOG.2DA names it for her.)
 //   is_elara_sod_join ED#ELARJ                      ED#E2J (Elara's SoD join
 //                                                    file, as ed_sod_join in
 //                                                    ED_Elara's platform.tpa:
@@ -103,7 +106,7 @@ END
 
 // The BG1 dialogues the mod patches whose names may change on EET.
 ACTION_FOR_EACH is_name IN BASSIL BRAGE MULAHE KORAX ULCAST DAVAEO NEB SAREVO
-                           BIMOEN BXZAR BJAHEI BVICON
+                           BIMOEN BXZAR BJAHEI BVICON BKHALI BMINSC BDYNAH BAJANT
                            NIMBUL WINSKI GORION3 ANGELO ENDER CYTHAN PRISM DELTAN2 BEGIN
   OUTER_SPRINT $is_dlg(~%is_name%~) ~%is_name%~
   ACTION_IF is_eet BEGIN
@@ -147,6 +150,7 @@ ACTION_IF is_eet BEGIN
   OUTER_SPRINT is_sod_j_MINSC   ~MINSCJ~
   OUTER_SPRINT is_sod_j_DORN    ~DORNJ~
   OUTER_SPRINT is_sod_j_NEERA   ~NEERAJ~
+  OUTER_SPRINT is_sod_j_JAHEIRA ~JAHEIRAJ~
   OUTER_PATCH_SAVE is_spawn_area ~%is_spawn_area%~ BEGIN
     REPLACE_TEXTUALLY CASE_INSENSITIVE ~^AR\([0-9][0-9][0-9][0-9]\)$~ ~BG\1~
   END
@@ -173,4 +177,5 @@ END ELSE BEGIN
   OUTER_SPRINT is_sod_j_MINSC   ~BDMINSCJ~
   OUTER_SPRINT is_sod_j_DORN    ~BDDORNJ~
   OUTER_SPRINT is_sod_j_NEERA   ~BDNEERAJ~
+  OUTER_SPRINT is_sod_j_JAHEIRA ~BDJAHEIJ~
 END

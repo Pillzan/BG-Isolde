@@ -146,6 +146,7 @@ done
 # (named in BG4800.ARE's header), the interjected dialogues, her banter file
 # and the companions' banter files, and Elara's (if her mod is installed).
 . "$REPO_DIR/tools/tests/chapter-gate.sh"
+. "$REPO_DIR/tools/tests/arc-gate.sh"
 copy_up() { # SOURCE-PATH -> out/NAME in upper case
   cp "$1" "$WORK/out/$(basename "$1" | tr '[:lower:]' '[:upper:]')"
 }
@@ -156,7 +157,7 @@ SPAWN_SCRIPT=$(python3 -I -c '
 import sys; d = open(sys.argv[1], "rb").read()
 print(d[0x94:0x9c].split(b"\0", 1)[0].decode("latin-1").upper())' "$A" 2>/dev/null)
 [ -n "$SPAWN_SCRIPT" ] || fail "could not read the area script name of Nashkel's ARE"
-GATE_FILES="$SPAWN_SCRIPT.BCS IS#ISOLB.DLG IS#ISOLJ.DLG BIMOEN.DLG BXZAR.DLG BJAHEI.DLG BVICON.DLG BASSIL.DLG BRAGE.DLG MULAHE.DLG KORAX.DLG ULCAST.DLG DAVAEO.DLG NEB.DLG SAREVO.DLG NIMBUL.DLG WINSKI.DLG GORION3.DLG ANGELO.DLG ENDER.DLG CYTHAN.DLG PRISM.DLG DELTAN2.DLG"
+GATE_FILES="$SPAWN_SCRIPT.BCS IS#ISOLB.DLG IS#ISOLJ.DLG BIMOEN.DLG BXZAR.DLG BJAHEI.DLG BVICON.DLG BKHALI.DLG BMINSC.DLG BDYNAH.DLG BAJANT.DLG BASSIL.DLG BRAGE.DLG MULAHE.DLG KORAX.DLG ULCAST.DLG DAVAEO.DLG NEB.DLG SAREVO.DLG NIMBUL.DLG WINSKI.DLG GORION3.DLG ANGELO.DLG ENDER.DLG CYTHAN.DLG PRISM.DLG DELTAN2.DLG"
 HAVE_ELARA=0
 find "$GAME_DIR/override" -maxdepth 1 -type f -iname 'ED#ELARB.DLG' | grep -q . && HAVE_ELARA=1
 [ "$HAVE_ELARA" = 1 ] && GATE_FILES="$GATE_FILES ED#ELARB.DLG"
@@ -170,10 +171,15 @@ O="$WORK/out"
 [ -f "$O/$SPAWN_SCRIPT.baf" ] || fail "could not decompile $SPAWN_SCRIPT.BCS"
 gate_all "$O" "$O/$SPAWN_SCRIPT.baf" "$O/BASSIL.d" "$O/BRAGE.d" "$O/MULAHE.d" "$O/KORAX.d" "$O/ULCAST.d" "$O/DAVAEO.d" "$O/NEB.d" "$O/SAREVO.d" "$O/NIMBUL.d" "$O/WINSKI.d" "$O/GORION3.d" "$O/ANGELO.d" "$O/ENDER.d" "$O/CYTHAN.d" "$O/PRISM.d" "$O/DELTAN2.d"
 gate_ict_actions "$O" IS#ISOLJ
+gate_korax "$O" IS#ISOLJ
 gate_talk_states "$O/IS#ISOLJ.d"
 gate_flirt "$O/IS#ISOLJ.d"
 gate_talk9 "$O/IS#ISOL.baf" "$O/IS#ISOLJ.d"
 gate_destroy "$O/IS#ISOL.baf"
+# Life arc IS#Arc: stage 1 starts at 0 with no floor, and no later stage's floor
+# belongs in the BG1 script (the SoD floor is in the SoD area scripts).
+for v in 10 20 30 40 50; do arc_no_set "$O/IS#ISOL.baf" $v || FAILED=1; done
+grep -q 'IS#Arc' "$REPO_DIR/IS_Isolde/bg1/baf/IS#ISOL.baf" || fail "bg1/baf/IS#ISOL.baf header does not name IS#Arc"
 if [ "$HAVE_ELARA" = 1 ]; then
   gate_banters 12 "$O/IS#ISOLB.d" "$O/BIMOEN.d" "$O/BXZAR.d" "$O/BJAHEI.d" "$O/BVICON.d" "$O/ED#ELARB.d"
   # Her two lines in The Body Trade exist only if ED#ELARJ.DLG was there too.
@@ -181,6 +187,14 @@ if [ "$HAVE_ELARA" = 1 ]; then
 else
   gate_banters 4 "$O/IS#ISOLB.d" "$O/BIMOEN.d" "$O/BXZAR.d" "$O/BJAHEI.d" "$O/BVICON.d"
 fi
+# Life arc stage 1: four player banters (IS#Arc 0..3) in her banter file, spaced
+# by chapter and a timer, and four companion banters that never touch the counter.
+arc_min_gate "$O/IS#ISOLB.d" 0 || FAILED=1
+arc_player_states "$O/IS#ISOLB.d" 0 4 'IsValidForPartyDialogue("IS#ISOL")' 'See("IS#ISOL")' '!StateCheck("IS#ISOL",STATE_SLEEPING)' 'CombatCounter(0)' '!See([ENEMY])' "$CH8" "$SOD0" || FAILED=1
+arc_spacing "$O/IS#ISOLB.d" 1 2 4 || FAILED=1
+arc_open_free "$O/IS#ISOLB.d" || FAILED=1
+arc_companion_banters -1 "$O/BKHALI.d" Khalid 1 "$O/BMINSC.d" Minsc 1 "$O/BDYNAH.d" Dynaheir 1 "$O/BAJANT.d" Ajantis 1 || FAILED=1
+arc_unique_globals "$O" || FAILED=1
 # The Candlekeep relocation (relocate.baf) exists only when she starts in
 # Candlekeep: check its source.
 for g in "$CH8" "$SOD0"; do

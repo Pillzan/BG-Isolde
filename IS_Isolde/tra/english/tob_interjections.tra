@@ -1,0 +1,35 @@
+// Isolde's interjections into vanilla Throne of Bhaal conversations
+// (tob/dlg/interjections.d). Range @8800-@8999: interjection N uses
+// @8800 + 10*(N-1). One line each, at any IS#Arc stage and in any romance state;
+// nothing here touches Aldren, her quest, or her nightly count of the party.
+// Text only.
+
+// --- 1. GROMNIR 4: Gromnir in his keep, "this Bhaalspawn of yours" ---
+@8800 = ~A man shut in a keep with an army at the gate will call everyone a traitor, <CHARNAME>. Now and then he is even right about one of them. I would not argue the point from the middle of his own hall. Keep your hand near your weapon, and let Melissan do the arguing. She seems to want to.~
+
+// --- 2. SARMEL01 64: Saradush destroyed, "everyone I tried to protect... all dead" ---
+@8810 = ~Saradush was a city, <CHARNAME>, not a battle line. Frightened people came there to hide, a handful got out, and the rest were somebody's neighbours. When this is over I should like to know what they were called, and I should like it to be somebody's business to know.~
+
+// --- 3. YAGA01 2: Yaga-Shura, his heart quenched, laughing ---
+@8820 = ~Listen to him laugh. He kept his heart in a brazier and trusted the brazier, and we put it out while he was busy being enormous. I have buried men who believed they could not die, <CHARNAME>. You can always tell them. They never once check the fire.~
+
+// --- 4. SENDAI 13: Sendai, her army "falling helplessly", "a great ally" ---
+@8830 = ~"Falling helplessly." Her soldiers did not fall, <CHARNAME>; she sent them, and now she compliments us on how well they died. I have heard that tone at funerals, always from the person who paid for the coffin. She is also offering us a place at her table, in the past tense. I would have checked the legs before sitting.~
+
+// --- 5. ABAZIGAL 1: Abazigal, "only a dragon is worthy" ---
+@8840 = ~Only a dragon, he says, and he is half of something else. I am half-elven myself, <CHARNAME>, and I know this kind of man. He is not insulting you. He is reassuring himself.~
+
+// --- 6. BALTH 29: Balthazar, "slaves to our father's tainted blood" ---
+@8850 = ~"Slaves to our father's blood." It is a comfortable thing to believe, <CHARNAME>; it excuses everything and asks for nothing. Blood decides what we are handed. It has never once decided what we do with it. He made his choice and would like you to call it a destiny. Do not lend him yours.~
+
+// --- 7. BALTH 20: Balthazar names Melissan the puppet master (Melissan's reveal) ---
+@8860 = ~Whether he is lying or not, <CHARNAME>, a man who names a puppet master has usually just met her strings. Everything we know about Melissan came from Melissan. I would ask her one question, politely, and watch her face while she answers.~
+
+// --- 8. FINSOL01 15: the Solar at the Throne: "made a mortal" ---
+@8870 = ~"Mortal." She offers it as a gift, <CHARNAME>, and it is the one thing the rest of us were handed without ceremony. Whatever you choose, I should like to be somewhere nearby afterward, with a drink in my hand and nothing whatever to bury.~
+
+// --- 9. FINMEL01 1: Melissan at the Throne, "mine to rule as I wish" ---
+@8880 = ~"Mine to rule." This is a god's grave, <CHARNAME>, and she is only the caretaker. I have known caretakers who came to believe the plot was theirs. It is the commonest madness in my trade, and the dead, politely, always outlast it.~
+
+// --- 10. ILLASERA 6: the first of the Five, "chosen... you cannot resist us" ---
+@8890 = ~She speaks like a company, <CHARNAME>. "Chosen." "Us." Someone sent her, and someone is waiting to hear how she fared. Whatever happens next, remember that. It means she is the first, and not the last.~

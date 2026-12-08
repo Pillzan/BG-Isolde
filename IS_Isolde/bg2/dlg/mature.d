@@ -8,61 +8,63 @@ APPEND ~IS#I2J~
 // 1. Stay a Little Longer
 IF ~Global("IS#MaturePending","GLOBAL",1)
 Global("IS#I2RomActive","GLOBAL",1)
+Global("IS#I2RomFreeze","GLOBAL",0)
 Global("IS#RivFreeze","GLOBAL",0)
 GlobalGT("Chapter","GLOBAL",%is_mature_soa_min%)
 GlobalLT("Chapter","GLOBAL",%is_ch_8%)
 Global("IS#I2Inv3","GLOBAL",1)
 GlobalGT("IS#I2Rom","GLOBAL",31)
 Gender(Player1,MALE)~ THEN BEGIN is_mature_1_open_0
-  SAY @7310
+  SAY @9010
   IF ~~ THEN GOTO is_mature_1_open_1
 END
 
 IF ~~ THEN BEGIN is_mature_1_open_1
-  SAY @7311
-  IF ~~ THEN REPLY @7312 DO ~SetGlobal("IS#Mature1","GLOBAL",2) SetGlobal("IS#MaturePending","GLOBAL",0)~ GOTO is_mature_1_body_0
-  IF ~~ THEN REPLY @7313 DO ~SetGlobal("IS#Mature1","GLOBAL",3) SetGlobal("IS#MaturePending","GLOBAL",0)~ GOTO is_mature_1_decline
-  IF ~~ THEN REPLY @7300 DO ~SetGlobal("IS#MaturePending","GLOBAL",0)~ EXIT
+  SAY @9011
+  IF ~~ THEN REPLY @9012 DO ~SetGlobal("IS#Mature1","GLOBAL",2) SetGlobal("IS#MaturePending","GLOBAL",0)~ GOTO is_mature_1_body_0
+  IF ~~ THEN REPLY @9013 DO ~SetGlobal("IS#Mature1","GLOBAL",3) SetGlobal("IS#MaturePending","GLOBAL",0)~ GOTO is_mature_1_decline
+  IF ~~ THEN REPLY @9000 DO ~SetGlobal("IS#MaturePending","GLOBAL",0)~ EXIT
 END
 
 IF ~~ THEN BEGIN is_mature_1_body_0
-  SAY @7314
+  SAY @9014
   IF ~~ THEN GOTO is_mature_1_body_1
 END
 
 IF ~~ THEN BEGIN is_mature_1_body_1
-  SAY @7315
-  IF ~~ THEN REPLY @7316 GOTO is_mature_1_body_2
+  SAY @9015
+  IF ~~ THEN REPLY @9016 GOTO is_mature_1_body_2
 END
 
 IF ~~ THEN BEGIN is_mature_1_body_2
-  SAY @7317
+  SAY @9017
   IF ~~ THEN GOTO is_mature_1_body_3
 END
 
 IF ~~ THEN BEGIN is_mature_1_body_3
-  SAY @7318
+  SAY @9018
   IF ~~ THEN GOTO is_mature_1_body_4
 END
 
 IF ~~ THEN BEGIN is_mature_1_body_4
-  SAY @7319
-  IF ~~ THEN REPLY @7320 GOTO is_mature_1_body_5
+  SAY @9019
+  IF ~~ THEN REPLY @9020 GOTO is_mature_1_body_5
 END
 
 IF ~~ THEN BEGIN is_mature_1_body_5
-  SAY @7321
+  SAY @9021
   IF ~~ THEN EXIT
 END
 
 IF ~~ THEN BEGIN is_mature_1_decline
-  SAY @7322
+  SAY @9022
   IF ~~ THEN EXIT
 END
 
 // 2. A Second Dance
 IF ~Global("IS#MaturePending","GLOBAL",2)
 Global("IS#I2RomActive","GLOBAL",1)
+Global("IS#I2RomFreeze","GLOBAL",0)
 Global("IS#RivFreeze","GLOBAL",0)
 GlobalGT("Chapter","GLOBAL",%is_mature_soa_min%)
 GlobalLT("Chapter","GLOBAL",%is_ch_8%)
@@ -70,120 +72,122 @@ Global("IS#I2Inv3","GLOBAL",1)
 GlobalGT("IS#I2Rom","GLOBAL",55)
 %is_mature_inn%
 Gender(Player1,MALE)~ THEN BEGIN is_mature_2_open_0
-  SAY @7330
+  SAY @9030
   IF ~~ THEN GOTO is_mature_2_open_1
 END
 
 IF ~~ THEN BEGIN is_mature_2_open_1
-  SAY @7331
-  IF ~~ THEN REPLY @7332 DO ~SetGlobal("IS#Mature2","GLOBAL",2) SetGlobal("IS#MaturePending","GLOBAL",0)~ GOTO is_mature_2_body_0
-  IF ~~ THEN REPLY @7333 DO ~SetGlobal("IS#Mature2","GLOBAL",3) SetGlobal("IS#MaturePending","GLOBAL",0)~ GOTO is_mature_2_decline
-  IF ~~ THEN REPLY @7300 DO ~SetGlobal("IS#MaturePending","GLOBAL",0)~ EXIT
+  SAY @9031
+  IF ~~ THEN REPLY @9032 DO ~SetGlobal("IS#Mature2","GLOBAL",2) SetGlobal("IS#MaturePending","GLOBAL",0)~ GOTO is_mature_2_body_0
+  IF ~~ THEN REPLY @9033 DO ~SetGlobal("IS#Mature2","GLOBAL",3) SetGlobal("IS#MaturePending","GLOBAL",0)~ GOTO is_mature_2_decline
+  IF ~~ THEN REPLY @9000 DO ~SetGlobal("IS#MaturePending","GLOBAL",0)~ EXIT
 END
 
 IF ~~ THEN BEGIN is_mature_2_body_0
-  SAY @7334
+  SAY @9034
   IF ~~ THEN GOTO is_mature_2_body_1
 END
 
 IF ~~ THEN BEGIN is_mature_2_body_1
-  SAY @7335
+  SAY @9035
   IF ~~ THEN GOTO is_mature_2_body_2
 END
 
 IF ~~ THEN BEGIN is_mature_2_body_2
-  SAY @7336
+  SAY @9036
   IF ~~ THEN GOTO is_mature_2_body_3
 END
 
 IF ~~ THEN BEGIN is_mature_2_body_3
-  SAY @7337
-  IF ~~ THEN REPLY @7338 GOTO is_mature_2_body_4
+  SAY @9037
+  IF ~~ THEN REPLY @9038 GOTO is_mature_2_body_4
 END
 
 IF ~~ THEN BEGIN is_mature_2_body_4
-  SAY @7339
+  SAY @9039
   IF ~~ THEN GOTO is_mature_2_body_5
 END
 
 IF ~~ THEN BEGIN is_mature_2_body_5
-  SAY @7340
+  SAY @9040
   IF ~~ THEN EXIT
 END
 
 IF ~~ THEN BEGIN is_mature_2_decline
-  SAY @7341
+  SAY @9041
   IF ~~ THEN EXIT
 END
 
 // 4. Leave It Unwritten
 IF ~Global("IS#MaturePending","GLOBAL",4)
 Global("IS#I2RomActive","GLOBAL",1)
+Global("IS#I2RomFreeze","GLOBAL",0)
 Global("IS#RivFreeze","GLOBAL",0)
 GlobalGT("Chapter","GLOBAL",%is_mature_soa_min%)
 GlobalLT("Chapter","GLOBAL",%is_ch_8%)
 Global("IS#I2Inv3","GLOBAL",1)
 GlobalGT("IS#I2Rom","GLOBAL",57)
 Gender(Player1,MALE)~ THEN BEGIN is_mature_4_open_0
-  SAY @7360
-  IF ~~ THEN REPLY @7361 DO ~SetGlobal("IS#Mature4","GLOBAL",2) SetGlobal("IS#MaturePending","GLOBAL",0)~ GOTO is_mature_4_body_0
-  IF ~~ THEN REPLY @7362 DO ~SetGlobal("IS#Mature4","GLOBAL",3) SetGlobal("IS#MaturePending","GLOBAL",0)~ GOTO is_mature_4_decline
-  IF ~~ THEN REPLY @7300 DO ~SetGlobal("IS#MaturePending","GLOBAL",0)~ EXIT
+  SAY @9060
+  IF ~~ THEN REPLY @9061 DO ~SetGlobal("IS#Mature4","GLOBAL",2) SetGlobal("IS#MaturePending","GLOBAL",0)~ GOTO is_mature_4_body_0
+  IF ~~ THEN REPLY @9062 DO ~SetGlobal("IS#Mature4","GLOBAL",3) SetGlobal("IS#MaturePending","GLOBAL",0)~ GOTO is_mature_4_decline
+  IF ~~ THEN REPLY @9000 DO ~SetGlobal("IS#MaturePending","GLOBAL",0)~ EXIT
 END
 
 IF ~~ THEN BEGIN is_mature_4_body_0
-  SAY @7363
-  IF ~~ THEN REPLY @7364 GOTO is_mature_4_body_1
+  SAY @9063
+  IF ~~ THEN REPLY @9064 GOTO is_mature_4_body_1
 END
 
 IF ~~ THEN BEGIN is_mature_4_body_1
-  SAY @7365
+  SAY @9065
   IF ~~ THEN GOTO is_mature_4_body_2
 END
 
 IF ~~ THEN BEGIN is_mature_4_body_2
-  SAY @7366
+  SAY @9066
   IF ~~ THEN GOTO is_mature_4_body_3
 END
 
 IF ~~ THEN BEGIN is_mature_4_body_3
-  SAY @7367
+  SAY @9067
   IF ~~ THEN GOTO is_mature_4_body_4
 END
 
 IF ~~ THEN BEGIN is_mature_4_body_4
-  SAY @7368
-  IF ~~ THEN REPLY @7369 GOTO is_mature_4_body_5
+  SAY @9068
+  IF ~~ THEN REPLY @9069 GOTO is_mature_4_body_5
 END
 
 IF ~~ THEN BEGIN is_mature_4_body_5
-  SAY @7370
+  SAY @9070
   IF ~~ THEN GOTO is_mature_4_body_6
 END
 
 IF ~~ THEN BEGIN is_mature_4_body_6
-  SAY @7371
+  SAY @9071
   IF ~~ THEN GOTO is_mature_4_body_7
 END
 
 IF ~~ THEN BEGIN is_mature_4_body_7
-  SAY @7372
-  IF ~~ THEN REPLY @7373 GOTO is_mature_4_body_8
+  SAY @9072
+  IF ~~ THEN REPLY @9073 GOTO is_mature_4_body_8
 END
 
 IF ~~ THEN BEGIN is_mature_4_body_8
-  SAY @7374
+  SAY @9074
   IF ~~ THEN EXIT
 END
 
 IF ~~ THEN BEGIN is_mature_4_decline
-  SAY @7375
+  SAY @9075
   IF ~~ THEN EXIT
 END
 
 // 6. A Private Arrangement
 IF ~Global("IS#MaturePending","GLOBAL",6)
 Global("IS#I2RomActive","GLOBAL",1)
+Global("IS#I2RomFreeze","GLOBAL",0)
 Global("IS#RivFreeze","GLOBAL",0)
 GlobalGT("Chapter","GLOBAL",%is_mature_soa_min%)
 GlobalLT("Chapter","GLOBAL",%is_ch_8%)
@@ -192,64 +196,64 @@ GlobalGT("IS#I2Rom","GLOBAL",45)
 Global("IS#I2Inv4","GLOBAL",1)
 %is_mature_inn%
 Gender(Player1,MALE)~ THEN BEGIN is_mature_6_open_0
-  SAY @7400
+  SAY @9100
   IF ~~ THEN GOTO is_mature_6_open_1
 END
 
 IF ~~ THEN BEGIN is_mature_6_open_1
-  SAY @7401
-  IF ~~ THEN REPLY @7402 DO ~SetGlobal("IS#Mature6","GLOBAL",2) SetGlobal("IS#MaturePending","GLOBAL",0)~ GOTO is_mature_6_body_0
-  IF ~~ THEN REPLY @7403 DO ~SetGlobal("IS#Mature6","GLOBAL",3) SetGlobal("IS#MaturePending","GLOBAL",0)~ GOTO is_mature_6_decline
-  IF ~~ THEN REPLY @7300 DO ~SetGlobal("IS#MaturePending","GLOBAL",0)~ EXIT
+  SAY @9101
+  IF ~~ THEN REPLY @9102 DO ~SetGlobal("IS#Mature6","GLOBAL",2) SetGlobal("IS#MaturePending","GLOBAL",0)~ GOTO is_mature_6_body_0
+  IF ~~ THEN REPLY @9103 DO ~SetGlobal("IS#Mature6","GLOBAL",3) SetGlobal("IS#MaturePending","GLOBAL",0)~ GOTO is_mature_6_decline
+  IF ~~ THEN REPLY @9000 DO ~SetGlobal("IS#MaturePending","GLOBAL",0)~ EXIT
 END
 
 IF ~~ THEN BEGIN is_mature_6_body_0
-  SAY @7404
+  SAY @9104
   IF ~~ THEN GOTO is_mature_6_body_1
 END
 
 IF ~~ THEN BEGIN is_mature_6_body_1
-  SAY @7405
+  SAY @9105
   IF ~~ THEN GOTO is_mature_6_body_2
 END
 
 IF ~~ THEN BEGIN is_mature_6_body_2
-  SAY @7406
+  SAY @9106
   IF ~~ THEN GOTO is_mature_6_body_3
 END
 
 IF ~~ THEN BEGIN is_mature_6_body_3
-  SAY @7407
+  SAY @9107
   IF ~~ THEN GOTO is_mature_6_body_4
 END
 
 IF ~~ THEN BEGIN is_mature_6_body_4
-  SAY @7408
-  IF ~~ THEN REPLY @7409 GOTO is_mature_6_body_5
+  SAY @9108
+  IF ~~ THEN REPLY @9109 GOTO is_mature_6_body_5
 END
 
 IF ~~ THEN BEGIN is_mature_6_body_5
-  SAY @7410
+  SAY @9110
   IF ~~ THEN GOTO is_mature_6_body_6
 END
 
 IF ~~ THEN BEGIN is_mature_6_body_6
-  SAY @7411
+  SAY @9111
   IF ~~ THEN GOTO is_mature_6_body_7
 END
 
 IF ~~ THEN BEGIN is_mature_6_body_7
-  SAY @7412
-  IF ~~ THEN REPLY @7413 GOTO is_mature_6_body_8
+  SAY @9112
+  IF ~~ THEN REPLY @9113 GOTO is_mature_6_body_8
 END
 
 IF ~~ THEN BEGIN is_mature_6_body_8
-  SAY @7414
+  SAY @9114
   IF ~~ THEN EXIT
 END
 
 IF ~~ THEN BEGIN is_mature_6_decline
-  SAY @7415
+  SAY @9115
   IF ~~ THEN EXIT
 END
 

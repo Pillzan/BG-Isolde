@@ -1,0 +1,83 @@
+// Life arc, stage 1 (BG1): four banters with the player (IS#ISOLB, bg1/dlg/arc.d)
+// and four with companions (Khalid, Minsc and Boo, Dynaheir, Ajantis; each opens
+// in the companion's own banter file). Range @7300-@7499.
+// The player banters have an opening, a question that ends in three replies (one
+// serious, one teasing, one light) and her three answers.
+
+// --- 1: the graveyard district (IS#Arc 0) ---
+@7300 = ~Do you know what the children on my street played, <CHARNAME>? Funerals. Quite seriously. Somebody lay still under a blanket, somebody wept, somebody gave a eulogy about how fond they had been of pigeons. I was always the priest, because I was the only one who knew the proper words, and because nobody else would hold still long enough to be corrected.~
+@7301 = ~We lived in the last house before the cemetery gate, and most of the neighbors preferred not to look in that direction. The other children dared each other to touch the gate after dark, and then they ran. I would wait on the inside with a lantern and let the brave ones through for a button each. I had a whole jar of buttons by the end. Hardly anyone ever made it past the first headstone.~
+@7302 = ~I always assumed mine was the strangest childhood on the coast. Then I met people from other places and found that I am only strange in a different direction. What about you, <CHARNAME>? Was there somewhere you simply lived, that everyone else found peculiar?~
+@7303 = ~Candlekeep. Half the world thinks it's a tomb with a library attached.~
+@7304 = ~You charged children a button to enter a graveyard? That's a tavern without the ale.~
+@7305 = ~Did anyone ever make it past the first headstone?~
+@7306 = ~Then you understand. The odd part is how long it takes to notice. A place that is quiet to everyone else is only home to you, and you don't see how it looks until someone apologizes for speaking loudly in it. I expect the monks would say the same about you.~
+@7307 = ~(A dry sniff.) A tavern with a better class of silence, and regulars who never argued about the bill. I spent the buttons on a very large lantern, which I still believe was the shrewdest purchase of my life.~
+@7308 = ~One. A girl with a gap in her teeth, who said she was only there because of a bet. She came back four nights running and never once said why. Then her family moved to the other side of the city, and I never learned whether she won.~
+
+// --- 2: half-elven among humans (IS#Arc 1, Chapter 2+) ---
+@7310 = ~A woman at the last inn asked me, quite kindly, which half of me was in charge. I told her the half holding the mace. She looked greatly relieved, though I could not tell you which half she was relieved about.~
+@7311 = ~In Athkatla I was "the elf girl", as if it were my name. People said it fondly, and I never found a way to ask them to stop that did not sound like asking for something. The few elves I met were courteous in the way one is courteous to someone else's guest. I belong everywhere, on a technicality.~
+@7312 = ~I'm not complaining. A technicality is a perfectly good place to live; there is so much room. But I do wonder whether it shows on me, <CHARNAME>. Do I look like a visitor?~
+@7313 = ~You look like someone who belongs wherever she's standing. Beside us, for one.~
+@7314 = ~Which half do I ask when I want the dishes done?~
+@7315 = ~Which half hears better at night?~
+@7316 = ~(She is quiet a moment, and inclines her head.) That is more generous than accurate, and I will keep it anyway. No one has told me I belonged somewhere before it was convenient for them. Beside you will do very well.~
+@7317 = ~Neither. They share the work and argue about the credit. The human half does the complaining; the elven half pretends not to hear it. I would call it a wonderful arrangement.~
+@7318 = ~The elven half, by a mile. The human half is better at pretending it has not heard. Between them I catch every word you say about me at the fire, and I am far too polite to mention it.~
+
+// --- 3: her mother (IS#Arc 2, Chapter 3+) ---
+@7320 = ~I ought to say this aloud once, so that it has been said. My mother was an elf, and she left when I was six, and I remember almost nothing of her. A smell of cedar. Her hands, always cold. And the way she braided my hair: one thin braid by the left ear and the rest loose. I still do it every morning. No one has ever asked me about it.~
+@7321 = ~People assume I would want to find her. Perhaps I do. But Athkatla is large and the Sword Coast larger, and nobody told me where she went, which I eventually understood to mean that nobody knew. What I turn over at night is not where. It is whether she thought of me on the road.~
+@7322 = ~I don't know what I'm asking you, <CHARNAME>. Only that I would like to hear what you would do, if you were me.~
+@7323 = ~When this is over, I'll help you look. Properly, with maps.~
+@7324 = ~We could nail a notice to every tavern door. "Wanted: one elf woman, handy with braids."~
+@7325 = ~What was she like, in the little you remember?~
+@7326 = ~(Her mouth tightens, and then eases.) You would do that. I will say yes, but not yet. A search is a promise, and I make those carefully. It is more than I expected from anyone, that you would offer it at all.~
+@7327 = ~(A short, surprised laugh.) She would have hated it. I don't remember much, but I remember that she disliked being looked at, and I think that is where I learned to walk behind people at funerals. Put it on a very small card, then.~
+@7328 = ~Quiet. She sat very still, as if listening for something just outside the house, and she never once raised her voice at me. When she left, I decided the quiet was my doing. I have only lately stopped believing that.~
+
+// --- 4: before Jergal (IS#Arc 3, Chapter 5+) ---
+@7330 = ~I never wanted to be a priest of Jergal, you know. I mention it in case it looks like a vocation from where you stand. At twelve I was going to be a mapmaker. There was a chartmaker's shop by the Athkatla docks, and the old man inside let me sweep his floor for a look at his coastlines. Harbors, shoals, little notes about which rocks were rude.~
+@7331 = ~Then my father died, and the shop closed, and a priest of Jergal found me and offered work. I took it. It turned out I was good at it, which is the most dangerous thing that can happen to a person's plans. Keeping records of the dead is mapmaking of a kind. One writes down where everyone ended up, and one is careful about the spelling.~
+@7332 = ~I still carry a stub of charcoal in my book. I draw the coast in the margins when I think no one is watching. What did you want to be, <CHARNAME>, before the world started sending people to kill you?~
+@7333 = ~You could still draw them properly. Whatever comes after, I'd like a copy.~
+@7334 = ~A mapmaker who buries people. You'd write "here be dragons" over a churchyard.~
+@7335 = ~Can I see the maps?~
+@7336 = ~(She looks at you a moment longer than she needs to.) Perhaps I will. After. I suspect that if I draw them properly, I will have to admit that this is a life and not a detour, and I am not ready to be that honest. Ask me again.~
+@7337 = ~Only where the road is poor. (Her smile is brief.) "Here be dragons" is the most honest line in cartography. It means: I did not have the nerve to look, and I am telling you so. I could do worse than to write it on a few things I have not looked at yet.~
+@7338 = ~(Reluctantly, she opens her book and tilts it toward you. The margins are crowded with tiny coastlines, a lopsided Nashkel, and one exceedingly careful campfire.) The scale is a disgrace. Don't say anything kind. I would not know where to put it.~
+
+// --- Khalid: a lullaby (Khalid opens) ---
+@7340 = ~I-Isolde? Forgive me. Er... I c-couldn't help hearing. You hum, at the watch fire. Always the same tune, very low. I... I know it.~
+@7341 = ~Do you? It is only something I carry. I could not tell you where from.~
+@7342 = ~It's a l-lullaby. An elven one, for children who are afraid of the d-dark. The words are about a lantern, in a window, left b-burning for whoever is late coming home. It's not a very... g-grand song.~
+@7343 = ~(After a long pause.) I have hummed that since I was small, and I never knew it was about anything. A lantern for whoever is late. That is a great deal like what I do, and I had no idea.~
+@7344 = ~I-I could teach you the w-words, if you like. In the elven. I'm not a singer. Jaheira says I sound like a cart.~
+@7345 = ~I would like that very much. Slowly, and well away from the others. I am told that my pronunciation of anything elven resembles a cough.~
+@7346 = ~N-nobody should be without their own song. I'll... I'll begin tonight, if that is all right.~
+@7347 = ~(Quietly.) Thank you, Khalid. I keep accounts of what is gone, for a living, and I had that one wrong. Begin tonight.~
+
+// --- Minsc and Boo: the graveyard (Minsc opens) ---
+@7360 = ~Priestess Isolde! Minsc and Boo have a question of great importance! Boo says you grew up in a place with many stones and very quiet neighbors. Boo says this is the finest hamster habitat in all Faerun!~
+@7361 = ~Please thank Boo. I have never before been assessed as a habitat. He is quite right, though. It was the quietest street in Athkatla, and the beetles were excellent.~
+@7362 = ~BEETLES! You hear that, Boo? Beetles! Minsc grew up where the wolves howled all night, and Boo is not afraid of wolves. Boo is a miniature giant space hamster! Did you have a wolf, priestess? Minsc will fight it!~
+@7363 = ~No wolves. A cat. She lived under my father's shed, with a notch in each ear, and she was the only creature in Athkatla who attended every funeral. I believe she was after the sandwiches.~
+@7364 = ~A CAT! Go for the eyes, Boo! Go for... (Minsc stops.) Boo says she is a worthy lady and he will not go for her eyes. Boo bows. Minsc bows. Minsc does not know how, but he is doing it.~
+@7365 = ~(Isolde's mouth twitches.) She would have been delighted. She was proud, and a little vain, and she liked a bow. Thank you, Minsc. And please tell Boo that the beetles are his, if we ever pass a churchyard.~
+
+// --- Dynaheir: chosen or choosing (Dynaheir opens) ---
+@7380 = ~Priestess, may I ask a question that is perhaps impertinent? In Rashemen a girl does not choose to become a witch. The Hathrans look for the signs, and then they come to her door, and that is the whole of the choosing. Were you chosen, Isolde, or did you choose?~
+@7381 = ~A little of both, which is the honest answer and the least satisfying. A priest of Jergal found me and offered me a task, and I could have walked away. But I had other plans before that, modest ones, and I was fond of them.~
+@7382 = ~And you do not grieve them? A plan abandoned is a small death. We witches know it well. We are not often permitted to mourn.~
+@7383 = ~I did not, for a long time. Lately I do, a little. It is a pleasant surprise to find that I still can.~
+@7384 = ~Then hear what the Hathrans say, and consider it a gift from one stranger to another. The door chooses once. The morning chooses every day.~
+@7385 = ~I will write that in my book, with your permission. I collect sayings that are true. Thank you, Dynaheir. I suspect I have been choosing every morning for ten years without knowing the custom.~
+
+// --- Ajantis: a slight (Ajantis opens) ---
+@7400 = ~Lady Isolde, I must speak, for my conscience will not allow me silence. At the last market a merchant named you "half-breed" within your hearing, and I did nothing! I was thinking of the price of arrows. It is a disgrace, and I should be glad to challenge him at dawn.~
+@7401 = ~Please don't. His saffron is excellent, and he is the only man on this road who gives a fair weight. I have been called worse by better people, Ajantis. And by far worse people than that, in my own street.~
+@7402 = ~But honor demands... that is, Helm himself would not suffer such a word to pass! Surely a blow struck for your name is a blow struck for justice.~
+@7403 = ~Honor is a fine thing, and it keeps. The merchant will say it again tomorrow, with a smaller smile. What helps is when someone stands beside me and says nothing at all. Then he notices he is outnumbered.~
+@7404 = ~Stand beside you. And say nothing. (A pause.) Lady Isolde, I must tell you honestly that this will be difficult for me.~
+@7405 = ~I have complete faith in you, Ajantis. Remain silent, and look at him the way you look at an unpolished breastplate. It will be devastating.~

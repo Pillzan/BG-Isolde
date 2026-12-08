@@ -1,0 +1,72 @@
+// Life arc, stage 6 (Throne of Bhaal): she stops counting the party every night.
+// Range @8500-@8799. Three banters with the player (IS#I25B, tob/dlg/arc.d,
+// @8500-@8530) and three with companions that open in the companion's own ToB
+// banter file (Keldorn @8550-@8555, Edwin @8570-@8576, Minsc @8590-@8596). The
+// companions' banters come after the third player banter, so each of them holds
+// whether she says good night aloud or not (they only ever see her having stopped).
+// The player banters have an opening, a question that ends in three replies (one
+// serious, one teasing, one light) and her three answers; the last has a closing
+// line for an active romance and one for every other case.
+// Nothing here names a party member who may be gone, her quest outcome, Aldren,
+// her father or her god (the word "prayer" in banter 1 is a figure for the habit).
+
+// --- Banter 1 (IS#Arc 50): the count goes wrong ---
+@8500 = ~(She is sitting up in her bedroll, looking at the embers the way one looks at a slate that will not add.) I lost count last night, <CHARNAME>. I do it before I sleep, every night; I think I have told you. Last night I began, and somewhere past the second name my mind went to the road ahead, and when I came back I could not say whether I had counted you. So I lay there until I was sure. Then I got up and looked at each of you, to be certain, and felt like a child checking under the bed.~
+@8501 = ~I have told myself it is a kind of prayer. A careful one. But a prayer that has never once been answered, and that I will not skip, begins to look less like faith and more like a superstition with good manners. If I miss a night, I tell myself, somebody will not be there at dawn. I know how that sounds. I know there is no arithmetic that keeps anyone breathing.~
+@8502 = ~Have you ever kept a rule long after you stopped believing in what it was for?~
+@8503 = ~Most of us have. A rule is easier to keep than to question.~
+@8504 = ~Did the sum at least come out the same every night?~
+@8505 = ~What happens if you simply do not count?~
+@8506 = ~(A quiet breath.) "Easier to keep than to question." Yes. I keep it because the night goes smoothly with it, and because I am afraid of what is waiting underneath. But I notice I am saying the question aloud now, which is further than I got by myself.~
+@8507 = ~Always. Everyone present, every night, to the number. It is the only sum I have never got wrong, which is exactly what I find suspicious. And the morning after the night I lost count, everyone was still there, and that is the part I keep chewing on.~
+@8508 = ~(She considers it for a long moment.) I do not know. That is why I have not tried. I should like to find out somewhere that nothing depends on the answer, and with the road we are on that is nowhere. I may try it anyway.~
+
+// --- Banter 2 (IS#Arc 51): listening instead ---
+@8510 = ~(She looks unusually rested, and a little suspicious of it.) I tried not counting last night. I lay down, closed my eyes, let the numbers come the way they do, and did not follow them. It was like leaving a door ajar in a house I have always kept locked. So I listened. The fire settling. Somebody turning over in their blankets. A boot scraping on stone. The camp has a sound, <CHARNAME>, and I had never heard it, because I was always busy adding it up.~
+@8511 = ~I expected to be afraid, and I was, for a quarter of an hour, in a very professional manner. Then I found the sound told me more than the sum ever did. A number says only that somebody is there. The breathing says whether they are asleep, or awake and pretending, or hurt and keeping it quiet. I have been taking attendance when I ought to have been listening. It is a ridiculous thing for a priest to learn this late.~
+@8512 = ~What do you listen for, when you settle for the night? I should like to borrow it.~
+@8513 = ~The quiet. When it holds, I sleep.~
+@8514 = ~A woman of the ledger discovers music. Write it down.~
+@8515 = ~Ask me again after a few more nights of listening.~
+@8516 = ~The quiet that holds. Yes. I have been listening for the opposite, the quiet that does not, which is how I came to dislike silence so much. I shall learn the two apart. I suspect most of what I was afraid of was only the second one, heard from far away.~
+@8517 = ~(A dry breath.) I could not possibly. It would spoil it. Some things are better left unfinished, and I find I am glad that this is one of them.~
+@8518 = ~I shall. And if I get it wrong, you will tell me, will you not? Something is shifting in me, and I should like a witness.~
+
+// --- Banter 3 (IS#Arc 52): she puts it down ---
+@8520 = ~(She is quiet for a moment before she speaks, and her voice is steadier than usual.) I did not count last night. I did not try to fail at it, as I did the nights before; I simply went to sleep. I woke at dawn and everyone was exactly where I had left them, and I have been thinking about it all morning, and there turns out to be very little to think. They were there. They are here.~
+@8521 = ~I kept the count for so long because I believed someone had to hold it, and that if I let go the number would slip, and the people with it. It was never me holding them, <CHARNAME>. They were holding themselves, and one another, and me, and I stood in the middle with a slate and took the credit. That is a hard thing to learn. It is also a very restful one. I shall say good night instead, aloud, to each of you. A good night asks nothing back.~
+@8522 = ~I would still like to know whether you think I may do it, with so much still ahead. Is it foolish, to put the count down now, of all times?~
+@8523 = ~Not foolish. They were never numbers. You were right to put it down.~
+@8524 = ~Now is exactly when to stop. You will sleep better for what is coming.~
+@8525 = ~Say good night to me first. I should like to be at the top of the list.~
+@8526 = ~(A long breath, let out slowly.) "They were never numbers." No. I knew that. I only needed to hear somebody else say it, in the voice one uses for a plain fact. Thank you for the plain fact.~
+@8527 = ~That is the most practical thing anyone has said to me in a week. A woman with no count and a full night's sleep is a better mace-arm than a woman with an exact count and shadows under her eyes. I shall try to deserve the rest.~
+@8528 = ~(A small smile.) I will consider it. I make no promise about the order; I may do it by who is nearest the fire, as a matter of honour.~
+@8529 = ~(She turns to you, and the corner of her mouth lifts.) You were the last thing I stopped counting, you know. I kept you for the end of the sum, like the sweet at the end of a meal. It was easier to stop on you than on anyone: I look at you and I do not need a number to tell me you are there. Good night, <CHARNAME>. I mean to say it every night, if you will answer.~
+@8530 = ~(She nods, and lifts a hand the way one does to a traveller leaving a lamplit road.) Good night, <CHARNAME>. I shall be saying it every evening from now on. You need not answer, but you are always welcome to.~
+
+// --- Keldorn (Keldorn opens): the roll ---
+@8550 = ~Priestess, a word, if you will permit it. I have kept watches for many years, and the habits of a camp are as plain to me as a map. For as long as I have known you, you counted us before you slept. I saw your lips at it, and said nothing, for a person's prayers are their own. These last nights you have not. May I ask whether it is a good thing, or only a silence?~
+@8551 = ~You are very observant, Sir Keldorn, and kind to ask it so. A good thing, I believe. I thought the count held us together, and a few mornings of finding everyone still here have persuaded me otherwise. I say good night instead. It costs less.~
+@8552 = ~On campaign we called the evening count "the roll". A new captain reads it like a bill of lading: forty men, forty answers. An old one reads names. I learned late that a man answers his name in a different voice from the one he answers a number in. The roll is not there to tell the captain who is present, priestess. It is there so that each man hears, once a day, that he would have been missed.~
+@8553 = ~I said I would say them aloud, ser, and I find I do not know how to say them well. I counted like a clerk, and a clerk's habit is all numbers and no voice. When I say a name, it sounds like an entry in a book.~
+@8554 = ~Then say them as you would to a face, not to a page. Not at length; a name and a good night will do. I used one sentence for years. "Present, and welcome." Use it, if you have nothing of your own.~
+@8555 = ~"Present, and welcome." (A dry breath, near a laugh.) I am going to steal that outright, ser, and I will not even have the grace to be ashamed. Thank you.~
+
+// --- Edwin (Edwin opens): what is worth counting ---
+@8570 = ~Priestess. You have stopped moving your lips at the fire like a lunatic at her devotions. Edwin had grown accustomed to it. It was a reliable sign that the rest of you had gone to sleep and Edwin could safely begin his own, more important, nocturnal studies. Explain yourself.~
+@8571 = ~I have stopped counting the party at night, Edwin. I have done it for as long as I can remember, and I have retired it. I am sorry to take away your alarm clock.~
+@8572 = ~Counting! (He is unamused.) Edwin counts also: gold, enemies, the days until his inevitable ascension. But Edwin counts what he intends to take. You counted what you were afraid to lose. It is an inferior arithmetic, and Edwin is relieved you have abandoned it.~
+@8573 = ~That is very nearly perceptive, Edwin. I am alarmed. Have you ever counted something you were afraid to lose?~
+@8574 = ~Edwin does not lose things. He misplaces them, temporarily, somewhere nobody else may find them. (A pause.) ...There were a few. Edwin counted the days once. It did not bring any of them back, and he did not feel a day lighter for stopping. Do not repeat this.~
+@8575 = ~Not a word. Good night, Edwin.~
+@8576 = ~Edwin does not answer to sentiment. (He pulls his cloak about him.) ...Good night, priestess. Mention it to anyone and I shall introduce your boots to a fireball.~
+
+// --- Minsc (Minsc opens): a hand is a better count ---
+@8590 = ~Isolde! Boo has been watching you at night with great attention, because Boo watches everything, and Boo says the quiet priestess no longer moves her lips when the fire burns low. For many nights she moved them as if she were chewing very small words. Now she does not. Minsc and Boo wish to know: is this a victory?~
+@8591 = ~Boo's watch is faultless, Minsc. I was counting you all, every night, one by one, and I have stopped. It is a victory of a sort. A small one, the kind without a banner.~
+@8592 = ~Counting! Boo says counting is for hamsters who fear the fox. Minsc says it is for rangers who fear the wolf. Minsc counts the wolves, priestess, never the friends. When a friend is near, you put your hand upon his shoulder. A hand is a better count than a number. A hand is warm.~
+@8593 = ~(She looks at her own hands, a little startled.) Put like that, I have been counting with the wrong instrument. I shall try a hand upon a shoulder, then, though not while anyone is sleeping. I would rather not be struck by a hamster.~
+@8594 = ~Boo does not strike sleeping friends! Boo only bites the ones who are awake and wrong! Boo says he was always counted, even in the dark, and it made him feel very large. Is it true that you counted a hamster?~
+@8595 = ~Every night. Boo first, because he is the smallest and the most easily mislaid. (Her mouth twitches.) He was never once missed from my count, Minsc.~
+@8596 = ~Then Boo is content! Good night, priestess! Minsc will keep the wolves away, and Boo will keep Minsc from forgetting to!~

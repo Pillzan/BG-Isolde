@@ -79,7 +79,7 @@ All globals use the `GLOBAL` scope. Read them, do not write them.
 | `IS#I25Ald` | ToB | Aldren's follow-up: 0 not started, 20 = done |
 | `IS#I25End` | ToB | How Aldren's story ended: 1 at peace, 2 died a mortal man, 3 laid to rest, 4 spared again |
 
-Global names of one-time banters and interjections follow `IS#B<Name>` / `IS#I<Name>` (BG1), `IS#SoDB<Name>` (SoD), `IS#I2B<Name>` / `IS#I2I<n>` (SoA) and `IS#I25B<Name>` (ToB). The Elara banters are counted by `IS#BElara` (BG1), `IS#BElaraSoD` (the eight in SoD, a counter of their own, 0-8; the later six follow `bd_plot`) and `IS#I25BElara` (ToB).
+Global names of one-time banters and interjections follow `IS#B<Name>` / `IS#I<Name>` (BG1), `IS#SoDB<Name>` (SoD), `IS#I2B<Name>` / `IS#I2I<n>` (SoA) and `IS#I25B<Name>` / `IS#I25I<n>` (ToB, the reactions to the main plot). The life-arc banters that a companion speaks to her are played once each: `IS#ArcB<Name><n>`, where `<n>` is unique to that banter across all games (Minsc has three, 1 in BG1, 2 in SoA and 3 in ToB). `IS#Arc` is her life-arc counter, read-only for other mods: 0-3 Baldur's Gate, 10-11 Siege of Dragonspear, 20-41 Shadows of Amn, 50-53 Throne of Bhaal (53 = the last arc banter has played); it only rises. The Elara banters are counted by `IS#BElara` (BG1), `IS#BElaraSoD` (the eight in SoD, a counter of their own, 0-8; the later six follow `bd_plot`) and `IS#I25BElara` (ToB).
 
 For the full list and what each value means, read the source: the `.d` and `.baf` files under `IS_Isolde/bg1`, `bg2` and `tob`.
 

@@ -164,7 +164,7 @@ print(d[0x94:0x9c].split(b"\0", 1)[0].decode("latin-1").upper())' "$OV/BG4800.AR
 # Companion files her SoD banters CHAIN into (where they exist): the SoD names,
 # EET_end's merged BG1 names, and the banter files of Dorn, Neera, Corwin and
 # Glint, and the join files of SoD's own companions.
-for n in BDDORNB BDNEERAB BDCORWIB BDGLINTB BDCORWIJ BDGLINTJ BDVOGHIJ BDMKHIIJ BDRASAAJ BDBAELOJ BDMINSCJ BDDORNJ BDNEERAJ DORNJ NEERAJ RASAADJ BAELOTHJ MINSCJ BDORN_ BNEERA_; do
+for n in BDDORNB BDNEERAB BDCORWIB BDGLINTB BDCORWIJ BDGLINTJ BDVOGHIJ BDMKHIIJ BDRASAAJ BDBAELOJ BDMINSCJ BDDORNJ BDNEERAJ DORNJ NEERAJ RASAADJ BAELOTHJ MINSCJ JAHEIRAJ BDORN_ BNEERA_; do
   g=$(find "$OV" -maxdepth 1 -type f -iname "$n.DLG" | head -1)
   [ -n "$g" ] && copy_up "$g"
 done
@@ -202,6 +202,7 @@ done
 
 . "$REPO_DIR/tools/tests/chapter-gate.sh"
 . "$REPO_DIR/tools/tests/sod-gate.sh"
+. "$REPO_DIR/tools/tests/arc-gate.sh"
 
 # --- BG1 paths ------------------------------------------------------------------
 has() { /usr/bin/grep -qiF "$2" "$1" 2>/dev/null || fail "$3"; }
@@ -228,6 +229,7 @@ hasnot "$WORK/isol.d" "AreaCheck(\"AR26" "IS#ISOL*.DLG check AR26xx instead of B
 # --- BG1 content closes after chapter 7 (the party can return to BG1 areas) ----
 gate_all "$O" "$O/$SPAWN_SCRIPT.baf" "$O/BASSIL.d" "$O/BRAGE.d" "$O/MULAHE.d" "$O/KORAX.d" "$O/ULCAST.d" "$O/DAVAEO.d" "$O/NEB_.d" "$O/SAREVO.d" "$O/NIMBUL.d" "$O/WINSKI.d" "$O/GORION3.d" "$O/ANGELO.d" "$O/ENDER.d" "$O/CYTHAN.d" "$O/PRISM.d" "$O/DELTAN2.d"
 gate_ict_actions "$O" "$J1"
+gate_korax "$O" "$J1"
 # Her BG1 talk states: in IS#ISOLJ, which EET_end merges into IS#I2J.
 gate_talk_states "$O/$J1.d"
 gate_flirt "$O/$J1.d"
@@ -264,6 +266,12 @@ ELARA=0; [ -f "$O/ED#ELARB.d" ] && ELARA=1
 # Elara's SoD join file on EET is ED#E2J (patched, so decompiled above).
 sod_interjections "$O" IS#I2J "$([ "$ELARA" = 1 ] && echo ED#E2J)"
 sod_banters "$O" "$ELARA" eet
+# Life arc stage 2 (SoD): two player banters, IS#Arc 10-11, and one with Jaheira
+# (EET's SoD join file for her is JAHEIRAJ).
+arc_player_states "$O/IS#ISOLB.d" 10 2 'IsValidForPartyDialogue("IS#ISOL")' 'See("IS#ISOL")' '!StateCheck("IS#ISOL",STATE_SLEEPING)' 'CombatCounter(0)' '!See([ENEMY])' 'GlobalGT("CHAPTER","GLOBAL",7)' 'GlobalLT("CHAPTER","GLOBAL",13)' 'RealGlobalTimerExpired("IS#ArcTimer","GLOBAL")' || FAILED=1
+(AS_BASE=10; export AS_BASE; arc_spacing "$O/IS#ISOLB.d" 9) || FAILED=1
+(ACB_SOD=1; ACB_HOST=1; ACB_QUIET=1; export ACB_SOD ACB_HOST ACB_QUIET; arc_companion_banters 9 "$O/IS#ISOLB.d" Jaheira 1) || FAILED=1
+sod_arc_jaheira "$O" JAHEIRAJ
 
 # --- Every transfer in the decompiled dialogues resolves -------------------------
 # EXTERN ~FILE~ STATE (also the "+ cond + @n EXTERN" form) and GOTO STATE must
@@ -291,6 +299,11 @@ python3 -I "$REPO_DIR/tools/tests/joke-gate.py" baf "$O/IS#I225.baf" tob || FAIL
 
 # --- Elara-Isolde rivalry (rivals-gate.py) --------------------------------------
 python3 -I "$REPO_DIR/tools/tests/rivals-gate.py" dlg-soa "$O/IS#I2B.d" "$O/ED#E2B.d" || FAILED=1
+# The SoA interjections IS#I2I9-29: main plot and side quests (their DLGs are in eet-files.txt).
+python3 -I "$REPO_DIR/tools/tests/soa-ict-gate.py" "$O" "$REPO_DIR/IS_Isolde/tra/english/bg2_interjections.tra" || FAILED=1
+# The ToB interjections IS#I25I1-10 (tob/dlg/interjections.d): their lines are states
+# of her ToB join file ($J25: IS#I25J, or IS#I2J once EET_end has merged it).
+python3 -I "$REPO_DIR/tools/tests/tob-ict-gate.py" "$O" "$REPO_DIR/IS_Isolde/tra/english/tob_interjections.tra" "$J25" || FAILED=1
 # ToB: the freeze and the choice talk. Her ToB join file is IS#I25J (Elara's
 # ED#E25J) until EET_end merges it into IS#I2J (ED#E2J).
 python3 -I "$REPO_DIR/tools/tests/rivals-gate.py" baf-tob "$O/IS#I225.baf" "$O/ED#E225.baf" || FAILED=1
@@ -306,6 +319,63 @@ python3 -I "$REPO_DIR/tools/tests/rivals-gate.py" ar6200 "$O/AR6200.baf" || FAIL
 
 # --- SoD to SoA (lib/eet.tpa): AR0800 spawn, arrest, K#TELBGT, reunion ----------
 python3 -I "$REPO_DIR/tools/tests/eet-soa-gate.py" "$O" || FAILED=1
+
+# --- Life-arc counter IS#Arc: floors 20/30/40 in IS#I2 (chapters +12), 50 in
+# IS#I225 only, 10 in the three SoD area scripts ---
+. "$REPO_DIR/tools/tests/arc-gate.sh"
+# Life arc stage 1 (BG1 half of the EET install): her four player banters and the
+# four companion banters; Minsc's BG1 file is BMINSC_ on EET.
+arc_min_gate "$O/IS#ISOLB.d" 0 || FAILED=1
+arc_player_states "$O/IS#ISOLB.d" 0 4 'IsValidForPartyDialogue("IS#ISOL")' 'See("IS#ISOL")' '!StateCheck("IS#ISOL",STATE_SLEEPING)' 'CombatCounter(0)' '!See([ENEMY])' "$CH8" "$SOD0" || FAILED=1
+arc_spacing "$O/IS#ISOLB.d" 1 2 4 || FAILED=1
+arc_open_free "$O/IS#ISOLB.d" || FAILED=1
+arc_companion_banters -1 "$O/BKHALI.d" Khalid 1 "$O/BMINSC_.d" Minsc 1 "$O/BDYNAH.d" Dynaheir 1 "$O/BAJANT.d" Ajantis 1 || FAILED=1
+arc_floor "$O/IS#I2.baf" 20 'GlobalGT("Chapter","GLOBAL",13)' || FAILED=1
+arc_floor "$O/IS#I2.baf" 30 'GlobalGT("Chapter","GLOBAL",15)' 'GlobalGT("IS#Arc","GLOBAL",22)' || FAILED=1
+arc_floor "$O/IS#I2.baf" 40 'GlobalGT("Chapter","GLOBAL",17)' 'GlobalGT("IS#Arc","GLOBAL",31)' || FAILED=1
+arc_floor "$O/IS#I225.baf" 50 || FAILED=1
+arc_no_set "$O/IS#I2.baf" 50 || FAILED=1
+for v in 20 30 40; do arc_no_set "$O/IS#I225.baf" $v || FAILED=1; done
+arc_floor "$O/BD0101.baf" 10 'BeenInParty("IS#ISOL")' || FAILED=1
+arc_floor "$O/BD7100.baf" 10 'BeenInParty("IS#ISOL")' || FAILED=1
+arc_floor "$O/BD3000.baf" 10 'BeenInParty("IS#ISOL")' || FAILED=1
+
+# Life arc stages 3-4 (SoA half of the EET install; her script name is IS#ISOL):
+# see bg2-checks.sh. Valygar, Nalia, Cernd and Mazzy are decompiled with the other patched files.
+arc_min_gate "$O/IS#I2B.d" 20 || FAILED=1
+arc_open_free "$O/IS#I2B.d" || FAILED=1
+arc_player_states "$O/IS#I2B.d" 20 3 'IsValidForPartyDialogue("IS#ISOL")' 'See("IS#ISOL")' '!StateCheck("IS#ISOL",STATE_SLEEPING)' 'CombatCounter(0)' '!See([ENEMY])' 'RealGlobalTimerExpired("IS#ArcTimer","GLOBAL")' || FAILED=1
+arc_player_states "$O/IS#I2B.d" 30 2 'IsValidForPartyDialogue("IS#ISOL")' 'See("IS#ISOL")' '!StateCheck("IS#ISOL",STATE_SLEEPING)' 'CombatCounter(0)' '!See([ENEMY])' 'RealGlobalTimerExpired("IS#ArcTimer","GLOBAL")' || FAILED=1
+arc_timer "$O/IS#I2B.d" 20 3 || FAILED=1
+arc_timer "$O/IS#I2B.d" 30 2 || FAILED=1
+arc_player_states "$O/IS#I2B.d" 40 2 'IsValidForPartyDialogue("IS#ISOL")' 'See("IS#ISOL")' '!StateCheck("IS#ISOL",STATE_SLEEPING)' 'CombatCounter(0)' '!See([ENEMY])' 'RealGlobalTimerExpired("IS#ArcTimer","GLOBAL")' || FAILED=1
+arc_timer "$O/IS#I2B.d" 40 2 || FAILED=1
+for f in BKELDOR BVALYGA BNALIA BANOMEN BCERND BMAZZY BHAERDA BJAN BMINSC BAERIE; do arc_min_gate "$O/$f.d" 20 || FAILED=1; done
+(ACB_SOA=1; export ACB_SOA; arc_companion_banters 39 "$O/BHAERDA.d" Haerdalis 1 "$O/BJAN.d" Jan 1 "$O/BMINSC.d" Minsc 2 "$O/BVALYGA.d" Valygar 2 "$O/BAERIE.d" Aerie 1) || FAILED=1
+(ACB_SOA=1; export ACB_SOA; arc_companion_banters 19 "$O/BKELDOR.d" Keldorn 1 "$O/BVALYGA.d" Valygar 1 "$O/BNALIA.d" Nalia 1) || FAILED=1
+(ACB_SOA=1; export ACB_SOA; arc_companion_banters 29 "$O/BANOMEN.d" Anomen 1 "$O/BCERND.d" Cernd 1 "$O/BMAZZY.d" Mazzy 1) || FAILED=1
+arc_soa_text "$REPO_DIR/IS_Isolde/tra/english/bg2_arc.tra" || FAILED=1
+# Life arc stage 6 (ToB half of the EET install): her banters stay in IS#I25B, the
+# companions' ToB banter files are patched in place (BKELDO25, BEDWIN25, BMINSC25).
+arc_min_gate "$O/IS#I25B.d" 50 || FAILED=1
+arc_open_free "$O/IS#I25B.d" || FAILED=1
+arc_player_states "$O/IS#I25B.d" 50 3 'IsValidForPartyDialogue("IS#ISOL")' 'See("IS#ISOL")' '!StateCheck("IS#ISOL",STATE_SLEEPING)' 'CombatCounter(0)' '!See([ENEMY])' 'RealGlobalTimerExpired("IS#ArcTimer","GLOBAL")' || FAILED=1
+arc_timer "$O/IS#I25B.d" 50 3 || FAILED=1
+for f in BKELDO25 BEDWIN25 BMINSC25; do arc_min_gate "$O/$f.d" 50 || FAILED=1; done
+(ACB_SOA=1; export ACB_SOA; arc_companion_banters 52 "$O/BKELDO25.d" Keldorn 2 "$O/BEDWIN25.d" Edwin 1 "$O/BMINSC25.d" Minsc 3) || FAILED=1
+arc_tob_text "$REPO_DIR/IS_Isolde/tra/english/tob_arc.tra" || FAILED=1
+arc_tob_romance "$O/IS#I25B.d" || FAILED=1
+arc_unique_globals "$O" || FAILED=1
+# Elara banters 9 (Isolde opens) and 10 (Elara opens) of the IS#I2BElara track:
+# never while both romances with the player are active.
+for pair in "IS#I2B 8" "ED#E2B 9"; do
+  set -- $pair
+  /usr/bin/perl -0777 -e '
+    local $/; my $t = <STDIN>; my $v = $ARGV[0]; my @m;
+    while ($t =~ /^IF (?:WEIGHT #-?\d+ [^~]*)?~([^~]*)~ THEN BEGIN\b/mg) { my $x = $1; push @m, $x if $x =~ /(?<!!)Global\("IS#I2BElara","GLOBAL",$v\)/ }
+    exit 1 unless @m == 1 && $m[0] =~ /OR\(2\)/ && index($m[0], q{!Global("IS#I2RomActive","GLOBAL",1)}) >= 0 && index($m[0], q{!Global("ED#E2RomActive","GLOBAL",1)}) >= 0' "$2" < "$O/$1.d" ||
+    { echo "check: Elara banter $(($2 + 1)) ($1): not exactly one opening state gated off while both romances are active"; FAILED=1; }
+done
 
 [ "$FAILED" = 0 ] && echo "eet-checks: all checks passed"
 exit $FAILED

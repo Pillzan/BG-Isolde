@@ -9,6 +9,9 @@
 //
 //   IS#I2TalkTimer         real-time delay between talks (%is_bg2_talk_delay% s)
 //   IS#I2TalkTimerStarted  1 once the first timer has been started
+//   IS#Arc                 life-arc counter (floors below; banters gate on
+//                          it): stage floors 0 BG1, 10 SoD, 20 SoA early,
+//                          30 SoA mid, 40 SoA late, 50 ToB
 //   IS#I2Recon             reconciliation talk: 1 ready, 2 waiting, 3 reconciled
 //   IS#I2Clue              the quest's clue talks: 1 and 3 ready, 2 and 4 heard
 //   IS#I2RomOther          "other romance" talk: 1 ready, 2 said
@@ -142,6 +145,47 @@ THEN
   RESPONSE #100
     SetGlobal("IS#I2TalkTimerStarted","GLOBAL",1)
     RealSetGlobalTimer("IS#I2TalkTimer","GLOBAL",%is_bg2_talk_delay%)
+END
+
+// =============================================================================
+// LIFE ARC FLOORS (IS#Arc, see DEVELOPMENT.md). The counter only moves up: each
+// block lifts it to the start of the stage the game has reached, so a save
+// made before the arcs existed (IS#Arc 0), or an Isolde first met in SoA, never
+// starts on an earlier stage's banters. Highest stage first. Stage 4 and 5
+// also need the previous stage to have started: IS#Arc above 22 (stage 3's last
+// banter has played, or its floor has lifted) for stage 4, above 31 for stage
+// 5, so a late chapter does not skip a stage in one pass. One SetGlobal, no
+// Continue(): the block runs once, then IS#Arc is no longer below its value.
+// The ToB floor (50) is in IS#I225 only; this script runs in SoA on EET too.
+// =============================================================================
+
+// Stage 5, SoA late (Chapter 6 or later).
+IF
+  GlobalLT("IS#Arc","GLOBAL",40)
+  GlobalGT("IS#Arc","GLOBAL",31)
+  GlobalGT("Chapter","GLOBAL",%is_ch_5%)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#Arc","GLOBAL",40)
+END
+
+// Stage 4, SoA mid (Chapter 4 or later).
+IF
+  GlobalLT("IS#Arc","GLOBAL",30)
+  GlobalGT("IS#Arc","GLOBAL",22)
+  GlobalGT("Chapter","GLOBAL",%is_ch_3%)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#Arc","GLOBAL",30)
+END
+
+// Stage 3, SoA early (Chapter 2 or later).
+IF
+  GlobalLT("IS#Arc","GLOBAL",20)
+  GlobalGT("Chapter","GLOBAL",%is_ch_1%)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#Arc","GLOBAL",20)
 END
 
 // The quest's outcome went against her wish: the romance, if active, freezes
