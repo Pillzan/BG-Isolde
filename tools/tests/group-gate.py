@@ -39,6 +39,25 @@ Her four flirt conversations (counter IS#FlirtTalk, bg1/dlg/flirt_group.d):
                     write it; every opening reply adds 1 to IS#FlirtTalk
   flirt_text        the text is in bg1_group.tra at @10200 + 40*(n-1), inside
                     @10200-@10399, nothing hardcoded; is_flirt_delay = 3600
+
+Her five later banters with Elara and the flirt tease (bg1/dlg/elara_group.d,
+compiled only if ED#ELARB.DLG exists; IS#ISOLB.d and ED#ELARB.d in DIR):
+
+  elara2_order      banter n (IS#BElara2 n-1, n = 1-5) needs IS#BElara 8,
+                    CHAPTER above 2 (1-2) or above 4 (3-5), both BG1 gates,
+                    the timer, both speakers valid and in sight; they open
+                    Elara first (1, 3, 5: ED#ELARB) and Isolde first (2, 4:
+                    IS#ISOLB); every opening adds 1 to IS#BElara2 and
+                    restarts IS#BElaraTimer; nothing else writes IS#BElara2
+  tease_gate        IS#BTease 0 -> 1, CHAPTER above 2, both flirt counters
+                    above 0, neither flirt end 2, opened by Isolde, restarts
+                    IS#BElaraTimer, both BG1 gates
+  no_elara_bare     without ED#ELARB.d (no Elara installed): no ED#ELARB, no
+                    IS#BElara2 and no IS#BTease in IS#ISOLB.d, the join file
+                    or the script; and elara_group.d is compiled only inside
+                    the ED#ELARB.DLG check of lib/bg1.tpa
+  elara2_text       elara_group.d text is in bg1_group.tra at @10400 +
+                    10*(n-1) (tease @10450), inside @10400-@10499
 """
 import os
 import re
@@ -232,8 +251,8 @@ else:
     if len(defined) != len(set(defined)):
         fail("talkb_text: bg1_group.tra defines a number twice")
     text = [x for x in defined if 10000 <= x <= 10199]
-    if any(x for x in defined if 10000 <= x <= 10799 and not (10000 <= x <= 10399)):
-        fail("talkb_text: bg1_group.tra holds Isolde numbers outside @10000-@10399 (talks @10000-@10199, flirt conversations @10200-@10399)")
+    if any(x for x in defined if 10000 <= x <= 10799 and not (10000 <= x <= 10499)):
+        fail("talkb_text: bg1_group.tra holds Isolde numbers outside @10000-@10499 (talks @10000-@10199, flirt conversations @10200-@10399, Elara banters @10400-@10499)")
     used = sorted({int(x) for x in re.findall(r"@(\d+)", re.sub(r"//[^\n]*", "", src))})
     for x in used:
         if x not in defined:
@@ -447,6 +466,110 @@ else:
         fail("flirt_text: flirt_group.d has hardcoded text")
 if cfg is None or not re.search(r"^OUTER_SET\s+is_flirt_delay\s*=\s*3600\b", cfg, re.M):
     fail("flirt_text: lib/config.tpa has no is_flirt_delay = 3600")
+
+# =============================================================================
+# Elara banters 9-13 and the flirt tease (IS#BElara2, IS#BTease)
+# =============================================================================
+def chain_states(text):
+    out = []
+    for m in re.finditer(r"^IF (?:WEIGHT #-?\d+ [^~]*)?~([^~]*)~ THEN BEGIN (\d+)[^\n]*\n(.*?)^END", text or "", re.M | re.S):
+        out.append((m.group(1), m.group(3)))
+    return out
+
+
+isolb = rd(os.path.join(d, "IS#ISOLB.d"))
+elarb = rd(os.path.join(d, "ED#ELARB.d"))
+egrp = rd(os.path.join(repo, "IS_Isolde", "bg1", "dlg", "elara_group.d"))
+bg1tpa = rd(os.path.join(repo, "IS_Isolde", "lib", "bg1.tpa")) or ""
+
+# no_elara_bare: the repo side, always
+m_blk = re.search(r"ACTION_IF \(FILE_EXISTS_IN_GAME ~ED#ELARB\.DLG~\) BEGIN(.*?)\nEND ELSE BEGIN", bg1tpa, re.S)
+if not m_blk or "elara_group.d" not in m_blk.group(1):
+    fail("no_elara_bare: lib/bg1.tpa does not compile elara_group.d inside ACTION_IF (FILE_EXISTS_IN_GAME ~ED#ELARB.DLG~)")
+if bg1tpa.count("elara_group.d") > 1:
+    fail("no_elara_bare: elara_group.d is named more than once in lib/bg1.tpa")
+
+if elarb is None:
+    # No Elara in this game: nothing of the later banters may be compiled.
+    for name, text in (("IS#ISOLB.d", isolb), (join + ".d", dlg), ("IS#ISOL.baf", baf)):
+        if text and (re.search(r"IS#BElara2|IS#BTease|ED#ELARB", text)):
+            fail("no_elara_bare: %s refers to ED#ELARB, IS#BElara2 or IS#BTease although ED#ELARB.DLG is not installed" % name)
+else:
+    allst = [(t, b, "ED#ELARB") for t, b in chain_states(elarb)] + [(t, b, "IS#ISOLB") for t, b in chain_states(isolb)]
+    EL = r'IsValidForPartyDialogue\("ED#E\w*"\)'
+    E_SEE = r'See\("ED#E\w*"\)'
+    opens = {1: "ED#ELARB", 2: "IS#ISOLB", 3: "ED#ELARB", 4: "IS#ISOLB", 5: "ED#ELARB"}
+    TIMERS = 'RealSetGlobalTimer("IS#BElaraTimer","GLOBAL",'
+    for n in range(1, 6):
+        mine = [(t, b, f) for t, b, f in allst if re.search(r'(?<!!)Global\("IS#BElara2","GLOBAL",%d\)' % (n - 1), t)]
+        if len(mine) != 1:
+            fail("elara2_order: %d opening states for banter %d (IS#BElara2 %d), want 1" % (len(mine), n + 8, n - 1))
+            continue
+        t, b, f = mine[0]
+        lab = "banter %d (IS#BElara2 %d)" % (n + 8, n - 1)
+        if f != opens[n]:
+            fail("elara2_order: %s opens from %s, want %s" % (lab, f, opens[n]))
+        for g in BG1 + ('Global("IS#BElara","GLOBAL",8)', 'RealGlobalTimerExpired("IS#BElaraTimer","GLOBAL")',
+                        'GlobalGT("CHAPTER","GLOBAL",%d)' % (2 if n <= 2 else 4)):
+            if g not in t:
+                fail("elara2_order: %s has no %s in its trigger" % (lab, g))
+        if opens[n] == "ED#ELARB":
+            if 'IsValidForPartyDialogue("IS#ISOL")' not in t or 'See("IS#ISOL")' not in t:
+                fail("elara2_order: %s (Elara opens) needs IsValidForPartyDialogue and See of IS#ISOL" % lab)
+        else:
+            if not re.search(EL, t) or not re.search(E_SEE, t):
+                fail("elara2_order: %s (Isolde opens) needs IsValidForPartyDialogue and See of Elara" % lab)
+        if b.count('IncrementGlobal("IS#BElara2","GLOBAL",1)') != 1 or TIMERS not in b:
+            fail("elara2_order: %s does not add 1 to IS#BElara2 and restart IS#BElaraTimer exactly once" % lab)
+        if re.search(r'IncrementGlobal\("IS#BElara","GLOBAL"|SetGlobal\("IS#BElara"', b):
+            fail("elara2_order: %s writes IS#BElara (the old counter)" % lab)
+    for t, b, f in allst:
+        if re.search(r'(?:SetGlobal|IncrementGlobal)\("IS#BElara2"', b) and not re.search(r'(?<!!)Global\("IS#BElara2"', t):
+            fail("elara2_order: a state outside the five openings writes IS#BElara2")
+    # tease
+    ts = [(t, b, f) for t, b, f in allst if re.search(r'(?<!!)Global\("IS#BTease","GLOBAL",0\)', t)]
+    if len(ts) != 1:
+        fail("tease_gate: %d opening states for the tease, want 1" % len(ts))
+    else:
+        t, b, f = ts[0]
+        if f != "IS#ISOLB":
+            fail("tease_gate: the tease opens from %s, want IS#ISOLB (Isolde)" % f)
+        for g in BG1 + ('GlobalGT("CHAPTER","GLOBAL",2)', 'GlobalGT("ED#ElaraFlirt","GLOBAL",0)', 'GlobalGT("IS#Flirt","GLOBAL",0)',
+                        '!Global("ED#ElaraFlirtEnd","GLOBAL",2)', '!Global("IS#FlirtEnd","GLOBAL",2)',
+                        'RealGlobalTimerExpired("IS#BElaraTimer","GLOBAL")'):
+            if g not in t:
+                fail("tease_gate: the tease has no %s in its trigger" % g)
+        if not re.search(EL, t) or not re.search(E_SEE, t):
+            fail("tease_gate: the tease needs IsValidForPartyDialogue and See of Elara")
+        if 'SetGlobal("IS#BTease","GLOBAL",1)' not in b or TIMERS not in b:
+            fail("tease_gate: the tease does not set IS#BTease 1 and restart IS#BElaraTimer")
+        if re.search(r'(?:SetGlobal|IncrementGlobal)\("(?:ED#ElaraFlirt\w*|IS#Flirt\w*|IS#BElara2?)"', b):
+            fail("tease_gate: the tease writes a flirt counter or a banter counter")
+    for t, b, f in allst:
+        if "IS#BTease" in b and not re.search(r'(?<!!)Global\("IS#BTease","GLOBAL",0\)', t):
+            fail("tease_gate: a state outside the tease writes IS#BTease")
+
+# --- the text ----------------------------------------------------------------
+if egrp is None:
+    if elarb is not None:
+        fail("elara2_text: bg1/dlg/elara_group.d is missing")
+else:
+    defined = [int(x) for x in re.findall(r"^@(\d+)\s*=", tra or "", re.M)]
+    used = sorted({int(x) for x in re.findall(r"@(\d+)", re.sub(r"//[^\n]*", "", egrp))})
+    for x in used:
+        if x not in defined:
+            fail("elara2_text: elara_group.d uses @%d, which bg1_group.tra does not define" % x)
+        elif not 10400 <= x <= 10499:
+            fail("elara2_text: elara_group.d uses @%d, outside @10400-@10499" % x)
+    for x in [y for y in defined if 10400 <= y <= 10499]:
+        if x not in used:
+            fail("elara2_text: @%d is defined but never used" % x)
+    for n in range(0, 6):
+        base = 10400 + 10 * n
+        if not re.search(r"@%d\b" % base, re.sub(r"//[^\n]*", "", egrp)):
+            fail("elara2_text: elara_group.d does not open %s with @%d" % ("the tease" if n == 5 else "banter %d" % (n + 9), base))
+    if re.search(r"(?:==\s*~[\w#]+~(?:\s+IF\s+~[^~]*~\s+THEN)?|THEN\s+~[\w#]+~\s+\w+)\s+~", re.sub(r"//[^\n]*", "", egrp)):
+        fail("elara2_text: elara_group.d has hardcoded text")
 
 if not failed:
     print("group-gate: all checks passed")

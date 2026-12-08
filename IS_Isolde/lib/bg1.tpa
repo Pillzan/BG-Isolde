@@ -44,6 +44,10 @@ END
 // every opening line of an Elara banter restarts the banter timer.
 OUTER_SPRINT is_talk_next ~IncrementGlobal("IS#Talk","GLOBAL",1) RealSetGlobalTimer("IS#TalkTimer","GLOBAL",%is_talk_delay%)~
 OUTER_SPRINT is_banter_next ~IncrementGlobal("IS#BElara","GLOBAL",1) RealSetGlobalTimer("IS#BElaraTimer","GLOBAL",%is_banter_delay%)~
+// The five later banters with Elara (IS#BElara2) and the flirt tease
+// (IS#BTease) share the timer of the first eight.
+OUTER_SPRINT is_banter2_next ~IncrementGlobal("IS#BElara2","GLOBAL",1) RealSetGlobalTimer("IS#BElaraTimer","GLOBAL",%is_banter_delay%)~
+OUTER_SPRINT is_tease_next ~SetGlobal("IS#BTease","GLOBAL",1) RealSetGlobalTimer("IS#BElaraTimer","GLOBAL",%is_banter_delay%)~
 
 COMPILE EVALUATE_BUFFER ~IS_Isolde/bg1/baf/IS#ISOL.baf~
 COMPILE ~IS_Isolde/bg1/baf/IS#ISOLD.baf~
@@ -88,6 +92,7 @@ COMPILE EVALUATE_BUFFER ~IS_Isolde/bg1/dlg/IS#ISOL.d~
 // installed. Elara's own lines go into her banter file ED#ELARB.
 ACTION_IF (FILE_EXISTS_IN_GAME ~ED#ELARB.DLG~) BEGIN
   COMPILE EVALUATE_BUFFER ~IS_Isolde/bg1/dlg/elara.d~
+                          ~IS_Isolde/bg1/dlg/elara_group.d~
 END ELSE BEGIN
   PRINT @3
 END

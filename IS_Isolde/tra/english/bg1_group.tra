@@ -123,3 +123,64 @@
 @10325 = ~Do not be late. The dead are very patient. I have been learning from them, and I am still not as good at it.~
 @10326 = ~(A short, surprised laugh.) A very sensible answer. You have always had a way of mending a thing with a single clause. Very well. No parting, then. But the bench will be there regardless.~
 @10327 = ~I find that I feel lighter for having said it. It is a strange thing to carry a place around in the head. It is better to hand it to someone.~
+
+// --- Elara banters 9-13 and the flirt tease (bg1/dlg/elara_group.d) ---
+// Range @10400-@10499: banter n starts at @10400 + 10 * (n - 9), the tease at @10450.
+
+// Banter 9 (Elara opens): sparring lessons
+@10400 = ~Isolde, I have watched you swing that mace. You hold it like a spade. Would you like a lesson? Only if you want one. I won't be offended if you say no. (I will be a little offended.)~
+@10401 = ~I hold it like a spade because a spade is the tool I know. A spade has never once been parried.~
+@10402 = ~Then think of a sword as a spade that argues back. Feet apart, weight low. Now strike. No, from the hip, not the shoulder. You are trying to dig through me.~
+@10403 = ~I am trying to hit you. It is difficult to hit someone who will not hold still.~
+@10404 = ~That is the first lesson. Nobody holds still. My father said the same of iron: it only does what you want while it is hot and you are paying attention.~
+@10405 = ~(Isolde swings again, and Elara's blade flicks up to meet it.) ...There. I felt that one. It was very nearly graceful.~
+@10406 = ~Very nearly. Same time tomorrow? I will bring bandages for my pride.~
+@10407 = ~Bring some for my knees as well. Standing this low was designed by a cruel person.~
+
+// Banter 10 (Isolde opens): a burial prayer
+@10410 = ~Elara, I would like to teach you something, and I would rather not have to explain why. It is a burial prayer. Three lines.~
+@10411 = ~I would be honoured. I will ask why anyway, because I am bad at not asking.~
+@10412 = ~Because I cannot be everywhere. If I am ever not the one standing at the grave, someone who cares for the dead ought to be able to say the words. "Rest. The ledger is closed. What was owed is forgiven, and what was given is kept."~
+@10413 = ~(Slowly.) Rest. The ledger is closed. What was owed is forgiven, and what was given is kept. ...That is very gentle, for a god of endings.~
+@10414 = ~Jergal is gentler than his reputation. He simply does not announce it.~
+@10415 = ~Torm's rite asks that the dead be called by name, so that the living can answer for them. May I teach you that, in return?~
+@10416 = ~Please. Between the two of us, nobody will be put in the ground without being named and closed. I find I like that very much.~
+
+// Banter 11 (Elara opens): a knight's banner against a quiet cottage
+@10420 = ~Do you ever dream of a title, Isolde? When I was small I lined up the horseshoes in my father's forge like a company of knights, and gave each one a name. I was going to ride out under a banner. A smith's daughter does not get banners. I wanted one anyway.~
+@10421 = ~I wanted a cottage beside a small churchyard, a lamp, a kettle, and no visitors who were not already dead. I am told it is a very modest ambition.~
+@10422 = ~It sounds peaceful. It also sounds lonely. Forgive me.~
+@10423 = ~It is both. I have begun to suspect I would like the cottage with one chair added. Possibly two.~
+@10424 = ~Then I shall make you the chairs. Iron ones would be cold. I will have to learn wood.~
+@10425 = ~And you will have your banner. I shall letter the name on it myself, in a very neat hand.~
+@10426 = ~A grave-carver's hand on a knight's banner. Torm would approve. He likes things done properly.~
+
+// Banter 12 (Isolde opens): a night watch together
+@10430 = ~Your watch is not for another hour, Elara. Yet here you are, sitting with the embers and pretending to polish a perfectly clean shield.~
+@10431 = ~I am not pretending. There is one tiny smudge. ...I could not sleep. I thought you might like company, but I did not know how to offer it without sounding like pity.~
+@10432 = ~It does not sound like pity. I spend most of my nights beside people who are not going to answer. Someone who might is a luxury.~
+@10433 = ~Then I will answer. Ask me anything.~
+@10434 = ~Hm. Very well. Do the stars look different from where you grew up?~
+@10435 = ~Fewer of them. Smoke from the forges, and the lamps of the town. Out here there are hundreds. I will count, and you can correct me.~
+@10436 = ~I will. I am very seldom wrong about the dark.~
+
+// Banter 13 (Elara opens): they admit they are friends
+@10440 = ~Isolde, I would like to say something, and I would like you not to make a joke until I have finished.~
+@10441 = ~I will do my best. I promise nothing on behalf of my face.~
+@10442 = ~I have been trying to name what you are to me. Comrade is too small. Colleague is absurd. I think you are my friend. The real kind, who tells me when the stew has died.~
+@10443 = ~(A long, careful silence.) I have kept a ledger since I was nine years old. Debts, burials, names. There was never a column for this.~
+@10444 = ~Then start one.~
+@10445 = ~I already have. It is very short. I am told that is how such columns begin.~
+@10446 = ~Short is fine. We will fill it.~
+@10447 = ~Together. Though I insist on keeping the handwriting.~
+
+// Flirt tease (Isolde opens)
+@10450 = ~Elara, I have made a small, private observation, and since it concerns us both I think I ought to share it.~
+@10451 = ~That sounds like the beginning of a trap.~
+@10452 = ~It is entirely a trap. At the fire, last night, someone said <CHARNAME>'s name, and you went the colour of a poppy. I know, because I was looking for a spoon and found a poppy.~
+@10453 = ~And you set that spoon down very, very hard a moment later, and have been unusually interested in the contents of your pack ever since.~
+@10454 = ~I set it down emphatically. It is a different thing.~
+@10455 = ~(Laughing.) Of course. Emphatically. So we both blush at the same name. How remarkably sensible of us.~
+@10456 = ~It is the only name worth blushing at on this stretch of road. I propose we tease each other mercilessly, and kindly.~
+@10457 = ~Agreed. Nothing is being decided at a campfire, and no one is left out. I will even pass you the salt.~
+@10458 = ~(A rare, small smile.) A treaty, then. I will deny it if asked.~
