@@ -172,7 +172,10 @@ def check_dlg_tob(is_path, ed_path, is_name, ed_name):
     talk = [n for n, (t, _) in ist.items() if G("IS#RivTalk", 1) in t]
     if len(talk) != 1:
         fail("rivals: %d states with trigger IS#RivTalk 1 in %s, expected 1" % (len(talk), is_name)); return
-    sets = lambda do: sorted(x.strip() for x in do.split("\n") if x.strip())
+    # The answers also restart IS#I25BRivalTimer (the closing banter waits a
+    # delay after the choice); its delay decompiles to a number or a name (SIX_HOURS).
+    TIMER = 'RealSetGlobalTimer("IS#I25BRivalTimer","GLOBAL",N)'
+    sets = lambda do: sorted(re.sub(r'(RealSetGlobalTimer\("IS#I25BRivalTimer","GLOBAL",)\w+\)', r'\1N)', x.strip()) for x in do.split("\n") if x.strip())
     want = {
         1: [("IS#RivChoice", 1), ("IS#I2RomActive", 5), ("IS#I25Rom", 22), ("IS#RivFreeze", 0), ("IS#RivTalk", 3), ("IS#I2RomOther", 2)],
         2: [("IS#RivChoice", 2), ("ED#E2RomActive", 2), ("IS#RivFreeze", 0), ("IS#RivTalk", 3), ("IS#I2RomOther", 2)],
@@ -186,7 +189,7 @@ def check_dlg_tob(is_path, ed_path, is_name, ed_name):
             if not m: continue
             ch = int(m.group(1))
             got[ch] = got.get(ch, 0) + 1
-            exp = sorted('SetGlobal("%s","GLOBAL",%d)' % kv for kv in want.get(ch, []))
+            exp = sorted(['SetGlobal("%s","GLOBAL",%d)' % kv for kv in want.get(ch, [])] + [TIMER])
             if not rep or sets(do) != exp:
                 fail("rivals: the reply that sets IS#RivChoice %d in state %d of %s has wrong actions" % (ch, n, is_name))
         if got:
@@ -264,6 +267,8 @@ def check_banter_tob(is_path, ed_path):
         lab = "banter %d" % (n + 1)
         if 'Global("IS#RivChoice","GLOBAL",0)' not in trig:
             fail("rivals: %s lacks IS#RivChoice 0" % lab)
+        if '!Global("IS#RivTalk","GLOBAL",1)' not in trig:
+            fail("rivals: %s lacks !Global IS#RivTalk 1 (the choice talk is pending)" % lab)
         gate(f, trig, lab)
         do = first_do(body)
         if 'IncrementGlobal("IS#I25BRival","GLOBAL",1)' not in do or 'RealSetGlobalTimer("IS#I25BRivalTimer","GLOBAL",' not in do:

@@ -16,7 +16,9 @@
 //   Not yet   IS#RivDefer +1, IS#RivTalk 2 (back to 1 at the next rest); only
 //             while IS#RivDefer is below 2
 //
-// Every answer unfreezes (IS#RivFreeze 0) and sets IS#RivTalk 3 (done) or 2.
+// Every answer unfreezes (IS#RivFreeze 0) and sets IS#RivTalk 3 (done) or 2; the
+// three choices also
+// restart IS#I25BRivalTimer, so the closing banter waits a delay.
 // The one who ends says a short farewell and stays. IS#I2RomOther 2: the
 // other-romance talk is settled. IS#I25Rom is_i25_rom_done (22): her ToB
 // romance items are over. Elara's own side (her talks) reads
@@ -43,25 +45,25 @@ APPEND ~IS#I25J~
 // "not yet" reply.
 IF ~~ THEN BEGIN is_riv_ask0
   SAY @7152
-  IF ~~ THEN REPLY @7155 DO ~SetGlobal("IS#RivChoice","GLOBAL",1) SetGlobal("IS#I2RomActive","GLOBAL",5) SetGlobal("IS#I25Rom","GLOBAL",%is_i25_rom_done%) SetGlobal("IS#RivFreeze","GLOBAL",0) SetGlobal("IS#RivTalk","GLOBAL",3) SetGlobal("IS#I2RomOther","GLOBAL",2)~ GOTO is_riv_f_elara
-  IF ~~ THEN REPLY @7156 DO ~SetGlobal("IS#RivChoice","GLOBAL",2) SetGlobal("ED#E2RomActive","GLOBAL",2) SetGlobal("IS#RivFreeze","GLOBAL",0) SetGlobal("IS#RivTalk","GLOBAL",3) SetGlobal("IS#I2RomOther","GLOBAL",2)~ EXTERN ~ED#E25J~ is_riv_f_isolde
-  IF ~~ THEN REPLY @7157 DO ~SetGlobal("IS#RivChoice","GLOBAL",3) SetGlobal("ED#E2RomActive","GLOBAL",2) SetGlobal("IS#I2RomActive","GLOBAL",5) SetGlobal("IS#I25Rom","GLOBAL",%is_i25_rom_done%) SetGlobal("IS#RivFreeze","GLOBAL",0) SetGlobal("IS#RivTalk","GLOBAL",3) SetGlobal("IS#I2RomOther","GLOBAL",2)~ GOTO is_riv_f_neither
+  IF ~~ THEN REPLY @7155 DO ~SetGlobal("IS#RivChoice","GLOBAL",1) SetGlobal("IS#I2RomActive","GLOBAL",5) SetGlobal("IS#I25Rom","GLOBAL",%is_i25_rom_done%) SetGlobal("IS#RivFreeze","GLOBAL",0) SetGlobal("IS#RivTalk","GLOBAL",3) SetGlobal("IS#I2RomOther","GLOBAL",2) RealSetGlobalTimer("IS#I25BRivalTimer","GLOBAL",%is_banter_delay%)~ GOTO is_riv_f_elara
+  IF ~~ THEN REPLY @7156 DO ~SetGlobal("IS#RivChoice","GLOBAL",2) SetGlobal("ED#E2RomActive","GLOBAL",2) SetGlobal("IS#RivFreeze","GLOBAL",0) SetGlobal("IS#RivTalk","GLOBAL",3) SetGlobal("IS#I2RomOther","GLOBAL",2) RealSetGlobalTimer("IS#I25BRivalTimer","GLOBAL",%is_banter_delay%)~ EXTERN ~ED#E25J~ is_riv_f_isolde
+  IF ~~ THEN REPLY @7157 DO ~SetGlobal("IS#RivChoice","GLOBAL",3) SetGlobal("ED#E2RomActive","GLOBAL",2) SetGlobal("IS#I2RomActive","GLOBAL",5) SetGlobal("IS#I25Rom","GLOBAL",%is_i25_rom_done%) SetGlobal("IS#RivFreeze","GLOBAL",0) SetGlobal("IS#RivTalk","GLOBAL",3) SetGlobal("IS#I2RomOther","GLOBAL",2) RealSetGlobalTimer("IS#I25BRivalTimer","GLOBAL",%is_banter_delay%)~ GOTO is_riv_f_neither
   IF ~GlobalLT("IS#RivDefer","GLOBAL",2)~ THEN REPLY @7158 DO ~IncrementGlobal("IS#RivDefer","GLOBAL",1) SetGlobal("IS#RivTalk","GLOBAL",2) SetGlobal("IS#I2Rested","GLOBAL",0)~ GOTO is_riv_notyet
 END
 
 IF ~~ THEN BEGIN is_riv_ask1
   SAY @7153
-  IF ~~ THEN REPLY @7155 DO ~SetGlobal("IS#RivChoice","GLOBAL",1) SetGlobal("IS#I2RomActive","GLOBAL",5) SetGlobal("IS#I25Rom","GLOBAL",%is_i25_rom_done%) SetGlobal("IS#RivFreeze","GLOBAL",0) SetGlobal("IS#RivTalk","GLOBAL",3) SetGlobal("IS#I2RomOther","GLOBAL",2)~ GOTO is_riv_f_elara
-  IF ~~ THEN REPLY @7156 DO ~SetGlobal("IS#RivChoice","GLOBAL",2) SetGlobal("ED#E2RomActive","GLOBAL",2) SetGlobal("IS#RivFreeze","GLOBAL",0) SetGlobal("IS#RivTalk","GLOBAL",3) SetGlobal("IS#I2RomOther","GLOBAL",2)~ EXTERN ~ED#E25J~ is_riv_f_isolde
-  IF ~~ THEN REPLY @7157 DO ~SetGlobal("IS#RivChoice","GLOBAL",3) SetGlobal("ED#E2RomActive","GLOBAL",2) SetGlobal("IS#I2RomActive","GLOBAL",5) SetGlobal("IS#I25Rom","GLOBAL",%is_i25_rom_done%) SetGlobal("IS#RivFreeze","GLOBAL",0) SetGlobal("IS#RivTalk","GLOBAL",3) SetGlobal("IS#I2RomOther","GLOBAL",2)~ GOTO is_riv_f_neither
+  IF ~~ THEN REPLY @7155 DO ~SetGlobal("IS#RivChoice","GLOBAL",1) SetGlobal("IS#I2RomActive","GLOBAL",5) SetGlobal("IS#I25Rom","GLOBAL",%is_i25_rom_done%) SetGlobal("IS#RivFreeze","GLOBAL",0) SetGlobal("IS#RivTalk","GLOBAL",3) SetGlobal("IS#I2RomOther","GLOBAL",2) RealSetGlobalTimer("IS#I25BRivalTimer","GLOBAL",%is_banter_delay%)~ GOTO is_riv_f_elara
+  IF ~~ THEN REPLY @7156 DO ~SetGlobal("IS#RivChoice","GLOBAL",2) SetGlobal("ED#E2RomActive","GLOBAL",2) SetGlobal("IS#RivFreeze","GLOBAL",0) SetGlobal("IS#RivTalk","GLOBAL",3) SetGlobal("IS#I2RomOther","GLOBAL",2) RealSetGlobalTimer("IS#I25BRivalTimer","GLOBAL",%is_banter_delay%)~ EXTERN ~ED#E25J~ is_riv_f_isolde
+  IF ~~ THEN REPLY @7157 DO ~SetGlobal("IS#RivChoice","GLOBAL",3) SetGlobal("ED#E2RomActive","GLOBAL",2) SetGlobal("IS#I2RomActive","GLOBAL",5) SetGlobal("IS#I25Rom","GLOBAL",%is_i25_rom_done%) SetGlobal("IS#RivFreeze","GLOBAL",0) SetGlobal("IS#RivTalk","GLOBAL",3) SetGlobal("IS#I2RomOther","GLOBAL",2) RealSetGlobalTimer("IS#I25BRivalTimer","GLOBAL",%is_banter_delay%)~ GOTO is_riv_f_neither
   IF ~GlobalLT("IS#RivDefer","GLOBAL",2)~ THEN REPLY @7158 DO ~IncrementGlobal("IS#RivDefer","GLOBAL",1) SetGlobal("IS#RivTalk","GLOBAL",2) SetGlobal("IS#I2Rested","GLOBAL",0)~ GOTO is_riv_notyet
 END
 
 IF ~~ THEN BEGIN is_riv_ask2
   SAY @7154
-  IF ~~ THEN REPLY @7155 DO ~SetGlobal("IS#RivChoice","GLOBAL",1) SetGlobal("IS#I2RomActive","GLOBAL",5) SetGlobal("IS#I25Rom","GLOBAL",%is_i25_rom_done%) SetGlobal("IS#RivFreeze","GLOBAL",0) SetGlobal("IS#RivTalk","GLOBAL",3) SetGlobal("IS#I2RomOther","GLOBAL",2)~ GOTO is_riv_f_elara
-  IF ~~ THEN REPLY @7156 DO ~SetGlobal("IS#RivChoice","GLOBAL",2) SetGlobal("ED#E2RomActive","GLOBAL",2) SetGlobal("IS#RivFreeze","GLOBAL",0) SetGlobal("IS#RivTalk","GLOBAL",3) SetGlobal("IS#I2RomOther","GLOBAL",2)~ EXTERN ~ED#E25J~ is_riv_f_isolde
-  IF ~~ THEN REPLY @7157 DO ~SetGlobal("IS#RivChoice","GLOBAL",3) SetGlobal("ED#E2RomActive","GLOBAL",2) SetGlobal("IS#I2RomActive","GLOBAL",5) SetGlobal("IS#I25Rom","GLOBAL",%is_i25_rom_done%) SetGlobal("IS#RivFreeze","GLOBAL",0) SetGlobal("IS#RivTalk","GLOBAL",3) SetGlobal("IS#I2RomOther","GLOBAL",2)~ GOTO is_riv_f_neither
+  IF ~~ THEN REPLY @7155 DO ~SetGlobal("IS#RivChoice","GLOBAL",1) SetGlobal("IS#I2RomActive","GLOBAL",5) SetGlobal("IS#I25Rom","GLOBAL",%is_i25_rom_done%) SetGlobal("IS#RivFreeze","GLOBAL",0) SetGlobal("IS#RivTalk","GLOBAL",3) SetGlobal("IS#I2RomOther","GLOBAL",2) RealSetGlobalTimer("IS#I25BRivalTimer","GLOBAL",%is_banter_delay%)~ GOTO is_riv_f_elara
+  IF ~~ THEN REPLY @7156 DO ~SetGlobal("IS#RivChoice","GLOBAL",2) SetGlobal("ED#E2RomActive","GLOBAL",2) SetGlobal("IS#RivFreeze","GLOBAL",0) SetGlobal("IS#RivTalk","GLOBAL",3) SetGlobal("IS#I2RomOther","GLOBAL",2) RealSetGlobalTimer("IS#I25BRivalTimer","GLOBAL",%is_banter_delay%)~ EXTERN ~ED#E25J~ is_riv_f_isolde
+  IF ~~ THEN REPLY @7157 DO ~SetGlobal("IS#RivChoice","GLOBAL",3) SetGlobal("ED#E2RomActive","GLOBAL",2) SetGlobal("IS#I2RomActive","GLOBAL",5) SetGlobal("IS#I25Rom","GLOBAL",%is_i25_rom_done%) SetGlobal("IS#RivFreeze","GLOBAL",0) SetGlobal("IS#RivTalk","GLOBAL",3) SetGlobal("IS#I2RomOther","GLOBAL",2) RealSetGlobalTimer("IS#I25BRivalTimer","GLOBAL",%is_banter_delay%)~ GOTO is_riv_f_neither
 END
 
 // Elara chosen: Isolde's farewell, one line from Elara.
@@ -132,6 +134,7 @@ END // APPEND ED#E25J
 // --- 1 (Isolde opens): whom a god keeps beside <CHARNAME> ---
 CHAIN IF ~Global("IS#I25BRival","GLOBAL",0)
 Global("IS#RivChoice","GLOBAL",0)
+!Global("IS#RivTalk","GLOBAL",1)
 Global("ED#E2RomActive","GLOBAL",1)
 Global("IS#I2RomActive","GLOBAL",1)
 IsValidForPartyDialogue("%is_elara_dv%")
@@ -152,6 +155,7 @@ EXIT
 // --- 2 (Elara opens): Elara is afraid of losing ---
 CHAIN IF ~Global("IS#I25BRival","GLOBAL",1)
 Global("IS#RivChoice","GLOBAL",0)
+!Global("IS#RivTalk","GLOBAL",1)
 Global("ED#E2RomActive","GLOBAL",1)
 Global("IS#I2RomActive","GLOBAL",1)
 IsValidForPartyDialogue("%is_dv%")
@@ -172,6 +176,7 @@ EXIT
 // --- 3 (Isolde opens): Isolde is afraid too ---
 CHAIN IF ~Global("IS#I25BRival","GLOBAL",2)
 Global("IS#RivChoice","GLOBAL",0)
+!Global("IS#RivTalk","GLOBAL",1)
 Global("ED#E2RomActive","GLOBAL",1)
 Global("IS#I2RomActive","GLOBAL",1)
 IsValidForPartyDialogue("%is_elara_dv%")
@@ -192,6 +197,7 @@ EXIT
 // --- 4 (Elara opens): a truce until <CHARNAME> decides ---
 CHAIN IF ~Global("IS#I25BRival","GLOBAL",3)
 Global("IS#RivChoice","GLOBAL",0)
+!Global("IS#RivTalk","GLOBAL",1)
 Global("ED#E2RomActive","GLOBAL",1)
 Global("IS#I2RomActive","GLOBAL",1)
 IsValidForPartyDialogue("%is_dv%")
