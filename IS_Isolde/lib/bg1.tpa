@@ -48,6 +48,31 @@ OUTER_SPRINT is_banter_next ~IncrementGlobal("IS#BElara","GLOBAL",1) RealSetGlob
 COMPILE EVALUATE_BUFFER ~IS_Isolde/bg1/baf/IS#ISOL.baf~
 COMPILE ~IS_Isolde/bg1/baf/IS#ISOLD.baf~
 
+// Korax's interjection (interjections.d) repeats the three vanilla replies of
+// KORAX state 0 in her own state. Their strrefs differ per platform (BG:EE
+// #4634.., EET #204634..), so read them from the installed KORAX.DLG: the
+// state's transitions that carry reply text, in order.
+OUTER_SET is_korax_n = 0
+COPY_EXISTING ~%is_dlg_KORAX%.DLG~ ~override~
+  READ_LONG 0x0c is_k_soff
+  READ_LONG 0x14 is_k_toff
+  READ_LONG (is_k_soff + 4) is_k_first
+  READ_LONG (is_k_soff + 8) is_k_cnt
+  FOR (is_k_i = 0; is_k_i < is_k_cnt; ++is_k_i) BEGIN
+    READ_LONG (is_k_toff + (is_k_first + is_k_i) * 32) is_k_flags
+    PATCH_IF (is_k_flags BAND 1) BEGIN
+      SET is_korax_n += 1
+      READ_LONG (is_k_toff + (is_k_first + is_k_i) * 32 + 4) is_k_ref
+      PATCH_IF (is_korax_n = 1) BEGIN SET is_korax_r1 = is_k_ref END
+      PATCH_IF (is_korax_n = 2) BEGIN SET is_korax_r2 = is_k_ref END
+      PATCH_IF (is_korax_n = 3) BEGIN SET is_korax_r3 = is_k_ref END
+    END
+  END
+  BUT_ONLY
+ACTION_IF (is_korax_n != 3) BEGIN
+  FAIL ~KORAX state 0 does not have the three reply texts the Korax interjection repeats.~
+END
+
 // Order matters: IS#ISOL.d creates IS#ISOLJ, which the others append to, and
 // banters.d creates IS#ISOLB.
 COMPILE EVALUATE_BUFFER ~IS_Isolde/bg1/dlg/IS#ISOL.d~

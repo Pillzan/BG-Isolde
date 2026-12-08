@@ -165,6 +165,8 @@ EOF2
 # actions into her state, where she would run them. So her state (the one that
 # the IS#IKorax transition of KORAX 0 leads to in JOIN) has no action of any
 # kind and its replies go to KORAX 1, 2 and 3, which still run them on Korax.
+# Her three REPLY strrefs equal KORAX 0's vanilla ones, in order (they differ on
+# BG:EE and EET), and her transition is the last of state 0.
 # KORAX 0 itself keeps its three vanilla replies and their actions.
 gate_korax() {
   python3 -I - "$1" "$2" <<'EOF2' || fail "Korax interjection: copies Korax's actions"
@@ -193,6 +195,12 @@ else:
             c = " ".join(x.split())
             if re.search(r'\bDO ~', c) or re.search(r'Enemy\(|EscapeArea\(|ChangeEnemyAlly\(|ApplySpell\(', c):
                 bad.append("her state %s of %s has an action: %s" % (m.group(1), join, c))
+        mine = re.findall(r'REPLY #(\d+)', " ".join(trs))
+        want = re.findall(r'REPLY #(\d+)', " ".join(vanilla))
+        if mine != want or len(want) != 3:
+            bad.append("her replies %s must be KORAX 0's vanilla reply strrefs %s, in order" % (mine, want))
+        if korax["0"][-1] is not hits[0]:
+            bad.append("KORAX 0: her transition is not the last one (I_C_T adds at the bottom)")
         goto = sorted(re.findall(r'EXTERN ~KORAX~ (\d+)', " ".join(trs)))
         if goto != ["1", "2", "3"] or len(trs) != 3:
             bad.append("her state %s of %s must have three replies, to KORAX 1, 2 and 3, has %s" % (m.group(1), join, [" ".join(x.split()) for x in trs]))
