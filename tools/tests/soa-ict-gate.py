@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""The ten SoA main-plot interjections IS#I2I9-18 (bg2/dlg/interjections.d).
+"""The SoA interjections IS#I2I9-29 (bg2/dlg/interjections.d): ten main-plot
+moments (9-18) and eleven side-quest moments (19-29).
 
 Usage: soa-ict-gate.py OUTDIR TRA_FILE
 
-OUTDIR holds the decompiled .d files of the ten hooked vanilla dialogues and
+OUTDIR holds the decompiled .d files of the hooked vanilla dialogues and
 IS#I2J.d, her SoA join file. Each interjection must
 
   - sit in exactly the vanilla dialogue and state named in HOOKS, and only there;
@@ -14,7 +15,8 @@ IS#I2J.d, her SoA join file. Each interjection must
     gives, journal entries and cutscenes can never move to her;
   - lead into a state of IS#I2J whose own transitions have no DO part (the copy
     carries no action at all);
-  - have its text in the tra file at @8200 + 10 * (n - 9), 15 to 120 words.
+  - have its text in the tra file at @8200 + 10 * (n - 9) for 9-18 and
+    @8350 + 10 * (n - 19) for 19-29, 15 to 120 words.
 
 Prints "check: ..." lines and exits 1 on failure.
 """
@@ -37,6 +39,18 @@ HOOKS = {
     16: ("UDARDUL", 10, 8270),
     17: ("SUELHAN", 3, 8280),
     18: ("SUELLE", 20, 8290),
+    # Side quests (tra @8350-@8499).
+    19: ("UHMAY01", 12, 8350),
+    20: ("SHAGHO02", 7, 8360),
+    21: ("KPCAPT01", 7, 8370),
+    22: ("FUAGNON", 6, 8380),
+    23: ("INSPECT", 9, 8390),
+    24: ("TRSKIN01", 1, 8400),
+    25: ("FIRKRA01", 5, 8410),
+    26: ("SAHKNG01", 36, 8420),
+    27: ("LESTER", 1, 8430),
+    28: ("SCSAIN", 3, 8440),
+    29: ("HMELVIN", 2, 8450),
 }
 
 
@@ -113,7 +127,7 @@ for n, (dlg, state, num) in HOOKS.items():
         bad.append("IS#I2I%d: @%d has %d words, want 15 to 120" % (n, num, w))
 nums = sorted(int(x) for x in re.findall(r"^@(\d+)\s*=", tt, re.M))
 for x in nums:
-    if 8200 <= x <= 8349 and x not in [h[2] for h in HOOKS.values()]:
+    if (8200 <= x <= 8499) and x not in [h[2] for h in HOOKS.values()]:
         bad.append("@%d is in the interjection range but belongs to no reaction" % x)
 
 for b in bad:

@@ -140,3 +140,84 @@ END
 I_C_T ~SUELLE~ 20 IS#I2I18
   == ~IS#I2J~ IF ~IsValidForPartyDialogue("%is_dv%")~ THEN @8290
 END
+
+// --- Side-quest moments (IS#I2I19-29; tra @8350-@8450, one line each) --------
+// Same rule as above: each state was decompiled from BG2:EE (DIALOG.BIF) and
+// every transition in it is a plain GOTO / EXTERN / player reply, so nothing
+// in the copies can run Enemy(), EscapeArea(), ActionOverride, an item give, a
+// journal entry or a cutscene. soa-ict-gate.py asserts the same on the
+// installed game. None of these states is hooked by Elara Dawnshield (she
+// hooks ARAN 1, BODHI 0, GAELAN 26, HENDAK 14, HPRELATE 4, MARIA 5, PPIRENI2 35
+// and PPSAEM2 0), so no I_C_T chains and eet-checks needs no change. The lines
+// hold at any IS#Arc stage and either romance state, and assume nothing about
+// Aldren's fate, her quest outcome, Nalia, Anomen or Keldorn.
+
+// 19. UHMAY01 12: Imnesvale (the Umar Hills): after "bodies found with the skins
+//     inside out", the mayor says the ranger Merella has vanished (GOTO 134).
+I_C_T ~UHMAY01~ 12 IS#I2I19
+  == ~IS#I2J~ IF ~IsValidForPartyDialogue("%is_dv%")~ THEN @8350
+END
+
+// 20. SHAGHO02 7: the ruined Temple of Amaunator in the Umar Hills: the ghost
+//     guardians say the shade wolves defile their prophetess's bones
+//     (EXTERN SHAGHO01 8, no action).
+I_C_T ~SHAGHO02~ 7 IS#I2I20
+  == ~IS#I2J~ IF ~IsValidForPartyDialogue("%is_dv%")~ THEN @8360
+END
+
+// 21. KPCAPT01 7: Captain Arat outside the de'Arnise keep: "As would Lord
+//     de'Arnise... if he still lives within" (three replies GOTO 1/8/47). Holds
+//     whether or not Nalia is in the party; it does not say who is in the group.
+I_C_T ~KPCAPT01~ 7 IS#I2I21
+  == ~IS#I2J~ IF ~IsValidForPartyDialogue("%is_dv%")~ THEN @8370
+END
+
+// 22. FUAGNON 6: the de'Arnise funeral, Agnon: bury him "under a calm tree, not
+//     monuments" (GOTO 7). State 0 is the Nalia branch and is not hooked.
+I_C_T ~FUAGNON~ 6 IS#I2I22
+  == ~IS#I2J~ IF ~IsValidForPartyDialogue("%is_dv%")~ THEN @8380
+END
+
+// 23. INSPECT 9: the Bridge District murders: the inspector says the killer
+//     takes paupers in the alleys where they sleep (three replies GOTO 10-12).
+I_C_T ~INSPECT~ 9 IS#I2I23
+  == ~IS#I2J~ IF ~IsValidForPartyDialogue("%is_dv%")~ THEN @8390
+END
+
+// 24. TRSKIN01 1: Trademeet, the skin dancer's victim, restored: "Peeled my
+//     skin from my bones and... now I've put it back" (two replies GOTO 2/3).
+I_C_T ~TRSKIN01~ 1 IS#I2I24
+  == ~IS#I2J~ IF ~IsValidForPartyDialogue("%is_dv%")~ THEN @8400
+END
+
+// 25. FIRKRA01 5: Lord Firkraag's offer of 10,000 gold for the Windspear Hills
+//     (three replies GOTO 6/7/8).
+I_C_T ~FIRKRA01~ 5 IS#I2I25
+  == ~IS#I2J~ IF ~IsValidForPartyDialogue("%is_dv%")~ THEN @8410
+END
+
+// 26. SAHKNG01 36: the Sahuagin king asks the party for the rebel leader's heart
+//     (GOTO 37 or EXTERN JANJ 163 / NALIAJ 279 / IMOEN2J 21 on their triggers;
+//     no action in any of them).
+I_C_T ~SAHKNG01~ 36 IS#I2I26
+  == ~IS#I2J~ IF ~IsValidForPartyDialogue("%is_dv%")~ THEN @8420
+END
+
+// 27. LESTER 1: the Graveyard District: Lester's ghost complains of his cheap
+//     funeral (GOTO 2). Not her own quest's tomb or Bodhi's vampires.
+I_C_T ~LESTER~ 1 IS#I2I27
+  == ~IS#I2J~ IF ~IsValidForPartyDialogue("%is_dv%")~ THEN @8430
+END
+
+// 28. SCSAIN 3: the Temple of Lathander: Dawnbringer Sain wants the beauty of
+//     dawn "in every nook and cranny" (two replies GOTO 4). Says nothing about
+//     her quest's Dawnmaster, who may never have been asked.
+I_C_T ~SCSAIN~ 3 IS#I2I28
+  == ~IS#I2J~ IF ~IsValidForPartyDialogue("%is_dv%")~ THEN @8440
+END
+
+// 29. HMELVIN 2: the Order of the Radiant Heart: squire Melvin was "cleanin'
+//     fish" a week ago (three replies GOTO 3/4/1). Nothing about knighthood.
+I_C_T ~HMELVIN~ 2 IS#I2I29
+  == ~IS#I2J~ IF ~IsValidForPartyDialogue("%is_dv%")~ THEN @8450
+END
