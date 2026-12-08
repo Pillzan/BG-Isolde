@@ -75,7 +75,7 @@
 
 // =============================================================================
 // ToB: the choice (tob/dlg/rivals.d, is_riv_choice in IS#I25J), @7150-@7219.
-// Used: @7150-@7166.
+// Used: @7150-@7166 (the banters before the choice are @7100-@7149, the closing banter @7220-@7249).
 // =============================================================================
 // Isolde opens (every offer), then Elara, then Isolde asks (one of three).
 @7150 = ~A moment, both of you. There is a thing that has been walking beside us for some time, and I would rather name it than let it keep pace in silence.~
@@ -99,3 +99,85 @@
 @7165 = ~Then I lay mine down as well, and with no reproach to anyone. A promise is kept, and I promised to stand by you; that I will do, as your friend. I stay.~
 // Not yet: one line from Isolde.
 @7166 = ~Then take the time. We will ask again once you have slept on it, but I would not wait for ever.~
+
+// =============================================================================
+// ToB: the rivalry banters before the choice (tob/dlg/rivals.d), @7100-@7149,
+// and the closing banter after it, @7220-@7249.
+// =============================================================================
+// Four banters of ten strings: @7100 (Isolde opens: whom a god keeps beside
+// <PRO_HIMHER>), @7110 (Elara opens: she is afraid of losing), @7120 (Isolde
+// opens: so is she, drily), @7130 (Elara opens: a truce until <CHARNAME>
+// decides).
+@7100 = ~Elara, a plain question, and I will take a plain answer. If <CHARNAME> rises to whatever Bhaal's blood is reaching for, which of us does <PRO_HESHE> keep beside <PRO_HIMHER>?~
+@7101 = ~That is not ours to decide, Isolde. You know it as well as I do.~
+@7102 = ~I know it. I asked what you thought, not what was decided. A god keeps no shield. A mortal one is a small thing to carry up through the heavens.~
+@7103 = ~Torm is a god, and he keeps a great many. Shields, and swords, and those who would not leave the line. If <CHARNAME> becomes divine, I will be glad to stand in that line.~
+@7104 = ~And I will be glad to wait at the end of it, as I have always waited. Whatever else a god becomes, <PRO_HESHE> will still need someone who understands endings. Jergal kept the ledger when the others reached for the crown.~
+@7105 = ~So you follow by being there already.~
+@7106 = ~It is the only way I know. You follow by marching. I follow by arriving. We may come to the same door by different roads.~
+@7107 = ~(She smiles a little.) Then neither of us can say the other cannot follow. That is almost comforting.~
+@7108 = ~Almost. It is also the whole difficulty.~
+@7109 = ~Yes. It is also the whole difficulty.~
+@7110 = ~Isolde, may I say something without being answered with a joke? Only for a moment.~
+@7111 = ~A short moment. I will keep the joke in my sleeve.~
+@7112 = ~I am afraid. Not of what is ahead; I have been afraid of that for years and it has only made me careful. I am afraid that <CHARNAME> will look at the two of us and see you.~
+@7113 = ~...That is a strange fear to confess to the very woman it concerns.~
+@7114 = ~It would be stranger to carry it and pretend I did not. You are quick, and clever, and you make <PRO_HIMHER> laugh in a way I cannot. I am solemn by trade. Some days I think I have lost before I began.~
+@7115 = ~You have not. (A pause.) I will not say more than that, because it would be giving away my hand. But you are the one <CHARNAME> goes quiet beside, in the good way. I have watched it.~
+@7116 = ~Have you?~
+@7117 = ~I watch everything. It is the one habit I cannot put down. I take no pleasure in being right about this.~
+@7118 = ~Thank you. I did not expect kindness from you today.~
+@7119 = ~Nor did I. Do not mention it to anyone. I have a reputation.~
+@7120 = ~I have been rehearsing something to say to you, Elara, and it does not improve with practice, so you may have it unpolished.~
+@7121 = ~That sounds ominous.~
+@7122 = ~It is only embarrassing. I am afraid of losing, too. I have buried a great many people and I have never once been afraid of death. I am afraid of this.~
+@7123 = ~Of this? Of me?~
+@7124 = ~Of the arithmetic. There is one place beside <CHARNAME>, and two of us who want it, and I have spent my life being the one left standing at the graveside. I should like, once, to be the one who is chosen.~
+@7125 = ~That is not a small thing to say.~
+@7126 = ~No. It is what one says to a rival at a very late hour with no one to hear. Do not make it larger than it is.~
+@7127 = ~I will not. (Quietly.) Though I had thought you were afraid of nothing at all. It is a relief to learn you are as foolish as the rest of us.~
+@7128 = ~Foolish. Yes. I shall have it cut on my headstone, beside 'punctual'.~
+@7129 = ~(Elara laughs despite herself.) Then we are two fools, afraid of the same thing. I find that is better company than I expected.~
+@7130 = ~Isolde, I want to propose a truce. Not an end to anything. Only a pause in the sharp remarks until <CHARNAME> has decided.~
+@7131 = ~A truce on sharp remarks. You have no idea what you are asking. They are most of my conversation.~
+@7132 = ~Then a truce on the cruel ones. Keep the dry ones.~
+@7133 = ~The dry ones are the cruel ones, as a rule. But I take your meaning. What are the terms?~
+@7134 = ~No sulking, on either side. No keeping score. And whichever way it goes, the one who is not chosen does not make it harder for the one who is.~
+@7135 = ~And the one who is chosen does not make it harder by being kind about it. That is the unforgivable part.~
+@7136 = ~Agreed. I will not pity you if you will not pity me.~
+@7137 = ~Then we are agreed, and I would shake on it, but your gauntlet is the size of a small shield.~
+@7138 = ~(She takes it off and holds out a bare hand.) There.~
+@7139 = ~...There. Torm and Jergal may witness it, though I suspect they have better things to do. Now, whom shall we go and be impeccably polite to?~
+// Closing banter, one of three after the choice (IS#RivChoice 1, 2, 3). The one
+// who was not chosen speaks first: @7220 Elara chosen (Isolde opens), @7230
+// Isolde chosen (Elara opens), @7240 neither (Isolde opens).
+@7220 = ~A word, Elara, now that it is settled and nobody is watching to see how we take it.~
+@7221 = ~Of course. I hoped you would. I did not know how to begin.~
+@7222 = ~Then I begin. I meant what I said. I could have fought a worse choice, and I would have. This one I find I cannot.~
+@7223 = ~That is more generous than I deserve.~
+@7224 = ~It is exactly what you deserve, which is why it is hard to say. Look after <CHARNAME>. Not as a shield, which is merely your trade, but as someone who is glad of <PRO_HIMHER>.~
+@7225 = ~I will. And you will not vanish into your ledgers and the company of the dead. I would miss you, Isolde. I did not expect to, and I do.~
+@7226 = ~I am not going anywhere; I told you both. But I shall be in the second rank, with a book, being insufferable. Come and find me when it is too quiet.~
+@7227 = ~I will come when it is loud, too.~
+@7228 = ~I shall allow that.~
+@7229 = ~Torm keep you, Isolde.~
+@7230 = ~Isolde, if you have a moment. I would not like this to go unsaid.~
+@7231 = ~I have all the moments there are. Say it.~
+@7232 = ~I am glad it was you. I was not sure I could say that, and it is true; I have turned it over to be certain.~
+@7233 = ~That is a handsome thing to say from someone who has just lost.~
+@7234 = ~I have not lost a friend, only the other thing. And a friend, as Torm teaches, is the one thing one cannot afford to lose by being proud.~
+@7235 = ~Torm's teaching is better than his reputation for starch. I will take it.~
+@7236 = ~You will be good to <CHARNAME>. I know it; I have seen how you watch <PRO_HIMHER> when you think no one sees. Keep watching.~
+@7237 = ~I will. And you will keep standing where you stand, between <PRO_HIMHER> and everything that wants <PRO_HIMHER> dead. I should be very put out if you stopped.~
+@7238 = ~I will not stop.~
+@7239 = ~Then we understand each other, and have rather spoiled our reputations as rivals. Jergal keep you, Elara, in his own time.~
+@7240 = ~So. Neither of us. I find I am less wounded than I expected, and rather more amused.~
+@7241 = ~Amused?~
+@7242 = ~We spent a good while sharpening ourselves on each other for a prize that declined to be won. It is the finest joke the gods have made at my expense this year, and the competition has been stiff.~
+@7243 = ~(She laughs, ruefully.) I suppose it is. I stood my watches rehearsing arguments for a verdict that was never going to be given.~
+@7244 = ~We shall both sulk exactly as long as is decent, and then be insufferable to everyone else instead.~
+@7245 = ~And go on being friends?~
+@7246 = ~And go on being friends. It is a smaller consolation than I had hoped for. It is, however, the one on offer, and I am nothing if not practical.~
+@7247 = ~Then I take it gladly. For what it is worth, I would have been glad to lose to you.~
+@7248 = ~And I to you. It is a very small thing to be grateful for, and I am grateful for it.~
+@7249 = ~Then let us go and be grateful somewhere with a fire.~

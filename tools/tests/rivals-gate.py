@@ -14,11 +14,17 @@
 # re-offer, start, in that order, above every block that raises IS#I25Rom), the
 # rollback on top of ED#E225, and the joke start block's IS#RivFreeze 0.
 #
+#   rivals-gate.py banter-tob IS#I25B.d ED#E25B.d   (IS#I2B.d ED#E2B.d on EET after EET_end)
+#
 # dlg-tob: the choice talk in IS#I25J (IS#I2J on EET after EET_end) and Elara's
 # join file (ED#E25J, ED#E2J after EET_end): one state with trigger
 # IS#RivTalk 1, three answers with exactly the table's actions, "not yet" only
 # below two deferrals, every transfer into her file resolves, and nothing else
 # sets IS#RivChoice.
+#
+# banter-tob: the four ToB banters before the choice (IS#I25BRival 0-3, Isolde
+# opens 0 and 2, Elara 1 and 3) and the three closing openings (IS#I25BRivalEnd 0:
+# RivChoice 1 Isolde opens, 2 Elara opens, 3 Isolde opens; none for 4).
 #
 # Prints "check: rivals: <reason>" lines and exits 1 on failure.
 import re, sys
@@ -228,14 +234,79 @@ def check_dlg_tob(is_path, ed_path, is_name, ed_name):
     if tgt != sorted(ask):
         fail("rivals: Elara's line does not lead to exactly the three ask states")
 
+def check_banter_tob(is_path, ed_path):
+    files = {"IS": read(is_path), "ED": read(ed_path)}
+    partner = {"IS": r'IsValidForPartyDialogue\("(?:ED#E2|ED#ELARA)"\)', "ED": r'IsValidForPartyDialogue\("(?:IS#I2|IS#ISOL)"\)'}
+    st = {k: [(t, b) for t, b in re.findall(r"^IF (?:WEIGHT #-?\d+ )?~([^~]*)~ THEN BEGIN \d+[^\n]*\n(.*?)^END", v, re.M | re.S)] for k, v in files.items()}
+    def first_do(body):
+        m = re.search(r"DO ~(.*?)~", body, re.S)
+        return m.group(1) if m else ""
+    total = sum(1 for k in st for t, b in st[k] if re.search(r'Global\("IS#I25BRival(?:End)?","GLOBAL",\d+\)', t))
+    if total == 0:
+        fail("rivals: 0 ToB openings"); return
+    def gate(f, trig, label):
+        for need in ('Global("ED#E2RomActive","GLOBAL",1)', 'Global("IS#I2RomActive","GLOBAL",1)'):
+            if need not in trig and label.startswith("banter"):
+                fail("rivals: %s in %s lacks %s" % (label, f, need))
+        if 'RealGlobalTimerExpired("IS#I25BRivalTimer","GLOBAL")' not in trig:
+            fail("rivals: %s in %s lacks the IS#I25BRivalTimer check" % (label, f))
+        if not re.search(partner[f], trig):
+            fail("rivals: %s in %s lacks IsValidForPartyDialogue for the other woman" % (label, f))
+    for n in range(4):
+        f, other = ("IS", "ED") if n % 2 == 0 else ("ED", "IS")
+        g = 'Global("IS#I25BRival","GLOBAL",%d)' % n
+        if any(g in t for t, b in st[other]):
+            fail("rivals: ToB banter %d is in the %s file, expected the %s file only" % (n + 1, other, f))
+        found = [(t, b) for t, b in st[f] if g in t]
+        if len(found) != 1:
+            fail("rivals: %d ToB openings for IS#I25BRival %d in the %s file, expected 1" % (len(found), n, f)); continue
+        trig, body = found[0]
+        lab = "banter %d" % (n + 1)
+        if 'Global("IS#RivChoice","GLOBAL",0)' not in trig:
+            fail("rivals: %s lacks IS#RivChoice 0" % lab)
+        gate(f, trig, lab)
+        do = first_do(body)
+        if 'IncrementGlobal("IS#I25BRival","GLOBAL",1)' not in do or 'RealSetGlobalTimer("IS#I25BRivalTimer","GLOBAL",' not in do:
+            fail("rivals: %s does not raise IS#I25BRival and restart IS#I25BRivalTimer in its first action" % lab)
+    # the closing banter: who opens depends on who was not chosen
+    who = {1: "IS", 2: "ED", 3: "IS"}
+    seen = {}
+    for f in st:
+        for trig, body in st[f]:
+            if 'Global("IS#I25BRivalEnd","GLOBAL",0)' not in trig:
+                continue
+            m = re.findall(r'Global\("IS#RivChoice","GLOBAL",([0-4])\)', trig)
+            ch = int(m[0]) if len(m) == 1 else None
+            if ch is None or ch == 0:
+                fail("rivals: a closing opening in the %s file has no single IS#RivChoice value 1-3" % f); continue
+            seen.setdefault(ch, []).append(f)
+            if 'GlobalGT("IS#RivChoice","GLOBAL",0)' not in trig or 'GlobalLT("IS#RivChoice","GLOBAL",4)' not in trig:
+                fail("rivals: the closing opening for IS#RivChoice %d lacks GlobalGT 0 and GlobalLT 4" % ch)
+            if re.search(r'Global\("(?:ED#E2|IS#I2)RomActive","GLOBAL",1\)', trig):
+                fail("rivals: the closing opening for IS#RivChoice %d requires a RomActive 1 (the ended romance is 2 or 5)" % ch)
+            gate(f, trig, "closing banter")
+            if 'SetGlobal("IS#I25BRivalEnd","GLOBAL",1)' not in first_do(body):
+                fail("rivals: the closing opening for IS#RivChoice %d does not set IS#I25BRivalEnd 1 in its first action" % ch)
+    for ch in (1, 2, 3):
+        if seen.get(ch) != [who[ch]]:
+            fail("rivals: closing openings for IS#RivChoice %d are in %s, expected [%s]" % (ch, seen.get(ch), who[ch]))
+    for k, v in files.items():
+        if re.search(r'SetGlobal\("(?:IS#RivChoice|IS#RivFreeze|IS#RivTalk)"|(?:SetGlobal|IncrementGlobal)\("[^"]*RomActive"', v):
+            fail("rivals: the %s banter file sets a rivalry choice or romance global" % k)
+    n = sum(v.count('SetGlobal("IS#I25BRivalEnd","GLOBAL",1)') for v in files.values())
+    if n != 3:
+        fail("rivals: IS#I25BRivalEnd is set %d times, expected 3" % n)
+
 mode = sys.argv[1] if len(sys.argv) > 1 else ""
 if mode == "dlg-soa" and len(sys.argv) == 4:
     check_dlg_soa(sys.argv[2], sys.argv[3])
 elif mode == "baf-tob" and len(sys.argv) == 4:
     check_baf_tob(sys.argv[2], sys.argv[3])
+elif mode == "banter-tob" and len(sys.argv) == 4:
+    check_banter_tob(sys.argv[2], sys.argv[3])
 elif mode == "dlg-tob" and len(sys.argv) == 6:
     check_dlg_tob(*sys.argv[2:6])
 else:
-    print("usage: rivals-gate.py dlg-soa IS#I2B.d ED#E2B.d | baf-tob IS#I225.baf ED#E225.baf | dlg-tob IS.d ED.d IS_NAME ED_NAME"); sys.exit(2)
+    print("usage: rivals-gate.py dlg-soa IS#I2B.d ED#E2B.d | baf-tob IS#I225.baf ED#E225.baf | dlg-tob IS.d ED.d IS_NAME ED_NAME | banter-tob IS.d ED.d"); sys.exit(2)
 for b in bad: print("check: " + b)
 sys.exit(1 if bad else 0)

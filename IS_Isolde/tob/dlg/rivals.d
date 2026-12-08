@@ -1,7 +1,8 @@
 // Isolde and Elara as rivals in Throne of Bhaal: the choice talk. Compiled with
 // EVALUATE_BUFFER from lib/tob.tpa, inside the check for ED#E25B.DLG, after
 // elara.d (IS#I25J and Elara's ED#E25J must exist). Text: rivals.tra
-// (@7150-@7219). Her script name is %is_elara_dv% (not needed here: the
+// (@7150-@7219 the choice talk, @7100-@7149 and @7220-@7249 the banters below).
+// Her script name is %is_elara_dv% (not needed in the choice talk: the
 // speakers are the two join files).
 //
 // While both ToB romances are active both freeze (IS#RivFreeze 1, blocks in
@@ -107,3 +108,163 @@ IF ~~ THEN BEGIN is_riv_f_neither2
 END
 
 END // APPEND ED#E25J
+
+// =============================================================================
+// The banters (tob/dlg, text @7100-@7149 and @7220-@7249). Same pattern as the
+// SoA ones (bg2/dlg/rivals.d): a counter and a real-time timer of their own,
+// never the friendship banters (IS#I25BElara) or the joined-talk tracks.
+//
+//   IS#I25BRival       banters played before the choice, 0-4
+//   IS#I25BRivalTimer  real-time delay between them (%is_banter_delay% s),
+//                      restarted by every opening line (%is_i25_rival_next%);
+//                      a timer that was never set counts as expired
+//   IS#I25BRivalEnd    closing banter: 0 not played, 1 played
+//
+// Before the choice (IS#RivChoice 0) while both romances are active: Isolde
+// opens 1 and 3 in IS#I25B, Elara opens 2 and 4 in ED#E25B (script names
+// %is_dv% and %is_elara_dv%). After the choice the ended romance is no longer 1
+// (ED#E2RomActive 2, IS#I2RomActive 5), so the closing banter asks for
+// IS#RivChoice 1-3 only; the one who was not chosen speaks first, and there is
+// none for IS#RivChoice 4 (no answer, set in AR6200). No banter sets a romance
+// or choice global.
+// =============================================================================
+
+// --- 1 (Isolde opens): whom a god keeps beside <CHARNAME> ---
+CHAIN IF ~Global("IS#I25BRival","GLOBAL",0)
+Global("IS#RivChoice","GLOBAL",0)
+Global("ED#E2RomActive","GLOBAL",1)
+Global("IS#I2RomActive","GLOBAL",1)
+IsValidForPartyDialogue("%is_elara_dv%")
+See("%is_elara_dv%")
+RealGlobalTimerExpired("IS#I25BRivalTimer","GLOBAL")~ THEN ~IS#I25B~ is_i25_rival1
+  @7100 DO ~%is_i25_rival_next%~
+  == ~ED#E25B~ @7101
+  == ~IS#I25B~ @7102
+  == ~ED#E25B~ @7103
+  == ~IS#I25B~ @7104
+  == ~ED#E25B~ @7105
+  == ~IS#I25B~ @7106
+  == ~ED#E25B~ @7107
+  == ~IS#I25B~ @7108
+  == ~ED#E25B~ @7109
+EXIT
+
+// --- 2 (Elara opens): Elara is afraid of losing ---
+CHAIN IF ~Global("IS#I25BRival","GLOBAL",1)
+Global("IS#RivChoice","GLOBAL",0)
+Global("ED#E2RomActive","GLOBAL",1)
+Global("IS#I2RomActive","GLOBAL",1)
+IsValidForPartyDialogue("%is_dv%")
+See("%is_dv%")
+RealGlobalTimerExpired("IS#I25BRivalTimer","GLOBAL")~ THEN ~ED#E25B~ is_i25_rival2
+  @7110 DO ~%is_i25_rival_next%~
+  == ~IS#I25B~ @7111
+  == ~ED#E25B~ @7112
+  == ~IS#I25B~ @7113
+  == ~ED#E25B~ @7114
+  == ~IS#I25B~ @7115
+  == ~ED#E25B~ @7116
+  == ~IS#I25B~ @7117
+  == ~ED#E25B~ @7118
+  == ~IS#I25B~ @7119
+EXIT
+
+// --- 3 (Isolde opens): Isolde is afraid too ---
+CHAIN IF ~Global("IS#I25BRival","GLOBAL",2)
+Global("IS#RivChoice","GLOBAL",0)
+Global("ED#E2RomActive","GLOBAL",1)
+Global("IS#I2RomActive","GLOBAL",1)
+IsValidForPartyDialogue("%is_elara_dv%")
+See("%is_elara_dv%")
+RealGlobalTimerExpired("IS#I25BRivalTimer","GLOBAL")~ THEN ~IS#I25B~ is_i25_rival3
+  @7120 DO ~%is_i25_rival_next%~
+  == ~ED#E25B~ @7121
+  == ~IS#I25B~ @7122
+  == ~ED#E25B~ @7123
+  == ~IS#I25B~ @7124
+  == ~ED#E25B~ @7125
+  == ~IS#I25B~ @7126
+  == ~ED#E25B~ @7127
+  == ~IS#I25B~ @7128
+  == ~ED#E25B~ @7129
+EXIT
+
+// --- 4 (Elara opens): a truce until <CHARNAME> decides ---
+CHAIN IF ~Global("IS#I25BRival","GLOBAL",3)
+Global("IS#RivChoice","GLOBAL",0)
+Global("ED#E2RomActive","GLOBAL",1)
+Global("IS#I2RomActive","GLOBAL",1)
+IsValidForPartyDialogue("%is_dv%")
+See("%is_dv%")
+RealGlobalTimerExpired("IS#I25BRivalTimer","GLOBAL")~ THEN ~ED#E25B~ is_i25_rival4
+  @7130 DO ~%is_i25_rival_next%~
+  == ~IS#I25B~ @7131
+  == ~ED#E25B~ @7132
+  == ~IS#I25B~ @7133
+  == ~ED#E25B~ @7134
+  == ~IS#I25B~ @7135
+  == ~ED#E25B~ @7136
+  == ~IS#I25B~ @7137
+  == ~ED#E25B~ @7138
+  == ~IS#I25B~ @7139
+EXIT
+
+// --- closing, IS#RivChoice 1 (Isolde opens): Elara was chosen; Isolde speaks first ---
+CHAIN IF ~Global("IS#I25BRivalEnd","GLOBAL",0)
+GlobalGT("IS#RivChoice","GLOBAL",0)
+GlobalLT("IS#RivChoice","GLOBAL",4)
+Global("IS#RivChoice","GLOBAL",1)
+IsValidForPartyDialogue("%is_elara_dv%")
+See("%is_elara_dv%")
+RealGlobalTimerExpired("IS#I25BRivalTimer","GLOBAL")~ THEN ~IS#I25B~ is_i25_rival_end1
+  @7220 DO ~%is_i25_rival_end%~
+  == ~ED#E25B~ @7221
+  == ~IS#I25B~ @7222
+  == ~ED#E25B~ @7223
+  == ~IS#I25B~ @7224
+  == ~ED#E25B~ @7225
+  == ~IS#I25B~ @7226
+  == ~ED#E25B~ @7227
+  == ~IS#I25B~ @7228
+  == ~ED#E25B~ @7229
+EXIT
+
+// --- closing, IS#RivChoice 2 (Elara opens): Isolde was chosen; Elara speaks first ---
+CHAIN IF ~Global("IS#I25BRivalEnd","GLOBAL",0)
+GlobalGT("IS#RivChoice","GLOBAL",0)
+GlobalLT("IS#RivChoice","GLOBAL",4)
+Global("IS#RivChoice","GLOBAL",2)
+IsValidForPartyDialogue("%is_dv%")
+See("%is_dv%")
+RealGlobalTimerExpired("IS#I25BRivalTimer","GLOBAL")~ THEN ~ED#E25B~ is_i25_rival_end2
+  @7230 DO ~%is_i25_rival_end%~
+  == ~IS#I25B~ @7231
+  == ~ED#E25B~ @7232
+  == ~IS#I25B~ @7233
+  == ~ED#E25B~ @7234
+  == ~IS#I25B~ @7235
+  == ~ED#E25B~ @7236
+  == ~IS#I25B~ @7237
+  == ~ED#E25B~ @7238
+  == ~IS#I25B~ @7239
+EXIT
+
+// --- closing, IS#RivChoice 3 (Isolde opens): neither; shared consolation ---
+CHAIN IF ~Global("IS#I25BRivalEnd","GLOBAL",0)
+GlobalGT("IS#RivChoice","GLOBAL",0)
+GlobalLT("IS#RivChoice","GLOBAL",4)
+Global("IS#RivChoice","GLOBAL",3)
+IsValidForPartyDialogue("%is_elara_dv%")
+See("%is_elara_dv%")
+RealGlobalTimerExpired("IS#I25BRivalTimer","GLOBAL")~ THEN ~IS#I25B~ is_i25_rival_end3
+  @7240 DO ~%is_i25_rival_end%~
+  == ~ED#E25B~ @7241
+  == ~IS#I25B~ @7242
+  == ~ED#E25B~ @7243
+  == ~IS#I25B~ @7244
+  == ~ED#E25B~ @7245
+  == ~IS#I25B~ @7246
+  == ~ED#E25B~ @7247
+  == ~IS#I25B~ @7248
+  == ~ED#E25B~ @7249
+EXIT

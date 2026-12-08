@@ -239,6 +239,9 @@ COMPILE EVALUATE_BUFFER ~IS_Isolde/tob/dlg/banters.d~
 // IS#I25BElaraTimer (lib/config.tpa: is_banter_delay), restarted by every
 // opening line; it never touches the joined-talk tracks.
 OUTER_SPRINT is_i25_banter_next ~IncrementGlobal("IS#I25BElara","GLOBAL",1) RealSetGlobalTimer("IS#I25BElaraTimer","GLOBAL",%is_banter_delay%)~
+// The rivalry banters (tob/dlg/rivals.d) have a counter and a timer of their own.
+OUTER_SPRINT is_i25_rival_next ~IncrementGlobal("IS#I25BRival","GLOBAL",1) RealSetGlobalTimer("IS#I25BRivalTimer","GLOBAL",%is_banter_delay%)~
+OUTER_SPRINT is_i25_rival_end ~SetGlobal("IS#I25BRivalEnd","GLOBAL",1) RealSetGlobalTimer("IS#I25BRivalTimer","GLOBAL",%is_banter_delay%)~
 ACTION_IF (FILE_EXISTS_IN_GAME ~ED#E25B.DLG~) BEGIN
   COMPILE EVALUATE_BUFFER ~IS_Isolde/tob/dlg/elara.d~
   // The rivalry: the choice talk between her and Elara (rivals.d), and Elara's

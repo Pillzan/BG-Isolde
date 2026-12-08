@@ -170,7 +170,7 @@ for n in BDDORNB BDNEERAB BDCORWIB BDGLINTB BDCORWIJ BDGLINTJ BDVOGHIJ BDMKHIIJ 
 done
 # Elara's ToB files the rivalry checks read (rivals-gate.py): her ToB script and
 # join file, which EET_end merges into ED#E2J.
-for n in ED#E225.BCS ED#E25J.DLG ED#E2J.DLG; do
+for n in ED#E225.BCS ED#E25J.DLG ED#E2J.DLG ED#E25B.DLG; do
   g=$(find "$OV" -maxdepth 1 -type f -iname "$n" | head -1)
   [ -n "$g" ] && copy_up "$g"
 done
@@ -299,6 +299,8 @@ if [ "$EETEND_AFTER" = 1 ]; then
 else
   python3 -I "$REPO_DIR/tools/tests/rivals-gate.py" dlg-tob "$O/IS#I25J.d" "$O/ED#E25J.d" IS#I25J ED#E25J || FAILED=1
 fi
+# The ToB banters stay in IS#I25B and ED#E25B (EET_end leaves them alone).
+python3 -I "$REPO_DIR/tools/tests/rivals-gate.py" banter-tob "$O/IS#I25B.d" "$O/ED#E25B.d" || FAILED=1
 
 # --- SoD to SoA (lib/eet.tpa): AR0800 spawn, arrest, K#TELBGT, reunion ----------
 python3 -I "$REPO_DIR/tools/tests/eet-soa-gate.py" "$O" || FAILED=1
