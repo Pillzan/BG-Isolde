@@ -1494,7 +1494,8 @@ if s2:
 else: fail("Elara banter 2: no single opening state in ED#E25B")
 s4 = opening("ED#E25B", 'Global("IS#I25BElara","GLOBAL",3)')
 if s4:
-    for ia in (0, 1, 2, 4):
+    # IS#I2RomActive 5 = ended by the rivalry choice: counts as no romance.
+    for ia in (0, 1, 2, 4, 5):
         for ea in (0, 1, 2):
             V = {"IS#I2RomActive": ia, "ED#E2RomActive": ea}
             said = walk(s4, V, "Elara banter 4")

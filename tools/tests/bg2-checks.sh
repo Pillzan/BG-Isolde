@@ -588,11 +588,12 @@ else:
 for f, text in [("IS#I2J", dlg)] + list(others.items()):
     if 'RomanceActive' in text or 'ED#E2RomActive' in text:
         fail("%s reads another romance's global" % f)
-# IS#I2RomActive: never 2 in SoA; 4 (dormant) only when every invitation was
+# IS#I2RomActive: never 2 (and never 5, "ended by the rivalry choice", which
+# only ToB sets) in SoA; 4 (dormant) only when every invitation was
 # declined twice, and then IS#I2Rom goes to the end value (never left odd).
 alltext = [baf, dlg] + list(others.values())
-if any('SetGlobal("%s","GLOBAL",2)' % ACT in x for x in alltext):
-    fail("something in SoA sets IS#I2RomActive 2")
+if any('SetGlobal("%s","GLOBAL",%d)' % (ACT, v) in x for x in alltext for v in (2, 5)):
+    fail("something in SoA sets IS#I2RomActive 2 or 5")
 dorm = [(t, a) for t, p, a in blocks if 'SetGlobal("%s","GLOBAL",4)' % ACT in a]
 if not dorm or 'SetGlobal("%s","GLOBAL",4)' % ACT in dlg:
     fail("IS#I2RomActive 4 must be set by a script block (and only there)")

@@ -124,7 +124,7 @@
 
 BACKUP ~weidu_external/backup/IS_Isolde~
 SUPPORT ~See README.md~
-VERSION ~v0.5.0~
+VERSION ~v0.6.0~
 
 AUTO_TRA ~IS_Isolde/tra/%s~
 

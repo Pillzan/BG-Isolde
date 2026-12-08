@@ -59,16 +59,21 @@ All globals use the `GLOBAL` scope. Read them, do not write them.
 | `IS#I2Friend` | SoA | Friendship counter: even = waiting, odd = talk ready, 20 = all done |
 | `IS#I2Rom` | SoA | Romance counter: even = waiting, odd = talk ready, 62 = SoA romance over |
 | `IS#I2RomActive` | SoA | 0 not started, 1 active, 2 ended, 4 dormant (every SoA invitation declined twice), 5 ended by the rivalry choice with Elara (ToB) |
+| `IS#I2BRival` | SoA | Rivalry banters with Elara played, 0-6 (both romances active, both in the party) |
+| `IS#I2BRivalTimer` | SoA | Real-time delay between them |
 | `IS#I2Quest` | SoA | "The Unquiet Dead": 0 none, 1 clues heard, 2 crypt located, 3 Aldren met, 10 Rest, 11 Mortality pending, 12 Mortality done, 13 Acceptance |
 | `IS#Faith` | SoA | 1 Jergal, 2 Kelemvor, 3 doubt |
 | `IS#I2Summoned` | ToB | 0 never, 1 once the Fate Spirit has been asked to bring her, 2 met in ToB or in a ToB party (she can no longer be summoned) |
 | `IS#Joke` | SoA, ToB | Jokes of the romance heard: 0-11, one count for both campaigns |
 | `IS#I25Friend` | ToB | ToB friendship talk counter: even = waiting, odd = ready, 14 = done |
+| `IS#I25BRival` | ToB | Rivalry banters with Elara before the choice, 0-4 |
+| `IS#I25BRivalTimer` | ToB | Real-time delay between them |
+| `IS#I25BRivalEnd` | ToB | The closing banter after the choice: 0 not played, 1 played |
 | `IS#RivFreeze` | ToB | 1 while both ToB romances (hers and Elara's) are frozen until the player chooses between them |
 | `IS#RivTalk` | ToB | The choice talk: 0 not ready, 1 ready, 2 waiting for a rest ("not yet"), 3 done |
 | `IS#RivDefer` | ToB | "Not yet" answers given in the choice talk, 0-2 |
 | `IS#RivTimer` | ToB | Real-time timer from the freeze to the first offer of the choice talk |
-| `IS#RivChoice` | ToB | 0 none, 1 Elara, 2 Isolde, 3 neither (the one not chosen ends her romance and stays) |
+| `IS#RivChoice` | ToB | 0 none, 1 Elara, 2 Isolde, 3 neither, 4 no answer before the final battle (set in `AR6200`). The one not chosen ends her romance and stays in the party |
 | `IS#I25Rom` | ToB | ToB romance counter: even = waiting, odd = ready, 22 = done |
 | `IS#I25Ald` | ToB | Aldren's follow-up: 0 not started, 20 = done |
 | `IS#I25End` | ToB | How Aldren's story ended: 1 at peace, 2 died a mortal man, 3 laid to rest, 4 spared again |
@@ -76,3 +81,14 @@ All globals use the `GLOBAL` scope. Read them, do not write them.
 Global names of one-time banters and interjections follow `IS#B<Name>` / `IS#I<Name>` (BG1), `IS#SoDB<Name>` (SoD), `IS#I2B<Name>` / `IS#I2I<n>` (SoA) and `IS#I25B<Name>` (ToB). The Elara banters are counted by `IS#BElara` (BG1), `IS#BElaraSoD` (the eight in SoD, a counter of their own, 0-8; the later six follow `bd_plot`) and `IS#I25BElara` (ToB).
 
 For the full list and what each value means, read the source: the `.d` and `.baf` files under `IS_Isolde/bg1`, `bg2` and `tob`.
+
+## What this mod writes into Elara's resources
+
+This applies only when the Elara Dawnshield mod is installed before Isolde (see the installation notes in `README.md`). The rivalry (banters, the choice in Throne of Bhaal, the freeze) plays only while both romances are active (`ED#E2RomActive` 1 and `IS#I2RomActive` 1), both women are in the party, and both are valid for party dialogue. It is compiled only if `ED#E2B.DLG` (Shadows of Amn) or `ED#E25B.DLG` (Throne of Bhaal) exists.
+
+- **`ED#E2RomActive`.** The ToB choice, and the missing answer in `AR6200`, set it to 2 ("ended by the player") for Elara when she is not chosen or when nobody is. Isolde's own value for the same is `IS#I2RomActive` 5 ("ended by the rivalry choice"). Both values give the friendship variant of the epilogue.
+- **`ED#E225.BCS`.** Two changes. A block is put on top of the script (`EXTEND_TOP`, `tob/baf/rivals_elara.baf`): it holds Elara's `ED#E2TobRom` talk counter while `IS#RivFreeze` is 1, with the same rollback as her own block that drops a ready talk when `ED#E2RomActive` is above 1. And her three `ED#E2TobRom` raise blocks are patched in place (the script is decompiled and compiled again) so that each also requires `IS#RivFreeze` 0; the install stops if it does not find exactly three. While the freeze is on, Elara's ToB romance does not advance.
+- **`AR6200.BCS`.** Isolde puts a block on top of the area script: if the choice is still open when the final battle begins, it sets `IS#RivChoice` 4, `ED#E2RomActive` 2, `IS#I2RomActive` 5, `IS#RivFreeze` 0 and `IS#RivTalk` 3, so both epilogues are the friendship variants.
+- **Dialogue files.** Banters and the choice talk are appended to `ED#E2B.DLG` (SoA banters), `ED#E25B.DLG` (ToB banters) and `ED#E25J.DLG` (Elara's ToB join file: her side of the choice talk and her farewell) with `CHAIN` and `EXTERN`. On EET these references are rewritten by `EET_end` like all others, so install before `EET_end`.
+
+Do not write `IS#I2RomActive` or any of the `IS#Riv*` globals from another mod. If your mod changes Elara's `ED#E2RomActive`, a value above 1 stops the rivalry.
