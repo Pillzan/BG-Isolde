@@ -141,7 +141,7 @@
 @7911 = ~Do you see what I did? I paid in advance for a pleasure that is four years off, the shop kept the coin, and the cheese will go on ripening whether I am there or not. The dairyman asked, very kindly, whether I would like a younger wheel in case I was "away". I said no. It is the first bet I have placed on my own future without hedging, and it is a cheese.~
 @7912 = ~Four years is nothing to me, and it is also longer than I have ever waited for anything I wanted. So tell me, <CHARNAME>: what would you buy that only ripens if you trust yourself to come back for it?~
 @7913 = ~A cask of something strong, for the day this is over.~
-@7914 = ~You have bought a cheese on credit against your own survival. It is the most reckless thing I have heard you do.~
+@7914 = ~You have paid in advance for a cheese against your own survival. It is the most reckless thing I have heard you do.~
 @7915 = ~Does the cheese get a say in who is allowed to eat it?~
 @7916 = ~Then you have given your future self an errand. It is the kindest thing one can do for a stranger. I shall expect to be told the vintage.~
 @7917 = ~(A startled laugh.) Reckless would have been two wheels. I was talked out of the second by a six-year-old with a stick, who said one cheese was a plan and two was a hoard. I have thought about that remark more than I would like.~
@@ -184,7 +184,7 @@
 @8004 = ~(He considers it, as he would a track.) A shelter should have two. One to come in by, and one to leave by in a hurry. That is how I was taught to build, and it is how I have lived.~
 @8005 = ~Then I shall give mine a second door, and keep a chair beside the first. I find the chair is the part I care about.~
 @8006 = ~A chair by a door is what a man sets out when he wants to be spoken to. (A pause.) Tell no one I asked about a window.~
-@8007 = ~I keep records for the dead, Valygar. They are very poor gossips, and so am I.~
+@8007 = ~I keep the secrets of the dead, Valygar. They are very poor gossips, and so am I.~
 
 // --- Stage 5, Aerie (Aerie opens): a list with two lines ---
 @8020 = ~Isolde? Um... may I ask you something small? I have been trying to write down what I want, and I only have two lines. "A sky I can see all of." And "a bed that stays where it is." It is such a short list. I think it is meant to be longer, and I do not know where the rest of it goes.~
@@ -199,11 +199,11 @@
 // Follows Elara banter 4 (@3360-@3369: "I'll keep a little back, for a stone";
 // "your coin, my chisel"). Nothing about her order or the hearing, so it holds
 // for a squire and for a fallen paladin. Not while both romances are active.
-@8100 = ~Elara. Hold out your hands, and do not ask what it is until they are full. (She sets a slab of grey stone, the size of a prayer book, into Elara's palms.) You kept a little back, for a stone. I took it, and bought the slab, and I have been cutting it in the evenings after the watch.~
-@8101 = ~(She tilts it toward the lamp and reads aloud, slowly.) "Known to Jergal. Remembered by two." (She looks up.) Two?~
-@8102 = ~You and I. I cut it before I asked, which was presumptuous. If you object, I will take a chisel to the second line and call it weather.~
-@8103 = ~Do not touch a letter of it. (Her voice is not quite steady.) I kept thinking I ought to find the names. A whole field of people, and not one name to give them. But you were right, there are none, and so this is simply true, and written plainly.~
-@8104 = ~True is the only thing a stone is good for. People will bring flowers and say too much; the stone must hold its tongue and keep to the facts. That one is short, which is the best thing I have ever said in granite.~
+@8100 = ~Elara. Hold out your hands, and do not ask what it is until they are full. (She sets a slab of grey stone, the size of a prayer book, into Elara's palms, and a small chisel on top of it.) You kept a little back, for a stone. I spent it on the slab, and I have cut the first line in the evenings after the watch. The rest is yours. You said you would cut the letters.~
+@8101 = ~(She tilts it toward the lamp and reads aloud, slowly.) "Known to Jergal." (Her thumb finds the bare stone beneath it.) There is room for a second line. I did say I would cut the letters. I had not thought what they would be.~
+@8102 = ~The first line is a fact, and facts are my trade. The second is whoever does the remembering, and that I will not put in a paladin's mouth. Take your time. The stone is patient, and so is the lamp.~
+@8103 = ~(Her voice is not quite steady.) I kept thinking I ought to find the names. A whole field of people, and not one name to give them. But there are none, and so the only true thing left to write is who remembers. (She cuts it there and then, slowly, with her tongue between her teeth, and reads it back.) "Remembered by two." (She looks up.) Two?~
+@8104 = ~You and I, unless you object, in which case take the chisel to it and call it weather. True is the only thing a stone is good for. People will bring flowers and say too much; the stone must hold its tongue and keep to the facts. That one is short, which is the best thing the two of us have ever said in granite.~
 @8105 = ~Where will it go? We cannot stand it up in a trench.~
 @8106 = ~At the head of the field, by the gate where the carts turn. A sexton there owes me a favour and a bad winter, and I intend to collect on both. Until then it rides in your pack, which is why I am giving it to you. Mine is full of gravedigging tools and ill temper.~
 @8107 = ~(She weighs it in both hands, then tucks it away as she would a sleeping child.) It is heavier than it looks.~
