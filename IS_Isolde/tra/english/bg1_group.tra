@@ -1,7 +1,8 @@
 // Isolde's eight newer talks with the player (IS#ISOLJ, bg1/dlg/talks_group.d). Text only.
 // Range @10000-@10199: talk n starts at @10000 + 20 * (n - 1): the opening line,
 // three replies (+1 to +3), three answers (+4 to +6) and the closing line (+7).
-// The flirt conversations that come later are in @10200-@10399.
+// The four flirt conversations (bg1/dlg/flirt_group.d) are in @10200-@10399:
+// conversation n starts at @10200 + 40 * (n - 1).
 
 // --- Talk B1: how she chooses a road ---
 @10000 = ~Do you know how I decide which road to take, when it is mine to decide? I look for the one that has been walked by people who came back. Fresh ruts, a cairn somebody restacked, a shrine with a flower on it that isn't yet brown. A road nobody tends is a road that has stopped expecting anyone. How do you choose?~
@@ -82,3 +83,43 @@
 @10145 = ~Because the visitors are the point. I spent my life making places for the living to stand. I would like one, in the end, where someone could come and be annoyed with me in comfort. It seems the least I could ask.~
 @10146 = ~(She laughs, a short, surprised sound, and covers her mouth.) Mind them. Right angles, and the spoil heap on the left. If you cannot manage it, find someone who can. I will know. I have excellent hearing for such things.~
 @10147 = ~Thank you. It is a strange thing to be easy about, but I find I am. Now, if you do not mind, I would like to think about something less permanent.~
+
+// --- Flirt F1: she lets the player walk her through a graveyard at night ---
+@10200 = ~(She has stopped at the lychgate. Past it the stones stand pale in the dark, and she does not go in.) <CHARNAME>, would you go first? I have walked through more graveyards than I can count, and in every one of them I was the one who knew the path. Tonight I find I would like to follow someone, as far as the far wall.~
+@10201 = ~I am not afraid. The dead and I are on excellent terms. It is only that nobody has ever led me through one, and I am curious what it is like. You need not say anything wise. Mind the roots, and let me keep a hand on your sleeve.~
+@10202 = ~(Offer your arm.) Stay close. I'll take you through.~
+@10203 = ~Of course. I'll go first and keep the lantern high.~
+@10204 = ~(She takes your arm after a moment, lightly, and then not so lightly.) It is quieter than I expected. I am always counting, you see: stones, names, years. I have not counted once since the gate.~
+@10205 = ~Do not hurry. I would like to be taken the long way round, past the yews. I have no wish to arrive anywhere just yet.~
+@10206 = ~(She follows two steps behind, her hand at your sleeve.) It is restful to be led by someone who minds the roots. Thank you for not making a ceremony of it.~
+@10207 = ~I shall remember the path. Not for the plot. Only because you chose it.~
+
+// --- Flirt F2: rain and a shared cloak ---
+@10240 = ~(The rain has come on hard. Isolde stands under a dripping tree with her black hood plastered to her hair, and has not mentioned it.) I have stood at gravesides in worse than this and thought nothing of it. It is odd that I notice tonight. <CHARNAME>, your cloak is the larger. Would you consider sharing it, purely as a matter of economy?~
+@10241 = ~Economy. Yes. A sensible arrangement between colleagues. I wish to be very clear that I am not shivering. It is the damp, which is a different matter entirely.~
+@10242 = ~(Lift the cloak.) Come here. There's room.~
+@10243 = ~(Hold out your cloak.) Take it. You need it more than I do.~
+@10244 = ~(She steps in under it, close enough that her shoulder touches yours, and holds very still.) Ah. That is considerably better. You are warm. I had not thought of you as warm. I meant that as an observation, and a compliment, and I will deny both.~
+@10245 = ~We shall walk like this until the rain stops. If anyone remarks on it, I will say it is a tradition of my order. It will be a lie, but a respectable one.~
+@10246 = ~(She takes the cloak, hesitates, then pulls it around her shoulders.) You are kind, and it is quite unbearable. I shall return it dry, with interest, and I do not mean money.~
+@10247 = ~Sit by the fire when we stop. Please. I do not enjoy being the only one who is looked after.~
+
+// --- Flirt F3: what do you see in someone who tends the dead? ---
+@10280 = ~May I ask you something, <CHARNAME>, and have an honest answer rather than a gallant one? I smell of lamp oil and turned earth. People step back when I take off my gloves. Someone who tends the dead is not, as a rule, what is hoped for.~
+@10281 = ~So. What do you see, when you look at me? I have been arranging the question for days, and I find I want to know more than I fear to.~
+@10282 = ~Someone who stays with people when it is hardest to stay.~
+@10283 = ~Someone I'm glad to have beside me. That is a good place to start.~
+@10284 = ~(She is silent for a long moment, and when she speaks it is quietly.) I have been told I am dutiful, and morbid, and clever. Nobody has said that. I think I shall keep it. I will not know where to put it, but I shall keep it.~
+@10285 = ~You need not have said any more. I only wished to hear it said by someone who knows what I do, and has seen it, and has not looked away.~
+@10286 = ~(She nods slowly.) A good place to start. Yes. I can be content with a start. I have spent my life at the end of things. It is a pleasant change to be somewhere near the beginning.~
+@10287 = ~I asked for honesty and you have been honest and kind in the same breath. It is a rare combination. I will try to be worth it.~
+
+// --- Flirt F4: after the peak, a promise about Athkatla ---
+@10320 = ~(She is looking at nothing, in the way she does when she is reading a page only she can see.) I have been thinking about Athkatla, <CHARNAME>. There is a graveyard there, in the district that bears its name, with a bench beside the grave I keep. I have sat on it more often than is wise.~
+@10321 = ~If we are ever parted, and the road goes south, I will be on that bench at dusk. Every evening, until somebody comes. I am punctual. I am told it is a flaw. I wanted you to know where to look.~
+@10322 = ~I'll find you there.~
+@10323 = ~Then we'd better not get parted.~
+@10324 = ~(She nods once, gravely, as if signing something.) Good. Then it is written down, and the page is not struck out. I shall bring a second cup.~
+@10325 = ~Do not be late. The dead are very patient. I have been learning from them, and I am still not as good at it.~
+@10326 = ~(A short, surprised laugh.) A very sensible answer. You have always had a way of mending a thing with a single clause. Very well. No parting, then. But the bench will be there regardless.~
+@10327 = ~I find that I feel lighter for having said it. It is a strange thing to carry a place around in the head. It is better to hand it to someone.~

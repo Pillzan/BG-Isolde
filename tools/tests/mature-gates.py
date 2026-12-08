@@ -39,7 +39,7 @@ def blocks(script):
 
 def openings(dialogue):
     return {m['id']: m for m in re.finditer(
-        r'^IF (?:WEIGHT #-?\d+ )?~(?P<trigger>.*?)~ THEN BEGIN (?P<id>\d+)\b(?P<body>.*?)^END\b',
+        r'^IF (?:WEIGHT #-?\d+ [^~]*)?~(?P<trigger>.*?)~ THEN BEGIN (?P<id>\d+)\b(?P<body>.*?)^END\b',
         dialogue, re.M | re.S)}
 
 

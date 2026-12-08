@@ -40,6 +40,10 @@ OUTER_SET    is_talk_delay   = 2700
 // is short, so this is much shorter than is_talk_delay. 600 = 10 minutes.
 OUTER_SET    is_talk9_delay  = 600
 
+// Real-time seconds between her four flirt conversations with the player
+// (bg1/dlg/flirt_group.d), on their own timer beside the talks. 3600 = 1 hour.
+OUTER_SET    is_flirt_delay  = 3600
+
 // Real-time seconds between her banters with Elara Dawnshield. 1800 = 30 min.
 OUTER_SET    is_banter_delay = 1800
 

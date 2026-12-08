@@ -246,7 +246,7 @@ else:
         bad.append("BGEE.LUA has no createQuest for 'The Body Trade' (strref %d)" % title)
     lua_e = {int(r) for r in re.findall(r'createEntry\s*\(\s*%d\s*,\s*-?\d+\s*,\s*(\d+)' % title, t)}
     isolj_t = open(os.path.join(out, "IS#ISOLJ.d"), encoding="latin1").read()
-    m9 = re.search(r'^IF ~[^~]*Global\("IS#BTTalk","GLOBAL",9\)[^~]*~ THEN BEGIN \d+.*?^END', isolj_t, re.S | re.M)
+    m9 = re.search(r'^IF (?:WEIGHT #-?\d+ (?:/\*.*?\*/\s*)?)?~[^~]*Global\("IS#BTTalk","GLOBAL",9\)[^~]*~ THEN BEGIN \d+.*?^END', isolj_t, re.S | re.M)
     j9 = {int(r) for r in re.findall(r'SOLVED_JOURNAL #(\d+)', m9.group(0))} if m9 else set()
     if not j9:
         bad.append("IS#ISOLJ's IS#BTTalk 9 state writes no journal entry")
@@ -271,7 +271,7 @@ def fail(msg): bad.append(msg)
 
 blocks = re.findall(r'^IF\n(.*?)^THEN\n(.*?)^END', baf, re.S | re.M)
 def states(text):
-    return re.findall(r'^IF (?:WEIGHT #-?\d+ )?~(.*?)~ THEN BEGIN (\d+).*?\n(.*?)^END', text, re.S | re.M)
+    return re.findall(r'^IF (?:WEIGHT #-?\d+ (?:/\*.*?\*/\s*)?)?~(.*?)~ THEN BEGIN (\d+).*?\n(.*?)^END', text, re.S | re.M)
 def trans(body):
     return re.findall(r'^  IF ~.*?(?=^  IF ~|\Z)', body, re.S | re.M)
 def entry(text, trig):
@@ -603,7 +603,7 @@ low = lambda s: s.lower()
 blocks = re.findall(r'^IF\n(.*?)^THEN\n(.*?)^END', baf, re.S | re.M)
 def bcs_blocks(text): return re.findall(r'^IF\n(.*?)^THEN\n(.*?)^END', text, re.S | re.M)
 def states(text):
-    return re.findall(r'^IF (?:WEIGHT #-?\d+ )?~(.*?)~ THEN BEGIN (\d+).*?\n(.*?)^END', text, re.S | re.M)
+    return re.findall(r'^IF (?:WEIGHT #-?\d+ (?:/\*.*?\*/\s*)?)?~(.*?)~ THEN BEGIN (\d+).*?\n(.*?)^END', text, re.S | re.M)
 def trans(body):
     return re.findall(r'^  IF ~.*?(?=^  IF ~|\Z)', body, re.S | re.M)
 nocomm = lambda x: re.sub(r'/\*.*?\*/', '', x, flags=re.S)

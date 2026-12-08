@@ -58,7 +58,7 @@ def read(path):
 def openings(text):
     """{n: [(trigger, body)]} for the states whose trigger reads IS#I2BRival n."""
     res = {}
-    for trig, body in re.findall(r"^IF (?:WEIGHT #-?\d+ )?~([^~]*)~ THEN BEGIN \d+[^\n]*\n(.*?)^END", text, re.M | re.S):
+    for trig, body in re.findall(r"^IF (?:WEIGHT #-?\d+ (?:/\*.*?\*/\s*)?)?~([^~]*)~ THEN BEGIN \d+[^\n]*\n(.*?)^END", text, re.M | re.S):
         m = re.search(r'Global\("IS#I2BRival","GLOBAL",(\d+)\)', trig)
         if m:
             res.setdefault(int(m.group(1)), []).append((trig, body))
@@ -212,7 +212,7 @@ def check_baf_tob(isolde_path, elara_path):
 def states(text):
     """{number: (trigger, [(cond, is_reply, do, target)])} of a decompiled dialogue."""
     res = {}
-    for trig, num, body in re.findall(r"^IF (?:WEIGHT #-?\d+ )?~([^~]*)~ THEN BEGIN (\d+)[^\n]*\n(.*?)^END", text, re.M | re.S):
+    for trig, num, body in re.findall(r"^IF (?:WEIGHT #-?\d+ (?:/\*.*?\*/\s*)?)?~([^~]*)~ THEN BEGIN (\d+)[^\n]*\n(.*?)^END", text, re.M | re.S):
         trs = []
         for cond, rest in re.findall(r"^  IF ~([^~]*)~ THEN(.*?)(?=^  IF ~|\Z)", body, re.M | re.S):
             do = re.search(r"DO ~([^~]*)~", rest, re.S)
@@ -306,7 +306,7 @@ def check_dlg_tob(is_path, ed_path, is_name, ed_name, baf_path=None):
 def check_banter_tob(is_path, ed_path):
     files = {"IS": read(is_path), "ED": read(ed_path)}
     partner = {"IS": r'IsValidForPartyDialogue\("(?:ED#E2|ED#ELARA)"\)', "ED": r'IsValidForPartyDialogue\("(?:IS#I2|IS#ISOL)"\)'}
-    st = {k: [(t, b) for t, b in re.findall(r"^IF (?:WEIGHT #-?\d+ )?~([^~]*)~ THEN BEGIN \d+[^\n]*\n(.*?)^END", v, re.M | re.S)] for k, v in files.items()}
+    st = {k: [(t, b) for t, b in re.findall(r"^IF (?:WEIGHT #-?\d+ (?:/\*.*?\*/\s*)?)?~([^~]*)~ THEN BEGIN \d+[^\n]*\n(.*?)^END", v, re.M | re.S)] for k, v in files.items()}
     def first_do(body):
         m = re.search(r"DO ~(.*?)~", body, re.S)
         return m.group(1) if m else ""

@@ -349,8 +349,8 @@ def lacks(trig, conds):
 
 # The newer talks' start block (IS#TalkB) waits while talk 9 is ready, so it names
 # IS#Talk9 too (as !Global), but it is not a talk 9 block (group-gate.py checks
-# it). A block that sets IS#Talk9 or starts on it is one, whatever else it names.
-blocks = [b for b in re.findall(r"^IF\n(.*?)^END", baf, re.M | re.S) if "IS#Talk9" in b and not ("IS#TalkB" in b and 'SetGlobal("IS#Talk9"' not in b and not re.search(r'(?<!!)Global\("IS#Talk9","GLOBAL",1\)', b))]
+# it); the flirt blocks (IS#FlirtTalk, IS#F4Started) name IS#Talk9 and IS#FlirtEnd likewise. A block that sets IS#Talk9 or starts on it is one, whatever else it names.
+blocks = [b for b in re.findall(r"^IF\n(.*?)^END", baf, re.M | re.S) if "IS#Talk9" in b and not (("IS#TalkB" in b or "IS#FlirtTalk" in b or "IS#F4Started" in b) and 'SetGlobal("IS#Talk9"' not in b and not re.search(r'(?<!!)Global\("IS#Talk9","GLOBAL",1\)', b))]
 if not any('SetGlobal("IS#Talk9","GLOBAL",1)' in b for b in blocks):
     bad.append("no script block makes talk 9 ready")
 if not any("StartDialog" in b for b in blocks):
@@ -360,7 +360,7 @@ for b in blocks:
     if miss:
         bad.append("a talk 9 script block lacks %s" % ", ".join(miss))
 # Only the SoD follow-up block (CHAPTER above 7) reads IS#FlirtEnd.
-if any("IS#FlirtEnd" in b and 'GlobalGT("CHAPTER","GLOBAL",7)' not in b
+if any("IS#FlirtEnd" in b and "IS#FlirtTalk" not in b and "IS#F4Started" not in b and 'GlobalGT("CHAPTER","GLOBAL",7)' not in b
        for b in re.findall(r"^IF\n(.*?)^END", baf, re.M | re.S)) or 'SetGlobal("IS#FlirtEnd"' in baf:
     bad.append("a BG1 block of the override script names IS#FlirtEnd")
 

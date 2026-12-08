@@ -8,6 +8,8 @@
 //   IS#TalkTimer  real-time delay between talks (%is_talk_delay% s)
 //   IS#TalkB      her eight newer talks (bg1/dlg/talks_group.d), same timer,
 //                 scheduled below the old raise blocks
+//   IS#FlirtTalk  her four flirt conversations (bg1/dlg/flirt_group.d), own
+//                 timer IS#FTimer, raised when no talk is ready
 //   IS#Arc        life-arc counter (DEVELOPMENT.md): stage 1 (BG1) starts at
 //                 0 and needs no floor; the floors are 10 (SoD area scripts,
 //                 bg1/baf/sod_move.baf), 20, 30, 40 (IS#I2) and 50 (IS#I225)
@@ -370,6 +372,191 @@ THEN
     IncrementGlobal("IS#TalkB","GLOBAL",2)
 END
 
+// Her four flirt conversations (bg1/dlg/flirt_group.d, text bg1_group.tra):
+//
+//   IS#FlirtTalk  even = waiting, odd = ready (F n is 2n-1), 8 = all done
+//   IS#FTimer     real-time delay between them (%is_flirt_delay% s), started on
+//                 her first pass in the party with IS#Flirt 1 or more
+//                 (IS#FTimerStarted)
+//   IS#F4Started  F4's own delay after talk 9 (%is_talk9_delay% s on the same
+//                 timer)
+//
+// F1-F3 need IS#Flirt 1+ / 2+ / 3+ and CHAPTER above 1 / 2 / 4, and talk 9 not
+// yet played with IS#FlirtEnd 0. The F1-F3 raise blocks also need IS#Talk9 0
+// (not ready), or the settle block would drop a raised one. F4 needs talk 9
+// played (IS#Talk9 2), the peak confirmed (IS#FlirtEnd 1) and CHAPTER 7. A
+// flirt conversation is raised only when no ordinary talk is ready: IS#Talk
+// and IS#TalkB are both even. They come after the B raise blocks above, and
+// the start block comes after the talks' start blocks at the end of the
+// script, so a ready talk always goes first.
+
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  GlobalGT("IS#Flirt","GLOBAL",0)
+  Global("IS#FTimerStarted","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#FTimerStarted","GLOBAL",1)
+    RealSetGlobalTimer("IS#FTimer","GLOBAL",%is_flirt_delay%)
+END
+
+// Talk 9 has been played: a flirt conversation F1-F3 that never started can
+// no longer play (its gates close with talk 9), so the counter moves on to F4.
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  Global("IS#Talk9","GLOBAL",2)
+  GlobalLT("IS#FlirtTalk","GLOBAL",6)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#FlirtTalk","GLOBAL",6)
+END
+
+// F4 comes a while after the peak, not in the same breath.
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  Global("CHAPTER","GLOBAL",7)
+  Global("IS#Talk9","GLOBAL",2)
+  Global("IS#FlirtEnd","GLOBAL",1)
+  Global("IS#F4Started","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#F4Started","GLOBAL",1)
+    RealSetGlobalTimer("IS#FTimer","GLOBAL",%is_talk9_delay%)
+END
+
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  RealGlobalTimerExpired("IS#FTimer","GLOBAL")
+  GlobalGT("IS#Flirt","GLOBAL",0)
+  GlobalGT("CHAPTER","GLOBAL",1)
+  GlobalLT("IS#Talk9","GLOBAL",2)
+  Global("IS#Talk9","GLOBAL",0)
+  Global("IS#FlirtEnd","GLOBAL",0)
+  Global("IS#FlirtTalk","GLOBAL",0)
+  !Global("IS#Talk","GLOBAL",1)
+  !Global("IS#Talk","GLOBAL",3)
+  !Global("IS#Talk","GLOBAL",5)
+  !Global("IS#Talk","GLOBAL",7)
+  !Global("IS#Talk","GLOBAL",9)
+  !Global("IS#Talk","GLOBAL",11)
+  !Global("IS#Talk","GLOBAL",13)
+  !Global("IS#Talk","GLOBAL",15)
+  !Global("IS#TalkB","GLOBAL",1)
+  !Global("IS#TalkB","GLOBAL",3)
+  !Global("IS#TalkB","GLOBAL",5)
+  !Global("IS#TalkB","GLOBAL",7)
+  !Global("IS#TalkB","GLOBAL",9)
+  !Global("IS#TalkB","GLOBAL",11)
+  !Global("IS#TalkB","GLOBAL",13)
+  !Global("IS#TalkB","GLOBAL",15)
+THEN
+  RESPONSE #100
+    IncrementGlobal("IS#FlirtTalk","GLOBAL",1)
+END
+
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  RealGlobalTimerExpired("IS#FTimer","GLOBAL")
+  GlobalGT("IS#Flirt","GLOBAL",1)
+  GlobalGT("CHAPTER","GLOBAL",2)
+  GlobalLT("IS#Talk9","GLOBAL",2)
+  Global("IS#Talk9","GLOBAL",0)
+  Global("IS#FlirtEnd","GLOBAL",0)
+  Global("IS#FlirtTalk","GLOBAL",2)
+  !Global("IS#Talk","GLOBAL",1)
+  !Global("IS#Talk","GLOBAL",3)
+  !Global("IS#Talk","GLOBAL",5)
+  !Global("IS#Talk","GLOBAL",7)
+  !Global("IS#Talk","GLOBAL",9)
+  !Global("IS#Talk","GLOBAL",11)
+  !Global("IS#Talk","GLOBAL",13)
+  !Global("IS#Talk","GLOBAL",15)
+  !Global("IS#TalkB","GLOBAL",1)
+  !Global("IS#TalkB","GLOBAL",3)
+  !Global("IS#TalkB","GLOBAL",5)
+  !Global("IS#TalkB","GLOBAL",7)
+  !Global("IS#TalkB","GLOBAL",9)
+  !Global("IS#TalkB","GLOBAL",11)
+  !Global("IS#TalkB","GLOBAL",13)
+  !Global("IS#TalkB","GLOBAL",15)
+THEN
+  RESPONSE #100
+    IncrementGlobal("IS#FlirtTalk","GLOBAL",1)
+END
+
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  RealGlobalTimerExpired("IS#FTimer","GLOBAL")
+  GlobalGT("IS#Flirt","GLOBAL",2)
+  GlobalGT("CHAPTER","GLOBAL",4)
+  GlobalLT("IS#Talk9","GLOBAL",2)
+  Global("IS#Talk9","GLOBAL",0)
+  Global("IS#FlirtEnd","GLOBAL",0)
+  Global("IS#FlirtTalk","GLOBAL",4)
+  !Global("IS#Talk","GLOBAL",1)
+  !Global("IS#Talk","GLOBAL",3)
+  !Global("IS#Talk","GLOBAL",5)
+  !Global("IS#Talk","GLOBAL",7)
+  !Global("IS#Talk","GLOBAL",9)
+  !Global("IS#Talk","GLOBAL",11)
+  !Global("IS#Talk","GLOBAL",13)
+  !Global("IS#Talk","GLOBAL",15)
+  !Global("IS#TalkB","GLOBAL",1)
+  !Global("IS#TalkB","GLOBAL",3)
+  !Global("IS#TalkB","GLOBAL",5)
+  !Global("IS#TalkB","GLOBAL",7)
+  !Global("IS#TalkB","GLOBAL",9)
+  !Global("IS#TalkB","GLOBAL",11)
+  !Global("IS#TalkB","GLOBAL",13)
+  !Global("IS#TalkB","GLOBAL",15)
+THEN
+  RESPONSE #100
+    IncrementGlobal("IS#FlirtTalk","GLOBAL",1)
+END
+
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  RealGlobalTimerExpired("IS#FTimer","GLOBAL")
+  Global("CHAPTER","GLOBAL",7)
+  Global("IS#Talk9","GLOBAL",2)
+  Global("IS#FlirtEnd","GLOBAL",1)
+  Global("IS#F4Started","GLOBAL",1)
+  Global("IS#FlirtTalk","GLOBAL",6)
+  !Global("IS#Talk","GLOBAL",1)
+  !Global("IS#Talk","GLOBAL",3)
+  !Global("IS#Talk","GLOBAL",5)
+  !Global("IS#Talk","GLOBAL",7)
+  !Global("IS#Talk","GLOBAL",9)
+  !Global("IS#Talk","GLOBAL",11)
+  !Global("IS#Talk","GLOBAL",13)
+  !Global("IS#Talk","GLOBAL",15)
+  !Global("IS#TalkB","GLOBAL",1)
+  !Global("IS#TalkB","GLOBAL",3)
+  !Global("IS#TalkB","GLOBAL",5)
+  !Global("IS#TalkB","GLOBAL",7)
+  !Global("IS#TalkB","GLOBAL",9)
+  !Global("IS#TalkB","GLOBAL",11)
+  !Global("IS#TalkB","GLOBAL",13)
+  !Global("IS#TalkB","GLOBAL",15)
+THEN
+  RESPONSE #100
+    IncrementGlobal("IS#FlirtTalk","GLOBAL",1)
+END
+
 // Talk 9 (bg1/dlg/talk9.d): her answer to the Bhaal reveal, and the peak of the
 // flirt track. Chapter 7 only, whatever the other talks are at. It has its own
 // timer (IS#Talk9Timer, %is_talk9_delay% s) that starts on her first pass in
@@ -457,6 +644,27 @@ IF
     Global("IS#TalkB","GLOBAL",11)
     Global("IS#TalkB","GLOBAL",13)
     Global("IS#TalkB","GLOBAL",15)
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  CombatCounter(0)
+  !See([ENEMY])
+THEN
+  RESPONSE #100
+    StartDialogueNoSet(Player1)
+END
+
+// A flirt conversation (IS#FlirtTalk) is ready: start it once it is safe
+// to talk. Talk 9 and every ordinary talk go first (the start blocks above).
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  !Global("IS#Talk9","GLOBAL",1)
+  OR(4)
+    Global("IS#FlirtTalk","GLOBAL",1)
+    Global("IS#FlirtTalk","GLOBAL",3)
+    Global("IS#FlirtTalk","GLOBAL",5)
+    Global("IS#FlirtTalk","GLOBAL",7)
   IsValidForPartyDialogue(Myself)
   IsValidForPartyDialogue(Player1)
   CombatCounter(0)
