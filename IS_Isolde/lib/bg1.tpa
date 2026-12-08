@@ -100,6 +100,35 @@ END
 // "The Body Trade", her BG1 prequest: needs IS#ISOLJ and IS#ISOL.BCS above.
 INCLUDE ~IS_Isolde/lib/bodytrade.tpa~
 
+// The eight story scenes with Elara (bg1/dlg/story.d, text bg1_group.tra
+// @10500-@10799) and their raise, drop and start blocks (bg1/baf/story.baf,
+// on top of IS#ISOL.BCS, above the Body Trade blocks and the talks). Only if
+// Elara's join file is there: her lines are CHAINed into ED#ELARJ, and without
+// her nothing is raised that could never play. Macros of story.baf:
+//   is_story_raise  both of them in the party, Evelyn not (her mod has its own
+//                   build of the scenes), both BG1 gates
+//   is_story_safe   the same, and both able to take part in a dialogue, no
+//                   combat, no enemy in sight, and no talk 9 ready (talk 9
+//                   first; EM#Talk9 and ED#ElaraTalk9 are the other mods')
+OUTER_SPRINT is_story_raise ~InParty(Myself)
+InParty("%is_elara_dv%")
+!InParty("EM#EVELY")
+GlobalLT("CHAPTER","GLOBAL",8)
+Global("SOD_fromimport","GLOBAL",0)~
+OUTER_SPRINT is_story_safe ~%is_story_raise%
+IsValidForPartyDialogue(Myself)
+IsValidForPartyDialogue("%is_elara_dv%")
+IsValidForPartyDialogue(Player1)
+CombatCounter(0)
+!See([ENEMY])
+!Global("ED#ElaraTalk9","GLOBAL",1)
+!Global("IS#Talk9","GLOBAL",1)
+!Global("EM#Talk9","GLOBAL",1)~
+ACTION_IF (FILE_EXISTS_IN_GAME ~ED#ELARJ.DLG~) BEGIN
+  EXTEND_TOP ~IS#ISOL.BCS~ ~IS_Isolde/bg1/baf/story.baf~ EVALUATE_BUFFER
+  COMPILE EVALUATE_BUFFER ~IS_Isolde/bg1/dlg/story.d~
+END
+
 // -----------------------------------------------------------------------------
 // Voice: look up the column of %is_voice% in CHARSND.2DA, which maps each
 // player voice to its vanilla strrefs by soundset slot (row label = slot).

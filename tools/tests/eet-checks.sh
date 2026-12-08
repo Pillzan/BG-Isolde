@@ -236,6 +236,8 @@ gate_flirt "$O/$J1.d"
 gate_talk9 "$O/IS#ISOL.baf" "$O/$J1.d"
 # Her eight new talks with the player (IS#TalkB, bg1/dlg/talks_group.d).
 python3 -I "$REPO_DIR/tools/tests/group-gate.py" "$O" "$J1" || FAILED=1
+# The eight story scenes with Elara (IS#Story, bg1/dlg/story.d); BG1 areas are BG<nnnn>.
+python3 -I "$REPO_DIR/tools/tests/story-gate.py" "$O" "$J1" BG || FAILED=1
 gate_destroy "$O/IS#ISOL.baf"
 gate_banters 12 "$O/IS#ISOLB.d" "$O/BIMOEN.d" "$O/BXZAR.d" "$O/BJAHEI.d" "$O/BVICON.d" "$O/ED#ELARB.d"
 gate_elara_bt "$O/IS#BTLDR.d" "$O/$J1.d"

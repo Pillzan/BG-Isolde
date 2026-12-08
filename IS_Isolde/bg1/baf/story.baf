@@ -1,0 +1,349 @@
+// The eight story scenes with Elara Dawnshield, Isolde's build (bg1/dlg/story.d).
+// Added to the TOP of IS#ISOL.BCS (EXTEND_TOP) by lib/bg1.tpa, compiled with
+// EVALUATE_BUFFER, only when ED#ELARJ.DLG exists (Elara's mod is installed).
+// Text: bg1_group.tra @10500-@10799.
+//
+//   IS#Story1-8   0 not yet, 1 ready, 2 played, 3 dropped (read by the Evelyn
+//                 build, EM#Story1-8, so each scene plays once)
+//
+// 1 the Nashkel mines (CHAPTER 3), 2 Tazok's letters (4), 3 the Cloakwood mine
+// (5), 4 first time in Baldur's Gate (CHAPTER above 4, city areas), 5 the arrest
+// in Candlekeep (6, once Tethtoril has sent the party into the catacombs),
+// 6 the Bhaal reveal (7, after the talk 9 of everyone in the party), 7 Sarevok
+// unmasked in the palace (SarevokBehavior above 0), 8 the Undercity
+// (EnteredElderCity 1).
+//
+// Rules:
+//  - A scene is raised only while Isolde and Elara are in the party, Evelyn is
+//    not, the scene is 0, the Evelyn build has not played it, and no earlier
+//    scene of this build is ready (so 6, 7 and 8 come in order).
+//  - A scene starts only when both can take part in a dialogue, nothing is
+//    going on (no combat, no enemy in sight) and no talk 9 is ready (talk 9
+//    first). Starting it is StartDialogueNoSet(Player1); the first transition
+//    of the dialogue sets IS#Story<n> 2.
+//  - Scenes 1-5 are dropped (3) once the chapter is past them; every scene is
+//    dropped when the Evelyn build played it first (both were ready at once),
+//    or a ready scene nobody can play would keep the later ones from being
+//    raised. Scenes 6-8 never drop on the chapter: the BG1 gates end them.
+//  - Every block carries CHAPTER below 8 and SOD_fromimport 0 where it raises
+//    or starts a scene: BG1 content closes after chapter 7.
+//  - A script pass runs one block, so the raise blocks need no priority.
+
+// --- Raise ---
+
+// 1: the Nashkel mines
+IF
+  %is_story_raise%
+  Global("IS#Story1","GLOBAL",0)
+  !Global("EM#Story1","GLOBAL",2)
+  Global("CHAPTER","GLOBAL",3)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#Story1","GLOBAL",1)
+END
+
+// 2: Tazok's letters
+IF
+  %is_story_raise%
+  Global("IS#Story2","GLOBAL",0)
+  !Global("EM#Story2","GLOBAL",2)
+  !Global("IS#Story1","GLOBAL",1)
+  Global("CHAPTER","GLOBAL",4)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#Story2","GLOBAL",1)
+END
+
+// 3: the Cloakwood mine
+IF
+  %is_story_raise%
+  Global("IS#Story3","GLOBAL",0)
+  !Global("EM#Story3","GLOBAL",2)
+  !Global("IS#Story1","GLOBAL",1)
+  !Global("IS#Story2","GLOBAL",1)
+  Global("CHAPTER","GLOBAL",5)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#Story3","GLOBAL",1)
+END
+
+// 4: first time in Baldur's Gate
+IF
+  %is_story_raise%
+  Global("IS#Story4","GLOBAL",0)
+  !Global("EM#Story4","GLOBAL",2)
+  !Global("IS#Story1","GLOBAL",1)
+  !Global("IS#Story2","GLOBAL",1)
+  !Global("IS#Story3","GLOBAL",1)
+  GlobalGT("CHAPTER","GLOBAL",4)
+  OR(8)
+    AreaCheck("%is_ar%0100")
+    AreaCheck("%is_ar%0200")
+    AreaCheck("%is_ar%0300")
+    AreaCheck("%is_ar%0600")
+    AreaCheck("%is_ar%0700")
+    AreaCheck("%is_ar%0800")
+    AreaCheck("%is_ar%1100")
+    AreaCheck("%is_ar%1300")
+THEN
+  RESPONSE #100
+    SetGlobal("IS#Story4","GLOBAL",1)
+END
+
+// 5: the arrest in Candlekeep
+IF
+  %is_story_raise%
+  Global("IS#Story5","GLOBAL",0)
+  !Global("EM#Story5","GLOBAL",2)
+  !Global("IS#Story1","GLOBAL",1)
+  !Global("IS#Story2","GLOBAL",1)
+  !Global("IS#Story3","GLOBAL",1)
+  !Global("IS#Story4","GLOBAL",1)
+  Global("CHAPTER","GLOBAL",6)
+  GlobalGT("Teth","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#Story5","GLOBAL",1)
+END
+
+// 6: the Bhaal reveal
+IF
+  %is_story_raise%
+  Global("IS#Story6","GLOBAL",0)
+  !Global("EM#Story6","GLOBAL",2)
+  !Global("IS#Story1","GLOBAL",1)
+  !Global("IS#Story2","GLOBAL",1)
+  !Global("IS#Story3","GLOBAL",1)
+  !Global("IS#Story4","GLOBAL",1)
+  !Global("IS#Story5","GLOBAL",1)
+  Global("CHAPTER","GLOBAL",7)
+  OR(2)
+    !InParty("%is_elara_dv%")
+    Global("ED#ElaraTalk9","GLOBAL",2)
+  OR(2)
+    !InParty("IS#ISOL")
+    Global("IS#Talk9","GLOBAL",2)
+  OR(2)
+    !InParty("EM#EVELY")
+    Global("EM#Talk9","GLOBAL",2)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#Story6","GLOBAL",1)
+END
+
+// 7: Sarevok unmasked
+IF
+  %is_story_raise%
+  Global("IS#Story7","GLOBAL",0)
+  !Global("EM#Story7","GLOBAL",2)
+  !Global("IS#Story1","GLOBAL",1)
+  !Global("IS#Story2","GLOBAL",1)
+  !Global("IS#Story3","GLOBAL",1)
+  !Global("IS#Story4","GLOBAL",1)
+  !Global("IS#Story5","GLOBAL",1)
+  !Global("IS#Story6","GLOBAL",1)
+  GlobalGT("SarevokBehavior","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#Story7","GLOBAL",1)
+END
+
+// 8: before the last fight
+IF
+  %is_story_raise%
+  Global("IS#Story8","GLOBAL",0)
+  !Global("EM#Story8","GLOBAL",2)
+  !Global("IS#Story1","GLOBAL",1)
+  !Global("IS#Story2","GLOBAL",1)
+  !Global("IS#Story3","GLOBAL",1)
+  !Global("IS#Story4","GLOBAL",1)
+  !Global("IS#Story5","GLOBAL",1)
+  !Global("IS#Story6","GLOBAL",1)
+  !Global("IS#Story7","GLOBAL",1)
+  Global("EnteredElderCity","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#Story8","GLOBAL",1)
+END
+
+// --- Drop: the chapter is past the scene (1-5) ---
+
+IF
+  Global("IS#Story1","GLOBAL",1)
+  GlobalGT("CHAPTER","GLOBAL",3)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#Story1","GLOBAL",3)
+END
+
+IF
+  Global("IS#Story2","GLOBAL",1)
+  GlobalGT("CHAPTER","GLOBAL",4)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#Story2","GLOBAL",3)
+END
+
+IF
+  Global("IS#Story3","GLOBAL",1)
+  GlobalGT("CHAPTER","GLOBAL",5)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#Story3","GLOBAL",3)
+END
+
+IF
+  Global("IS#Story4","GLOBAL",1)
+  GlobalGT("CHAPTER","GLOBAL",5)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#Story4","GLOBAL",3)
+END
+
+IF
+  Global("IS#Story5","GLOBAL",1)
+  GlobalGT("CHAPTER","GLOBAL",6)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#Story5","GLOBAL",3)
+END
+
+// --- Drop: the Evelyn build played it first (EM#Story<n> 2) ---
+
+IF
+  Global("IS#Story1","GLOBAL",1)
+  Global("EM#Story1","GLOBAL",2)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#Story1","GLOBAL",3)
+END
+
+IF
+  Global("IS#Story2","GLOBAL",1)
+  Global("EM#Story2","GLOBAL",2)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#Story2","GLOBAL",3)
+END
+
+IF
+  Global("IS#Story3","GLOBAL",1)
+  Global("EM#Story3","GLOBAL",2)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#Story3","GLOBAL",3)
+END
+
+IF
+  Global("IS#Story4","GLOBAL",1)
+  Global("EM#Story4","GLOBAL",2)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#Story4","GLOBAL",3)
+END
+
+IF
+  Global("IS#Story5","GLOBAL",1)
+  Global("EM#Story5","GLOBAL",2)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#Story5","GLOBAL",3)
+END
+
+IF
+  Global("IS#Story6","GLOBAL",1)
+  Global("EM#Story6","GLOBAL",2)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#Story6","GLOBAL",3)
+END
+
+IF
+  Global("IS#Story7","GLOBAL",1)
+  Global("EM#Story7","GLOBAL",2)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#Story7","GLOBAL",3)
+END
+
+IF
+  Global("IS#Story8","GLOBAL",1)
+  Global("EM#Story8","GLOBAL",2)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#Story8","GLOBAL",3)
+END
+
+// --- Start: the dialogue is a state of IS#ISOLJ (bg1/dlg/story.d) ---
+
+IF
+  %is_story_safe%
+  Global("IS#Story1","GLOBAL",1)
+  !Global("EM#Story1","GLOBAL",2)
+THEN
+  RESPONSE #100
+    StartDialogueNoSet(Player1)
+END
+
+IF
+  %is_story_safe%
+  Global("IS#Story2","GLOBAL",1)
+  !Global("EM#Story2","GLOBAL",2)
+THEN
+  RESPONSE #100
+    StartDialogueNoSet(Player1)
+END
+
+IF
+  %is_story_safe%
+  Global("IS#Story3","GLOBAL",1)
+  !Global("EM#Story3","GLOBAL",2)
+THEN
+  RESPONSE #100
+    StartDialogueNoSet(Player1)
+END
+
+IF
+  %is_story_safe%
+  Global("IS#Story4","GLOBAL",1)
+  !Global("EM#Story4","GLOBAL",2)
+THEN
+  RESPONSE #100
+    StartDialogueNoSet(Player1)
+END
+
+IF
+  %is_story_safe%
+  Global("IS#Story5","GLOBAL",1)
+  !Global("EM#Story5","GLOBAL",2)
+THEN
+  RESPONSE #100
+    StartDialogueNoSet(Player1)
+END
+
+IF
+  %is_story_safe%
+  Global("IS#Story6","GLOBAL",1)
+  !Global("EM#Story6","GLOBAL",2)
+THEN
+  RESPONSE #100
+    StartDialogueNoSet(Player1)
+END
+
+IF
+  %is_story_safe%
+  Global("IS#Story7","GLOBAL",1)
+  !Global("EM#Story7","GLOBAL",2)
+THEN
+  RESPONSE #100
+    StartDialogueNoSet(Player1)
+END
+
+IF
+  %is_story_safe%
+  Global("IS#Story8","GLOBAL",1)
+  !Global("EM#Story8","GLOBAL",2)
+THEN
+  RESPONSE #100
+    StartDialogueNoSet(Player1)
+END

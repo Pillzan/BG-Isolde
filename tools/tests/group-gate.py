@@ -252,8 +252,8 @@ else:
     if len(defined) != len(set(defined)):
         fail("talkb_text: bg1_group.tra defines a number twice")
     text = [x for x in defined if 10000 <= x <= 10199]
-    if any(x for x in defined if 10000 <= x <= 10799 and not (10000 <= x <= 10499)):
-        fail("talkb_text: bg1_group.tra holds Isolde numbers outside @10000-@10499 (talks @10000-@10199, flirt conversations @10200-@10399, Elara banters @10400-@10499)")
+    if any(x for x in defined if x > 10799):
+        fail("talkb_text: bg1_group.tra holds numbers above @10799 (talks @10000-@10199, flirt conversations @10200-@10399, Elara banters @10400-@10499, story scenes @10500-@10799)")
     used = sorted({int(x) for x in re.findall(r"@(\d+)", re.sub(r"//[^\n]*", "", src))})
     for x in used:
         if x not in defined:

@@ -184,3 +184,146 @@
 @10456 = ~It is the only name worth blushing at on this stretch of road. Now that we are friends, I propose we tease each other mercilessly, and kindly.~
 @10457 = ~Agreed. Nothing is being decided at a campfire, and no one is left out. I will even pass you the salt.~
 @10458 = ~(A rare, small smile.) A treaty, then. I will deny it if asked.~
+
+// The eight story scenes with Elara, Isolde's build (bg1/dlg/story.d, bg1/baf/story.baf).
+// Text only. Range @10500-@10799: scene n starts at @10500 + 30 * (n - 1). Each scene:
+// Isolde opens (+0), Elara answers (+1), Isolde (+2), then the player's replies and
+// three lines for each reply. Scene 6 (the Bhaal reveal) has a fourth opening line.
+// Party-neutral: only Isolde and Elara speak; Evelyn's build has its own text.
+
+// --- Scene 1: The Nashkel mines ---
+@10500 = ~(Isolde stands at the mouth of the mine and does not go in.) It is quiet now, <CHARNAME>. Mulahey's dead are down, and the miners can go back to work, if they still want to. I keep counting the ones who never came up the first time.~
+@10501 = ~I counted too. The foreman says eleven, and he does not sound sure. We were sent to find out why the iron was going bad. I did not think the answer would be a cellar full of men who were never given a grave.~
+@10502 = ~Someone paid a kobold to make iron fail, and kobolds do not own ships. I would very much like to know who held the purse. Small things are how large ones introduce themselves.~
+@10503 = ~We stopped it. That counts for something.~
+@10504 = ~Someone gave Mulahey his orders. We find them.~
+@10505 = ~Let's see those miners buried properly.~
+@10506 = ~It does. (She tightens a strap she has already tightened.) My father used to say a smith is judged by the blades that hold, not the ones that break. Tonight the miners' blades held. I will let that be enough for an evening.~
+@10507 = ~Then I will mark it as a victory and write the rest as unfinished. Both can stand on the same page. It is the only honest way to keep a ledger.~
+@10508 = ~An unfinished page, then. I can carry that, so long as someone is still holding the pen.~
+@10509 = ~Yes. And whoever it is will not have used his own name. People who buy bad iron by the cartload prefer to stay invisible. But a purse leaves a shape in the pocket.~
+@10510 = ~Then we read the shape. I will watch every road for someone who looks too clean. Honest hands in a mining town are never clean.~
+@10511 = ~(Dryly.) A fine plan. I was trained to read what was written and to leave the question of who wrote it to someone braver. Please stand in front of me.~
+@10512 = ~Yes. Thank you. They went into the dark with no one to say their names, and I would like to say each of them once. It will take the night. It always does.~
+@10513 = ~Then I will dig, and you will read, and neither of us will sleep. Torm asks me to guard the living, but I have never heard him object to a good grave.~
+@10514 = ~Jergal would call that a charitable reading of both of them. I shall allow it. (She almost smiles.) Bring the lantern.~
+
+// --- Scene 2: Tazok's letters ---
+@10530 = ~(Isolde folds the last of Tazok's letters and holds the stack out to Elara.) Read them again. Not for the evidence. Look at how they are written. Whoever put this in ink was giving orders about people as if they were barrels.~
+@10531 = ~I have read them four times. Which wagons to stop, who to leave alive, how much to leave behind so the road would stay worth robbing. (She touches the scar on her cheek, and does not seem to notice.) It could be a copy of the night south of Elturel.~
+@10532 = ~Then it was never chance, and I am sorry. It would have been kinder if it were. But a plan has an author, and authors can be found.~
+@10533 = ~Do you want to be left alone with this?~
+@10534 = ~We'll find whoever wrote these.~
+@10535 = ~Let me read them. I might see something you missed.~
+@10536 = ~No. Stay. I would rather be angry with company than alone. Anger is a poor guest: it asks to be fed and never helps with the washing-up.~
+@10537 = ~A paladin's anger is a lantern, if the shutter is in her own hand. Mine is a lamp I keep in the cellar and never look at straight on. I would not swap, though.~
+@10538 = ~Then sit and be dull with me. I am practising closing the shutter.~
+@10539 = ~Signed? Barely. A single initial and a flourish. Paid for? Certainly. Men who write letters this plainly are not afraid of being caught, only of being late.~
+@10540 = ~Then let us be early. Every camp we clear and every wagon that arrives safely narrows the road they planned. I can do slow justice, <CHARNAME>. It is the only kind I have ever managed.~
+@10541 = ~Slow justice is the only kind that survives an audit. I will bring the ink.~
+@10542 = ~Please. (She hands them over; her fingers are not quite steady.) I know too much of this to read it cleanly. I keep seeing the faces.~
+@10543 = ~Which is why a stranger should read it. Names, dates, quantities. A page does not mind being taken apart.~
+@10544 = ~Thank you. Say it plainly when you find it. I would rather hear the truth in your voice than guess it in my own.~
+
+// --- Scene 3: The Cloakwood mine ---
+@10560 = ~(Isolde looks back at the dark water filling the mine behind them.) It is still rising. Whatever was left down there will lie under it for a very long time. I should have preferred earth.~
+@10561 = ~I keep telling myself the men in chains were out before it started. I counted them. I counted twice. Davaeorn made that mine a prison and then a grave, and for once the mountain finished what he began.~
+@10562 = ~Water keeps things. Less well than earth, better than fire. I will say a rite when we are above ground, for the ones we never saw. A rite does not need a body, only a name and someone to remember it.~
+@10563 = ~We freed everyone we could.~
+@10564 = ~Davaeorn got what he deserved.~
+@10565 = ~There was no other way. The mine had to go.~
+@10566 = ~We did. I will hold on to that, and to the count. A knight who cannot count her rescued forgets why she came. Eleven. Eleven came out.~
+@10567 = ~Then I will write eleven in the good column, and tonight it will be a long column.~
+@10568 = ~Longer for your keeping it.~
+@10569 = ~Deserved is a heavy word. He held a trial in his own head and sentenced everyone else. I have seen worse men go into the ground without a word said for them, and I think I shall say one for him anyway.~
+@10570 = ~Then I will stand beside you. Not for him. For the rule that every grave gets one.~
+@10571 = ~Yes. That is why I am so fond of that rule.~
+@10572 = ~I know. I know. (She presses the heel of her hand to her eyes.) I only wish it did not always come down to choosing which doors to close.~
+@10573 = ~Every door we close protects one we open. The ledger permits no cleaner entry. Do not carry the whole mountain, Elara. It has had enough carriers.~
+@10574 = ~Torm carries the rest. That is the oath: not to carry it alone.~
+
+// --- Scene 4: First time in Baldur's Gate ---
+@10590 = ~(Isolde stops inside the gate and simply looks.) So this is Baldur's Gate. I was raised in Athkatla and thought no city could make me feel small again. I was wrong. The noise alone has weight.~
+@10591 = ~Elturel has walls and a temple, and I thought I knew what a big city was. Look at them, <CHARNAME>. All these people, and hardly one looks up. (Quietly.) I find I want to guard every one of them, and I do not know where to begin.~
+@10592 = ~Begin where the watch stops looking. Every great city has its quiet streets. I will find the shrines; whoever buries the dead here knows where the city keeps its secrets.~
+@10593 = ~Stay close. This city is not what it looks like.~
+@10594 = ~It's the biggest city I've ever seen.~
+@10595 = ~Let's find our contacts quickly and keep our heads down.~
+@10596 = ~We will. (Her hand rests on her sword.) Cities hide their cruelty well. In Elturel it is polite. Here I expect it to be well dressed.~
+@10597 = ~And well armed. I will stay at your left, Elara, where you are least guarded. You have a habit of leaving that side open for strangers.~
+@10598 = ~I do. I am working on it. Torm does not ask me to be reckless.~
+@10599 = ~I am told it is the biggest. I notice you say it without envy, which I find touching. Most people stand at a gate like this and wonder how they will be used.~
+@10600 = ~We are not here to be used. We are here to be of use. It is a small difference in spelling and a very large one in practice.~
+@10601 = ~(Dryly.) That sentence will look well on a headstone. Please do not provide the occasion.~
+@10602 = ~Yes. A quiet entrance. We have come with a purpose, not a parade.~
+@10603 = ~A purpose is a very good thing to hide behind. I will walk behind it.~
+@10604 = ~Then I will walk in front of you, and you in front of <CHARNAME>, and we shall all pretend to be tourists. I am bad at pretending.~
+
+// --- Scene 5: The arrest in Candlekeep ---
+@10620 = ~(Isolde's voice echoes off the stone.) A cell, and now a catacomb. I have been in both for professional reasons, but I never expected to arrive in either as a suspect. Keep your voices down. The dead here are old, and I would not wake their manners.~
+@10621 = ~Accused of murder, in the one place that was supposed to be safe. (Her hands are steady; her voice is not.) I would have stood before Ulraunt and sworn on my oath that we were innocent. Tethtoril feared that would end with a rope, and I think he was right.~
+@10622 = ~Someone built this. A murder, a convenient scapegoat, a Keep full of people ready to believe it. Careful work. That frightens me more than the cell. Careless wickedness fades. Careful wickedness waits.~
+@10623 = ~We're innocent. We'll prove it.~
+@10624 = ~I don't know who to trust any more.~
+@10625 = ~Let's get out of here first.~
+@10626 = ~We will. The truth has to be carried to someone who can hear it. I can do that, if you will point the way.~
+@10627 = ~I will point. Mine is a short list of directions: down, past the dead, and then up toward whoever set this table.~
+@10628 = ~Then we have a plan. It is a bad one, but it is ours.~
+@10629 = ~Then trust what you have seen. Tethtoril opened a door when he could simply have watched us hang. An honest man leaves traces. So does a liar, but of a different kind.~
+@10630 = ~I trust you two. I trust you with my back. (A pause.) That is more than the Keep has earned from me today.~
+@10631 = ~I accept it, with the usual note of surprise. Come.~
+@10632 = ~Yes. First the air. First the walls behind us. Then the questions.~
+@10633 = ~Quietly, please, and no running. The dead are patient, but the traps are not.~
+@10634 = ~I will tread as lightly as an armoured woman can.~
+
+// --- Scene 6: The Bhaal reveal ---
+@10650 = ~(Isolde speaks quietly, to Elara, and lets <CHARNAME> listen.) Elara, I have a question that belongs on your side of the altar. Torm is the Loyal Fury, the god who stands against murder. What does your faith make of a child of the Lord of Murder?~
+@10651 = ~(Elara takes her time.) I have asked Torm that every night since we heard. He gave me no verdict, only the answer he always gives: look at what a person does with the next hour. Torm himself once failed and was forgiven. The older knights dislike that story. I have never needed it more.~
+@10652 = ~Mine is older, and stricter about the arithmetic. Jergal held the portfolio of death before Bhaal, Myrkul and Bane carved it up between them, and he kept the Book while they ruled. He has watched three kingdoms of death rise and fall. In all that time, no entry says a child answers for a father.~
+@10653 = ~Then we agree, though neither of us will tell our temples. (She looks at <CHARNAME>.) That is the doctrine. The rest is what each of us is afraid to say aloud.~
+@10654 = ~What are you afraid of?~
+@10655 = ~I never asked for this blood.~
+@10656 = ~Would you stop me, if it came to that?~
+@10657 = ~Of failing you. Paladins are good at fearing for the wicked and worst at fearing for the people they love. If the dark ever speaks in your voice, I will have to decide whether to believe my oath or my eyes. I pray every night that I am never made to choose.~
+@10658 = ~Mine is duller. I fear the page was written before you were born, and we are only reading it. I have spent my life learning that a ledger is not a sentence. It records what was done. I am trying to believe that of you. I am nearly there.~
+@10659 = ~Nearly is honest. I would rather have your honest nearly than a cheap yes.~
+@10660 = ~No one has ever asked for the blood in their veins. I have buried the proud and the gentle side by side, and they went into the ground with the same entry in the same column. Birth is not a sin. It is not an excuse either.~
+@10661 = ~Torm would say: you did not choose the field, but you choose where to stand on it. I have seen where you stand. It is beside whoever needs a shield.~
+@10662 = ~Yes. That is the entry I will write. Not 'child of Bhaal'. Only: stood beside those who needed it. It is a very short line, and the best I have ever written.~
+@10663 = ~If you chose murder, yes. I would stand in front of you with my sword drawn and weep while I did it. That is what an oath is. But I have not had to, and I will not go looking for the day.~
+@10664 = ~And I would hold the door, and say the words afterwards, and not forgive myself in the order Jergal prescribes. (Quietly.) Neither of us expects to need it. That is the whole purpose of keeping the promise.~
+@10665 = ~Then it is settled: we keep the promises and hope for a dull ending. I will take a dull ending.~
+
+// --- Scene 7: Sarevok unmasked ---
+@10680 = ~(Isolde wipes her blade once, carefully, on a cloth.) He stood before the throne and told the whole hall that we had killed the dukes. Not even a clever lie. A loud one, from a man who knew the quiet truth would arrive too late.~
+@10681 = ~I wanted to shout the truth back at him. I wanted to tear the mask off in front of the whole court. (She breathes.) But it is off now, <CHARNAME>. Sarevok. The man behind the iron, the bandits, the murdered dukes. All of it was his hand.~
+@10682 = ~A son of Bhaal, as you are. Same blood, different ledger. I find the comparison useful: a sharp reminder of how little birth settles, and how much one life can do with it, one way or the other.~
+@10683 = ~He's mine. I'll finish this.~
+@10684 = ~We're not alone in this. Thank you both.~
+@10685 = ~He wanted us afraid. I'm not.~
+@10686 = ~Then finish it, and I will be there. Not to take it from you. To make sure that when you strike, you are not alone in what comes after.~
+@10687 = ~I will carry the aftermath. It is the part of the work I am best at.~
+@10688 = ~I know. That is why I trust the rest of it to you.~
+@10689 = ~Do not thank me yet. We have not paid for it. (A thin smile.) But I will take it. Few people thank the undertaker before the funeral.~
+@10690 = ~Few people have an undertaker who fights beside them.~
+@10691 = ~Few undertakers would admit to being fond of the client.~
+@10692 = ~Good. Fear is useful only until it starts giving orders. He made a speech, and the people in that hall did not clap.~
+@10693 = ~They did not. That is an entry in itself. A tyrant who loses the room has already begun to lose.~
+@10694 = ~Then let us collect the rest of what he owes.~
+
+// --- Scene 8: Before the last fight ---
+@10710 = ~(Isolde's voice drops to almost nothing.) Listen. Nothing breathes here, but it is not silent. A city lived under the city once and forgot to bury itself. I am used to quiet. I am not used to a quiet that is waiting.~
+@10711 = ~The old stones remember. (She lays a gloved hand against the wall.) I have been thinking about what we will find at the other end. Sarevok, and whatever he has gathered. I prayed tonight, and Torm answered with a single word. Together.~
+@10712 = ~A good word. I have the same one, though mine is written in a different alphabet. It would be a poor thing to walk into the last room without saying what we mean to one another. Does anyone want to say it?~
+@10713 = ~Thank you both. I couldn't have come this far alone.~
+@10714 = ~Whatever happens, we finish this together.~
+@10715 = ~Quiet. Let's stay sharp. We can talk after.~
+@10716 = ~You did not come this far alone. You have only ever been the one in front. (A small, bright smile.) It is an honour to follow you, <CHARNAME>. I mean that as a knight, and as a friend.~
+@10717 = ~And I mean it as someone who has attended a great many funerals. This one I would prefer to skip. Let us be stubborn and live.~
+@10718 = ~Stubbornness is the finest virtue. I shall add it to the creed.~
+@10719 = ~Together. Yes. A good word to have last on the list.~
+@10720 = ~It will not be last. I refuse. Torm and Jergal may argue over the details; I plan to be impossible to subtract.~
+@10721 = ~Then I will be impossible to subtract as well. Between us we make a very awkward sum.~
+@10722 = ~Of course. Quiet is a skill I trained for. After, I will tell you what I was too polite to say.~
+@10723 = ~After. I will hold you to that. And I will bring tea.~
+@10724 = ~Please do not make tea in the Undercity. It is the kind of thing old ghosts take as an invitation.~

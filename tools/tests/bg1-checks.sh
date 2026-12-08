@@ -160,7 +160,7 @@ print(d[0x94:0x9c].split(b"\0", 1)[0].decode("latin-1").upper())' "$A" 2>/dev/nu
 GATE_FILES="$SPAWN_SCRIPT.BCS IS#ISOLB.DLG IS#ISOLJ.DLG BIMOEN.DLG BXZAR.DLG BJAHEI.DLG BVICON.DLG BKHALI.DLG BMINSC.DLG BDYNAH.DLG BAJANT.DLG BASSIL.DLG BRAGE.DLG MULAHE.DLG KORAX.DLG ULCAST.DLG DAVAEO.DLG NEB.DLG SAREVO.DLG NIMBUL.DLG WINSKI.DLG GORION3.DLG ANGELO.DLG ENDER.DLG CYTHAN.DLG PRISM.DLG DELTAN2.DLG"
 HAVE_ELARA=0
 find "$GAME_DIR/override" -maxdepth 1 -type f -iname 'ED#ELARB.DLG' | grep -q . && HAVE_ELARA=1
-[ "$HAVE_ELARA" = 1 ] && GATE_FILES="$GATE_FILES ED#ELARB.DLG"
+[ "$HAVE_ELARA" = 1 ] && GATE_FILES="$GATE_FILES ED#ELARB.DLG ED#ELARJ.DLG"
 for f in $GATE_FILES; do
   g=$(find "$GAME_DIR/override" -maxdepth 1 -type f -iname "$f" | head -1)
   [ -n "$g" ] && copy_up "$g" || fail "override/$f missing"
@@ -177,6 +177,8 @@ gate_flirt "$O/IS#ISOLJ.d"
 gate_talk9 "$O/IS#ISOL.baf" "$O/IS#ISOLJ.d"
 # Her eight new talks with the player (IS#TalkB, bg1/dlg/talks_group.d).
 python3 -I "$REPO_DIR/tools/tests/group-gate.py" "$O" IS#ISOLJ || FAILED=1
+# The eight story scenes with Elara (IS#Story, bg1/dlg/story.d): none without her.
+python3 -I "$REPO_DIR/tools/tests/story-gate.py" "$O" IS#ISOLJ AR || FAILED=1
 gate_destroy "$O/IS#ISOL.baf"
 # Life arc IS#Arc: stage 1 starts at 0 with no floor, and no later stage's floor
 # belongs in the BG1 script (the SoD floor is in the SoD area scripts).
