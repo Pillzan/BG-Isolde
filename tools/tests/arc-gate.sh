@@ -126,13 +126,14 @@ arc_spacing() {
 # banters are SoD's: CHAPTER above 7 and below 13 instead of below 8 and
 # SOD_fromimport 0. With ACB_HOST=1 the file also holds player banters that
 # raise IS#Arc (IS#ISOLB, where Isolde opens the banter): then only the
-# banter's opening state is checked for not touching the counter.
+# banter's opening state is checked for not touching the counter. With ACB_QUIET=1
+# the trigger also needs CombatCounter(0) and !See([ENEMY]) (the quiet moment).
 arc_companion_banters() {
   acb_gate=$1; shift; acb_bad=0
   while [ $# -ge 3 ]; do
     acb_f=$1; acb_n=$2; acb_k=$3; shift 3
     if [ ! -f "$acb_f" ]; then echo "check: $acb_n: $acb_f was not decompiled"; acb_bad=1; continue; fi
-    ACB_SOA=${ACB_SOA:-0} ACB_DV=${ACB_DV:-IS#ISOL} ACB_SOD=${ACB_SOD:-0} ACB_HOST=${ACB_HOST:-0} ACB_N="IS#ArcB$acb_n$acb_k" ACB_G=$acb_gate /usr/bin/perl -0777 -e '
+    ACB_QUIET=${ACB_QUIET:-0} ACB_SOA=${ACB_SOA:-0} ACB_DV=${ACB_DV:-IS#ISOL} ACB_SOD=${ACB_SOD:-0} ACB_HOST=${ACB_HOST:-0} ACB_N="IS#ArcB$acb_n$acb_k" ACB_G=$acb_gate /usr/bin/perl -0777 -e '
       local $/; my $t = <STDIN>; my $n = $ENV{ACB_N}; my $g = $ENV{ACB_G}; my $bad = 0; my @m;
       while ($t =~ /^IF (?:WEIGHT #-?\d+ [^~]*)?~([^~]*)~ THEN BEGIN\b/mg) { my $x = $1; push @m, $x if $x =~ /(?<!!)Global\("\Q$n\E","GLOBAL",0\)/ }
       if (@m != 1) { print "check: $n: found " . scalar(@m) . " opening states, want 1\n"; exit 1 }
@@ -141,7 +142,7 @@ arc_companion_banters() {
       my @gates = $ENV{ACB_SOA} ? ("InParty(\"$dv\")")
                 : $ENV{ACB_SOD} ? ("GlobalGT(\"CHAPTER\",\"GLOBAL\",7)", "GlobalLT(\"CHAPTER\",\"GLOBAL\",13)")
                                 : ("GlobalLT(\"CHAPTER\",\"GLOBAL\",8)", "Global(\"SOD_fromimport\",\"GLOBAL\",0)");
-      for my $r ("GlobalGT(\"IS#Arc\",\"GLOBAL\",$g)", "IsValidForPartyDialogue(\"$dv\")", "See(\"$dv\")", @gates) {
+      for my $r ("GlobalGT(\"IS#Arc\",\"GLOBAL\",$g)", "IsValidForPartyDialogue(\"$dv\")", "See(\"$dv\")", @gates, ($ENV{ACB_QUIET} ? ("CombatCounter(0)", "!See([ENEMY])") : ())) {
         next if index($m[0], $r) >= 0; print "check: $n: trigger lacks $r\n"; $bad = 1 }
       unless ($t =~ /SetGlobal\("\Q$n\E","GLOBAL",1\)/) { print "check: $n: never set to 1\n"; $bad = 1 }
       if ($ENV{ACB_HOST} ? (defined $open && $open =~ /SetGlobal\("IS#Arc"/) : $t =~ /SetGlobal\("IS#Arc"/) { print "check: a companion banter sets IS#Arc\n"; $bad = 1 }
@@ -201,14 +202,29 @@ arc_tob_text() {
 
 # arc_tob_romance FILE.d: in the decompiled IS#I25B, the last player banter (IS#Arc 52) has a
 # romance variant: a transition that needs both Global("IS#I2RomActive","GLOBAL",1)
-# and Global("IS#RivFreeze","GLOBAL",0) (and an unfrozen romance), and an unconditional
-# fallback transition to a state of its own. The opener itself reads neither.
+# and Global("IS#RivFreeze","GLOBAL",0) (and an unfrozen romance), and a fallback
+# transition to a state of its own that is its exact complement (OR(3) of the three
+# negations), so the engine's transition order cannot matter. The opener itself reads neither.
 arc_tob_romance() {
   [ -f "$1" ] || { echo "check: $1 was not decompiled"; return 1; }
   /usr/bin/perl -0777 -e '
-    local $/; my $t = <STDIN>; my $n = 0;
+    local $/; my $t = <STDIN>; my ($n, $m) = (0, 0);
     while ($t =~ /^\s*IF ~([^~]*)~ THEN (?:REPLY [^\n]*?)?(?:DO ~[^~]*~ )?GOTO/mg) { my $c = $1;
-      $n++ if $c =~ /(?<!!)Global\("IS#I2RomActive","GLOBAL",1\)/ && $c =~ /(?<!!)Global\("IS#RivFreeze","GLOBAL",0\)/ && $c =~ /(?<!!)Global\("IS#I2RomFreeze","GLOBAL",0\)/ }
-    exit($n >= 3 ? 0 : 1)' < "$1" ||
-    { echo "check: $(basename "$1"): the stage 6 romance variant (IS#I2RomActive 1, IS#RivFreeze 0, IS#I2RomFreeze 0 on three replies) is missing"; return 1; }
+      $n++ if $c =~ /(?<!!)Global\("IS#I2RomActive","GLOBAL",1\)/ && $c =~ /(?<!!)Global\("IS#RivFreeze","GLOBAL",0\)/ && $c =~ /(?<!!)Global\("IS#I2RomFreeze","GLOBAL",0\)/;
+      $m++ if $c =~ /OR\(3\)/ && $c =~ /!Global\("IS#I2RomActive","GLOBAL",1\)/ && $c =~ /!Global\("IS#RivFreeze","GLOBAL",0\)/ && $c =~ /!Global\("IS#I2RomFreeze","GLOBAL",0\)/ }
+    exit($n >= 3 && $m >= 3 ? 0 : 1)' < "$1" ||
+    { echo "check: $(basename "$1"): the stage 6 romance variant (IS#I2RomActive 1, IS#RivFreeze 0, IS#I2RomFreeze 0 on three replies, each with the exclusive OR(3) fallback) is missing"; return 1; }
+}
+
+# arc_unique_globals DIR [FILE.d ...]: every played-once companion global
+# IS#ArcB<Name><n> is set to 1 in exactly one place across the .d files of DIR
+# (all of them, or the listed ones; decompiled DLGs or the mod sources). A
+# global shared by two games' banters would silence the later one.
+arc_unique_globals() {
+  aug_dir=$1; shift
+  [ $# -gt 0 ] || set -- "$aug_dir"/*.d
+  aug_dup=$(/usr/bin/grep -ho 'SetGlobal("IS#ArcB[A-Za-z]*[0-9]*","GLOBAL",1)' "$@" 2>/dev/null | /usr/bin/sort | /usr/bin/uniq -d)
+  aug_n=$(/usr/bin/grep -ho 'SetGlobal("IS#ArcB[A-Za-z]*[0-9]*","GLOBAL",1)' "$@" 2>/dev/null | /usr/bin/wc -l)
+  [ "$aug_n" -gt 0 ] || { echo "check: no IS#ArcB globals found in $aug_dir (arc_unique_globals)"; return 1; }
+  [ -z "$aug_dup" ] || { echo "check: IS#ArcB global set in more than one place:"; echo "$aug_dup"; return 1; }
 }

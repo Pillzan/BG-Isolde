@@ -270,7 +270,7 @@ sod_banters "$O" "$ELARA" eet
 # (EET's SoD join file for her is JAHEIRAJ).
 arc_player_states "$O/IS#ISOLB.d" 10 2 'IsValidForPartyDialogue("IS#ISOL")' 'See("IS#ISOL")' '!StateCheck("IS#ISOL",STATE_SLEEPING)' 'CombatCounter(0)' '!See([ENEMY])' 'GlobalGT("CHAPTER","GLOBAL",7)' 'GlobalLT("CHAPTER","GLOBAL",13)' 'RealGlobalTimerExpired("IS#ArcTimer","GLOBAL")' || FAILED=1
 (AS_BASE=10; export AS_BASE; arc_spacing "$O/IS#ISOLB.d" 9) || FAILED=1
-(ACB_SOD=1; ACB_HOST=1; export ACB_SOD ACB_HOST; arc_companion_banters 9 "$O/IS#ISOLB.d" Jaheira 1) || FAILED=1
+(ACB_SOD=1; ACB_HOST=1; ACB_QUIET=1; export ACB_SOD ACB_HOST ACB_QUIET; arc_companion_banters 9 "$O/IS#ISOLB.d" Jaheira 1) || FAILED=1
 sod_arc_jaheira "$O" JAHEIRAJ
 
 # --- Every transfer in the decompiled dialogues resolves -------------------------
@@ -351,7 +351,7 @@ arc_timer "$O/IS#I2B.d" 30 2 || FAILED=1
 arc_player_states "$O/IS#I2B.d" 40 2 'IsValidForPartyDialogue("IS#ISOL")' 'See("IS#ISOL")' '!StateCheck("IS#ISOL",STATE_SLEEPING)' 'CombatCounter(0)' '!See([ENEMY])' 'RealGlobalTimerExpired("IS#ArcTimer","GLOBAL")' || FAILED=1
 arc_timer "$O/IS#I2B.d" 40 2 || FAILED=1
 for f in BKELDOR BVALYGA BNALIA BANOMEN BCERND BMAZZY BHAERDA BJAN BMINSC BAERIE; do arc_min_gate "$O/$f.d" 20 || FAILED=1; done
-(ACB_SOA=1; export ACB_SOA; arc_companion_banters 39 "$O/BHAERDA.d" Haerdalis 1 "$O/BJAN.d" Jan 1 "$O/BMINSC.d" Minsc 1 "$O/BVALYGA.d" Valygar 2 "$O/BAERIE.d" Aerie 1) || FAILED=1
+(ACB_SOA=1; export ACB_SOA; arc_companion_banters 39 "$O/BHAERDA.d" Haerdalis 1 "$O/BJAN.d" Jan 1 "$O/BMINSC.d" Minsc 2 "$O/BVALYGA.d" Valygar 2 "$O/BAERIE.d" Aerie 1) || FAILED=1
 (ACB_SOA=1; export ACB_SOA; arc_companion_banters 19 "$O/BKELDOR.d" Keldorn 1 "$O/BVALYGA.d" Valygar 1 "$O/BNALIA.d" Nalia 1) || FAILED=1
 (ACB_SOA=1; export ACB_SOA; arc_companion_banters 29 "$O/BANOMEN.d" Anomen 1 "$O/BCERND.d" Cernd 1 "$O/BMAZZY.d" Mazzy 1) || FAILED=1
 arc_soa_text "$REPO_DIR/IS_Isolde/tra/english/bg2_arc.tra" || FAILED=1
@@ -362,9 +362,10 @@ arc_open_free "$O/IS#I25B.d" || FAILED=1
 arc_player_states "$O/IS#I25B.d" 50 3 'IsValidForPartyDialogue("IS#ISOL")' 'See("IS#ISOL")' '!StateCheck("IS#ISOL",STATE_SLEEPING)' 'CombatCounter(0)' '!See([ENEMY])' 'RealGlobalTimerExpired("IS#ArcTimer","GLOBAL")' || FAILED=1
 arc_timer "$O/IS#I25B.d" 50 3 || FAILED=1
 for f in BKELDO25 BEDWIN25 BMINSC25; do arc_min_gate "$O/$f.d" 50 || FAILED=1; done
-(ACB_SOA=1; export ACB_SOA; arc_companion_banters 52 "$O/BKELDO25.d" Keldorn 1 "$O/BEDWIN25.d" Edwin 1 "$O/BMINSC25.d" Minsc 1) || FAILED=1
+(ACB_SOA=1; export ACB_SOA; arc_companion_banters 52 "$O/BKELDO25.d" Keldorn 2 "$O/BEDWIN25.d" Edwin 1 "$O/BMINSC25.d" Minsc 3) || FAILED=1
 arc_tob_text "$REPO_DIR/IS_Isolde/tra/english/tob_arc.tra" || FAILED=1
 arc_tob_romance "$O/IS#I25B.d" || FAILED=1
+arc_unique_globals "$O" || FAILED=1
 # Elara banters 9 (Isolde opens) and 10 (Elara opens) of the IS#I2BElara track:
 # never while both romances with the player are active.
 for pair in "IS#I2B 8" "ED#E2B 9"; do

@@ -239,7 +239,7 @@ COMPILE EVALUATE_BUFFER ~IS_Isolde/tob/dlg/banters.d~
 
 // Life-arc banters (stage 6, tob/dlg/arc.d; tob_arc.tra @8500-@8799): three with the
 // player appended to IS#I25B (IS#Arc 50-52) and three CHAINs that open in
-// BKELDO25, BEDWIN25 and BMINSC25 (IS#ArcB<Name>1). After banters.d, which
+// BKELDO25, BEDWIN25 and BMINSC25 (IS#ArcB<Name><n>). After banters.d, which
 // creates IS#I25B.
 COMPILE EVALUATE_BUFFER ~IS_Isolde/tob/dlg/arc.d~
 

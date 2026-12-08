@@ -79,6 +79,8 @@ IsValidForPartyDialogue("IS#ISOL")
 See("IS#ISOL")
 IsValidForPartyDialogue("JAHEIRA")
 See("JAHEIRA")
+CombatCounter(0)
+!See([ENEMY])
 GlobalGT("IS#Arc","GLOBAL",9)
 Global("IS#ArcBJaheira1","GLOBAL",0)~ THEN ~IS#ISOLB~ is_arc2_jaheira
   @7520 DO ~SetGlobal("IS#ArcBJaheira1","GLOBAL",1)~

@@ -1051,8 +1051,9 @@ arc_timer "$WORK/out/IS#I2B.d" 30 2 || FAILED=1
 arc_player_states "$WORK/out/IS#I2B.d" 40 2 'IsValidForPartyDialogue("IS#I2")' 'See("IS#I2")' '!StateCheck("IS#I2",STATE_SLEEPING)' 'CombatCounter(0)' '!See([ENEMY])' 'RealGlobalTimerExpired("IS#ArcTimer","GLOBAL")' || FAILED=1
 arc_timer "$WORK/out/IS#I2B.d" 40 2 || FAILED=1
 for f in BKELDOR BVALYGA BNALIA BANOMEN BCERND BMAZZY BHAERDA BJAN BMINSC BAERIE; do arc_min_gate "$WORK/out/$f.d" 20 || FAILED=1; done
-(ACB_SOA=1; ACB_DV=IS#I2; export ACB_SOA ACB_DV; arc_companion_banters 39 "$WORK/out/BHAERDA.d" Haerdalis 1 "$WORK/out/BJAN.d" Jan 1 "$WORK/out/BMINSC.d" Minsc 1 "$WORK/out/BVALYGA.d" Valygar 2 "$WORK/out/BAERIE.d" Aerie 1) || FAILED=1
+(ACB_SOA=1; ACB_DV=IS#I2; export ACB_SOA ACB_DV; arc_companion_banters 39 "$WORK/out/BHAERDA.d" Haerdalis 1 "$WORK/out/BJAN.d" Jan 1 "$WORK/out/BMINSC.d" Minsc 2 "$WORK/out/BVALYGA.d" Valygar 2 "$WORK/out/BAERIE.d" Aerie 1) || FAILED=1
 (ACB_SOA=1; ACB_DV=IS#I2; export ACB_SOA ACB_DV; arc_companion_banters 19 "$WORK/out/BKELDOR.d" Keldorn 1 "$WORK/out/BVALYGA.d" Valygar 1 "$WORK/out/BNALIA.d" Nalia 1) || FAILED=1
+arc_unique_globals "$WORK/out" || FAILED=1
 (ACB_SOA=1; ACB_DV=IS#I2; export ACB_SOA ACB_DV; arc_companion_banters 29 "$WORK/out/BANOMEN.d" Anomen 1 "$WORK/out/BCERND.d" Cernd 1 "$WORK/out/BMAZZY.d" Mazzy 1) || FAILED=1
 arc_soa_text "$REPO_DIR/IS_Isolde/tra/english/bg2_arc.tra" || FAILED=1
 

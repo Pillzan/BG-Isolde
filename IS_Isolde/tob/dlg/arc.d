@@ -24,7 +24,7 @@
 //
 // Companion banters: CHAINs that never touch IS#Arc. They need her to have put the
 // count down (GlobalGT 52: banter 3, the last, has played and raised the counter
-// to 53) and their own played-once global IS#ArcB<Name>1. The companions open, so
+// to 53) and their own played-once global IS#ArcB<Name><n>. The companions open, so
 // each CHAIN lives in the companion's ToB banter file. Keldorn: the roll of a
 // camp, no family and no order; Edwin: no history beyond what he says; Minsc: Boo.
 // None assumes who else is in the party, so every one holds in any party.
@@ -103,19 +103,28 @@ IF ~~ THEN BEGIN is_arc6_3_a SAY @8526
   IF ~Global("IS#I2RomActive","GLOBAL",1)
 Global("IS#I2RomFreeze","GLOBAL",0)
 Global("IS#RivFreeze","GLOBAL",0)~ THEN GOTO is_arc6_3_rom
-  IF ~~ THEN GOTO is_arc6_3_oth
+  IF ~OR(3)
+!Global("IS#I2RomActive","GLOBAL",1)
+!Global("IS#I2RomFreeze","GLOBAL",0)
+!Global("IS#RivFreeze","GLOBAL",0)~ THEN GOTO is_arc6_3_oth
 END
 IF ~~ THEN BEGIN is_arc6_3_b SAY @8527
   IF ~Global("IS#I2RomActive","GLOBAL",1)
 Global("IS#I2RomFreeze","GLOBAL",0)
 Global("IS#RivFreeze","GLOBAL",0)~ THEN GOTO is_arc6_3_rom
-  IF ~~ THEN GOTO is_arc6_3_oth
+  IF ~OR(3)
+!Global("IS#I2RomActive","GLOBAL",1)
+!Global("IS#I2RomFreeze","GLOBAL",0)
+!Global("IS#RivFreeze","GLOBAL",0)~ THEN GOTO is_arc6_3_oth
 END
 IF ~~ THEN BEGIN is_arc6_3_c SAY @8528
   IF ~Global("IS#I2RomActive","GLOBAL",1)
 Global("IS#I2RomFreeze","GLOBAL",0)
 Global("IS#RivFreeze","GLOBAL",0)~ THEN GOTO is_arc6_3_rom
-  IF ~~ THEN GOTO is_arc6_3_oth
+  IF ~OR(3)
+!Global("IS#I2RomActive","GLOBAL",1)
+!Global("IS#I2RomFreeze","GLOBAL",0)
+!Global("IS#RivFreeze","GLOBAL",0)~ THEN GOTO is_arc6_3_oth
 END
 IF ~~ THEN BEGIN is_arc6_3_rom SAY @8529 IF ~~ THEN EXIT END
 IF ~~ THEN BEGIN is_arc6_3_oth SAY @8530 IF ~~ THEN EXIT END
@@ -127,8 +136,8 @@ CHAIN IF ~InParty("%is_dv%")
 IsValidForPartyDialogue("%is_dv%")
 See("%is_dv%")
 GlobalGT("IS#Arc","GLOBAL",52)
-Global("IS#ArcBKeldorn1","GLOBAL",0)~ THEN ~BKELDO25~ is_arc6_keldorn
-  @8550 DO ~SetGlobal("IS#ArcBKeldorn1","GLOBAL",1)~
+Global("IS#ArcBKeldorn2","GLOBAL",0)~ THEN ~BKELDO25~ is_arc6_keldorn
+  @8550 DO ~SetGlobal("IS#ArcBKeldorn2","GLOBAL",1)~
   == ~IS#I25B~ @8551
   == ~BKELDO25~ @8552
   == ~IS#I25B~ @8553
@@ -156,8 +165,8 @@ CHAIN IF ~InParty("%is_dv%")
 IsValidForPartyDialogue("%is_dv%")
 See("%is_dv%")
 GlobalGT("IS#Arc","GLOBAL",52)
-Global("IS#ArcBMinsc1","GLOBAL",0)~ THEN ~BMINSC25~ is_arc6_minsc
-  @8590 DO ~SetGlobal("IS#ArcBMinsc1","GLOBAL",1)~
+Global("IS#ArcBMinsc3","GLOBAL",0)~ THEN ~BMINSC25~ is_arc6_minsc
+  @8590 DO ~SetGlobal("IS#ArcBMinsc3","GLOBAL",1)~
   == ~IS#I25B~ @8591
   == ~BMINSC25~ @8592
   == ~IS#I25B~ @8593

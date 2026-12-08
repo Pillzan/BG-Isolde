@@ -115,7 +115,8 @@ sod_dangling "$O"
 arc_player_states "$O/IS#ISOLB.d" 10 2 'IsValidForPartyDialogue("IS#ISOL")' 'See("IS#ISOL")' '!StateCheck("IS#ISOL",STATE_SLEEPING)' 'CombatCounter(0)' '!See([ENEMY])' 'GlobalGT("CHAPTER","GLOBAL",7)' 'GlobalLT("CHAPTER","GLOBAL",13)' 'RealGlobalTimerExpired("IS#ArcTimer","GLOBAL")' || FAILED=1
 (AS_BASE=10; export AS_BASE; arc_spacing "$O/IS#ISOLB.d" 9) || FAILED=1
 arc_open_free "$O/IS#ISOLB.d" || FAILED=1
-(ACB_SOD=1; ACB_HOST=1; export ACB_SOD ACB_HOST; arc_companion_banters 9 "$O/IS#ISOLB.d" Jaheira 1) || FAILED=1
+(ACB_SOD=1; ACB_HOST=1; ACB_QUIET=1; export ACB_SOD ACB_HOST ACB_QUIET; arc_companion_banters 9 "$O/IS#ISOLB.d" Jaheira 1) || FAILED=1
+arc_unique_globals "$O" || FAILED=1
 sod_arc_jaheira "$O" BDJAHEIJ
 
 [ "$FAILED" = 0 ] && echo "sod-checks: all checks passed"

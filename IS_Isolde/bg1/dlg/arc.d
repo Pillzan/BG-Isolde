@@ -16,7 +16,7 @@
 //
 // Companion banters: each opens when the engine picks the companion, needs
 // GlobalGT("IS#Arc","GLOBAL",-1) (always true: stage 1 has no floor, the gate
-// marks it as an arc banter) and its own played-once global IS#ArcB<Name>1.
+// marks it as an arc banter) and its own played-once global IS#ArcB<Name><n>.
 // They never change IS#Arc. Banter files and script names: BKHALI, BMINSC,
 // BDYNAH, BAJANT (is_dlg_ names; BMINSC is BMINSC_ on EET).
 

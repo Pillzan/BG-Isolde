@@ -25,7 +25,7 @@
 //
 // Companion banters: CHAINs that never touch IS#Arc. They need the stage to be
 // reached (GlobalGT 19 for stage 3, 29 for stage 4, so the floor has risen) and
-// their own played-once global IS#ArcB<Name>1. The companions open, so each CHAIN
+// their own played-once global IS#ArcB<Name><n>. The companions open, so each CHAIN
 // lives in the companion's banter file (INTERDIA.2DA, BG2:EE and EET alike):
 // BKELDOR, BVALYGA, BNALIA (stage 3), BANOMEN, BCERND, BMAZZY (stage 4), BHAERDA,
 // BJAN, BMINSC, BVALYGA (a second one), BAERIE (stage 5). Stage 5 has no
@@ -318,8 +318,8 @@ CHAIN IF ~InParty("%is_dv%")
 IsValidForPartyDialogue("%is_dv%")
 See("%is_dv%")
 GlobalGT("IS#Arc","GLOBAL",39)
-Global("IS#ArcBMinsc1","GLOBAL",0)~ THEN ~BMINSC~ is_arc5_minsc
-  @7980 DO ~SetGlobal("IS#ArcBMinsc1","GLOBAL",1)~
+Global("IS#ArcBMinsc2","GLOBAL",0)~ THEN ~BMINSC~ is_arc5_minsc
+  @7980 DO ~SetGlobal("IS#ArcBMinsc2","GLOBAL",1)~
   == ~IS#I2B~ @7981
   == ~BMINSC~ @7982
   == ~IS#I2B~ @7983

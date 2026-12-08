@@ -1751,8 +1751,9 @@ arc_open_free "$WORK/out/IS#I25B.d" || FAILED=1
 arc_player_states "$WORK/out/IS#I25B.d" 50 3 'IsValidForPartyDialogue("IS#I2")' 'See("IS#I2")' '!StateCheck("IS#I2",STATE_SLEEPING)' 'CombatCounter(0)' '!See([ENEMY])' 'RealGlobalTimerExpired("IS#ArcTimer","GLOBAL")' || FAILED=1
 arc_timer "$WORK/out/IS#I25B.d" 50 3 || FAILED=1
 for f in BKELDO25 BEDWIN25 BMINSC25; do arc_min_gate "$WORK/out/$f.d" 50 || FAILED=1; done
-(ACB_SOA=1; ACB_DV=IS#I2; export ACB_SOA ACB_DV; arc_companion_banters 52 "$WORK/out/BKELDO25.d" Keldorn 1 "$WORK/out/BEDWIN25.d" Edwin 1 "$WORK/out/BMINSC25.d" Minsc 1) || FAILED=1
+(ACB_SOA=1; ACB_DV=IS#I2; export ACB_SOA ACB_DV; arc_companion_banters 52 "$WORK/out/BKELDO25.d" Keldorn 2 "$WORK/out/BEDWIN25.d" Edwin 1 "$WORK/out/BMINSC25.d" Minsc 3) || FAILED=1
 arc_tob_text "$REPO_DIR/IS_Isolde/tra/english/tob_arc.tra" || FAILED=1
 arc_tob_romance "$WORK/out/IS#I25B.d" || FAILED=1
+arc_unique_globals "$WORK/out" || FAILED=1
 
 exit $FAILED

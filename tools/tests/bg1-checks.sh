@@ -194,6 +194,7 @@ arc_player_states "$O/IS#ISOLB.d" 0 4 'IsValidForPartyDialogue("IS#ISOL")' 'See(
 arc_spacing "$O/IS#ISOLB.d" 1 2 4 || FAILED=1
 arc_open_free "$O/IS#ISOLB.d" || FAILED=1
 arc_companion_banters -1 "$O/BKHALI.d" Khalid 1 "$O/BMINSC.d" Minsc 1 "$O/BDYNAH.d" Dynaheir 1 "$O/BAJANT.d" Ajantis 1 || FAILED=1
+arc_unique_globals "$O" || FAILED=1
 # The Candlekeep relocation (relocate.baf) exists only when she starts in
 # Candlekeep: check its source.
 for g in "$CH8" "$SOD0"; do
