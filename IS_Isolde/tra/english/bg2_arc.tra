@@ -41,27 +41,31 @@
 @7627 = ~(A faint smile.) I did. I counted the spoons twice while drying them, and the cousin watched me do it for rather a long while and said nothing. It turns out nobody is afraid of the person holding the plates. I may make a profession of it.~
 @7628 = ~That I carry a mace for the exercise. Wenna had already told them I was a priest of Jergal, so half the table crossed themselves in the wrong direction. The children were allowed one finger each on the mace. (A pause.) They asked whether I would come again, the way people ask who do not expect a yes. I said yes before I could think better of it.~
 
-// --- Stage 4, banter 1 (IS#Arc 30): birthdays ---
-@7650 = ~(She is writing in her book, then stops with the pen lifted.) It occurs to me, <CHARNAME>, that I do not know when anyone in this company was born. Not the day, not the season, not the year. I know who takes honey in tea, who sleeps with a hand on a weapon, and who hums when they think they are alone. Never the one fact a ledger asks for first.~
-@7651 = ~I do not think that is an accident. A birthday is a number, and a number can be set beside the usual life of its kind, and then there is a sum at the foot of the page. I do that for a living, with strangers. I would rather not do it with the people I travel with.~
-@7652 = ~But I notice I have been doing it with you, by not asking. So I am asking, in the interest of honest bookkeeping. When were you born? If you do not know, say that. It is also an answer.~
-@7653 = ~I'll tell you. Write it down; I'd like it kept.~
-@7654 = ~Is that how you decide whom to bury first?~
-@7655 = ~Why does the number bother you so?~
-@7656 = ~(She writes, and does not look up.) There. In the margin, not the ledger. The margin is where I keep things that are still going on. I want it understood that I do not mean to do anything with it. I will certainly do something with it. I will certainly buy a cake.~
-@7657 = ~First, the ones who ask the most questions about their own funerals. (A faint, dry smile.) No. Numbers are for cakes. A priest of Jergal who bakes would be remembered for a generation, and I would sooner be remembered for a cake than for a sermon.~
-@7658 = ~"Bother" is too strong. It crowds me. I am twenty-seven, which by my mother's calendar is barely out of the nursery and by Athkatla's is a spinster. Whichever number I look at, the people beside me are not on the same page. I would rather not learn exactly how far apart.~
+// --- Stage 4, banter 1 (IS#Arc 30): translating "soon" ---
+// A habit she lives with, not a sum: it holds before and after the romance talk
+// where she does the arithmetic on the player (@2520).
+@7650 = ~(She is mending a strap, and stops mid-stitch.) I caught myself again today, <CHARNAME>. The innkeeper said she would have a room for us "in a couple of years, once the roof is done", and I nodded, and the whole time I was translating. A couple of years, to me, is a season that goes by while I am looking elsewhere. To her it is a decent middle of a life. I have done this since I was a girl, and I have never told anyone I do it.~
+@7651 = ~It is a small habit, and not a sad one. I have my boots resoled rather than replaced; I learn the cobbler's name and expect to need him again. And I keep my own "soon" short, because I discovered that mine frightens people. A half-elf's "soon" is a season. A human's is a week. Everyone is kinder to me if I say "by the tenday".~
+@7652 = ~But a longer house has less company in it than it looks. So tell me, <CHARNAME>: when you make a plan, how far ahead do you see? A season, a year? I should like to know what the road looks like from where you stand.~
+@7653 = ~Honestly, no further than the next fight.~
+@7654 = ~You have your boots resoled. Show-off.~
+@7655 = ~Then let us plan something that takes a long time.~
+@7656 = ~(A dry breath.) That is the most honest answer I have heard on the subject, and it suits me. I shall do the long view for both of us, and you may do the next fight. Between us it ought to come out about right.~
+@7657 = ~It is the only vanity a gravedigger's daughter can afford. (A faint smile.) The trick is to buy the good boots before you have decided whether you will be wearing them in ten years. Most of the best things are bought that way.~
+@7658 = ~(She looks at you a moment longer than she needs to.) I would like that. I will not hurry you. Bring me something that takes a while, and I shall mind it.~
 
-// --- Stage 4, banter 2 (IS#Arc 31): the living column ---
-@7660 = ~I have started a new column. (She turns her book to show a ruled page in her small neat hand.) Not for the dead. For the living. I put down what a stone would never say. Wenna's hands, which shake when she tells the bun story and are perfectly steady when she cuts bread. Tobin's neck-rub. The way the goose follows his daughter at a respectful distance, like an escort.~
-@7661 = ~I told myself it was a precaution. Sixty years from now someone will ask what these people were like, and I mean to answer truthfully and in detail, since I shall be the only one who can. That is bookkeeping, and I am good at it. But this morning I caught myself writing a line about a stranger's laugh, and I stopped, because that is not bookkeeping. That is paying attention.~
-@7662 = ~You have a page too, you know. It is mostly blank. I would like to fix that without turning you into a case study. Give me one small true thing about yourself, <CHARNAME>. Not a deed. Something no chronicle would bother to keep.~
-@7663 = ~I'll tell you things as I think of them. Leave the page open.~
-@7664 = ~I sleep badly and hog the blanket.~
-@7665 = ~Why a new column? What is wrong with the old one?~
-@7666 = ~Then I shall leave it open and take what comes. It is a new sensation, a ledger that is not finished by the time I pick up the pen.~
-@7667 = ~Written. "Sleeps badly; takes the blanket." It is more use than any battle record, and I can verify it at any camp. (A beat.) I did not expect to mind so much if I could not write it down.~
-@7668 = ~Because the old one is complete before anyone opens it. It is the neatest ledger in the world: names and dates, and every story left out. I have grown tired of the stories being left out.~
+// --- Stage 4, banter 2 (IS#Arc 31): a letter for a child ---
+// Off her ledger and the page of the living (the romance shows that): the object
+// is a sealed letter for Tobin's daughter (banter 21).
+@7660 = ~(She is folding a small square of paper, very precisely.) I wrote to Tobin's girl. Not much: six lines, and a drawing of the goose, which Tobin says is an excellent likeness of a different animal. I have sealed it and given it to her mother to keep until the girl is eighteen. Her mother asked whether I meant to be there to give it myself. I said "probably", and watched her decide not to ask what I meant by it.~
+@7661 = ~Here is the reasoning, since I know you will ask. In twelve years that child will be a woman, and I shall be standing in front of her looking very much as I do now. Whatever I say then will come from a stranger who happens to know her mother. Whatever I wrote now comes from the one person who saw her at six, under a blanket, being mourned by a goose. Only the paper can say that and be believed.~
+@7662 = ~I think that is all I can do about the years between us. I cannot make them shorter, so I leave things in them. A letter. A promise. A chair kept by a window. What would you leave in someone's keeping for ten years, <CHARNAME>, if you had to decide today?~
+@7663 = ~A word of advice they will not want until they need it.~
+@7664 = ~A very long, very rude letter, to be read at the worst moment.~
+@7665 = ~Do I get one of those letters?~
+@7666 = ~Advice that waits is the best kind. It does not nag; it sits in a drawer until the person is ready, and then it looks like wisdom. I am going to steal that.~
+@7667 = ~(A startled laugh.) The best letters are. Nobody remembers the polite ones. Draft it, and I shall see that it is delivered at the correct moment, which I promise will arrive.~
+@7668 = ~You do. It is short, and sealed, and I shall not tell you what it says. I rather hope you will forget I wrote it, and be pleasantly surprised.~
 
 // --- Stage 3, Keldorn (Keldorn opens): sitting with an old comrade ---
 @7700 = ~Priestess, a thing to put to someone of your calling. I called on an old comrade in the Bridge District yesterday; we served together on my first campaign. He did not know me until I spoke. He asked the year, twice, and I answered both times as if it were the first. Beyond that I did not know what to say, and that is not a condition I am accustomed to.~
