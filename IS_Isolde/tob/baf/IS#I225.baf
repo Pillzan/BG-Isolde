@@ -366,7 +366,8 @@ END
 // (is_riv_choice in IS#I25J): IS#RivChoice 1 Elara, 2 Isolde, 3 neither. The
 // choice sets IS#RivFreeze 0 and ends the romance of the one not chosen
 // (IS#I2RomActive 5, or ED#E2RomActive 2). Elara's script has the matching
-// rollback on top of ED#E225.BCS. IS#RivTalk: 0 not ready, 1 ready, 2 waiting
+// rollback on top of ED#E225.BCS, and on top of it her unfreeze block for
+// Isolde's absence (rivals_elara.baf), since Isolde's script does not run then. IS#RivTalk: 0 not ready, 1 ready, 2 waiting
 // for a rest ("not yet", twice at most: IS#RivDefer), 3 done. These blocks sit
 // above every block that raises IS#I25Rom, as the other rollbacks do, and the
 // romance raise blocks wait for IS#RivFreeze 0 (so a freeze never ping-pongs).
@@ -395,6 +396,8 @@ END
 // its opening needs Elara in the party and the start block needs both. Block 3
 // freezes again when both are back and nothing has been chosen; its timer
 // restart delays only a first offer not yet ready (IS#RivTalk 0), by one delay.
+// A talk already ready (IS#RivTalk 1) gets a short pause instead: block 3a sets
+// IS#RivRejoin (a few minutes) at that re-freeze, and the start block waits for it.
 IF
   Global("IS#RivFreeze","GLOBAL",1)
   InParty(Myself)
@@ -424,6 +427,25 @@ IF
 THEN
   RESPONSE #100
     IncrementGlobal("IS#I25Rom","GLOBAL",-1)
+END
+
+// 3a. Freeze again with the choice talk already ready (a woman left and came
+// back): the same freeze, no change to IS#RivTalk or IS#RivTimer, and the start
+// block waits for IS#RivRejoin. Once per freeze, since it needs IS#RivFreeze 0
+// and sets 1. A deferred talk (IS#RivTalk 2) falls to block 3 and gets no pause.
+IF
+  %is_riv_on%
+  InParty(Myself)
+  InParty("%is_elara_dv%")
+  Global("IS#RivChoice","GLOBAL",0)
+  Global("IS#RivFreeze","GLOBAL",0)
+  Global("IS#RivTalk","GLOBAL",1)
+  Global("ED#E2RomActive","GLOBAL",1)
+  Global("IS#I2RomActive","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#RivFreeze","GLOBAL",1)
+    RealSetGlobalTimer("IS#RivRejoin","GLOBAL",%is_riv_rejoin_delay%)
 END
 
 // 3. Freeze: both romances are active, both women are in the party and nothing
@@ -461,11 +483,12 @@ THEN
     SetGlobal("IS#RivTalk","GLOBAL",1)
 END
 
-// 6. Start the choice talk.
+// 6. Start the choice talk (after the rejoin pause, if one was set).
 IF
   %is_riv_on%
   Global("IS#RivTalk","GLOBAL",1)
   Global("IS#RivFreeze","GLOBAL",1)
+  RealGlobalTimerExpired("IS#RivRejoin","GLOBAL")
   InParty(Myself)
   InParty("%is_elara_dv%")
   IsValidForPartyDialogue(Myself)

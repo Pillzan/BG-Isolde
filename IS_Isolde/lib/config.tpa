@@ -190,6 +190,9 @@ OUTER_SET    is_bg2_necr_face = 13    // ESE
 // Real-time seconds between her talks with the player in ToB, for every track
 // (friendship, romance, Aldren's follow-up). 2700 = 45 minutes of play.
 OUTER_SET    is_tob_talk_delay = 2700
+// Real-time seconds the rivalry choice talk with Elara waits after one of the two
+// women has rejoined the party with the talk already ready (300 = 5 minutes).
+OUTER_SET    is_riv_rejoin_delay = 300
 
 // -----------------------------------------------------------------------------
 // Siege of Dragonspear (component 0 on BG:EE with SoD, and component 3 on EET;

@@ -73,6 +73,7 @@ All globals use the `GLOBAL` scope. Read them, do not write them.
 | `IS#RivTalk` | ToB | The choice talk: 0 not ready, 1 ready, 2 waiting for a rest ("not yet"), 3 done |
 | `IS#RivDefer` | ToB | "Not yet" answers given in the choice talk, 0-2 |
 | `IS#RivTimer` | ToB | Real-time timer from the freeze to the first offer of the choice talk |
+| `IS#RivRejoin` | ToB | Real-time pause (5 minutes) before a choice talk that is already ready (`IS#RivTalk` 1) starts, set when both women are back in the party and the freeze returns |
 | `IS#RivChoice` | ToB | 0 none, 1 Elara, 2 Isolde, 3 neither, 4 no answer before the final battle (set in `AR6200`). The one not chosen ends her romance and stays in the party |
 | `IS#I25Rom` | ToB | ToB romance counter: even = waiting, odd = ready, 22 = done |
 | `IS#I25Ald` | ToB | Aldren's follow-up: 0 not started, 20 = done |

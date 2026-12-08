@@ -1313,17 +1313,17 @@ for v in (16, 17, 18, 19):
 ELARA_DV = re.search(r'InParty\("(ED#E2|ED#ELARA)"\)', "".join(b[0] for b in blocks)).group(1)
 if any('IS#RivFreeze' in b[0] and 'False()' not in b[0] for b in blocks):
     riv_away = 0
-    for frz in (0, 1):
+    for frz, talk in ((0, 0), (1, 0), (0, 1), (0, 2)):
         for party in (True, False):
           # False: Elara is away and Isolde present (her script runs).
           # Isolde away: her script does not run, Elara's block lifts the freeze
           # (checked by rivals-gate.py baf-tob on ED#E225).
             V = {"IS#I2Quest": 10, "IS#Faith": 1, "Chapter": 10, "IS#I2Summoned": 2, START: 1, "IS#I25TimerOn": 1,
                  RACT: 1, ROM: 4, "IS#I2RomFreeze": 0, RC: 0, "IS#I2Rested": 0, ALD: 20, END_: 1, FR: 14,
-                 "ED#E2RomActive": 1, "IS#RivFreeze": frz, "IS#RivTalk": 0,
+                 "ED#E2RomActive": 1, "IS#RivFreeze": frz, "IS#RivTalk": talk,
                  INV[0]: 4, INV[1]: 4, INV[2]: 4, INV[3]: 4, INV[4]: 4, INV[5]: 4}
             L, eff, A = {'IS#I2': {}, 'IS#ALDT': {}}, {'merc5': 0, 'aldt': 0}, {'exists': False, 'gone': False, 'neutral': True}
-            name = "rivalry freeze %d, %s" % (frz, "both in the party" if party else "Elara away")
+            name = "rivalry freeze %d talk %d, %s" % (frz, talk, "both in the party" if party else "Elara away")
             started, fl = False, []
             for n in range(20):
                 ctx = {'party': True, 'away': () if party else (ELARA_DV,), 'area': 'X', 'rest': False, 'me': 'IS#I2'}
@@ -1333,13 +1333,29 @@ if any('IS#RivFreeze' in b[0] and 'False()' not in b[0] for b in blocks):
                 fl.append(fired)
                 if re.search(r'StartDialog(ue)?NoSet', fired): started = True; break
             if started and not party: fail("%s: a talk started" % name)
-            if not started and party: fail("%s: the choice talk never started" % name)
-            if V.get("IS#RivFreeze") != (1 if party else 0): fail("%s: IS#RivFreeze ends at %d" % (name, V.get("IS#RivFreeze", 0)))
+            if talk == 2:
+                # a deferred talk waits for a rest: no start, no rejoin pause
+                if started: fail("%s: a deferred talk started" % name)
+            elif not started and party: fail("%s: the choice talk never started" % name)
+            # A ready talk found unfrozen (a woman rejoined) sets the rejoin pause
+            # before the start block, once; no other run sets it. (The simulator
+            # counts every real timer as expired, so only the order is checked.)
+            pause = [i for i, x in enumerate(fl) if "IS#RivRejoin" in x and "RealSetGlobalTimer" in x]
+            if talk == 1 and frz == 0 and party:
+                if len(pause) != 1 or not started or pause[0] > len(fl) - 2:
+                    fail("%s: the rejoin pause is not set once, before the start block (%s)" % (name, pause))
+            elif pause:
+                fail("%s: the rejoin pause was set" % name)
+            if talk == 2:
+                # nothing else ends the freeze here, but the later blocks run on (the
+                # ending block fires: no invitation was accepted); block 3 fired first
+                if party and not (fl and 'RealSetGlobalTimer("IS#RivTimer"' in fl[0]): fail("%s: the plain freeze block did not fire first" % name)
+            elif V.get("IS#RivFreeze") != (1 if party else 0): fail("%s: IS#RivFreeze ends at %d" % (name, V.get("IS#RivFreeze", 0)))
             if V.get("IS#RivChoice", 0) or V.get("ED#E2RomActive") != 1:
                 fail("%s: a choice was made or Elara's romance changed (%s)" % (name, "; ".join(" ".join(x.split())[:80] for x in fl)))
             if not party: riv_away += 1
     cov("rivalry: one woman away, no freeze")
-    print("tob simulator: %d rivalry presence runs" % (4 if riv_away else 0))
+    print("tob simulator: %d rivalry presence runs" % (8 if riv_away else 0))
 print("tob simulator: %d AR6200 runs" % ar62)
 print("tob simulator coverage: " + ", ".join("%s %d" % kv for kv in sorted(COV.items())))
 

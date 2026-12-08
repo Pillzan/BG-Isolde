@@ -10,8 +10,9 @@
 # dlg-soa: the six SoA openings (IS#I2BRival 0-5), who opens, their gates and
 # counter, and that no banter sets a romance global.
 #
-# baf-tob: the RIVALRY blocks of IS#I225 (unfreeze, rollback, freeze, ready,
-# re-offer, start, in that order, above every block that raises IS#I25Rom), the
+# baf-tob: the RIVALRY blocks of IS#I225 (unfreeze, unfreeze-away, rollback,
+# freeze-ready, freeze, ready, re-offer, start, in that order; freeze-ready sets
+# IS#RivRejoin to is_riv_rejoin_delay and the start block needs it expired, above every block that raises IS#I25Rom), the
 # rollback on top of ED#E225, and the joke start block's IS#RivFreeze 0.
 #
 #   rivals-gate.py banter-tob IS#I25B.d ED#E25B.d   (IS#I2B.d ED#E2B.d on EET after EET_end)
@@ -41,7 +42,7 @@
 # and no answer, each ending in a friendship epilogue for the loser.
 #
 # Prints "check: rivals: <reason>" lines and exits 1 on failure.
-import re, sys
+import os, re, sys
 
 bad = []
 def fail(m):
@@ -115,6 +116,13 @@ def check_baf_tob(isolde_path, elara_path):
                 return True
         return False
     elara_dv = r'"(?:ED#E2|ED#ELARA)"'
+    cfg = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "IS_Isolde", "lib", "config.tpa"), encoding="latin-1").read()
+    m = re.search(r"^OUTER_SET\s+is_riv_rejoin_delay\s*=\s*(\d+)", cfg, re.M)
+    # WeiDU decompiles a timer length by GTIMES.IDS (300 is a named value).
+    TIMES = {"ONE_HOUR": "300"}
+    REJOIN = m.group(1) if m else "?"
+    if not m:
+        fail("rivals: lib/config.tpa has no is_riv_rejoin_delay")
     preds = [
         ("unfreeze", lambda c, a: G("IS#RivFreeze", 1) in c and orlist(c, ["!" + G("ED#E2RomActive", 1), "!" + G("IS#I2RomActive", 1)])
                                   and a == ['SetGlobal("IS#RivFreeze","GLOBAL",0)', 'SetGlobal("IS#RivTalk","GLOBAL",0)']),
@@ -124,7 +132,14 @@ def check_baf_tob(isolde_path, elara_path):
                                   and any('!InParty("%s")' % e in c for e in ("ED#E2", "ED#ELARA")) and len(c) == 3
                                   and a == ['SetGlobal("IS#RivFreeze","GLOBAL",0)']),
         ("rollback", lambda c, a: G("IS#RivFreeze", 1) in c and orlist(c, ODD) and a == ['IncrementGlobal("IS#I25Rom","GLOBAL",-1)']),
+        # Both women back with the choice talk already ready (IS#RivTalk 1): the
+        # same freeze, plus the rejoin pause (IS#RivRejoin, the config delay) before
+        # the start block may fire. Above the plain freeze block, which it would match.
+        ("freeze-ready", lambda c, a: all(x in c for x in (G("IS#RivChoice", 0), G("IS#RivFreeze", 0), G("IS#RivTalk", 1), G("ED#E2RomActive", 1), G("IS#I2RomActive", 1)))
+                                and len(a) == 2 and a[0] == 'SetGlobal("IS#RivFreeze","GLOBAL",1)'
+                                and re.sub(r",(\w+)\)$", lambda m: ",%s)" % TIMES.get(m.group(1), m.group(1)), a[1]) == 'RealSetGlobalTimer("IS#RivRejoin","GLOBAL",%s)' % REJOIN),
         ("freeze", lambda c, a: all(x in c for x in (G("IS#RivChoice", 0), G("IS#RivFreeze", 0), G("ED#E2RomActive", 1), G("IS#I2RomActive", 1)))
+                                and G("IS#RivTalk", 1) not in c
                                 and G("IS#RivFreeze", 1).replace("Global", "SetGlobal").replace(",1)", ",1)") in a
                                 and any(x.startswith('RealSetGlobalTimer("IS#RivTimer","GLOBAL",') for x in a)),
         ("ready", lambda c, a: G("IS#RivFreeze", 1) in c and G("IS#RivTalk", 0) in c
@@ -135,6 +150,7 @@ def check_baf_tob(isolde_path, elara_path):
                                and "IsValidForPartyDialogue(Myself)" in c and "IsValidForPartyDialogue(Player1)" in c
                                and any(re.fullmatch(r"IsValidForPartyDialogue\(%s\)" % elara_dv, x) for x in c)
                                and "CombatCounter(0)" in c and "!See([ENEMY])" in c and '!AreaCheck("AR6200")' in c
+                               and 'RealGlobalTimerExpired("IS#RivRejoin","GLOBAL")' in c
                                and a in (["StartDialogueNoSet(Player1)"], ["StartDialogNoSet(Player1)"])),
     ]
     idx = []
@@ -144,7 +160,7 @@ def check_baf_tob(isolde_path, elara_path):
             fail("rivals: no freeze block (%s)" % ("no %s block in IS#I225" % name if not f else "%d %s blocks in IS#I225, expected 1" % (len(f), name))); return
         idx.append(f[0])
     if idx != sorted(idx):
-        fail("rivals: the seven RIVALRY blocks of IS#I225 are not in order unfreeze, unfreeze-away, rollback, freeze, ready, re-offer, start")
+        fail("rivals: the eight RIVALRY blocks of IS#I225 are not in order unfreeze, unfreeze-away, rollback, freeze-ready, freeze, ready, re-offer, start")
     names = [n for n, _ in preds]
     # The freeze means both women are present, in a build that installs the rivalry:
     # the install-time switch (is_riv_on) expands to nothing here, to False() when
