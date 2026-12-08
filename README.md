@@ -133,7 +133,7 @@ You need Baldur's Gate: Enhanced Edition, Baldur's Gate II: Enhanced Edition, th
 
 The same download works for every supported game on your system. Unzip it into the game you want her in. The installer shows only the components that fit that game.
 
-1. From the [latest release](../../releases/latest), download the zip for your system: `IS_Isolde-v0.5.0-windows.zip` or `IS_Isolde-v0.5.0-macos.zip`.
+1. From the [latest release](../../releases/latest), download the zip for your system: `IS_Isolde-v0.6.0-windows.zip` or `IS_Isolde-v0.6.0-macos.zip`.
 2. Unzip it into your game folder, the one that contains `chitin.key`.
 3. Run the installer:
    - On macOS, double-click `setup-IS_Isolde.command`. If macOS blocks it, run this first in Terminal inside the game folder:
