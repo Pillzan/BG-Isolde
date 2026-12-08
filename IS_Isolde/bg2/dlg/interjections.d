@@ -184,8 +184,9 @@ I_C_T ~INSPECT~ 9 IS#I2I23
   == ~IS#I2J~ IF ~IsValidForPartyDialogue("%is_dv%")~ THEN @8390
 END
 
-// 24. TRSKIN01 1: Trademeet, the skin dancer's victim, restored: "Peeled my
-//     skin from my bones and... now I've put it back" (two replies GOTO 2/3).
+// 24. TRSKIN01 1: Trademeet, Raissa (a woman), reached from state 17 before the
+//     restoration spell (Restored is still 0): "Peeled my skin from my
+//     bones and... now I've put it back" (two replies GOTO 2/3).
 I_C_T ~TRSKIN01~ 1 IS#I2I24
   == ~IS#I2J~ IF ~IsValidForPartyDialogue("%is_dv%")~ THEN @8400
 END
@@ -216,8 +217,9 @@ I_C_T ~SCSAIN~ 3 IS#I2I28
   == ~IS#I2J~ IF ~IsValidForPartyDialogue("%is_dv%")~ THEN @8440
 END
 
-// 29. HMELVIN 2: the Order of the Radiant Heart: squire Melvin was "cleanin'
-//     fish" a week ago (three replies GOTO 3/4/1). Nothing about knighthood.
-I_C_T ~HMELVIN~ 2 IS#I2I29
+// 29. HMELVIN 4: the Order of the Radiant Heart: squire Melvin says he was
+//     "cleanin' fish" a week ago (replies GOTO 5/5/1). Nothing about knighthood.
+//     (State 2, his greeting, comes before the fish line.)
+I_C_T ~HMELVIN~ 4 IS#I2I29
   == ~IS#I2J~ IF ~IsValidForPartyDialogue("%is_dv%")~ THEN @8450
 END

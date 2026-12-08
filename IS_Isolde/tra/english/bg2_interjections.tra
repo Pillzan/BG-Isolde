@@ -60,13 +60,13 @@
 @8290 = ~(She looks up into the branches, then back at you.) Something that has stood for thousands of years, and one man has put his hand through it like a curtain. I always assumed, being half of the long-lived people, that old things were safe because they were old. It seems they are safe only while someone stands in front of them. Let us be that someone. I would like there to be a tree to visit in forty years.~
 
 // --- 19. UHMAY01 12: Imnesvale, the mayor: the ranger has vanished (after the bodies that disappear) ---
-@8350 = ~The worst of a murder is not always the murder, <CHARNAME>. It is the bodies that go missing afterwards. A family that cannot bury anyone cannot finish grieving, and this village has been unable to finish for weeks. Whatever we find in those hills, I want the dead returned to the people who are waiting for them. I will say the rite myself.~
+@8350 = ~Skins inside out, bodies gone, and the ranger who should have noticed vanished along with them. A village that small knows its dead by name, <CHARNAME>. Somebody there counted the missing days ago, and I should like to hear their numbers before the mayor's.~
 
 // --- 20. SHAGHO02 7: the Temple of Amaunator: shade wolves defile the prophetess's remains ---
-@8360 = ~They are not asking for gold, <CHARNAME>. They are asking for a burial, and I know that tone from the families on the other side of the shovel. Bring her bones out of that lair and I will see her laid right, whatever name is carved over the door. Amaunator may have gone quiet, but the work never needed him.~
+@8360 = ~They are asking for a burial, not payment, and I know that tone from the families on the other side of the shovel. Bring her bones out of that lair and I will see her laid right, whatever name is carved over the door. Amaunator may have gone quiet, but the work never needed him.~
 
-// --- 21. KPCAPT01 7: Captain Arat outside the de'Arnise keep: "if he still lives within" ---
-@8370 = ~Mark the captain's grammar: "if he still lives." He has stopped believing it and has not yet said so. I have heard that exact pause in a great many doorways. When we find the lord, however we find him, let the news be carried to his family by someone who is standing in front of them, and not by a letter.~
+// --- 21. KPCAPT01 7: Captain Arat outside the de'Arnise keep: his men, "if he still lives within" ---
+@8370 = ~These men have held a wall for tendays with nothing to hold it for, <CHARNAME>. Notice how they stand easier now that someone with a plan has arrived. Whatever we find inside, let us come back out and tell them quickly. Waiting is the hardest duty there is, and I am fairly good at it.~
 
 // --- 22. FUAGNON 6: the de'Arnise funeral: "under a calm tree, not monuments" ---
 @8380 = ~He is right about the tree. I have laid a great many rich men under a great deal of marble, and the stone is for the visitors; the dead have never once asked for it. A calm tree and a friend who remembers the unpaid keg is the better arrangement. I would not say so to the other mourners, though.~
@@ -74,20 +74,20 @@
 // --- 23. INSPECT 9: the Bridge District inspector: the killer takes paupers in the alleys ---
 @8390 = ~Paupers, in the alleys where they sleep. Do you know who attends the funerals of people like that, <CHARNAME>? The gravedigger, and a priest if the parish remembers to send one. I buried a good many of them in my own district. Whoever he is, he picks people nobody will come looking for, and I should like to prove him wrong.~
 
-// --- 24. TRSKIN01 1: Trademeet, the skin dancer's victim, whole again ---
-@8400 = ~Listen to him. Taken apart, put back, and his first thought is whether the rest of us are safe. Give the man a blanket and a seat before you give him questions, <CHARNAME>. I have laid out the dead with less to mend than he has just survived. What a person needs afterwards is to be treated as one person again.~
+// --- 24. TRSKIN01 1: Trademeet, Raissa after the skin dancers, before her restoration ---
+@8400 = ~Be gentle with her, <CHARNAME>. Taken apart and put back, and what she says is that it was horrible, which is exactly right. Give her a blanket and a seat before you give her questions. What a person needs afterwards is to be treated as one person again.~
 
 // --- 25. FIRKRA01 5: Lord Firkraag offers 10,000 gold for the Windspear Hills ---
-@8410 = ~Ten thousand gold for ogres and trolls, from a man who says battle is not his strong point. Generous employers are not rare, <CHARNAME>. Employers who cannot say who they hired before us are. I will take his coin gladly. First I should like to know how many swords went up those hills ahead of us, and where they are buried.~
+@8410 = ~Ten thousand gold for ogres and trolls, from a man who says battle is not his strong point. Generous employers are common, <CHARNAME>; ones who can say who they hired before us are not. Before we answer, I should like to know how many swords went up those hills ahead of us, and where they are buried.~
 
 // --- 26. SAHKNG01 36: the Sahuagin king asks for the rebel's heart ---
-@8420 = ~A heart, delivered on request, to a king who laughs at his own jokes. I should like to meet the rebel before I agree to carry anything of his anywhere, <CHARNAME>. People who are sent for a heart are seldom told the whole of the story, and the one holding the platter is rarely the one to be trusted with it.~
+@8420 = ~A heart, on request. People who are sent for a heart are seldom told the whole story, <CHARNAME>. I should like to meet the rebel before I agree to carry anything of his anywhere, and hear his version before the king's. The platter is already laid, and I would rather not be on it.~
 
 // --- 27. LESTER 1: the Graveyard District: Lester's ghost complains of his funeral ---
-@8430 = ~He has a fair complaint. Selling a man's clothes and closing the casket is a poor send-off, and swamp flowers are an insult to anyone who is not a frog. Do not fear him, <CHARNAME>. The dead who shout about their funeral are the easy ones; they only want it done properly. Hear him out, and I will see it set right.~
+@8430 = ~He has a fair complaint. Selling a man's clothes and closing the casket is a poor send-off, and swamp flowers are an insult to anyone who is not a frog. Do not fear him, <CHARNAME>. The dead who shout about their funeral are the easy ones; they only want it done properly.~
 
 // --- 28. SCSAIN 3: Lathander's temple: the beauty of dawn "in every nook and cranny" ---
-@8440 = ~Dawn in every nook and cranny. It is a handsome ambition, and nobody ever commissions the dusk, which has more patience and better manners. I have nothing against Lathander's temple, <CHARNAME>. I only notice that it is paying for a statue of the morning with the same gold it will ask the poor for next winter. Let us find out what the metal costs before the artist does.~
+@8440 = ~Dawn in every nook and cranny. A handsome ambition, and nobody ever commissions the dusk, which has more patience and better manners. I have always found Lathander's priests insufferably cheerful, <CHARNAME>, but I have never found them dishonest. Let us ask what the commission will cost before anyone has heard how much they want it.~
 
-// --- 29. HMELVIN 2: the Order of the Radiant Heart: Melvin was cleaning fish a week ago ---
+// --- 29. HMELVIN 4: the Order of the Radiant Heart: Melvin was cleaning fish a week ago ---
 @8450 = ~A week ago he was gutting fish, and now he is the Order's squire. I would very much like to hear their examination, <CHARNAME>. Either the Order judges character better than the rest of us, or it will train anyone who can hold a knife. In both cases the fish were probably relieved.~
