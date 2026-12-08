@@ -46,14 +46,14 @@
 @7035 = ~That is a fine answer, and I shall not argue with it. But I will observe that a vow is easy to keep for those who have never yet buried anyone they loved.~
 @7036 = ~(Quietly.) That was unkind.~
 @7037 = ~Yes. It was. I am sorry. You have buried more than most paladins ever will, and kept your vow regardless. I withdraw it.~
-@7038 = ~Thank you. And I withdraw mine, about patience. You have been patient with all of us. With me, certainly.~
+@7038 = ~Thank you. And I withdraw mine, about your god. Jergal's patience is not a small thing, and I had no right to weigh it against my oaths as if one must lose.~
 @7039 = ~Then we are both patient and both sworn, and <CHARNAME> will have to do the choosing. I almost pity <PRO_HIMHER>.~
 
 // --- 5 (Isolde opens): the cut on Elara's hand ----------------------------------
 @7040 = ~You hold that gauntlet like a woman who has never been told that gauntlets are meant to be worn. It is a wonder you have any fingers left.~
 @7041 = ~I like to feel the hilt. Some of us are not content to fight with a book in one hand and a prayer in the other.~
 @7042 = ~I have never carried a prayer into a fight in my life. I carry a very sharp opinion. It does as much damage and is lighter to carry.~
-@7043 = ~(Elara says nothing, and shakes out her hand. There is blood on the knuckles.)~
+@7043 = ~Do not fuss. (She shakes out her hand; there is blood on the knuckles.) It is nothing.~
 @7044 = ~Give me that.~
 @7045 = ~It is nothing. A scratch from the last orc. I will not waste a blessing on...~
 @7046 = ~You will waste nothing. I shall waste it. Hold still. (A soft, grey light; the skin knits.) There. I will not have <CHARNAME> see you bleeding and think I did not notice.~
@@ -67,7 +67,7 @@
 @7052 = ~I have wanted a great many things from this journey. One of them I do not mean to give up, and I do not think you do either. But if it must go to someone other than me...~
 @7053 = ~Yes?~
 @7054 = ~...I would not want it to go to just anyone. That is all. There are a hundred people in Athkatla I would mind. I find that I do not mind you quite so much.~
-@7055 = ~(Isolde looks at the sky for a long moment.) That is the warmest thing anyone has said to me since Candlekeep, and it is wrapped in so many layers of insult that I scarcely know where to unwrap it.~
+@7055 = ~(Isolde looks at the sky for a long moment.) That is the warmest thing anyone has said to me in a long while, and it is wrapped in so many layers of insult that I scarcely know where to unwrap it.~
 @7056 = ~You need not unwrap it. Only know that it is there.~
 @7057 = ~Then I shall know it, and put it where I keep the things I do not say. And I will tell you the same, in the same coin: I have seen who stands beside <CHARNAME> in a fight, and it is a comfort to me that it is you.~
 @7058 = ~We are very bad at this.~
