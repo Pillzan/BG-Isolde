@@ -4,13 +4,14 @@
 //
 //   IS#BElara2   banters 9-13 played, 0-5; banter n needs IS#BElara 8 (the
 //                eight in elara.d are done) and IS#BElara2 n-9
-//   IS#BTease    the tease, 0-1: both of them flirt with the player (counters
+//   IS#BTease    the tease, 0-1, plays after banter 13 (the friendship): both
+//                of them flirt with the player (counters
 //                ED#ElaraFlirt and IS#Flirt above 0, neither ended as "friend")
 //   IS#BElaraTimer  the shared banter timer, restarted by every opening
 //                (%is_banter2_next%, %is_tease_next%: lib/bg1.tpa)
 //
 // Banters 9-10 need CHAPTER 3+, 11-13 need CHAPTER 5+. The tease needs CHAPTER
-// 3+ and opens from IS#ISOLB. They alternate who opens: Elara in 9, 11 and 13
+// 5+ and opens from IS#ISOLB. They alternate who opens: Elara in 9, 11 and 13
 // (her lines are appended to ED#ELARB), Isolde in 10 and the tease (IS#ISOLB).
 // Every opening also needs CHAPTER below 8 and SOD_fromimport 0 (BG1 content
 // closes after chapter 7; see elara.d). Elara's script name is %is_elara_dv%.
@@ -104,11 +105,13 @@ RealGlobalTimerExpired("IS#BElaraTimer","GLOBAL")~ THEN ~ED#ELARB~ is_elara13
   == ~IS#ISOLB~ @10447
 EXIT
 
-// --- Tease (Isolde opens, Chapter 3+): the same name ---
+// --- Tease (Isolde opens, after banter 13, Chapter 5+): the same name ---
 CHAIN IF ~GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)
 IsValidForPartyDialogue("%is_elara_dv%")
 See("%is_elara_dv%")
-GlobalGT("CHAPTER","GLOBAL",2)
+GlobalGT("CHAPTER","GLOBAL",4)
+Global("IS#BElara","GLOBAL",8)
+Global("IS#BElara2","GLOBAL",5)
 Global("IS#BTease","GLOBAL",0)
 GlobalGT("ED#ElaraFlirt","GLOBAL",0)
 GlobalGT("IS#Flirt","GLOBAL",0)

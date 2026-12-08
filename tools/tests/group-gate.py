@@ -49,7 +49,8 @@ compiled only if ED#ELARB.DLG exists; IS#ISOLB.d and ED#ELARB.d in DIR):
                     Elara first (1, 3, 5: ED#ELARB) and Isolde first (2, 4:
                     IS#ISOLB); every opening adds 1 to IS#BElara2 and
                     restarts IS#BElaraTimer; nothing else writes IS#BElara2
-  tease_gate        IS#BTease 0 -> 1, CHAPTER above 2, both flirt counters
+  tease_gate        IS#BTease 0 -> 1 after banter 13 (IS#BElara 8, IS#BElara2 5),
+                    CHAPTER above 4, both flirt counters
                     above 0, neither flirt end 2, opened by Isolde, restarts
                     IS#BElaraTimer, both BG1 gates
   no_elara_bare     without ED#ELARB.d (no Elara installed): no ED#ELARB, no
@@ -534,7 +535,7 @@ else:
         t, b, f = ts[0]
         if f != "IS#ISOLB":
             fail("tease_gate: the tease opens from %s, want IS#ISOLB (Isolde)" % f)
-        for g in BG1 + ('GlobalGT("CHAPTER","GLOBAL",2)', 'GlobalGT("ED#ElaraFlirt","GLOBAL",0)', 'GlobalGT("IS#Flirt","GLOBAL",0)',
+        for g in BG1 + ('GlobalGT("CHAPTER","GLOBAL",4)', 'Global("IS#BElara","GLOBAL",8)', 'Global("IS#BElara2","GLOBAL",5)', 'GlobalGT("ED#ElaraFlirt","GLOBAL",0)', 'GlobalGT("IS#Flirt","GLOBAL",0)',
                         '!Global("ED#ElaraFlirtEnd","GLOBAL",2)', '!Global("IS#FlirtEnd","GLOBAL",2)',
                         'RealGlobalTimerExpired("IS#BElaraTimer","GLOBAL")'):
             if g not in t:
