@@ -14,7 +14,7 @@ Isolde has one script name per game, and on EET one script name in every campaig
 | Joined (talks, interjections) | `IS#ISOLJ` | `IS#I2J` (SoA), `IS#I25J` (ToB) | all of these |
 | Banter | `IS#ISOLB` | `IS#I2B` (SoA), `IS#I25B` (ToB) | all of these |
 
-On BG:EE with Siege of Dragonspear merged, her SoD interjection states are in `IS#ISOLJ`, and so is her talk on the march (the follow-up to the Baldur's Gate flirt). Her SoD banters open from `IS#ISOLB` (Rasaad, Baeloth, Minsc and the first of the two with Elara) or from another file: Dorn and Neera from the companion's own (`BDDORNB`, `BDNEERAB`), the second Elara banter from Elara's banter file `ED#ELARB`. On EET the SoD interjection states are states of `IS#I2J` (her SoD join file there), added only on EET; they are not part of the names you can rely on, and nothing outside this mod should refer to them.
+On BG:EE with Siege of Dragonspear merged, her SoD interjection states are in `IS#ISOLJ`, and so is her talk on the march (the follow-up to the Baldur's Gate flirt). Her SoD banters open from `IS#ISOLB` (Rasaad, Baeloth, Minsc, Voghiln, M'Khiin and half of the eight with Elara) or from another file: Dorn, Neera, Corwin and Glint from the companion's own (`BDDORNB`, `BDNEERAB`, `BDCORWIB`, `BDGLINTB`; each is created empty if the game has none), the other half of the Elara banters from Elara's banter file `ED#ELARB`. Four of her interjections have an Elara branch, spoken from Elara's SoD join file (`ED#ELARJ` on BG:EE, `ED#E2J` on EET). On EET the SoD interjection states are states of `IS#I2J` (her SoD join file there), added only on EET; they are not part of the names you can rely on, and nothing outside this mod should refer to them.
 
 The creature resources are `IS#ISOL.CRE` (BG1), `IS#I2.CRE` (SoA) and `IS#I2T.CRE` (ToB, if she is summoned for the first time). On EET the script name of all of them is `IS#ISOL`, so `InParty("IS#ISOL")`, `Dead("IS#ISOL")` and `ActionOverride("IS#ISOL", ...)` work in every campaign. On BG2:EE (not EET) her script name is `IS#I2`.
 
@@ -68,6 +68,6 @@ All globals use the `GLOBAL` scope. Read them, do not write them.
 | `IS#I25Ald` | ToB | Aldren's follow-up: 0 not started, 20 = done |
 | `IS#I25End` | ToB | How Aldren's story ended: 1 at peace, 2 died a mortal man, 3 laid to rest, 4 spared again |
 
-Global names of one-time banters and interjections follow `IS#B<Name>` / `IS#I<Name>` (BG1), `IS#SoDB<Name>` (SoD), `IS#I2B<Name>` / `IS#I2I<n>` (SoA) and `IS#I25B<Name>` (ToB). The Elara banters are counted by `IS#BElara` (BG1), `IS#BElaraSoD` (the two in SoD, a counter of their own, 0-2) and `IS#I25BElara` (ToB).
+Global names of one-time banters and interjections follow `IS#B<Name>` / `IS#I<Name>` (BG1), `IS#SoDB<Name>` (SoD), `IS#I2B<Name>` / `IS#I2I<n>` (SoA) and `IS#I25B<Name>` (ToB). The Elara banters are counted by `IS#BElara` (BG1), `IS#BElaraSoD` (the eight in SoD, a counter of their own, 0-8; the later six follow `bd_plot`) and `IS#I25BElara` (ToB).
 
 For the full list and what each value means, read the source: the `.d` and `.baf` files under `IS_Isolde/bg1`, `bg2` and `tob`.

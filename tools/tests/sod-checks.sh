@@ -79,12 +79,17 @@ S0101=$(area_script BD0101); S7100=$(area_script BD7100); S3000=$(area_script BD
 [ -n "$S0101" ] && [ -n "$S7100" ] && [ -n "$S3000" ] || fail "could not read the area scripts of BD0101 / BD7100 / BD3000"
 for f in IS#ISOL.BCS IS#ISOLP.DLG IS#ISOLJ.DLG IS#ISOLB.DLG "$S0101.BCS" "$S7100.BCS" "$S3000.BCS" \
          BDLIIA.DLG BDBENCE.DLG BDCAELAR.DLG BDHEPHER.DLG BDDORNB.DLG BDNEERAB.DLG \
-         BDRASAAJ.DLG BDBAELOJ.DLG BDMINSCJ.DLG BDDORNJ.DLG BDNEERAJ.DLG; do
+         BDRASAAJ.DLG BDBAELOJ.DLG BDMINSCJ.DLG BDDORNJ.DLG BDNEERAJ.DLG \
+         BDCORWIB.DLG BDGLINTB.DLG BDCORWIJ.DLG BDGLINTJ.DLG BDVOGHIJ.DLG BDMKHIIJ.DLG; do
   [ -f "$OV/$f" ] && cp "$OV/$f" "$WORK/out/$f" || fail "override/$f missing"
 done
 # Elara's banter file (ED_Elara, if installed): the SoD banters with her.
 ELARA=0
-if [ -f "$OV/ED#ELARB.DLG" ]; then cp "$OV/ED#ELARB.DLG" "$WORK/out/ED#ELARB.DLG"; ELARA=1; fi
+# Her SoD join file ED#ELARJ holds Elara's lines in four interjections.
+if [ -f "$OV/ED#ELARB.DLG" ]; then
+  cp "$OV/ED#ELARB.DLG" "$WORK/out/ED#ELARB.DLG"; ELARA=1
+  [ -f "$OV/ED#ELARJ.DLG" ] && cp "$OV/ED#ELARJ.DLG" "$WORK/out/ED#ELARJ.DLG" || fail "override/ED#ELARJ.DLG missing"
+fi
 for f in "$WORK"/out/*; do
   (cd "$WORK" && "$WEIDU" --game . --use-lang en_US --noautoupdate --nofrom --out out "out/$(basename "$f")" >>"$WORK/decompile.log" 2>&1)
 done
@@ -96,7 +101,7 @@ sod_move_block "$O/$S7100.baf" BD7100 'GlobalLT("IS#SoDMoved","GLOBAL",3)' 3
 sod_move_block "$O/$S3000.baf" BD3000 'GlobalLT("IS#SoDMoved","GLOBAL",4)' 4
 sod_dialogue "$O/IS#ISOLP.d"
 sod_flirt "$O/IS#ISOLP.d" "$O/IS#ISOLJ.d" "$O/IS#ISOL.baf"
-sod_interjections "$O" IS#ISOLJ
+sod_interjections "$O" IS#ISOLJ "$([ "$ELARA" = 1 ] && echo ED#ELARJ)"
 sod_banters "$O" "$ELARA" bd
 sod_dangling "$O"
 

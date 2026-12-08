@@ -39,11 +39,15 @@
 //   behind), BDDIALOG.2DA (her row), and BDBANTER.2DA (her row; created,
 //   BG:EE names it for SoD but ships none). IS#ISOLP.DLG gains her SoD
 //   reunion and dismissal states (tra/english/sod.tra). Also in place, from
-//   the same part: BDLIIA, BDCAELAR, BDBENCE and BDHEPHER.DLG (six
-//   interjections), the SoD join files of Rasaad, Baeloth, Minsc, Dorn and
-//   Neera (BDRASAAJ, BDBAELOJ, BDMINSCJ, BDDORNJ, BDNEERAJ.DLG: five banters),
-//   and BDDORNB and BDNEERAB.DLG (created when missing). The two Elara banters
-//   open in IS#ISOLB.DLG and, with ED_Elara installed first, in ED#ELARB.DLG.
+//   the same part: BDLIIA, BDCAELAR, BDBENCE and BDHEPHER.DLG (ten
+//   interjections), the SoD join files of Rasaad, Baeloth, Minsc, Dorn,
+//   Neera, Corwin, Glint, Voghiln and M'Khiin (BDRASAAJ, BDBAELOJ, BDMINSCJ,
+//   BDDORNJ, BDNEERAJ, BDCORWIJ, BDGLINTJ, BDVOGHIJ, BDMKHIIJ.DLG: nine
+//   banters), and BDDORNB, BDNEERAB, BDCORWIB and BDGLINTB.DLG (created when
+//   missing, patched in place otherwise). The eight Elara banters open in
+//   IS#ISOLB.DLG and, with ED_Elara installed first, in ED#ELARB.DLG; four
+//   interjections have an Elara line in her SoD join file (ED#ELARJ.DLG, on
+//   EET ED#E2J.DLG).
 // All added text is text only: no sounds are added.
 //
 // Component 1, BG2:EE Shadows of Amn (lib/bg2.tpa, bg2/):
@@ -108,8 +112,9 @@
 //       WINSKI, GORION3, ANGELO, ENDER, CYTHAN, PRISM, DELTAN2, BVICON,
 //       BXZAR and BIMOEN.DLG, BJAHEI.DLG, ED#ELARB/ED#ELARJ.DLG; with SoD:
 //       BD0101, BD3000 and BD7100.BCS, BDDIALOG.2DA, BDBANTER.2DA,
-//       BDBAELOJ, BDBENCE, BDCAELAR, BDDORNJ, BDHEPHER, BDLIIA, BDMINSCJ,
-//       BDNEERAJ and BDRASAAJ.DLG.
+//       BDBAELOJ, BDBENCE, BDCAELAR, BDCORWIB, BDCORWIJ, BDDORNJ, BDGLINTB,
+//       BDGLINTJ, BDHEPHER, BDLIIA, BDMINSCJ, BDMKHIIJ, BDNEERAJ, BDRASAAJ
+//       and BDVOGHIJ.DLG; ED#ELARJ.DLG (Elara's SoD interjection lines).
 //     BG2:EE (comp. 1, 2): see the lists above; with EET's names
 //       (BG4800.BCS, BGDIALOG.2DA, BGBANTER.2DA, NEB_.DLG, DORNJ, MINSCJ,
 //       NEERAJ, RASAADJ and BAELOTHJ.DLG as the SoD join files) the same
