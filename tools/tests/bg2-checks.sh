@@ -1014,5 +1014,14 @@ python3 -I "$REPO_DIR/tools/tests/joke-gate.py" baf "$WORK/out/IS#I2.baf" soa ||
 # --- Elara-Isolde rivalry (rivals-gate.py) ----------------------------------
 python3 -I "$REPO_DIR/tools/tests/rivals-gate.py" dlg-soa "$WORK/out/IS#I2B.d" "$WORK/out/ED#E2B.d" || FAILED=1
 
+# --- Life-arc counter IS#Arc: the SoA floors 20, 30, 40 in IS#I2.BCS. Chapters
+# are SoA's own here (is_ch_n = n). The ToB floor (50) is in IS#I225 only.
+. "$REPO_DIR/tools/tests/arc-gate.sh"
+arc_floor "$WORK/out/IS#I2.baf" 20 'GlobalGT("Chapter","GLOBAL",1)' || FAILED=1
+arc_floor "$WORK/out/IS#I2.baf" 30 'GlobalGT("Chapter","GLOBAL",3)' 'GlobalGT("IS#Arc","GLOBAL",22)' || FAILED=1
+arc_floor "$WORK/out/IS#I2.baf" 40 'GlobalGT("Chapter","GLOBAL",5)' 'GlobalGT("IS#Arc","GLOBAL",31)' || FAILED=1
+arc_no_set "$WORK/out/IS#I2.baf" 50 || FAILED=1
+arc_no_set "$WORK/out/IS#I2.baf" 10 || FAILED=1
+
 [ "$FAILED" = 0 ] && echo "bg2-checks: ok"
 exit $FAILED

@@ -146,6 +146,7 @@ done
 # (named in BG4800.ARE's header), the interjected dialogues, her banter file
 # and the companions' banter files, and Elara's (if her mod is installed).
 . "$REPO_DIR/tools/tests/chapter-gate.sh"
+. "$REPO_DIR/tools/tests/arc-gate.sh"
 copy_up() { # SOURCE-PATH -> out/NAME in upper case
   cp "$1" "$WORK/out/$(basename "$1" | tr '[:lower:]' '[:upper:]')"
 }
@@ -174,6 +175,10 @@ gate_talk_states "$O/IS#ISOLJ.d"
 gate_flirt "$O/IS#ISOLJ.d"
 gate_talk9 "$O/IS#ISOL.baf" "$O/IS#ISOLJ.d"
 gate_destroy "$O/IS#ISOL.baf"
+# Life arc IS#Arc: stage 1 starts at 0 with no floor, and no later stage's floor
+# belongs in the BG1 script (the SoD floor is in the SoD area scripts).
+for v in 10 20 30 40 50; do arc_no_set "$O/IS#ISOL.baf" $v || FAILED=1; done
+grep -q 'IS#Arc' "$REPO_DIR/IS_Isolde/bg1/baf/IS#ISOL.baf" || fail "bg1/baf/IS#ISOL.baf header does not name IS#Arc"
 if [ "$HAVE_ELARA" = 1 ]; then
   gate_banters 12 "$O/IS#ISOLB.d" "$O/BIMOEN.d" "$O/BXZAR.d" "$O/BJAHEI.d" "$O/BVICON.d" "$O/ED#ELARB.d"
   # Her two lines in The Body Trade exist only if ED#ELARJ.DLG was there too.

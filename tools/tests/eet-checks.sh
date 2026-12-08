@@ -307,5 +307,18 @@ python3 -I "$REPO_DIR/tools/tests/rivals-gate.py" ar6200 "$O/AR6200.baf" || FAIL
 # --- SoD to SoA (lib/eet.tpa): AR0800 spawn, arrest, K#TELBGT, reunion ----------
 python3 -I "$REPO_DIR/tools/tests/eet-soa-gate.py" "$O" || FAILED=1
 
+# --- Life-arc counter IS#Arc: floors 20/30/40 in IS#I2 (chapters +12), 50 in
+# IS#I225 only, 10 in the three SoD area scripts ---
+. "$REPO_DIR/tools/tests/arc-gate.sh"
+arc_floor "$O/IS#I2.baf" 20 'GlobalGT("Chapter","GLOBAL",13)' || FAILED=1
+arc_floor "$O/IS#I2.baf" 30 'GlobalGT("Chapter","GLOBAL",15)' 'GlobalGT("IS#Arc","GLOBAL",22)' || FAILED=1
+arc_floor "$O/IS#I2.baf" 40 'GlobalGT("Chapter","GLOBAL",17)' 'GlobalGT("IS#Arc","GLOBAL",31)' || FAILED=1
+arc_floor "$O/IS#I225.baf" 50 || FAILED=1
+arc_no_set "$O/IS#I2.baf" 50 || FAILED=1
+for v in 20 30 40; do arc_no_set "$O/IS#I225.baf" $v || FAILED=1; done
+arc_floor "$O/BD0101.baf" 10 'BeenInParty("IS#ISOL")' || FAILED=1
+arc_floor "$O/BD7100.baf" 10 'BeenInParty("IS#ISOL")' || FAILED=1
+arc_floor "$O/BD3000.baf" 10 'BeenInParty("IS#ISOL")' || FAILED=1
+
 [ "$FAILED" = 0 ] && echo "eet-checks: all checks passed"
 exit $FAILED

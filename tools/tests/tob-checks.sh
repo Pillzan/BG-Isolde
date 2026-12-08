@@ -1191,7 +1191,7 @@ OTHERS = [None, "AerieRomanceActive", "ED#E2RomActive", "HexxatRomanceActive", N
 riv_ended, riv_choice = 0, {}
 for i, (f, r, af, (rc, fz, ag), act, turn, oth) in enumerate(combos):
     wi = WISH[i % len(WISH)]
-    V = {"IS#I2Friend": f, "IS#I2Rom": r, "IS#I2After": af, "IS#I2Recon": rc, "IS#I2RomFreeze": fz, "IS#I2Against": ag,
+    V = {"IS#Arc": 50, "IS#I2Friend": f, "IS#I2Rom": r, "IS#I2After": af, "IS#I2Recon": rc, "IS#I2RomFreeze": fz, "IS#I2Against": ag,
          "IS#I2RomActive": act, "IS#I2RomTurn": turn, "IS#I2RomOther": oth, "IS#I2Quest": QUEST[i % len(QUEST)],
          "IS#Faith": i % 4, "Chapter": 8, "IS#I2Summoned": 2, "IS#I2Met": 1, "IS#I2Rested": i % 2,
          "IS#I2Wish": wi[0], "IS#WishRest": wi[1], "IS#WishLife": wi[2]}
@@ -1238,7 +1238,7 @@ for q in range(0, 14):
     for pick in range(6):
         for wi in WISH:
             for act in (0, 1):
-                V = {"IS#I2Quest": q, "IS#Faith": pick % 4, "Chapter": 8, "IS#I2Summoned": 2, "IS#I2RomActive": act,
+                V = {"IS#Arc": 50, "IS#I2Quest": q, "IS#Faith": pick % 4, "Chapter": 8, "IS#I2Summoned": 2, "IS#I2RomActive": act,
                      "IS#I2Wish": wi[0], "IS#WishRest": wi[1], "IS#WishLife": wi[2]}
                 init = dict(V)
                 log, err, eff = run(V, pick, attack='attack' if pick == 5 else ('kill' if pick == 4 and act else None))
@@ -1256,7 +1256,7 @@ print("tob simulator: %d quest and reply runs" % runs)
 # the reconciliation plays, and the romance resumes and finishes.
 for v in READY[ROM]:
     for pick in (0, 5):
-        V = {"IS#I2Quest": 10, "IS#Faith": 1, "Chapter": 10, "IS#I2Summoned": 2, START: 1, "IS#I25TimerOn": 1,
+        V = {"IS#Arc": 50, "IS#I2Quest": 10, "IS#Faith": 1, "Chapter": 10, "IS#I2Summoned": 2, START: 1, "IS#I25TimerOn": 1,
              RACT: 1, ROM: v, "IS#I2RomFreeze": 1, RC: 2, "IS#I2Rested": 1, ALD: 20, END_: 1, FR: 14,
              INV[0]: 4, INV[1]: 4, INV[2]: 2 if v == 5 else 4, INV[3]: 4,
              INV[4]: 0 if v < 9 else (2 if v == 9 else (1 if pick == 0 else 3)),
@@ -1283,7 +1283,7 @@ for b in blocks:
         fail("the raise block for invitation 6 (IS#I25Rom %s) does not exclude AR6200" % sorted(posv(ROM, t)))
 ar62 = 0
 for v in (16, 17, 18, 19):
-    V = {"IS#I2Quest": 10, "IS#Faith": 1, "Chapter": 10, "IS#I2Summoned": 2, START: 1, "IS#I25TimerOn": 1,
+    V = {"IS#Arc": 50, "IS#I2Quest": 10, "IS#Faith": 1, "Chapter": 10, "IS#I2Summoned": 2, START: 1, "IS#I25TimerOn": 1,
          RACT: 1, ROM: v, "IS#I2RomFreeze": 0, RC: 0, "IS#I2Rested": 1, ALD: 20, END_: 1, FR: 14,
          INV[0]: 4, INV[1]: 4, INV[2]: 4, INV[3]: 4, INV[4]: 1, INV[5]: 0 if v < 18 else 2}
     L, eff, A = {'IS#I2': {}, 'IS#ALDT': {}}, {'merc5': 0, 'aldt': 0}, {'exists': False, 'gone': False, 'neutral': True}
@@ -1318,7 +1318,7 @@ if any('IS#RivFreeze' in b[0] and 'False()' not in b[0] for b in blocks):
           # False: Elara is away and Isolde present (her script runs).
           # Isolde away: her script does not run, Elara's block lifts the freeze
           # (checked by rivals-gate.py baf-tob on ED#E225).
-            V = {"IS#I2Quest": 10, "IS#Faith": 1, "Chapter": 10, "IS#I2Summoned": 2, START: 1, "IS#I25TimerOn": 1,
+            V = {"IS#Arc": 50, "IS#I2Quest": 10, "IS#Faith": 1, "Chapter": 10, "IS#I2Summoned": 2, START: 1, "IS#I25TimerOn": 1,
                  RACT: 1, ROM: 4, "IS#I2RomFreeze": 0, RC: 0, "IS#I2Rested": 0, ALD: 20, END_: 1, FR: 14,
                  "ED#E2RomActive": 1, "IS#RivFreeze": frz, "IS#RivTalk": talk,
                  INV[0]: 4, INV[1]: 4, INV[2]: 4, INV[3]: 4, INV[4]: 4, INV[5]: 4}
@@ -1723,5 +1723,12 @@ if [ -f "$OVR/ED#E25B.DLG" ]; then
   # The no-answer fallback and the epilogue blocks in the decompiled AR6200.
   python3 -I "$REPO_DIR/tools/tests/rivals-gate.py" ar6200 "$WORK/out/AR6200.baf" || FAILED=1
 fi
+
+# --- Life-arc counter IS#Arc: the ToB floor 50 in IS#I225.BCS only; the SoA
+# floors (20-40) are in IS#I2.BCS, which this script's ToB copy also runs on EET.
+. "$REPO_DIR/tools/tests/arc-gate.sh"
+arc_floor "$WORK/out/IS#I225.baf" 50 || FAILED=1
+for v in 10 20 30 40; do arc_no_set "$WORK/out/IS#I225.baf" $v || FAILED=1; done
+arc_no_set "$WORK/out/IS#I2.baf" 50 || FAILED=1
 
 exit $FAILED

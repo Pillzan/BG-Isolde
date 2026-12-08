@@ -22,6 +22,7 @@ OV="$GAME_DIR/override"
 FAILED=0
 fail() { echo "check: $1"; FAILED=1; }
 . "$REPO_DIR/tools/tests/sod-gate.sh"
+. "$REPO_DIR/tools/tests/arc-gate.sh"
 
 "$REPO_DIR/tools/tests/bg1-checks.sh" "$GAME_DIR" || FAILED=1
 
@@ -99,6 +100,10 @@ O="$WORK/out"
 sod_move_block "$O/$S0101.baf" BD0101 'Global("IS#SoDMoved","GLOBAL",0)' 1
 sod_move_block "$O/$S7100.baf" BD7100 'GlobalLT("IS#SoDMoved","GLOBAL",3)' 3
 sod_move_block "$O/$S3000.baf" BD3000 'GlobalLT("IS#SoDMoved","GLOBAL",4)' 4
+# IS#Arc floor 10: once SoD has started, in each of the three area scripts.
+arc_floor "$O/$S0101.baf" 10 'BeenInParty("IS#ISOL")' || FAILED=1
+arc_floor "$O/$S7100.baf" 10 'BeenInParty("IS#ISOL")' || FAILED=1
+arc_floor "$O/$S3000.baf" 10 'BeenInParty("IS#ISOL")' || FAILED=1
 sod_dialogue "$O/IS#ISOLP.d"
 sod_flirt "$O/IS#ISOLP.d" "$O/IS#ISOLJ.d" "$O/IS#ISOL.baf"
 sod_interjections "$O" IS#ISOLJ "$([ "$ELARA" = 1 ] && echo ED#ELARJ)"

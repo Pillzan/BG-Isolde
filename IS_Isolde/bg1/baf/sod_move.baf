@@ -17,6 +17,18 @@
 // SoD party for good (on EET a script destroys party members at the move to
 // SoA), so nothing may bring her back after it.
 
+// Life arc floor (IS#Arc, see DEVELOPMENT.md): stage 2, SoD. Once an Isolde who
+// has travelled with the party sees an SoD area, the counter is at least 10.
+// Only raises; one SetGlobal, no Continue(); it runs once, then the blocks
+// below take over. The same block is in all three areas' scripts.
+IF
+  GlobalLT("IS#Arc","GLOBAL",10)
+  BeenInParty("IS#ISOL")
+THEN
+  RESPONSE #100
+    SetGlobal("IS#Arc","GLOBAL",10)
+END
+
 // With the party already: nothing to move, and no reunion greeting.
 IF
   InParty("IS#ISOL")
