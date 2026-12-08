@@ -54,6 +54,13 @@
 //                     own BDDIALOG.2DA names the BG1/SoA join files and
 //                     leaves the BD...J ones as empty stubs. NAME is
 //                     RASAAD, BAELOTH, MINSC, DORN, NEERA.)
+//   is_elara_sod_join ED#ELARJ                      ED#E2J (Elara's SoD join
+//                                                    file, as ed_sod_join in
+//                                                    ED_Elara's platform.tpa:
+//                                                    the file her SoD
+//                                                    interjection lines are
+//                                                    in; only named when
+//                                                    ED#ELARB exists)
 //   is_i2_not_met_bg1 (empty)                        Global("IS#Spawned",
 //                                                    "GLOBAL",0): the SoA
 //                                                    stranger's "we travelled
@@ -132,6 +139,7 @@ ACTION_IF is_eet BEGIN
   OUTER_SPRINT is_bg1_pdialog  ~BGDIALOG~
   OUTER_SPRINT is_bg1_interdia ~BGBANTER~
   OUTER_SPRINT is_sod_join     ~IS#I2J~
+  OUTER_SPRINT is_elara_sod_join ~ED#E2J~
   OUTER_SPRINT is_i2_not_met_bg1 ~Global("IS#Spawned","GLOBAL",0)~
   OUTER_SPRINT is_soa_only     ~ GlobalLT("Chapter","GLOBAL",%is_ch_8%)~
   OUTER_SPRINT is_sod_j_RASAAD  ~RASAADJ~
@@ -157,6 +165,7 @@ END ELSE BEGIN
   OUTER_SPRINT is_bg1_pdialog  ~PDIALOG~
   OUTER_SPRINT is_bg1_interdia ~INTERDIA~
   OUTER_SPRINT is_sod_join     ~IS#ISOLJ~
+  OUTER_SPRINT is_elara_sod_join ~ED#ELARJ~
   OUTER_SPRINT is_i2_not_met_bg1 ~~
   OUTER_SPRINT is_soa_only     ~~
   OUTER_SPRINT is_sod_j_RASAAD  ~BDRASAAJ~

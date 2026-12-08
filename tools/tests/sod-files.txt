@@ -7,7 +7,11 @@
 # BDBANTER.2DA is created: BG:EE's CAMPAIGN.2DA names it for SoD but the game
 # has no such file. IS#ISOLP.DLG (her post dialogue, SoD states) is in
 # bg1-files.txt. BDDORNB.DLG and BDNEERAB.DLG (Dorn's and Neera's SoD banter
-# files) are created: no SoD game ships them. The four scenes of her SoD
+# files) are created: no SoD game ships them. BDCORWIB.DLG and BDGLINTB.DLG
+# (Corwin's and Glint's) are created too unless ED_Elara, installed first, has
+# created them, and are patched either way; BDCORWIJ, BDGLINTJ, BDVOGHIJ and
+# BDMKHIIJ.DLG (those four's SoD join files, in her banters with them) are
+# patched in place. The four scenes of her SoD
 # interjections and the companions' join files that her SoD banters CHAIN into
 # are patched in place; in BG:EE they come out of the game's BIFs, so they are
 # absent from override/ before the install. ED#ELARB.DLG (Elara's banters) is
@@ -20,6 +24,12 @@ BDBAELOJ.DLG
 BDBANTER.2DA
 BDBENCE.DLG
 BDCAELAR.DLG
+BDCORWIB.DLG
+BDCORWIJ.DLG
+BDGLINTB.DLG
+BDGLINTJ.DLG
+BDMKHIIJ.DLG
+BDVOGHIJ.DLG
 BDDIALOG.2DA
 BDDORNB.DLG
 BDDORNJ.DLG
@@ -37,6 +47,12 @@ BDRASAAJ.DLG
 # patched: BDBAELOJ.DLG
 # patched: BDBENCE.DLG
 # patched: BDCAELAR.DLG
+# patched: BDCORWIB.DLG
+# patched: BDCORWIJ.DLG
+# patched: BDGLINTB.DLG
+# patched: BDGLINTJ.DLG
+# patched: BDMKHIIJ.DLG
+# patched: BDVOGHIJ.DLG
 # patched: BDDORNJ.DLG
 # patched: BDHEPHER.DLG
 # patched: BDLIIA.DLG

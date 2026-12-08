@@ -2,7 +2,7 @@
 // lib/sod.tpa after bg1/dlg/banters.d has created IS#ISOLB (her banter file,
 // BDBANTER.2DA row) and after bg1/dlg/sod_banter_file.d has created the banter
 // files of Dorn and Neera where they were missing. Text in
-// tra/english/sod.tra (@800-@845).
+// tra/english/sod.tra (@800-@845, @960-@997).
 //
 // Banters that open with Isolde's line live in IS#ISOLB; the companions' lines
 // there are spoken from their SoD join files, the dialogue files they have
@@ -15,8 +15,14 @@
 // its own IS#SoDB* global, and only in SoD: CHAPTER 8 to 12 (SoD's prologue is
 // chapter 7; the arrest, chapter 13, ends the campaign, and on EET chapters
 // from 13 are SoA's, whose banter tables never name these files).
-// The banters with Elara Dawnshield are in sod_elara.d. These five companions were chosen because Elara's SoD banters
-// use Corwin, Glint, Voghiln and M'Khiin.
+// The banters with Elara Dawnshield are in sod_elara.d. The first five
+// companions were chosen because Elara's SoD banters use Corwin, Glint,
+// Voghiln and M'Khiin; the last four (text @960-@997) are with those four.
+// Their join files have the same names on BG:EE and EET (BDCORWIJ, BDGLINTJ,
+// BDVOGHIJ, BDMKHIIJ). Corwin and Glint open theirs, in BDCORWIB and BDGLINTB
+// (created empty where missing, as Elara's mod does; lib/sod.tpa); Isolde
+// opens the other two. SoD names Voghiln's script name VOGHILN and M'Khiin's
+// MKHIIN.
 
 // --- Rasaad: the hours they keep (Isolde opens) ----------------------------------
 CHAIN IF ~GlobalGT("CHAPTER","GLOBAL",7) GlobalLT("CHAPTER","GLOBAL",13)
@@ -82,4 +88,64 @@ Global("IS#SoDBNeera","GLOBAL",0)~ THEN ~BDNEERAB~ is_sod_b_neera
   == ~IS#ISOLB~ @843
   == ~%is_sod_j_NEERA%~ @844
   == ~IS#ISOLB~ @845
+EXIT
+
+// --- Corwin: the letters (Corwin opens, BDCORWIB) ---------------------------------------
+CHAIN IF ~GlobalGT("CHAPTER","GLOBAL",7) GlobalLT("CHAPTER","GLOBAL",13)
+IsValidForPartyDialogue("IS#ISOL")
+See("IS#ISOL")
+Global("IS#SoDBCorwin","GLOBAL",0)~ THEN ~BDCORWIB~ is_sod_b_corwin
+  @960 DO ~SetGlobal("IS#SoDBCorwin","GLOBAL",1)~
+  == ~IS#ISOLB~ @961
+  == ~BDCORWIJ~ @962
+  == ~IS#ISOLB~ @963
+  == ~BDCORWIJ~ @964
+  == ~IS#ISOLB~ @965
+  == ~BDCORWIJ~ @966
+  == ~IS#ISOLB~ @967
+EXIT
+
+// --- Glint: the customers (Glint opens, BDGLINTB) ---------------------------------------
+CHAIN IF ~GlobalGT("CHAPTER","GLOBAL",7) GlobalLT("CHAPTER","GLOBAL",13)
+IsValidForPartyDialogue("IS#ISOL")
+See("IS#ISOL")
+Global("IS#SoDBGlint","GLOBAL",0)~ THEN ~BDGLINTB~ is_sod_b_glint
+  @970 DO ~SetGlobal("IS#SoDBGlint","GLOBAL",1)~
+  == ~IS#ISOLB~ @971
+  == ~BDGLINTJ~ @972
+  == ~IS#ISOLB~ @973
+  == ~BDGLINTJ~ @974
+  == ~IS#ISOLB~ @975
+  == ~BDGLINTJ~ @976
+  == ~IS#ISOLB~ @977
+EXIT
+
+// --- Voghiln: the long verse (Isolde opens) ---------------------------------------------
+CHAIN IF ~GlobalGT("CHAPTER","GLOBAL",7) GlobalLT("CHAPTER","GLOBAL",13)
+IsValidForPartyDialogue("VOGHILN")
+See("VOGHILN")
+Global("IS#SoDBVoghiln","GLOBAL",0)~ THEN ~IS#ISOLB~ is_sod_b_voghiln
+  @980 DO ~SetGlobal("IS#SoDBVoghiln","GLOBAL",1)~
+  == ~BDVOGHIJ~ @981
+  == ~IS#ISOLB~ @982
+  == ~BDVOGHIJ~ @983
+  == ~IS#ISOLB~ @984
+  == ~BDVOGHIJ~ @985
+  == ~IS#ISOLB~ @986
+  == ~BDVOGHIJ~ @987
+EXIT
+
+// --- M'Khiin: what goblins say (Isolde opens) -----------------------------------------------
+CHAIN IF ~GlobalGT("CHAPTER","GLOBAL",7) GlobalLT("CHAPTER","GLOBAL",13)
+IsValidForPartyDialogue("MKHIIN")
+See("MKHIIN")
+Global("IS#SoDBMKhiin","GLOBAL",0)~ THEN ~IS#ISOLB~ is_sod_b_mkhiin
+  @990 DO ~SetGlobal("IS#SoDBMKhiin","GLOBAL",1)~
+  == ~BDMKHIIJ~ @991
+  == ~IS#ISOLB~ @992
+  == ~BDMKHIIJ~ @993
+  == ~IS#ISOLB~ @994
+  == ~BDMKHIIJ~ @995
+  == ~IS#ISOLB~ @996
+  == ~BDMKHIIJ~ @997
 EXIT

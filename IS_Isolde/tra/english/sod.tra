@@ -21,7 +21,11 @@
 
 // --- SoD banters (bg1/dlg/sod_banters.d, sod_elara.d). Five with SoD's
 // companions, two with Elara Dawnshield (the ED_Elara mod). Each plays once,
-// from chapter 8, while the party is in SoD (chapters 8-12). @800-@899 ---
+// from chapter 8, while the party is in SoD (chapters 8-12). @800-@865.
+// Later additions: four interjections with an Elara branch @886-@897
+// (sod_interjections2.d), six more Elara banters @900-@958 (sod_elara.d) and
+// four with SoD's own companions Corwin, Glint, Voghiln and M'Khiin
+// @960-@997 (sod_banters.d). @886-@999 ---
 
 // Rasaad (Isolde opens): the hours they keep
 @800 = ~You were awake before the sentries changed, Rasaad. I had thought I was the only one on this march who kept those hours.~
@@ -95,3 +99,123 @@
 @884 = ~A soul paid for a soul. Jergal's ledger would have an entry for that and no way to balance it. The man who offered himself, the one who asked for the trade, and the child who has been repaying it ever since with other people's lives. That is a very long column of debt.~
 // BDBENCE 6 - Skie's death
 @885 = ~I have laid out a great many dead, Corporal. Look at the girl before you look at <CHARNAME>. Death leaves a signature, and I would like to read this one before anyone is hanged for it.~
+
+// --- SoD interjections with an Elara branch (bg1/dlg/sod_interjections2.d):
+// Isolde's line, then Elara's (spoken from %is_elara_sod_join%, only if ED_Elara
+// is installed and she is in the party) and Isolde's reply. @886-@897 ---
+// BDBENCE 19 - the briefing at the Bridgefort camp (chapter 9)
+@886 = ~Surrounded forts are rarely quiet for long, Corporal. If anyone is still alive inside, I would like to be among the first to reach them. The living are usually grateful for bandages, and the dead are patient.~
+@887 = ~We will find them, Corporal. A fort that has held this long has soldiers worth reaching, and I mean to reach every one.~
+@888 = ~Every one who can be reached, Elara. Do leave room in the plan for the others.~
+// BDBENCE 33 and 39 - Skie Silvershield has left the camp (chapter 10)
+@889 = ~A girl alone on a road toward a besieged castle. I have seen how that sort of story ends, Corporal, and it is seldom the girl's fault. We should go quickly, <CHARNAME>, and quietly.~
+@890 = ~Torm guard her. We will find her, Corporal, and bring her back before anyone knows she was gone.~
+@891 = ~Swiftly, then, and without a banner. Girls who run toward a fight rarely want to be followed with trumpets.~
+// BDBENCE 102 - the vault door of Dragonspear Castle (chapter 11)
+@892 = ~Before that door opens: anyone with a wound that is not worth mentioning, mention it now. I cannot mend what I do not hear about, and I will not be able to reach you once we are inside.~
+@893 = ~Shields to the front, and we go in together. Whatever waits behind that door will find the line unbroken.~
+@894 = ~Together, then. I shall be slightly behind the line, with the bandages, being unbroken in a more modest way.~
+// BDCAELAR 53 - Caelar at the bridge in the Hells (chapter 12)
+@895 = ~"I cannot stop now." I have heard that sentence from the bereaved, the guilty and the stubborn, and it is the same sentence each time. It is usually the last good reason people have for walking into the worst place available.~
+@896 = ~She is still afraid, under all of it. Do not pity her, Isolde, but do not let it harden you either. There is still a person standing there.~
+@897 = ~I know. That is what makes the sentence so heavy. I will say her name carefully when it is over, whichever way it ends.~
+
+// --- Six more banters with Elara (bg1/dlg/sod_elara.d), counter IS#BElaraSoD 2-7.
+// Each follows the campaign (bd_plot, see sod_elara.d). @900-@958 ---
+// 3 (Isolde opens): the tabard, after the fighting on Boareskyr Bridge
+@900 = ~You have scrubbed that tabard four times since the bridge, Elara. I counted. It was clean after the second.~
+@901 = ~It does not feel clean. There were so many, Isolde. Crusaders and Fist alike. I keep trying to remember which of them I could have reached.~
+@902 = ~None of the ones you did not. That is not cruelty, it is arithmetic. I have done the sum on a good many fields.~
+@903 = ~And it comes out right for you?~
+@904 = ~Never. It comes out the same, and the sameness is something to stand on. Jergal does not ask whom we saved. He asks only whether we looked.~
+@905 = ~Then I looked. Torm forgive me, I looked at every one.~
+@906 = ~Good. Now give me the tabard. A fifth scrubbing will not make it white, it will make it transparent, and the Fist will gossip.~
+@907 = ~(Elara laughs in spite of herself.) You are impossible.~
+@908 = ~Practical. Hand it over.~
+// 4 (Elara opens): sleeping in a war camp
+@910 = ~Isolde, how do you sleep? Every night I lie awake listening to the camp. The sentries, the coughing, someone's dreadful lute. You are always asleep before the watch changes.~
+@911 = ~Practice. I have slept in crypts, in ossuaries, and once in an open grave because it was the only windbreak for two miles. A camp is luxury. Nobody here is entirely silent, but nobody is entirely dead either.~
+@912 = ~That is the least comforting thing I have ever heard.~
+@913 = ~Then you are listening for the wrong sort of silence. The dead are restful company. It is the living who snore.~
+@914 = ~I do not snore.~
+@915 = ~You do. A small, polite snore, like a kitten apologizing. I find it a comfort. It means someone on this march is still sleeping well enough to dream.~
+@916 = ~...A kitten?~
+@917 = ~A very small, very righteous one. Good night, Elara.~
+// 5 (Isolde opens): where to lie
+@920 = ~Elara, a practical question, and I would be obliged if you did not make a face. If you fall at Dragonspear, where do you wish to lie?~
+@921 = ~You ask me that tonight? Torm's flock does not plan for it so openly, Isolde.~
+@922 = ~Torm's flock plans for it constantly. They call it "oaths." I prefer to ask while you can still answer, since the dead are very poor at stating preferences.~
+@923 = ~Elturel. In Torm's yard, close enough to hear my father's hammer, if it can be managed. And you? You must have a plot chosen already. Something black and well organized.~
+@924 = ~A road, any road, with my name said once and the earth packed down properly. My father dug graves for thirty years and never had a dull day of it. I would like mine to be dull.~
+@925 = ~Then I shall make certain it is exceedingly dull. I will bring a very long hymn.~
+@926 = ~You will do no such thing. You will bring a shovel, and stand there, and not sing. That is the whole of my instructions.~
+@927 = ~(quietly) Agreed. And mine are the same: you bring the shovel, and you say it slowly.~
+@928 = ~Slowly. As though I had a choice.~
+// 6 (Elara opens): the halls of Dragonspear Castle
+@930 = ~I do not like this place. The stone feels as if it is listening. You are not nervous at all, are you?~
+@931 = ~Cellars and crypts, Elara. The same architecture with more ambitious masonry. I find vaults restful. Nothing in them has ever asked me for anything.~
+@932 = ~Last night you called a root cellar "cozy."~
+@933 = ~It had a good drain. A good drain is the sign of a well-run crypt.~
+@934 = ~Torm's light, you are strange. I am not afraid of the dark, you understand. I am wary of anything that has not been blessed.~
+@935 = ~Then bless it. I will carry the torch, and you may hold my sleeve if the passage narrows. I will tell no one.~
+@936 = ~...Only if you promise not to tell the Fist.~
+@937 = ~The ledger will record it. Jergal, I assure you, never gossips.~
+// 7 (Isolde opens): Avernus
+@940 = ~Do you feel it, Elara? Not the heat. The quiet. There is no sky here for anyone's god to look down from.~
+@941 = ~I feel Torm's silence like a hand taken away. I keep reaching for him, and there is only this.~
+@942 = ~He is not silent. He is outnumbered, which is different and a good deal more reassuring. Silence would mean no one was listening. This is merely a very loud room.~
+@943 = ~How can you joke here? The air smells of burning.~
+@944 = ~Because if I stop, I begin to count, and this is a place that gives one a great deal to count. Hell keeps long ledgers, Elara. The trick is to remain the one who holds the pen, and not become a line in the book.~
+@945 = ~...And if I become a line in it?~
+@946 = ~Then I will strike you out in my own hand, and I will be thorough. Do not test me. I have excellent penmanship.~
+@947 = ~(a shaky laugh) That is almost a promise.~
+@948 = ~It is entirely a promise. Stay close, and keep your shield to the left. The left is where things like to come from.~
+// 8 (Elara opens): the last night
+@950 = ~Isolde. If we walk out of here and the world is exactly as we left it, what will you do first?~
+@951 = ~Wash. Then sleep for a day. Then, I imagine, I will write to Athkatla and ask very politely whether anyone there has seen a missing body.~
+@952 = ~Aldren. Of course. Then I am coming to Athkatla with you, as I said. You are not to argue.~
+@953 = ~I have not said a word.~
+@954 = ~You were about to. You had your "I do not need a keeper" face.~
+@955 = ~That is a very good impression of a face I do not have. ...But yes. Come. I would not know how to read a letter from an Athkatla magistrate without someone to roll their eyes at it.~
+@956 = ~I am a paladin of Torm, not a professional roller of eyes.~
+@957 = ~Practice. We have the whole road. Now go and sleep. I will keep the first watch.~
+@958 = ~Then good night. And Isolde, thank you for the company.~
+
+// --- Four banters with SoD's own companions (bg1/dlg/sod_banters.d); Elara
+// has banters with the same four. @960-@997 ---
+// Corwin (Corwin opens, BDCORWIB): letters
+@960 = ~Priestess. I have been meaning to ask. You write every name down, even the men who spat at you. What does it earn you?~
+@961 = ~Nothing, Captain. It is not a trade. And you? You carry a folded letter in your gauntlet and read it when you think nobody is looking.~
+@962 = ~...Rohma's. She writes badly and often. It is the last honest thing I own.~
+@963 = ~Then we keep similar books. Yours is for the one at home. Mine is for the ones nobody is at home for.~
+@964 = ~Hm. I write the Fist's dead up for their families too, you know. Same words in every letter. "He did not suffer." It is usually a lie.~
+@965 = ~It is usually a kindness. I have told that lie myself, and I will tell it again. When it is true, Captain, I say so slowly, so they can tell the difference.~
+@966 = ~...Slowly. I will remember that. Next one I write, I will try it.~
+@967 = ~Then you will be the only soldier on this march who writes it the way I would.~
+// Glint (Glint opens, BDGLINTB): customers
+@970 = ~Priestess Isolde! A question of mathematics. My fireball today put nine of them down at once. Nine! Does that count as nine customers for you, or one very large customer?~
+@971 = ~Nine customers, Glint. Jergal does not offer volume discounts.~
+@972 = ~Pity! I was hoping to negotiate. Is it true you say a few words over each one? Even the ones I, ah, rearranged?~
+@973 = ~Especially the ones you rearranged. They tend to need the longest rites. There is a great deal to be said, and not always much left to say it over.~
+@974 = ~Oh. I had not thought of it that way. ...I will aim at fewer people. Slightly fewer.~
+@975 = ~Aim at the ones who were already coming for you and I shall be perfectly content. Hit the right nine and the rest of us live.~
+@976 = ~The right nine! I can work with that. I shall make a list.~
+@977 = ~Do. And Glint, put me at the bottom of it.~
+// Voghiln (Isolde opens): the long verse
+@980 = ~Voghiln. You know a great many songs. Do you know any meant to be sung at a grave?~
+@981 = ~A grave song! Ha! Lass, my people have more songs for the dead than for the living, and the best are the loudest. You do not whisper at a dwarf's funeral. You roar.~
+@982 = ~Roar. I have been whispering for years. Possibly I have been doing it wrong.~
+@983 = ~Wrong? No, only quiet! A body needs both. First the long sad verse, so he knows he is missed. Then the stamping chorus, so he knows he is not forgotten. Then the ale.~
+@984 = ~The ale being for the living.~
+@985 = ~The ale being for the dead, who are thirsty, and then for the living, who are polite.~
+@986 = ~Teach me the long verse. I will keep the whispering for the burial and use the chorus afterwards. I think Jergal would find that an acceptable arrangement.~
+@987 = ~Hah! Sit, priestess. It begins "Stone to stone, and stone to stone," and it gets sadder after the second flagon.~
+// M'Khiin (Isolde opens): what goblins say
+@990 = ~M'Khiin. When one of your people dies, what is said over them?~
+@991 = ~Say? "Run well." Goblin dead go running, far and fast, and nothing catches them. Is the best wish M'Khiin knows.~
+@992 = ~...I had braced for something far stranger. That is not so distant from mine, you know. "Nothing is owed." It means the same thing, said with more furniture.~
+@993 = ~More furniture. M'Khiin likes that. Your words are long, M'Khiin's are short. Both mean "you were here."~
+@994 = ~Yes. That is exactly what they mean.~
+@995 = ~When M'Khiin dies, you say yours. The long one. And somebody says "run well." Quietly. Wolves hear.~
+@996 = ~I will say both, in that order, and I will keep my voice down for the wolves.~
+@997 = ~Hm. Priestess not so grim. M'Khiin will keep the secret.~

@@ -15,10 +15,13 @@
 // in the party, on the march (bg1/dlg/sod.d, sod_flirt.d). Nothing brings her
 // back after the arrest (chapter 13). Points: lib/config.tpa (is_sod_*).
 //
-// In the party she has five banters with SoD's companions (Rasaad, Baeloth,
-// Minsc, Dorn, Neera), two with Elara Dawnshield (only if ED#ELARB exists) and
-// six interjections in SoD scenes the party cannot miss (bg1/dlg/sod_banters.d,
-// sod_elara.d, sod_interjections.d; text in tra/english/sod.tra). Included after bg1.tpa (IS#ISOLB), and on EET after bg2.tpa and
+// In the party she has nine banters with SoD's companions (Rasaad, Baeloth,
+// Minsc, Dorn, Neera, and Corwin, Glint, Voghiln, M'Khiin), eight with Elara
+// Dawnshield (only if ED#ELARB exists; the later six follow the campaign by
+// bd_plot) and ten interjections in SoD scenes the party cannot miss, four of
+// them with an Elara branch (bg1/dlg/sod_banters.d, sod_elara.d,
+// sod_interjections.d, sod_interjections2.d; text in tra/english/sod.tra).
+// Included after bg1.tpa (IS#ISOLB), and on EET after bg2.tpa and
 // tob.tpa (IS#I2J, her SoD join file there), so the interjections can name
 // %is_sod_join%.
 //
@@ -31,14 +34,19 @@
 //                           IS#I2J, her SoD join file there)
 //   IS#ISOLB.DLG            banters she opens in SoD (bg1/dlg/sod_banters.d,
 //                           sod_elara.d)
-//   ED#ELARB.DLG            Elara's side of her SoD banter with Elara (if the
-//                           mod is installed)
-//   BDDORNB.DLG, BDNEERAB.DLG  Dorn's and Neera's banter files: created empty
-//                           when missing (no SoD game ships them), then given
-//                           the banters they open
+//   ED#ELARB.DLG            Elara's side of her SoD banters with Elara, those
+//                           she opens (if the mod is installed)
+//   ED#ELARJ.DLG (EET: ED#E2J)  Elara's lines in the interjections with an
+//                           Elara branch (if the mod is installed)
+//   BDDORNB, BDNEERAB, BDCORWIB, BDGLINTB.DLG  the banter files of Dorn,
+//                           Neera, Corwin and Glint: created empty when
+//                           missing (no SoD game ships them; ED_Elara creates
+//                           the last two too), then given the banters they open
 //   BDRASAAJ, BDBAELOJ, BDMINSCJ, BDDORNJ, BDNEERAJ.DLG  the companions'
 //                           lines in her banters (EET: RASAADJ, BAELOTHJ,
 //                           MINSCJ, DORNJ, NEERAJ; is_sod_j_<NAME>)
+//   BDCORWIJ, BDGLINTJ, BDVOGHIJ, BDMKHIIJ.DLG  the same for SoD's own
+//                           companions (the same names on BG:EE and EET)
 //   BDLIIA, BDBENCE, BDCAELAR, BDHEPHER.DLG  the interjections
 //   BDDIALOG.2DA            her SoD row (BG:EE; lib/eet.tpa writes it on EET)
 //   BDBANTER.2DA            her SoD banter row; created on BG:EE, which names
@@ -98,12 +106,14 @@ COMPILE EVALUATE_BUFFER ~IS_Isolde/bg1/dlg/sod_flirt.d~
 // -----------------------------------------------------------------------------
 // Banters and interjections in SoD
 // -----------------------------------------------------------------------------
-// BDBANTER.2DA names BDDORNB and BDNEERAB as Dorn's and Neera's banter files,
-// but SoD's banters are scripted and no game ships these DLGs. An empty one is
-// created where missing, so the banters these two open can be CHAINed into it,
-// and the engine plays them when it picks Dorn or Neera for a banter (the
-// BDBANTER rows: EET's own; added below on BG:EE).
-ACTION_FOR_EACH is_sod_bfile IN BDDORNB BDNEERAB BEGIN
+// BDBANTER.2DA names BDDORNB, BDNEERAB, BDCORWIB and BDGLINTB as the banter
+// files of Dorn, Neera, Corwin and Glint, but SoD's banters are scripted and no
+// game ships these DLGs. An empty one is created where missing (not where
+// ED_Elara, installed first, has already created BDCORWIB and BDGLINTB), so the
+// banters these four open can be CHAINed into it, and the engine plays them
+// when it picks that companion for a banter (the BDBANTER rows: EET's own;
+// added below on BG:EE).
+ACTION_FOR_EACH is_sod_bfile IN BDDORNB BDNEERAB BDCORWIB BDGLINTB BEGIN
   ACTION_IF NOT (FILE_EXISTS_IN_GAME ~%is_sod_bfile%.DLG~) BEGIN
     COMPILE EVALUATE_BUFFER ~IS_Isolde/bg1/dlg/sod_banter_file.d~
   END
@@ -117,6 +127,23 @@ ACTION_IF (FILE_EXISTS_IN_GAME ~ED#ELARB.DLG~) BEGIN
   COMPILE EVALUATE_BUFFER ~IS_Isolde/bg1/dlg/sod_elara.d~
 END
 COMPILE EVALUATE_BUFFER ~IS_Isolde/bg1/dlg/sod_interjections.d~
+// Four more, each with an Elara branch when the mod is there. The branch is a
+// text that sod_interjections2.d includes (see its header): Elara speaks from
+// her SoD join file (%is_elara_sod_join%) and Isolde answers her. Text
+// @886 + 3 * n for Isolde's line, then Elara's (+ 1) and Isolde's reply (+ 2).
+OUTER_FOR (is_sod_k = 7; is_sod_k <= 10; ++is_sod_k) BEGIN
+  OUTER_SET is_sod_t   = 886 + 3 * (is_sod_k - 7)
+  OUTER_SET is_sod_t_1 = is_sod_t + 1
+  OUTER_SET is_sod_t_2 = is_sod_t + 2
+  ACTION_IF (FILE_EXISTS_IN_GAME ~ED#ELARB.DLG~) BEGIN
+    OUTER_SPRINT $is_sod_elara(~%is_sod_k%~) ~~~~~  == ~%is_elara_sod_join%~ IF ~InParty("%is_elara_dv%") IsValidForPartyDialogue("%is_elara_dv%") InParty("IS#ISOL") IsValidForPartyDialogue("IS#ISOL")~ THEN @%is_sod_t_1%
+  == ~%is_sod_join%~ IF ~InParty("%is_elara_dv%") IsValidForPartyDialogue("%is_elara_dv%") InParty("IS#ISOL") IsValidForPartyDialogue("IS#ISOL")~ THEN @%is_sod_t_2%
+~~~~~
+  END ELSE BEGIN
+    OUTER_SPRINT $is_sod_elara(~%is_sod_k%~) ~~
+  END
+END
+COMPILE EVALUATE_BUFFER ~IS_Isolde/bg1/dlg/sod_interjections2.d~
 
 // -----------------------------------------------------------------------------
 // SoD NPC tables (BG:EE; lib/eet.tpa writes every table row on EET). The
@@ -165,6 +192,11 @@ ACTION_IF NOT is_eet BEGIN
     UNLESS ~^DORN[ %TAB%]~
   APPEND ~%is_sod_interdia%.2DA~ ~NEERA     BDNEERAB~
     UNLESS ~^NEERA[ %TAB%]~
+  // Corwin's and Glint's banter files, as ED_Elara's SoD part adds them.
+  APPEND ~%is_sod_interdia%.2DA~ ~CORWIN    BDCORWIB~
+    UNLESS ~^CORWIN[ %TAB%]~
+  APPEND ~%is_sod_interdia%.2DA~ ~GLINT     BDGLINTB~
+    UNLESS ~^GLINT[ %TAB%]~
   // Elara's banter file, for the banter she opens (her own SoD part adds the
   // same row, and does not add it twice).
   ACTION_IF (FILE_EXISTS_IN_GAME ~ED#ELARB.DLG~) BEGIN
