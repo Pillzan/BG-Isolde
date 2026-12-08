@@ -11,6 +11,12 @@
 // Elara Dawnshield's mod checked against the decompiled BG:EE dialogues, or
 // were checked the same way for this mod; both mods can interject into the
 // same state.
+//
+// INTERJECT_COPY_TRANS2 (I_C_T2) keeps the copied actions with the speaker: he
+// runs them on the way into her line. It moves only the first transition's
+// actions, so it fits only states whose transitions all run the same actions;
+// tools/tests/ict-actions-check.py checks that no line of hers runs Enemy(),
+// Attack(), EscapeArea(), DestroySelf(), LeaveParty() or a LOCALS variable.
 
 // Bassilus speaks to his undead "family".
 I_C_T ~%is_dlg_BASSIL%~ 2 IS#IBassilus
@@ -22,7 +28,9 @@ I_C_T ~%is_dlg_BRAGE%~ 2 IS#IBrage
   == ~IS#ISOLJ~ IF ~IsValidForPartyDialogue("IS#ISOL") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN @610
 END
 
-// Mulahey, the kobold shaman behind the Nashkel mines, yields.
+// Mulahey, the kobold shaman behind the Nashkel mines, yields. Plain I_C_T:
+// the two replies set CDMulahey to different values, which I_C_T2 would merge;
+// the actions set an area and a global variable, harmless whoever runs them.
 I_C_T ~%is_dlg_MULAHE%~ 3 IS#IMulahey
   == ~IS#ISOLJ~ IF ~IsValidForPartyDialogue("IS#ISOL") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN @620
 END
@@ -60,8 +68,9 @@ I_C_T ~%is_dlg_ULCAST%~ 4 IS#IUlcaster
   == ~IS#ISOLJ~ IF ~IsValidForPartyDialogue("IS#ISOL") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN @640
 END
 
-// Davaeorn promises to bury the party in the Cloakwood mines.
-I_C_T ~%is_dlg_DAVAEO%~ 0 IS#IDavaeorn
+// Davaeorn promises to bury the party in the Cloakwood mines. I_C_T2: the
+// transition runs Enemy(), which must stay with Davaeorn.
+I_C_T2 ~%is_dlg_DAVAEO%~ 0 IS#IDavaeorn
   == ~IS#ISOLJ~ IF ~IsValidForPartyDialogue("IS#ISOL") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN @650
 END
 

@@ -377,5 +377,9 @@ for pair in "IS#I2B 8" "ED#E2B 9"; do
     { echo "check: Elara banter $(($2 + 1)) ($1): not exactly one opening state gated off while both romances are active"; FAILED=1; }
 done
 
+# BG1 interjections never make her run the speaker's actions (Enemy(), LOCALS...),
+# and I_C_T2 sits only on states whose transitions share their actions.
+python3 -I "$REPO_DIR/tools/tests/ict-actions-check.py" "$O" "$REPO_DIR/IS_Isolde/bg1/dlg/interjections.d" IS#ISOLJ,IS#I2J || FAILED=1
+
 [ "$FAILED" = 0 ] && echo "eet-checks: all checks passed"
 exit $FAILED
