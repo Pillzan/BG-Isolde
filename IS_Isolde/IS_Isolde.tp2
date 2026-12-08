@@ -125,6 +125,7 @@
 BACKUP ~weidu_external/backup/IS_Isolde~
 SUPPORT ~See README.md~
 VERSION ~v0.6.0~
+ASK_EVERY_COMPONENT
 
 AUTO_TRA ~IS_Isolde/tra/%s~
 
@@ -239,3 +240,25 @@ INCLUDE ~IS_Isolde/lib/sod.tpa~
 
 // Last: her rows in the NPC tables of every campaign.
 INCLUDE ~IS_Isolde/lib/eet.tpa~
+
+// -----------------------------------------------------------------------------
+// Component 4, optional: mature romance scenes (18+) in Isolde's romance, for
+// a male protagonist (lib/mature.tpa). Install after component 1 (and 2) or 3,
+// and before EET_end. Its text (tra/english/bg2_romance_mature.tra) is kept out
+// of the repository and the release zips; without it the component is not
+// installable. It patches only Isolde's own files.
+BEGIN @37
+DESIGNATED 4
+LABEL ~IS_Isolde_Mature~
+REQUIRE_PREDICATE (MOD_IS_INSTALLED ~IS_Isolde/IS_Isolde.tp2~ ~1~ OR MOD_IS_INSTALLED ~IS_Isolde/IS_Isolde.tp2~ ~3~) @38
+REQUIRE_PREDICATE !(GAME_IS ~eet~ AND MOD_IS_INSTALLED ~EET_END/EET_END.TP2~ ~0~) @36
+REQUIRE_PREDICATE FILE_EXISTS ~IS_Isolde/tra/english/bg2_romance_mature.tra~ @39
+
+ACTION_IF GAME_IS ~eet~ BEGIN
+  OUTER_SPRINT is_dv ~IS#ISOL~
+END ELSE BEGIN
+  OUTER_SPRINT is_dv ~IS#I2~
+END
+INCLUDE ~IS_Isolde/lib/platform.tpa~   // also includes lib/config.tpa
+
+INCLUDE ~IS_Isolde/lib/mature.tpa~

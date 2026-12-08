@@ -251,7 +251,10 @@ if t is not None and t225 is not None:
     if len(terms) < 40:
         fail(f"IS#I2J.DLG: only {len(terms)} SoA talk triggers found (want the friendship, clue, reconciliation, after-hearing and romance states)")
     bl = blocks(t225)
-    first_talk = min([i for i, b in enumerate(bl) if any(a.lower().startswith("startdialog") for a in b[1])] or [len(bl)])
+    # Component 4 scene starts (IS#MaturePending) sit on top (EXTEND_TOP) but need a
+    # scene queued by a later rest or ToB talk, so they never run before these blocks.
+    first_talk = min([i for i, b in enumerate(bl) if any(a.lower().startswith("startdialog") for a in b[1])
+            and not any("is#maturepending" in x.lower() for x in b[0])] or [len(bl)])
     for name, term in sorted(terms):
         ok = [b for b in bl[:first_talk] if term.lower() in low(b[0])
               and any(a.lower().startswith(f'incrementglobal("{name.lower()}","global",-1)') for a in b[1])
@@ -295,7 +298,10 @@ if t is not None:
     if len(sw_in) != 1 or len(sw_out) != 1:
         fail(f"IS#I2.BCS: want one ToB switch block in the party and one out of it (Chapter > 19), found {len(sw_in)} and {len(sw_out)}")
     else:
-        first_talk = min([i for i, b in enumerate(bl) if any(a.lower().startswith("startdialog") for a in b[1])] or [len(bl)])
+        # Component 4 scene starts (IS#MaturePending) sit on top (EXTEND_TOP) but need a
+        # scene queued by a later rest or ToB talk, so they never run before these blocks.
+        first_talk = min([i for i, b in enumerate(bl) if any(a.lower().startswith("startdialog") for a in b[1])
+                and not any("is#maturepending" in x.lower() for x in b[0])] or [len(bl)])
         if max(sw_in[0], sw_out[0]) > first_talk:
             fail("IS#I2.BCS: the ToB switch does not come before the first StartDialog block")
         for i in (sw_in[0], sw_out[0]):

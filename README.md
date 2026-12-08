@@ -147,6 +147,8 @@ The same download works for every supported game on your system. Unzip it into t
 
 **With Elara Dawnshield:** install Elara first, then Isolde. If Isolde is installed first, their banters and the rivalry between their romances are left out. To add them, reinstall Isolde. This holds for each component, including Throne of Bhaal and EET, and also if you uninstall Elara and install her again later. On EET, both women can be summoned in Throne of Bhaal: they stand at different spots in the pocket plane.
 
+The installer also lists an optional component, "Mature romance scenes (18+)". Its text is not part of this download, so the installer cannot install it. Skip it; nothing else in the mod depends on it.
+
 To uninstall, run the installer again and choose Uninstall. Don't load saves that contain Isolde after you uninstall.
 
 ## For other mod authors

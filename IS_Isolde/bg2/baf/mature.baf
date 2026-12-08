@@ -1,0 +1,161 @@
+// Optional component 4 (lib/mature.tpa), on top of IS#I2.BCS. A rest queues
+// at most one scene (IS#MaturePending = scene number 1, 2, 4 or 6; IS#MatureN
+// 2 played, 3 declined); the next pass starts it. Every offer is for a male
+// protagonist. Elara's scenes (ED#MaturePending) come first: Isolde's never
+// queue or start while one of hers is pending (nor while a joke is
+// being started, IS#JokeNow 1), and a pending one of Isolde's
+// is dropped when Elara queues hers on the same rest.
+
+// Drop a pending SoA scene when its romance, campaign or companion is lost.
+IF
+  GlobalGT("IS#MaturePending","GLOBAL",0)
+  !Global("IS#MaturePending","GLOBAL",3)
+  !Global("IS#MaturePending","GLOBAL",5)
+  OR(5)
+  !Global("IS#I2RomActive","GLOBAL",1)
+  !InParty(Myself)
+  GlobalGT("Chapter","GLOBAL",%is_ch_7%)
+  !Gender(Player1,MALE)
+  GlobalGT("ED#MaturePending","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#MaturePending","GLOBAL",0)
+    Continue()
+END
+
+// An inn scene left pending when the party leaves the inn waits for another
+// inn rest.
+IF
+  Global("IS#MaturePending","GLOBAL",2)
+  %is_mature_outside_inn%
+THEN
+  RESPONSE #100
+    SetGlobal("IS#MaturePending","GLOBAL",0)
+    Continue()
+END
+
+IF
+  Global("IS#MaturePending","GLOBAL",6)
+  %is_mature_outside_inn%
+THEN
+  RESPONSE #100
+    SetGlobal("IS#MaturePending","GLOBAL",0)
+    Continue()
+END
+
+IF
+  GlobalGT("IS#MaturePending","GLOBAL",0)
+  !Global("IS#MaturePending","GLOBAL",3)
+  !Global("IS#MaturePending","GLOBAL",5)
+  Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#RivFreeze","GLOBAL",0)
+  GlobalGT("Chapter","GLOBAL",%is_mature_soa_min%)
+  GlobalLT("Chapter","GLOBAL",%is_ch_8%)
+  Global("IS#I2Inv3","GLOBAL",1)
+  Global("ED#MaturePending","GLOBAL",0)
+  InParty(Myself)
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  Gender(Player1,MALE)
+  CombatCounter(0)
+  !See([ENEMY])
+  Global("IS#JokeNow","GLOBAL",0)
+THEN
+  RESPONSE #100
+    StartDialogueNoSet(Player1)
+END
+
+// 1. Stay a Little Longer
+IF
+  PartyRested()
+  GlobalLT("IS#Mature1","GLOBAL",2)
+  Global("IS#MaturePending","GLOBAL",0)
+  Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#RivFreeze","GLOBAL",0)
+  GlobalGT("Chapter","GLOBAL",%is_mature_soa_min%)
+  GlobalLT("Chapter","GLOBAL",%is_ch_8%)
+  Global("IS#I2Inv3","GLOBAL",1)
+  Global("ED#MaturePending","GLOBAL",0)
+  GlobalGT("IS#I2Rom","GLOBAL",31)
+  InParty(Myself)
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  Gender(Player1,MALE)
+  CombatCounter(0)
+  !See([ENEMY])
+THEN
+  RESPONSE #100
+    SetGlobal("IS#MaturePending","GLOBAL",1)
+END
+
+// 6. A Private Arrangement
+IF
+  PartyRested()
+  GlobalLT("IS#Mature6","GLOBAL",2)
+  Global("IS#MaturePending","GLOBAL",0)
+  Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#RivFreeze","GLOBAL",0)
+  GlobalGT("Chapter","GLOBAL",%is_mature_soa_min%)
+  GlobalLT("Chapter","GLOBAL",%is_ch_8%)
+  Global("IS#I2Inv3","GLOBAL",1)
+  Global("ED#MaturePending","GLOBAL",0)
+  GlobalGT("IS#I2Rom","GLOBAL",45)
+  Global("IS#I2Inv4","GLOBAL",1)
+  %is_mature_inn%
+  InParty(Myself)
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  Gender(Player1,MALE)
+  CombatCounter(0)
+  !See([ENEMY])
+THEN
+  RESPONSE #100
+    SetGlobal("IS#MaturePending","GLOBAL",6)
+END
+
+// 2. A Second Dance
+IF
+  PartyRested()
+  GlobalLT("IS#Mature2","GLOBAL",2)
+  Global("IS#MaturePending","GLOBAL",0)
+  Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#RivFreeze","GLOBAL",0)
+  GlobalGT("Chapter","GLOBAL",%is_mature_soa_min%)
+  GlobalLT("Chapter","GLOBAL",%is_ch_8%)
+  Global("IS#I2Inv3","GLOBAL",1)
+  Global("ED#MaturePending","GLOBAL",0)
+  GlobalGT("IS#I2Rom","GLOBAL",55)
+  %is_mature_inn%
+  InParty(Myself)
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  Gender(Player1,MALE)
+  CombatCounter(0)
+  !See([ENEMY])
+THEN
+  RESPONSE #100
+    SetGlobal("IS#MaturePending","GLOBAL",2)
+END
+
+// 4. Leave It Unwritten
+IF
+  PartyRested()
+  GlobalLT("IS#Mature4","GLOBAL",2)
+  Global("IS#MaturePending","GLOBAL",0)
+  Global("IS#I2RomActive","GLOBAL",1)
+  Global("IS#RivFreeze","GLOBAL",0)
+  GlobalGT("Chapter","GLOBAL",%is_mature_soa_min%)
+  GlobalLT("Chapter","GLOBAL",%is_ch_8%)
+  Global("IS#I2Inv3","GLOBAL",1)
+  Global("ED#MaturePending","GLOBAL",0)
+  GlobalGT("IS#I2Rom","GLOBAL",57)
+  InParty(Myself)
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  Gender(Player1,MALE)
+  CombatCounter(0)
+  !See([ENEMY])
+THEN
+  RESPONSE #100
+    SetGlobal("IS#MaturePending","GLOBAL",4)
+END

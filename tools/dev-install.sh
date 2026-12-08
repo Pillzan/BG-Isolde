@@ -2,7 +2,7 @@
 # Copy the mod into a BG:EE, BG2:EE or EET installation and (re)install it with WeiDU.
 #
 # Usage:
-#   tools/dev-install.sh "/path/to/game folder" [install|uninstall|reinstall]
+#   tools/dev-install.sh "/path/to/game folder" [install|uninstall|reinstall|uninstall-mature]
 #
 # The game path can also be given through the BGEE_DIR or BG2EE_DIR environment
 # variable. The folder must contain chitin.key.
@@ -13,6 +13,14 @@
 #   2 (ToB).
 # - A BG:EE folder installs component 0 and, if it has Siege of Dragonspear as
 #   dlc/sod-dlc.zip, must be merged first with DLC Merger (see README.md).
+#
+# The optional mature romance scenes (component 4) are not installed by
+# default. IS_MATURE=1 adds them to install and reinstall (BG2:EE and EET
+# only), IS_MATURE=0 leaves them out. With IS_MATURE unset, a run in a terminal
+# asks; a run without a terminal (tests, scripts) leaves them out. An uninstall
+# or reinstall always removes component 4 first when it is in WeiDU.log. The
+# action uninstall-mature removes component 4 alone. The component needs the
+# local, untracked IS_Isolde/tra/english/bg2_romance_mature.tra.
 #
 # Exit status: non-zero if any WeiDU step fails (checked against WeiDU.log,
 # since WeiDU can exit 0 after an error) or, on EET, if EET_end is not in
@@ -34,8 +42,8 @@ if [ -z "$GAME_DIR" ] || [ ! -f "$GAME_DIR/chitin.key" ]; then
   exit 1
 fi
 case "$ACTION" in
-  install|uninstall|reinstall) ;;
-  *) echo "Unknown action: $ACTION (install, uninstall or reinstall)" >&2; exit 1 ;;
+  install|uninstall|reinstall|uninstall-mature) ;;
+  *) echo "Unknown action: $ACTION (install, uninstall, reinstall or uninstall-mature)" >&2; exit 1 ;;
 esac
 
 case "$(uname -s)-$(uname -m)" in
@@ -82,8 +90,43 @@ DO_INSTALL=0
 if [ "$ACTION" != install ] && [ -f setup-IS_Isolde ] && isolde_logged; then
   DO_UNINSTALL=1
 fi
-if [ "$ACTION" != uninstall ]; then
+if [ "$ACTION" = uninstall-mature ] && ! isolde_component_logged 4; then
+  DO_UNINSTALL=0
+fi
+if [ "$ACTION" != uninstall ] && [ "$ACTION" != uninstall-mature ]; then
   DO_INSTALL=1
+fi
+# Component 4 (mature scenes) goes in only on request, and always comes out
+# with the others, ahead of them.
+INSTALL_EXTRA=""
+# Asked only when IS_MATURE is unset, something is installed on BG2:EE or EET,
+# and the script runs in a terminal. Y or N is required; end of input counts as N.
+if [ -z "${IS_MATURE:-}" ] && [ "$DO_INSTALL" = 1 ] && [ "$COMPONENT" != 0 ] \
+   && [ -t 0 ] && [ -t 1 ]; then
+  while [ -z "${IS_MATURE:-}" ]; do
+    printf 'Install the mature romance scenes (18+, component 4)? [Y/N] '
+    if ! read -r is_mature_answer; then
+      IS_MATURE=0
+      echo
+      break
+    fi
+    case "$is_mature_answer" in
+      [yY]) IS_MATURE=1 ;;
+      [nN]) IS_MATURE=0 ;;
+      *) echo "Please answer Y or N." ;;
+    esac
+  done
+fi
+if [ "${IS_MATURE:-}" = 1 ]; then
+  if [ "$COMPONENT" = 0 ]; then
+    echo "IS_MATURE=1 needs BG2:EE or EET: the scenes are in Shadows of Amn and Throne of Bhaal." >&2
+    exit 1
+  fi
+  if [ ! -f "$REPO_DIR/IS_Isolde/tra/english/bg2_romance_mature.tra" ]; then
+    echo "IS_MATURE=1 needs the local IS_Isolde/tra/english/bg2_romance_mature.tra (not in the repository)." >&2
+    exit 1
+  fi
+  INSTALL_EXTRA=" 4"
 fi
 
 # EET: take EET_end off before any change to the mod, and put it back on exit
@@ -131,13 +174,16 @@ if [ "$DO_UNINSTALL" = 1 ]; then
   # Uninstall only the components WeiDU.log lists, the last one first (WeiDU
   # fails when asked to remove a component that is not installed).
   INSTALLED=""
-  for c in $COMPONENT; do
+  UNINSTALL_SET="$COMPONENT 4"
+  [ "$ACTION" = uninstall-mature ] && UNINSTALL_SET=4
+  for c in $UNINSTALL_SET; do
     if isolde_component_logged "$c"; then
       INSTALLED="$c $INSTALLED"
     fi
   done
   ./setup-IS_Isolde $WEIDU_ARGS --force-uninstall-list $INSTALLED </dev/null
-  if isolde_logged; then
+  if { [ "$ACTION" = uninstall-mature ] && isolde_component_logged 4; } ||
+     { [ "$ACTION" != uninstall-mature ] && isolde_logged; }; then
     echo "dev-install: uninstall failed; WeiDU.log still lists IS_Isolde (see setup-IS_Isolde.debug)" >&2
     exit 1
   fi
@@ -147,7 +193,7 @@ if [ "$DO_INSTALL" = 1 ]; then
   rm -rf IS_Isolde
   cp -R "$REPO_DIR/IS_Isolde" IS_Isolde
   cp "$WEIDU" setup-IS_Isolde
-  INSTALL_COMPONENT=${IS_TEST_BAD_COMPONENT:-$COMPONENT}
+  INSTALL_COMPONENT=${IS_TEST_BAD_COMPONENT:-$COMPONENT$INSTALL_EXTRA}
   ./setup-IS_Isolde $WEIDU_ARGS --force-install-list $INSTALL_COMPONENT </dev/null
   for c in $INSTALL_COMPONENT; do
     if ! isolde_component_logged "$c"; then

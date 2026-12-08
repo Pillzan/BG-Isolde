@@ -1,0 +1,35 @@
+// Optional component 4: mature romance scenes (18+). Text in
+// tra/%LANGUAGE%/bg2_romance_mature.tra, which is local only (.gitignore) and
+// never packaged; the tp2 refuses the component without it. Patches only
+// Isolde's own files: appends to IS#I2J (and IS#I25J) and puts blocks on top
+// of IS#I2.BCS (and IS#I225.BCS), so uninstalling restores them exactly.
+LOAD_TRA ~IS_Isolde/tra/%LANGUAGE%/bg2_romance_mature.tra~
+
+OUTER_SET is_mature_soa_min = is_ch_1 - 1
+
+// The floors where BG2 innkeepers sell rooms (EET keeps these names):
+// Crooked Crane, Copper Coronet, Five Flagons, Delosar's, Mithrest,
+// Den of the Seven Vales and the Imnesvale inn.
+OUTER_SPRINT is_mature_inn ~OR(7)
+AreaCheck("AR0021")
+AreaCheck("AR0406")
+AreaCheck("AR0509")
+AreaCheck("AR0513")
+AreaCheck("AR0704")
+AreaCheck("AR0709")
+AreaCheck("AR1105")~
+OUTER_SPRINT is_mature_outside_inn ~!AreaCheck("AR0021")
+!AreaCheck("AR0406")
+!AreaCheck("AR0509")
+!AreaCheck("AR0513")
+!AreaCheck("AR0704")
+!AreaCheck("AR0709")
+!AreaCheck("AR1105")~
+
+COMPILE EVALUATE_BUFFER ~IS_Isolde/bg2/dlg/mature.d~
+EXTEND_TOP ~IS#I2.BCS~ ~IS_Isolde/bg2/baf/mature.baf~ EVALUATE_BUFFER
+
+ACTION_IF (FILE_EXISTS_IN_GAME ~IS#I25J.DLG~ AND FILE_EXISTS_IN_GAME ~IS#I225.BCS~) BEGIN
+  COMPILE EVALUATE_BUFFER ~IS_Isolde/tob/dlg/mature.d~
+  EXTEND_TOP ~IS#I225.BCS~ ~IS_Isolde/tob/baf/mature.baf~ EVALUATE_BUFFER
+END
