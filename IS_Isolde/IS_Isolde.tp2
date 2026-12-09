@@ -142,7 +142,7 @@ SUPPORT ~See README.md~
 // a tease with Elara (IS#BElara2, IS#BTease, elara_group.d) and eight story
 // scenes with Elara (IS#Story1-8, story.d, story.baf). Text: bg1_group.tra
 // (@10000-@10799). Delay: is_flirt_delay in lib/config.tpa.
-VERSION ~v0.8.0~
+VERSION ~v0.9.0~
 ASK_EVERY_COMPONENT
 
 AUTO_TRA ~IS_Isolde/tra/%s~
