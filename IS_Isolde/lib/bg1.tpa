@@ -61,6 +61,28 @@ ACTION_IF FILE_EXISTS_IN_GAME ~ED#ELARJ.DLG~ BEGIN
     END
   END
 END
+// The place dialogues (bg1/dlg/places.d, bg1/baf/IS#ISOL.baf) are raised and started
+// only when she is in the party, both BG1 gates hold, she and the player can take
+// part in a dialogue, nothing is going on (no combat, no enemy in sight) and no
+// talk 9 of hers, Elara's or Evelyn's is ready or story scene is ready. They do
+// not wait for the ordinary talks: each belongs to a place, and a ready talk is
+// started first by its own block above.
+OUTER_SPRINT is_w_safe ~InParty(Myself)
+GlobalLT("CHAPTER","GLOBAL",8)
+Global("SOD_fromimport","GLOBAL",0)
+IsValidForPartyDialogue(Myself)
+IsValidForPartyDialogue(Player1)
+!StateCheck(Myself,STATE_SLEEPING)
+CombatCounter(0)
+!See([ENEMY])
+!Global("IS#Talk9","GLOBAL",1)
+OR(2)
+!Global("ED#ElaraTalk9","GLOBAL",1)
+!InParty("ED#ELARA")
+OR(2)
+!Global("EM#Talk9","GLOBAL",1)
+!InParty("EM#EVELY")
+%is_story_wait%~
 COMPILE EVALUATE_BUFFER ~IS_Isolde/bg1/baf/IS#ISOL.baf~
 COMPILE ~IS_Isolde/bg1/baf/IS#ISOLD.baf~
 
@@ -95,6 +117,7 @@ COMPILE EVALUATE_BUFFER ~IS_Isolde/bg1/dlg/IS#ISOL.d~
                         ~IS_Isolde/bg1/dlg/talks.d~
                         ~IS_Isolde/bg1/dlg/talks_group.d~
                         ~IS_Isolde/bg1/dlg/talks_c.d~
+                        ~IS_Isolde/bg1/dlg/places.d~
                         ~IS_Isolde/bg1/dlg/talk9.d~
                         ~IS_Isolde/bg1/dlg/flirt_group.d~
                         ~IS_Isolde/bg1/dlg/banters.d~

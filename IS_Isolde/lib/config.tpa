@@ -44,6 +44,12 @@ OUTER_SET    is_talk9_delay  = 600
 // (bg1/dlg/flirt_group.d), on their own timer beside the talks. 3600 = 1 hour.
 OUTER_SET    is_flirt_delay  = 3600
 
+// Real-time seconds between her place dialogues (bg1/dlg/places.d): the gap
+// after she joins before the first can be raised, and the gap after one has
+// played. 60 = 1 minute, 120 = 2 minutes.
+OUTER_SET    is_w_gap        = 60
+OUTER_SET    is_w_gap2       = 120
+
 // Real-time seconds between her banters with Elara Dawnshield. 1800 = 30 min.
 OUTER_SET    is_banter_delay = 1800
 

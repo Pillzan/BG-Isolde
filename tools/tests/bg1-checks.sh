@@ -179,6 +179,8 @@ gate_talk9 "$O/IS#ISOL.baf" "$O/IS#ISOLJ.d"
 python3 -I "$REPO_DIR/tools/tests/group-gate.py" "$O" IS#ISOLJ || FAILED=1
 # The eight story scenes with Elara (IS#Story, bg1/dlg/story.d): none without her.
 python3 -I "$REPO_DIR/tools/tests/story-gate.py" "$O" IS#ISOLJ AR || FAILED=1
+# Her four place dialogues (IS#WD, bg1/dlg/places.d).
+python3 -I "$REPO_DIR/tools/tests/world-gate.py" "$O" IS#ISOLJ AR || FAILED=1
 gate_destroy "$O/IS#ISOL.baf"
 # Life arc IS#Arc: stage 1 starts at 0 with no floor, and no later stage's floor
 # belongs in the BG1 script (the SoD floor is in the SoD area scripts).

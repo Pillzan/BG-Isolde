@@ -1,0 +1,42 @@
+// Isolde's four place dialogues (bg1/dlg/places.d). Range @11000-@11079,
+// 20 numbers per place: opening +0, replies +1..+3, answers +4..+6, closing +7.
+
+// --- Candlekeep catacombs ---
+@11000 = ~(Isolde stops where the stairs end and lets the lantern find the walls.) Catacombs. I have worked in worse and never in one so well kept. Somebody has dusted these niches, and I cannot decide whether to be moved or alarmed. The old dead of Candlekeep have waited here a very long time, <CHARNAME>, and nobody has asked their opinion of what has been walking among them lately. A doppelganger wearing a familiar face is a thing I can forgive almost anywhere but here.~
+@11001 = ~You are at home down here, aren't you?~
+@11002 = ~What do the old dead of Candlekeep want?~
+@11003 = ~Watch the faces. Anyone could be wearing them.~
+@11004 = ~Home is a strong word. I am at my trade, and a trade is comfortable the way an old coat is: it does not mean one chose it. But yes. The air is right. Stone, dust, patience. Do not tell anyone how much it settles me.~
+@11005 = ~What they have always wanted: to be left where they were put, with their names facing the right way. A catacomb is a promise kept in a very small space. Whoever drags a living thing in here to play at being someone else breaks it twice.~
+@11006 = ~Yes. I will watch hands. A mimic can borrow a face, a voice and the way someone stands, but it does not know how a person holds a lantern when they are afraid. The dead are very honest about that, and so, usually, are the living.~
+@11007 = ~Come, then, quietly. We are guests here, and these are the oldest residents in the keep.~
+
+// --- The maze and the Undercity ---
+@11020 = ~(Isolde speaks low, as people do in a place that carries sound.) A maze under a city, and an older city under the maze, and at the end of it your brother by blood, if one may call a man that when he has tried to have you killed. I have been deciding what I will say over Sarevok, <CHARNAME>. I do not yet know whether it will be a prayer or a verdict. The honest answer is that it depends on the two of you, in about equal parts.~
+@11021 = ~If I fall, say something kind about me.~
+@11022 = ~If he falls, will you say the words over him?~
+@11023 = ~I do not need anyone to speak for him.~
+@11024 = ~I will say the truth, which I have found kinder than anything I could invent. That you were hunted from a keep to a throne room and still stopped for people who could not pay you back. I would keep it short. You dislike long speeches, and so does Jergal.~
+@11025 = ~Yes. Not for his sake: for the account. Gorion's killer, the thief of Nashkel, the dukes' murderer: Jergal will read it all out whether I stand there or not, and I would rather the words were spoken by someone who knows what it cost. I shall not forgive him. The rite does not ask me to. It asks me to close the page.~
+@11026 = ~Then I will say nothing aloud, and write it quietly afterwards. I do not leave a page blank, even this one. A man with so many dead behind him will have company waiting, whatever we do, and I find I would not wish him to arrive entirely unannounced.~
+@11027 = ~Whichever way it goes, I am glad I walked this maze with you. It is the longest walk I have taken toward a conclusion, and the only one I have not dreaded entirely.~
+
+// --- Ulgoth's Beard ---
+@11040 = ~(Isolde stands at the water's edge, where the nets are hung to dry.) A fishing village is a place that has made its peace with the dead being somewhere else. Sailors here are not buried, they are lost, and the sea keeps them, and the widows set an extra place for a season and then take it away. I was raised among headstones, <CHARNAME>. I do not know how to mourn a person who has no place to be visited. How does one do it?~
+@11041 = ~With a name, a candle and an empty chair.~
+@11042 = ~By going on. The sea does not care.~
+@11043 = ~Isn't earth just a slower sea?~
+@11044 = ~The empty chair is the oldest grave there is, and I have no quarrel with it. A grave is only a place to put the grief where it can be found. If the village sets a chair, then the chair is the grave, and I will learn to read it as I would a stone.~
+@11045 = ~Perhaps. It is a clean sort of grief: no stone to tend, no weeds, no argument over the corners. But I notice that people here keep their hands busy. Nets, knots, fish. They bury their dead in work. It lasts. It is not nothing.~
+@11046 = ~A slower sea. I like that more than I should. The earth keeps, and the sea gives back in pieces, on the tide, at the worst moment. A grave is the promise that the dead will be where you left them. The sea makes no such promise, and its widows are braver than my parishioners.~
+@11047 = ~I will say the words at the tideline tonight and let the water decide what to do with them. Jergal's book is damp here, I expect, but it is still legible.~
+
+// --- Balduran's Isle ---
+@11060 = ~(Isolde looks inland, toward where the wreck is said to lie.) Balduran's ship is somewhere on this island. A great explorer, they say, who sailed off the edge of the charts, founded a city that bears his name, and left it on a beach for the gulls. Even famous men end as timber. I find that both comforting and rude. And if the stories in Ulgoth's Beard are true, the islanders... I have met the dead who do not know it, and the living who do not know what they are becoming. These would be something between, alive and not always themselves. I have no rite for that, and I should like one.~
+@11061 = ~They are cursed. Maybe we can help them.~
+@11062 = ~You do not need a rite for everything.~
+@11063 = ~Balduran would be ashamed of what is left here.~
+@11064 = ~Help, yes, and carefully. A man who is neither dead nor himself still has a name, and names are what I am best at: calling a person back to theirs. If any can be called, I will call. If none can, I will at least say them correctly.~
+@11065 = ~Don't I? That is a sharp thing to say to a priest, and it is true. I carry a rite for everything because it keeps my hands from shaking. Let me try the other way: no rite, only attention. I will look at them as people first, and as a problem afterwards.~
+@11066 = ~He is ashamed of nothing; he is dust, and dust is notoriously shameless. A wreck is only what the tide leaves of ambition, and it is no verdict on him. I would sooner ask what the survivors need than what the explorer deserves.~
+@11067 = ~Keep the party close tonight. I do not mind the bark, only the bite, and I am told that is the part that matters.~

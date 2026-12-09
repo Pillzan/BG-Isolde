@@ -10,6 +10,8 @@
 //                 scheduled below the old raise blocks
 //   IS#TalkC      her nine talks C (bg1/dlg/talks_c.d), same timer, raised
 //                 when no old talk or B talk is ready or left for this chapter
+//   IS#WD<Name>   her four place dialogues (bg1/dlg/places.d), own timer
+//                 IS#WTimer, at the end of the script below the talks
 //   IS#FlirtTalk  her four flirt conversations (bg1/dlg/flirt_group.d), own
 //                 timer IS#FTimer, raised when no talk is ready
 //   IS#Arc        life-arc counter (DEVELOPMENT.md): stage 1 (BG1) starts at
@@ -909,6 +911,136 @@ IF
   !See([ENEMY])
 THEN
   RESPONSE #100
+    StartDialogueNoSet(Player1)
+END
+
+// Her four place dialogues (bg1/dlg/places.d, text bg1_places.tra @11000-@11079):
+//
+//   IS#WD<Name>   0 not yet, 1 ready, 2 played (Candle, Under, Ulgoth, Baldur)
+//   IS#WTimer     real-time gap (%is_w_gap% s before the first, %is_w_gap2% s after
+//                 each dialogue), started on her first pass in the party
+//
+// A raise block sets IS#WD<Name> to 1 on the first visit of the place, under the
+// conditions of is_w_safe (lib/bg1.tpa: she and the player can talk, no combat, no
+// enemy in sight, no talk 9 or story scene ready). A start block runs the dialogue
+// while the party is in that place and it is safe; its first transition sets the
+// global to 2. They never wait for the ordinary talks and never hold them back: these
+// blocks come after every talk, flirt and story start block, so a ready talk is
+// started first, and a place dialogue that is not played stays ready until the party
+// is there again. Candlekeep needs CHAPTER above 5 and the Undercity above 6.
+
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  Global("IS#WTimerStarted","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#WTimerStarted","GLOBAL",1)
+    RealSetGlobalTimer("IS#WTimer","GLOBAL",%is_w_gap%)
+END
+
+// Raise: the Candlekeep catacombs (AR2619, after the arrest).
+IF
+  %is_w_safe%
+  RealGlobalTimerExpired("IS#WTimer","GLOBAL")
+  AreaCheck("%is_ar%2619")
+  GlobalGT("CHAPTER","GLOBAL",5)
+  Global("IS#WDCandle","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#WDCandle","GLOBAL",1)
+    RealSetGlobalTimer("IS#WTimer","GLOBAL",3)
+END
+
+// Raise: the maze and the Undercity (AR0123, AR0125) in Chapter 7.
+IF
+  %is_w_safe%
+  RealGlobalTimerExpired("IS#WTimer","GLOBAL")
+  OR(2)
+    AreaCheck("%is_ar%0123")
+    AreaCheck("%is_ar%0125")
+  GlobalGT("CHAPTER","GLOBAL",6)
+  Global("IS#WDUnder","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#WDUnder","GLOBAL",1)
+    RealSetGlobalTimer("IS#WTimer","GLOBAL",3)
+END
+
+// Raise: Ulgoth's Beard (AR1000).
+IF
+  %is_w_safe%
+  RealGlobalTimerExpired("IS#WTimer","GLOBAL")
+  AreaCheck("%is_ar%1000")
+  Global("IS#WDUlgoth","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#WDUlgoth","GLOBAL",1)
+    RealSetGlobalTimer("IS#WTimer","GLOBAL",3)
+END
+
+// Raise: Balduran's Isle (AR2000).
+IF
+  %is_w_safe%
+  RealGlobalTimerExpired("IS#WTimer","GLOBAL")
+  AreaCheck("%is_ar%2000")
+  Global("IS#WDBaldur","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("IS#WDBaldur","GLOBAL",1)
+    RealSetGlobalTimer("IS#WTimer","GLOBAL",3)
+END
+
+// Start: the Candlekeep catacombs (AR2619, after the arrest).
+IF
+  %is_w_safe%
+  RealGlobalTimerExpired("IS#WTimer","GLOBAL")
+  AreaCheck("%is_ar%2619")
+  GlobalGT("CHAPTER","GLOBAL",5)
+  Global("IS#WDCandle","GLOBAL",1)
+THEN
+  RESPONSE #100
+    RealSetGlobalTimer("IS#WTimer","GLOBAL",%is_w_gap2%)
+    StartDialogueNoSet(Player1)
+END
+
+// Start: the maze and the Undercity (AR0123, AR0125) in Chapter 7.
+IF
+  %is_w_safe%
+  RealGlobalTimerExpired("IS#WTimer","GLOBAL")
+  OR(2)
+    AreaCheck("%is_ar%0123")
+    AreaCheck("%is_ar%0125")
+  GlobalGT("CHAPTER","GLOBAL",6)
+  Global("IS#WDUnder","GLOBAL",1)
+THEN
+  RESPONSE #100
+    RealSetGlobalTimer("IS#WTimer","GLOBAL",%is_w_gap2%)
+    StartDialogueNoSet(Player1)
+END
+
+// Start: Ulgoth's Beard (AR1000).
+IF
+  %is_w_safe%
+  RealGlobalTimerExpired("IS#WTimer","GLOBAL")
+  AreaCheck("%is_ar%1000")
+  Global("IS#WDUlgoth","GLOBAL",1)
+THEN
+  RESPONSE #100
+    RealSetGlobalTimer("IS#WTimer","GLOBAL",%is_w_gap2%)
+    StartDialogueNoSet(Player1)
+END
+
+// Start: Balduran's Isle (AR2000).
+IF
+  %is_w_safe%
+  RealGlobalTimerExpired("IS#WTimer","GLOBAL")
+  AreaCheck("%is_ar%2000")
+  Global("IS#WDBaldur","GLOBAL",1)
+THEN
+  RESPONSE #100
+    RealSetGlobalTimer("IS#WTimer","GLOBAL",%is_w_gap2%)
     StartDialogueNoSet(Player1)
 END
 
