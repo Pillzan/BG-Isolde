@@ -21,7 +21,8 @@
 //   is_dlg_<NAME>     <NAME>                         <NAME>_ if that file exists
 //                     (BG1 dialogues the mod patches: BASSIL, BRAGE, MULAHE,
 //                     KORAX, ULCAST, DAVAEO, NEB, SAREVO, NIMBUL, WINSKI,
-//                     GORION3, ANGELO, ENDER, CYTHAN, PRISM, DELTAN2 and the
+//                     GORION3, ANGELO, ENDER, CYTHAN, PRISM, DELTAN2, ARKION,
+//                     MUTAMI and the
 //                     companion banter files BIMOEN, BXZAR, BJAHEI, BVICON and,
 //                     for the life arc, BKHALI, BMINSC, BDYNAH, BAJANT; on
 //                     EET NEB changes, to NEB_, and BMINSC, to BMINSC_)
@@ -107,7 +108,7 @@ END
 // The BG1 dialogues the mod patches whose names may change on EET.
 ACTION_FOR_EACH is_name IN BASSIL BRAGE MULAHE KORAX ULCAST DAVAEO NEB SAREVO
                            BIMOEN BXZAR BJAHEI BVICON BKHALI BMINSC BDYNAH BAJANT
-                           NIMBUL WINSKI GORION3 ANGELO ENDER CYTHAN PRISM DELTAN2 BEGIN
+                           NIMBUL WINSKI GORION3 ANGELO ENDER CYTHAN PRISM DELTAN2 ARKION MUTAMI BEGIN
   OUTER_SPRINT $is_dlg(~%is_name%~) ~%is_name%~
   ACTION_IF is_eet BEGIN
     ACTION_IF (FILE_EXISTS_IN_GAME ~%is_name%_.DLG~) BEGIN

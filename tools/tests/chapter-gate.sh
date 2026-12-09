@@ -67,7 +67,7 @@ gate_all() {
   gate_blocks "$1/IS#BTLDR.baf" 'StartDialog' "IS#BTLDR.BCS talk start"
   gate_blocks "$2" 'CreateCreature("IS#ISOL"' "Isolde spawn block"
   shift 2
-  gate_ict_transitions 16 'IS#I(Bassilus|Brage|Mulahey|Korax|Ulcaster|Davaeorn|Neb|Sarevok|Nimbul|Winski|Gorion|Angelo|Ender|Cythan|Prism|Eltan)' "$@"
+  gate_ict_transitions 19 'IS#I(Bassilus|Brage|Mulahey|Korax|Ulcaster|Davaeorn|Neb|Sarevok|Nimbul|Winski|Gorion|Angelo|Ender|Cythan|Prism|Eltan|Arkion|Arkion4|Mutamin)' "$@"
 }
 
 # gate_ict_actions OUTDIR JOIN: the main-story interjections must not move any

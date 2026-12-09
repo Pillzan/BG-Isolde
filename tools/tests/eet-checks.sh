@@ -227,7 +227,7 @@ has "$WORK/isol.d" "AreaCheck(\"BG2600\")" "IS#ISOL*.DLG have no BG2600 (Candlek
 hasnot "$WORK/isol.d" "AreaCheck(\"AR26" "IS#ISOL*.DLG check AR26xx instead of BG26xx"
 
 # --- BG1 content closes after chapter 7 (the party can return to BG1 areas) ----
-gate_all "$O" "$O/$SPAWN_SCRIPT.baf" "$O/BASSIL.d" "$O/BRAGE.d" "$O/MULAHE.d" "$O/KORAX.d" "$O/ULCAST.d" "$O/DAVAEO.d" "$O/NEB_.d" "$O/SAREVO.d" "$O/NIMBUL.d" "$O/WINSKI.d" "$O/GORION3.d" "$O/ANGELO.d" "$O/ENDER.d" "$O/CYTHAN.d" "$O/PRISM.d" "$O/DELTAN2.d"
+gate_all "$O" "$O/$SPAWN_SCRIPT.baf" "$O/BASSIL.d" "$O/BRAGE.d" "$O/MULAHE.d" "$O/KORAX.d" "$O/ULCAST.d" "$O/DAVAEO.d" "$O/NEB_.d" "$O/SAREVO.d" "$O/NIMBUL.d" "$O/WINSKI.d" "$O/GORION3.d" "$O/ANGELO.d" "$O/ENDER.d" "$O/CYTHAN.d" "$O/PRISM.d" "$O/DELTAN2.d" "$O/ARKION.d" "$O/MUTAMI.d"
 gate_ict_actions "$O" "$J1"
 gate_korax "$O" "$J1"
 # Her BG1 talk states: in IS#ISOLJ, which EET_end merges into IS#I2J.

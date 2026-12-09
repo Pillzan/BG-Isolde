@@ -133,3 +133,25 @@ END
 I_C_T ~%is_dlg_DELTAN2%~ 1 IS#IEltan
   == ~IS#ISOLJ~ IF ~IsValidForPartyDialogue("IS#ISOL") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN @4670
 END
+
+// Side quests (@4680-@4699). Neither hook is Elara's or Evelyn's.
+
+// Arkion, the necromancer of Baldur's Gate, pays for the body from the sewers
+// ("A Corpse for Arkion"). I_C_T2: the transition takes the corpse, gives the
+// gold and experience and writes the journal, which stay with Arkion. State 4
+// is the same payment for more than one body; states 3 and 4 are the two
+// ways the quest resolves, each with its own once-global.
+I_C_T2 ~%is_dlg_ARKION%~ 3 IS#IArkion
+  == ~IS#ISOLJ~ IF ~IsValidForPartyDialogue("IS#ISOL") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN @4680 = @4681
+END
+
+I_C_T2 ~%is_dlg_ARKION%~ 4 IS#IArkion4
+  == ~IS#ISOLJ~ IF ~IsValidForPartyDialogue("IS#ISOL") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN @4680 = @4681
+END
+
+// Mutamin, the gnome with the basilisks and the petrified travellers. State 0
+// is his greeting; its replies have no actions (the Enemy() is in state 1):
+// plain I_C_T.
+I_C_T ~%is_dlg_MUTAMI%~ 0 IS#IMutamin
+  == ~IS#ISOLJ~ IF ~IsValidForPartyDialogue("IS#ISOL") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN @4690 = @4691
+END

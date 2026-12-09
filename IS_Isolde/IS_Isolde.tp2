@@ -31,8 +31,8 @@
 //   With Elara Dawnshield (ED_Elara) installed first: ED#ELARB.DLG and
 //   ED#ELARJ.DLG (two lines in "The Body Trade").
 //   BASSIL, BRAGE, DAVAEO, KORAX, MULAHE, NEB, SAREVO, ULCAST, NIMBUL,
-//   WINSKI, GORION3, ANGELO, ENDER, CYTHAN, PRISM and DELTAN2.DLG: one
-//   interjection each.
+//   WINSKI, GORION3, ANGELO, ENDER, CYTHAN, PRISM, DELTAN2, ARKION and MUTAMI.DLG: one
+//   interjection each (ARKION has two, one per way the quest resolves).
 //   With Siege of Dragonspear merged into BG:EE (lib/sod.tpa): BD0101.BCS,
 //   BD7100.BCS and BD3000.BCS (the SoD areas' own scripts, extended: she is
 //   moved to the Ducal Palace or the camp of the march if the party left her
@@ -116,7 +116,7 @@
 //   Patched files, each restored on uninstall (tools/tests/*-files.txt):
 //     BG:EE (comp. 0): AR4800.BCS, BGEE.LUA, PDIALOG.2DA, INTERDIA.2DA,
 //       BASSIL, BRAGE, ULCAST, SAREVO, NEB, MULAHE, KORAX, DAVAEO, NIMBUL,
-//       WINSKI, GORION3, ANGELO, ENDER, CYTHAN, PRISM, DELTAN2, BVICON,
+//       WINSKI, GORION3, ANGELO, ENDER, CYTHAN, PRISM, DELTAN2, ARKION, MUTAMI, BVICON,
 //       BXZAR and BIMOEN.DLG, BJAHEI.DLG, ED#ELARB/ED#ELARJ.DLG; with SoD:
 //       BD0101, BD3000 and BD7100.BCS, BDDIALOG.2DA, BDBANTER.2DA,
 //       BDBAELOJ, BDBENCE, BDCAELAR, BDCORWIB, BDCORWIJ, BDDORNJ, BDGLINTB,

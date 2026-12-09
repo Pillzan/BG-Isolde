@@ -50,3 +50,14 @@
 
 // DELTAN2
 @4670 = ~Rest, Your Grace. You have been closer to my ledger than you know, and I would prefer not to open it again while we are away.~
+
+// Side quests (@4680-@4699)
+
+// ARKION 3 and 4: the corpse from the sewers
+@4680 = ~(Isolde watches the body change hands, and does not hide her distaste.) Somebody's kin, taken from a sewer and weighed like meal. A necromancer who buys the dead is a thief with better manners than most, Arkion.~
+@4681 = ~I will not undo the bargain, <CHARNAME>. It is done, and the gold is clean enough. But I will say Jergal's words over whatever remains of them, and I would rather we did not make a habit of it.~
+
+// MUTAMI 0: the garden of stone
+@4690 = ~(Isolde looks past him at the garden, and her voice goes very quiet.) Those are not statues, Mutamin. They are travellers, each with a last expression nobody was there to close.~
+@4691 = ~Whether the stone has killed them I cannot tell. What they are owed does not depend on the answer: a name, a grave if the stone can ever be broken, and someone to say "rest" over it. I intend to start with the last.~
+
