@@ -572,6 +572,25 @@ else:
     if re.search(r"(?:==\s*~[\w#]+~(?:\s+IF\s+~[^~]*~\s+THEN)?|THEN\s+~[\w#]+~\s+\w+)\s+~", re.sub(r"//[^\n]*", "", egrp)):
         fail("elara2_text: elara_group.d has hardcoded text")
 
+# --- pacing: the new start blocks wait for the other companions' talk 9 and story scenes
+# Spec order: talk 9 > story > flirt > talk. A talk 9 that stays 1 because its owner left the
+# party must not block her (OR(2) !Talk9 1 / !InParty), and a ready story scene (IS#Story1-8,
+# EM#Story1-8 at 1) goes before her B and flirt talks.
+for label, idx in (("B talks", begins), ("flirt talks", fbegin)):
+    if len(idx) != 1:
+        fail("pacing_waits: %d start blocks for %s (want 1)" % (len(idx), label))
+        continue
+    b = blocks[idx[0]][1]
+    for g, who in (("ED#ElaraTalk9", "ED#ELARA"), ("EM#Talk9", "EM#EVELY")):
+        if not re.search(r'OR\(2\)\s+!Global\("%s","GLOBAL",1\)\s+!InParty\("%s"\)' % (g, who), b):
+            fail("pacing_waits: %s start block lacks OR(2) !Global(%s 1) !InParty(%s)" % (label, g, who))
+        if re.search(r'^\s*!Global\("%s","GLOBAL",1\)' % g, b, re.M) and not re.search(r'OR\(2\)\s+!Global\("%s"' % g, b):
+            fail("pacing_waits: %s start block has a bare !Global(%s 1)" % (label, g))
+    for pre in ("IS", "EM"):
+        for k in range(1, 9):
+            if '!Global("%s#Story%d","GLOBAL",1)' % (pre, k) not in b:
+                fail("pacing_waits: %s start block does not wait for %s#Story%d" % (label, pre, k))
+
 if not failed:
     print("group-gate: all checks passed")
 sys.exit(failed)

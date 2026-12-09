@@ -38,8 +38,8 @@ deliberate difference is scene 5, see story_raise.
                     build played it (EM#Story<n> 2), so a scene that both
                     builds had ready cannot block the later ones for good
   story_ch7_order   the raise blocks of 6, 7, 8 need no earlier scene at 1,
-                    and every start block needs no talk 9 ready (Elara's,
-                    Isolde's and Evelyn's)
+                    and every start block needs no talk 9 of Elara or Isolde ready
+                    (Evelyn is out of the party, her talk 9 is not read)
   story_top         every story block is above every other block of
                     IS#ISOL.baf (EXTEND_TOP), so a ready scene starts before
                     the talks
@@ -142,7 +142,10 @@ def parse_blocks(text):
 blocks = parse_blocks(baf)
 for i, b in enumerate(blocks):
     b["i"] = i
-story = [b for b in blocks if "IS#Story" in b["text"] or "EM#Story" in b["text"]]
+# The B and flirt start blocks also name the story globals (they wait for a ready scene), but
+# they are talk blocks, not story blocks (group-gate.py checks them).
+story = [b for b in blocks if ("IS#Story" in b["text"] or "EM#Story" in b["text"])
+         and "IS#TalkB" not in b["text"] and "IS#FlirtTalk" not in b["text"]]
 
 
 def sets(b, n, v):
@@ -227,7 +230,9 @@ for n, ks in ((7, (6,)), (8, (6, 7))):
 SAFE = ["InParty(Myself)", "InParty(%s)" % ELARA, "!InParty(\"EM#EVELY\")",
         "IsValidForPartyDialogue(Myself)", "IsValidForPartyDialogue(%s)" % ELARA,
         "IsValidForPartyDialogue(Player1)", "CombatCounter(0)", "!See([ENEMY])",
-        '!Global("ED#ElaraTalk9","GLOBAL",1)', '!Global("IS#Talk9","GLOBAL",1)', '!Global("EM#Talk9","GLOBAL",1)'] + list(BG1)
+        '!Global("ED#ElaraTalk9","GLOBAL",1)', '!Global("IS#Talk9","GLOBAL",1)'] + list(BG1)
+# Evelyn is out of the party in this build, so her talk 9 (which stays 1 if she left with it
+# ready) must not hold a scene back: no EM#Talk9 check in any start block.
 for n in range(1, 9):
     bl = start_b.get(n, [])
     if len(bl) != 1:
@@ -237,6 +242,15 @@ for n in range(1, 9):
     for c in SAFE + [IS % (n, "1"), '!' + EMS % n]:
         if c not in b["conds"]:
             fail("story_once: scene %d start block lacks %s" % (n, c))
+    if any("EM#Talk9" in x for x in b["conds"] + [y for g in b["groups"] for y in g]):
+        fail("story_once: scene %d start block reads EM#Talk9 (Evelyn is out of the party; her talk 9 can stay 1)" % n)
+    # Scene 4 starts only in a city area and scene 5 only in Candlekeep, as in the raise and as Evelyn's build.
+    if n == 4 and not any(sorted(g) == sorted('AreaCheck("%s")' % c for c in cities) for g in b["groups"]):
+        fail("story_once: scene 4 start block lacks the city area OR list")
+    if n == 5 and not any(len(g) >= 1 and all(re.match(r'AreaCheck\("%s26\d\d"\)$' % pre, x) for x in g) for g in b["groups"]):
+        fail("story_once: scene 5 start block lacks the Candlekeep area OR list")
+    if n not in (4, 5) and any(any("AreaCheck" in x for x in g) for g in b["groups"]):
+        fail("story_once: scene %d start block has an area check (only scenes 4 and 5 do)" % n)
     if "StartDialogNoSet(Player1)" not in b["act"] and "StartDialogueNoSet(Player1)" not in b["act"]:
         fail("story_once: scene %d start block does not use StartDialogueNoSet(Player1)" % n)
 
@@ -296,7 +310,7 @@ for n in (6, 7, 8):
             fail("story_ch7_order: scene %d raise block also drops a scene" % n)
 for n, bl in start_b.items():
     for b in bl:
-        for t9 in ('!Global("ED#ElaraTalk9","GLOBAL",1)', '!Global("IS#Talk9","GLOBAL",1)', '!Global("EM#Talk9","GLOBAL",1)'):
+        for t9 in ('!Global("ED#ElaraTalk9","GLOBAL",1)', '!Global("IS#Talk9","GLOBAL",1)'):
             if t9 not in b["conds"]:
                 fail("story_ch7_order: scene %d starts while a talk 9 may be ready (no %s)" % (n, t9))
 

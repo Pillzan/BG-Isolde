@@ -336,6 +336,15 @@ IF
   %is_story_safe%
   Global("IS#Story4","GLOBAL",1)
   !Global("EM#Story4","GLOBAL",2)
+  OR(8)
+    AreaCheck("%is_ar%0100")
+    AreaCheck("%is_ar%0200")
+    AreaCheck("%is_ar%0300")
+    AreaCheck("%is_ar%0600")
+    AreaCheck("%is_ar%0700")
+    AreaCheck("%is_ar%0800")
+    AreaCheck("%is_ar%1100")
+    AreaCheck("%is_ar%1300")
 THEN
   RESPONSE #100
     StartDialogueNoSet(Player1)
@@ -345,6 +354,7 @@ IF
   %is_story_safe%
   Global("IS#Story5","GLOBAL",1)
   !Global("EM#Story5","GLOBAL",2)
+  %is_candlekeep_check%
 THEN
   RESPONSE #100
     StartDialogueNoSet(Player1)

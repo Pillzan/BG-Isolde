@@ -109,7 +109,9 @@ INCLUDE ~IS_Isolde/lib/bodytrade.tpa~
 //                   build of the scenes), both BG1 gates
 //   is_story_safe   the same, and both able to take part in a dialogue, no
 //                   combat, no enemy in sight, and no talk 9 ready (talk 9
-//                   first; EM#Talk9 and ED#ElaraTalk9 are the other mods')
+//                   first; ED#ElaraTalk9 is Elara's, who is in the party here;
+//                   Evelyn is not, so her EM#Talk9 is not read: it would stay 1
+//                   if she left the party with her talk 9 ready)
 OUTER_SPRINT is_story_raise ~InParty(Myself)
 InParty("%is_elara_dv%")
 !InParty("EM#EVELY")
@@ -122,8 +124,7 @@ IsValidForPartyDialogue(Player1)
 CombatCounter(0)
 !See([ENEMY])
 !Global("ED#ElaraTalk9","GLOBAL",1)
-!Global("IS#Talk9","GLOBAL",1)
-!Global("EM#Talk9","GLOBAL",1)~
+!Global("IS#Talk9","GLOBAL",1)~
 ACTION_IF (FILE_EXISTS_IN_GAME ~ED#ELARJ.DLG~) BEGIN
   EXTEND_TOP ~IS#ISOL.BCS~ ~IS_Isolde/bg1/baf/story.baf~ EVALUATE_BUFFER
   COMPILE EVALUATE_BUFFER ~IS_Isolde/bg1/dlg/story.d~
