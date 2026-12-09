@@ -142,10 +142,10 @@ def parse_blocks(text):
 blocks = parse_blocks(baf)
 for i, b in enumerate(blocks):
     b["i"] = i
-# The B and flirt start blocks also name the story globals (they wait for a ready scene), but
+# The B, C and flirt start blocks also name the story globals (they wait for a ready scene), but
 # they are talk blocks, not story blocks (group-gate.py checks them).
 story = [b for b in blocks if ("IS#Story" in b["text"] or "EM#Story" in b["text"])
-         and "IS#TalkB" not in b["text"] and "IS#FlirtTalk" not in b["text"]]
+         and "IS#TalkB" not in b["text"] and "IS#TalkC" not in b["text"] and "IS#FlirtTalk" not in b["text"]]
 
 
 def sets(b, n, v):

@@ -25,6 +25,23 @@ and exits 1 on a failure.
   talkb_text        the talk text is in bg1_group.tra at @10000 + 20*(n-1), and
                     inside @10000-@10199
 
+Her six talks C (counter IS#TalkC, bg1/dlg/talks_c.d):
+
+  talkc_states      one start state per C talk (IS#TalkC 1, 3 ... 17) with both
+                    BG1 gates and three replies that each add 1 to IS#TalkC and
+                    restart IS#TalkTimer; nothing reachable from them writes
+                    IS#Talk, IS#TalkB, IS#Flirt or IS#FlirtEnd
+  talkc_raise       every raise block needs the timer, both BG1 gates, an even
+                    IS#TalkC and both old counters at the same one of 16, 6 (with
+                    CHAPTER below 3) or 12 (with CHAPTER below 5); C3-C4 need
+                    CHAPTER above 2, C5-C6 above 4, C7-C8 above 5, C9 CHAPTER 7 with IS#Talk9 2
+                    (also in its start state); every value has a block
+                    for each variant that can happen; all raise blocks come after
+                    every old and B raise and skip block; one start block
+  talkc_text        the text is in bg1_talks_c.tra at @10800 + 20*(n-1), inside
+                    @10800-@10979, nothing hardcoded, no number shared with
+                    another tra file
+
 Her four flirt conversations (counter IS#FlirtTalk, bg1/dlg/flirt_group.d):
 
   flirt_gates       F1-F4 carry exactly the gates of the design, in the start
@@ -32,7 +49,7 @@ Her four flirt conversations (counter IS#FlirtTalk, bg1/dlg/flirt_group.d):
                     FTimer start block, one F4 timer block, one start block
   flirt_no_old_write nothing reachable from an F state writes IS#Flirt,
                     IS#FlirtEnd or IS#Talk9
-  flirt_raise_idle  every F raise block needs IS#Talk and IS#TalkB
+  flirt_raise_idle  every F raise block needs IS#Talk, IS#TalkB and IS#TalkC
                     even (no odd value of either) and the expired FTimer
   flirt_counter     only the "keep going" reply of F1-F3 adds 1 to IS#Flirt2
                     (once per conversation); F4 and every other state never
@@ -272,6 +289,146 @@ else:
         fail("talkb_text: talks_group.d has hardcoded text")
 
 # =============================================================================
+# Talks C1-C6
+# =============================================================================
+CC = r'(?<![!\w])Global\("IS#TalkC","GLOBAL",(\d+)\)'
+WRITE_C = r'(?:SetGlobal|IncrementGlobal|SetGlobalTimer|RealSetGlobalTimer)\("IS#(?:Talk|TalkB|Flirt|FlirtEnd)"'
+OLDB = r'(?<![!\w])Global\("IS#TalkB","GLOBAL",(\d+)\)'
+
+cstarts = {}
+for n, (trig, body) in states.items():
+    for v in re.findall(CC, trig):
+        if int(v) % 2:
+            cstarts.setdefault(int(v), []).append(n)
+
+for v in range(1, 18, 2):
+    t = (v + 1) // 2
+    if len(cstarts.get(v, [])) != 1:
+        fail("talkc_states: no talkc%d: %d states start on IS#TalkC %d in %s" % (t, len(cstarts.get(v, [])), v, join))
+        continue
+    n = cstarts[v][0]
+    trig, body = states[n]
+    for g in BG1:
+        if g not in trig:
+            fail("talkc_states: talkc%d has no %s in its trigger" % (t, g))
+    replies = re.findall(r"IF ([^\n]*?) THEN REPLY [^\n]*?DO ~([^~]*)~", body)
+    if len(re.findall(r"THEN REPLY", body)) != 3 or len(replies) != 3:
+        fail("talkc_states: talkc%d does not have 3 replies with actions" % t)
+    for _, act in replies:
+        if 'IncrementGlobal("IS#TalkC","GLOBAL",1)' not in act or TIMER not in act:
+            fail("talkc_states: talkc%d has an opening reply that does not add 1 to IS#TalkC and restart IS#TalkTimer" % t)
+    seen, todo = set(), [n]
+    while todo:
+        k = todo.pop()
+        if k in seen or k not in states:
+            continue
+        seen.add(k)
+        todo += [int(x) for x in re.findall(r"GOTO (\d+)", states[k][1])]
+    for k in seen:
+        if re.search(WRITE_C, states[k][1]):
+            fail("talkc_states: talkc%d (state %d) writes IS#Talk, IS#TalkB, IS#Flirt or IS#FlirtEnd" % (t, k))
+
+craises, cbegins = [], []
+for i, (_, b) in enumerate(blocks):
+    if 'IncrementGlobal("IS#TalkC","GLOBAL",1)' in b:
+        craises.append(i)
+    elif "StartDialog" in b and re.search(CC, b):
+        cbegins.append(i)
+if not craises:
+    fail("talkc_raise: no raise block for IS#TalkC in IS#ISOL.baf")
+if len(cbegins) != 1:
+    fail("talkc_states: %d start blocks for IS#TalkC (want 1)" % len(cbegins))
+else:
+    vals = sorted(int(v) for v in re.findall(CC, blocks[cbegins[0]][1]))
+    if vals != list(range(1, 18, 2)):
+        fail("talkc_states: the start block does not name IS#TalkC 1, 3 ... 17: %s" % vals)
+    for g in BG1 + ('!Global("IS#Talk9","GLOBAL",1)', "IsValidForPartyDialogue(Myself)", "IsValidForPartyDialogue(Player1)", "CombatCounter(0)", "!See([ENEMY])"):
+        if g not in blocks[cbegins[0]][1]:
+            fail("talkc_states: the C start block has no %s" % g)
+    if cbegins[0] < max(begins + old_raise + raises + skips):
+        fail("talkc_raise: the C start block comes before an old or B block")
+
+ccov = {}
+for i in craises:
+    b = blocks[i][1]
+    for g in BG1 + ("InParty(Myself)", 'RealGlobalTimerExpired("IS#TalkTimer","GLOBAL")'):
+        if g not in b:
+            fail("talkc_raise: a raise block has no %s:\n%s" % (g, b.strip()))
+    vs = [int(v) for v in re.findall(CC, b)]
+    olds = [int(x) for x in re.findall(OLD, b)]
+    bs = [int(x) for x in re.findall(OLDB, b)]
+    if not vs or any(v % 2 for v in vs):
+        fail("talkc_raise: a raise block does not test an even IS#TalkC:\n" + b.strip())
+        continue
+    if len(olds) != 1 or olds[0] not in variants or bs != olds:
+        fail("talkc_raise: a raise block does not have IS#Talk and IS#TalkB both at the same one of 16, 6 or 12:\n" + b.strip())
+        continue
+    if variants[olds[0]] and variants[olds[0]] not in b:
+        fail("talkc_raise: IS#Talk %d without %s:\n%s" % (olds[0], variants[olds[0]], b.strip()))
+    for v in vs:
+        talk = v // 2 + 1
+        if talk == 9:
+            wants = ('Global("CHAPTER","GLOBAL",7)', 'Global("IS#Talk9","GLOBAL",2)')
+        elif talk >= 7:
+            wants = ('GlobalGT("CHAPTER","GLOBAL",5)',)
+        elif talk >= 5:
+            wants = ('GlobalGT("CHAPTER","GLOBAL",4)',)
+        elif talk >= 3:
+            wants = ('GlobalGT("CHAPTER","GLOBAL",2)',)
+        else:
+            wants = ()
+        for want in wants:
+            if want not in b:
+                fail("talkc_raise: talk C%d (IS#TalkC %d) is raised without %s" % (talk, v, want))
+        ccov.setdefault(v, set()).add(olds[0])
+    if i < max(old_raise + raises + skips):
+        fail("talkc_raise: a C raise block comes before an old or B raise or skip block")
+
+for v in range(0, 18, 2):
+    talk = v // 2 + 1
+    want = {16} | ({6} if talk < 3 else set()) | ({12} if talk < 5 else set())
+    if ccov.get(v, set()) != want:
+        fail("talkc_raise: C%d (IS#TalkC %d) has raise blocks for old counters %s, want %s" % (talk, v, sorted(ccov.get(v, set())), sorted(want)))
+
+ctra = rd(os.path.join(repo, "IS_Isolde", "tra", "english", "bg1_talks_c.tra"))
+csrc = rd(os.path.join(repo, "IS_Isolde", "bg1", "dlg", "talks_c.d"))
+if ctra is None or csrc is None:
+    fail("talkc_text: bg1_talks_c.tra or talks_c.d is missing")
+else:
+    cdef = [int(x) for x in re.findall(r"^@(\d+)\s*=", ctra, re.M)]
+    if len(cdef) != len(set(cdef)):
+        fail("talkc_text: bg1_talks_c.tra defines a number twice")
+    if any(not 10800 <= x <= 10979 for x in cdef):
+        fail("talkc_text: bg1_talks_c.tra has a number outside @10800-@10979")
+    tradir = os.path.join(repo, "IS_Isolde", "tra", "english")
+    for fn in sorted(os.listdir(tradir)):
+        if fn.endswith(".tra") and fn != "bg1_talks_c.tra":
+            other = {int(x) for x in re.findall(r"^@(\d+)\s*=", rd(os.path.join(tradir, fn)) or "", re.M)}
+            for x in sorted(other & set(cdef)):
+                fail("talkc_text: @%d is defined in both bg1_talks_c.tra and %s" % (x, fn))
+    cused = sorted({int(x) for x in re.findall(r"@(\d+)", re.sub(r"//[^\n]*", "", csrc))})
+    for x in cused:
+        if x not in cdef:
+            fail("talkc_text: talks_c.d uses @%d, which bg1_talks_c.tra does not define" % x)
+    for x in cdef:
+        if x not in cused:
+            fail("talkc_text: @%d is defined but never used" % x)
+    for n in range(1, 10):
+        base = 10800 + 20 * (n - 1)
+        m = re.search(r"BEGIN talkc%d\n\s*SAY @(\d+)" % n, csrc)
+        if not m or int(m.group(1)) != base:
+            fail("talkc_text: talkc%d does not open with @%d" % (n, base))
+    if re.search(r"SAY\s+~", csrc) or re.search(r"REPLY\s+~", csrc):
+        fail("talkc_text: talks_c.d has hardcoded text")
+
+# C9 (the Bhaal blood) waits for her Chapter 7 talk 9 and carries its chapter in the state itself.
+if cstarts.get(17) and len(cstarts[17]) == 1:
+    ctrig = states[cstarts[17][0]][0]
+    for g in ('Global("CHAPTER","GLOBAL",7)', 'Global("IS#Talk9","GLOBAL",2)'):
+        if g not in ctrig:
+            fail("talkc_states: talkc9 has no %s in its trigger" % g)
+
+# =============================================================================
 # Flirt conversations F1-F4
 # =============================================================================
 FC = r'(?<![!\w])Global\("IS#FlirtTalk","GLOBAL",(\d+)\)'
@@ -385,6 +542,9 @@ for v in (0, 2, 4, 6):
         for ctr in ("IS#Talk", "IS#TalkB"):
             if '!Global("%s","GLOBAL",%d)' % (ctr, k) not in b:
                 fail("flirt_raise_idle: the F%d raise block does not need !Global(\"%s\",\"GLOBAL\",%d)" % (t, ctr, k))
+    for k in range(1, 18, 2):
+        if '!Global("IS#TalkC","GLOBAL",%d)' % k not in b:
+            fail("flirt_raise_idle: the F%d raise block does not need !Global(\"IS#TalkC\",\"GLOBAL\",%d)" % (t, k))
     if re.search(WRITE_FLIRT, b):
         fail("flirt_no_old_write: the F%d raise block writes an old flirt global" % t)
 

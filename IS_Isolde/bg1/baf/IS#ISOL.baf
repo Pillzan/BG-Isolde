@@ -8,6 +8,8 @@
 //   IS#TalkTimer  real-time delay between talks (%is_talk_delay% s)
 //   IS#TalkB      her eight newer talks (bg1/dlg/talks_group.d), same timer,
 //                 scheduled below the old raise blocks
+//   IS#TalkC      her nine talks C (bg1/dlg/talks_c.d), same timer, raised
+//                 when no old talk or B talk is ready or left for this chapter
 //   IS#FlirtTalk  her four flirt conversations (bg1/dlg/flirt_group.d), own
 //                 timer IS#FTimer, raised when no talk is ready
 //   IS#Arc        life-arc counter (DEVELOPMENT.md): stage 1 (BG1) starts at
@@ -372,6 +374,153 @@ THEN
     IncrementGlobal("IS#TalkB","GLOBAL",2)
 END
 
+// Her nine talks C with the player (bg1/dlg/talks_c.d, text bg1_talks_c.tra):
+//
+//   IS#TalkC  even = waiting, odd = talk ready (talk n is 2n-1), 18 = all nine done
+//
+// They share IS#TalkTimer with the old talks and the B talks and never take a
+// turn from them: a C talk is raised only when IS#Talk and IS#TalkB are both
+// even and cannot move on by themselves, that is when every old and B talk the
+// current chapter allows has played:
+//   - IS#Talk and IS#TalkB are both 16 (all eight old and all eight B talks done);
+//   - CHAPTER is below 3 and both are 6 (the talks after that need CHAPTER 3);
+//   - CHAPTER is below 5 and both are 12 (the talks after that need CHAPTER 5).
+// Talks C1-C2 can come in any chapter, C3-C4 need CHAPTER above 2, C5-C6 above 4,
+// C7-C8 above 5 (only with both counters at 16, as nothing is left to wait for in
+// chapter 6 or 7), and C9 only in CHAPTER 7 once talk 9 has played (IS#Talk9 2).
+// None of them depends on another companion. The blocks come after the B raise
+// and skip blocks above (a B skip, which leaves the timer expired, always goes
+// first), and the start block comes after the B talks' start block at the end
+// of the script. The flirt raise blocks wait while a C talk is ready (no odd
+// IS#TalkC), as they do for the old and B talks.
+
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  RealGlobalTimerExpired("IS#TalkTimer","GLOBAL")
+  Global("IS#Talk","GLOBAL",16)
+  Global("IS#TalkB","GLOBAL",16)
+  OR(2)
+    Global("IS#TalkC","GLOBAL",0)
+    Global("IS#TalkC","GLOBAL",2)
+THEN
+  RESPONSE #100
+    IncrementGlobal("IS#TalkC","GLOBAL",1)
+END
+
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  RealGlobalTimerExpired("IS#TalkTimer","GLOBAL")
+  GlobalLT("CHAPTER","GLOBAL",3)
+  Global("IS#Talk","GLOBAL",6)
+  Global("IS#TalkB","GLOBAL",6)
+  OR(2)
+    Global("IS#TalkC","GLOBAL",0)
+    Global("IS#TalkC","GLOBAL",2)
+THEN
+  RESPONSE #100
+    IncrementGlobal("IS#TalkC","GLOBAL",1)
+END
+
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  RealGlobalTimerExpired("IS#TalkTimer","GLOBAL")
+  GlobalLT("CHAPTER","GLOBAL",5)
+  Global("IS#Talk","GLOBAL",12)
+  Global("IS#TalkB","GLOBAL",12)
+  OR(2)
+    Global("IS#TalkC","GLOBAL",0)
+    Global("IS#TalkC","GLOBAL",2)
+THEN
+  RESPONSE #100
+    IncrementGlobal("IS#TalkC","GLOBAL",1)
+END
+
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  RealGlobalTimerExpired("IS#TalkTimer","GLOBAL")
+  GlobalGT("CHAPTER","GLOBAL",2)
+  Global("IS#Talk","GLOBAL",16)
+  Global("IS#TalkB","GLOBAL",16)
+  OR(2)
+    Global("IS#TalkC","GLOBAL",4)
+    Global("IS#TalkC","GLOBAL",6)
+THEN
+  RESPONSE #100
+    IncrementGlobal("IS#TalkC","GLOBAL",1)
+END
+
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  RealGlobalTimerExpired("IS#TalkTimer","GLOBAL")
+  GlobalGT("CHAPTER","GLOBAL",2)
+  GlobalLT("CHAPTER","GLOBAL",5)
+  Global("IS#Talk","GLOBAL",12)
+  Global("IS#TalkB","GLOBAL",12)
+  OR(2)
+    Global("IS#TalkC","GLOBAL",4)
+    Global("IS#TalkC","GLOBAL",6)
+THEN
+  RESPONSE #100
+    IncrementGlobal("IS#TalkC","GLOBAL",1)
+END
+
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  RealGlobalTimerExpired("IS#TalkTimer","GLOBAL")
+  GlobalGT("CHAPTER","GLOBAL",4)
+  Global("IS#Talk","GLOBAL",16)
+  Global("IS#TalkB","GLOBAL",16)
+  OR(2)
+    Global("IS#TalkC","GLOBAL",8)
+    Global("IS#TalkC","GLOBAL",10)
+THEN
+  RESPONSE #100
+    IncrementGlobal("IS#TalkC","GLOBAL",1)
+END
+
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  RealGlobalTimerExpired("IS#TalkTimer","GLOBAL")
+  GlobalGT("CHAPTER","GLOBAL",5)
+  Global("IS#Talk","GLOBAL",16)
+  Global("IS#TalkB","GLOBAL",16)
+  OR(2)
+    Global("IS#TalkC","GLOBAL",12)
+    Global("IS#TalkC","GLOBAL",14)
+THEN
+  RESPONSE #100
+    IncrementGlobal("IS#TalkC","GLOBAL",1)
+END
+
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  RealGlobalTimerExpired("IS#TalkTimer","GLOBAL")
+  Global("CHAPTER","GLOBAL",7)
+  Global("IS#Talk9","GLOBAL",2)
+  Global("IS#Talk","GLOBAL",16)
+  Global("IS#TalkB","GLOBAL",16)
+  Global("IS#TalkC","GLOBAL",16)
+THEN
+  RESPONSE #100
+    IncrementGlobal("IS#TalkC","GLOBAL",1)
+END
+
 // Her four flirt conversations (bg1/dlg/flirt_group.d, text bg1_group.tra):
 //
 //   IS#FlirtTalk  even = waiting, odd = ready (F n is 2n-1), 8 = all done
@@ -457,6 +606,15 @@ IF
   !Global("IS#TalkB","GLOBAL",11)
   !Global("IS#TalkB","GLOBAL",13)
   !Global("IS#TalkB","GLOBAL",15)
+  !Global("IS#TalkC","GLOBAL",1)
+  !Global("IS#TalkC","GLOBAL",3)
+  !Global("IS#TalkC","GLOBAL",5)
+  !Global("IS#TalkC","GLOBAL",7)
+  !Global("IS#TalkC","GLOBAL",9)
+  !Global("IS#TalkC","GLOBAL",11)
+  !Global("IS#TalkC","GLOBAL",13)
+  !Global("IS#TalkC","GLOBAL",15)
+  !Global("IS#TalkC","GLOBAL",17)
 THEN
   RESPONSE #100
     IncrementGlobal("IS#FlirtTalk","GLOBAL",1)
@@ -489,6 +647,15 @@ IF
   !Global("IS#TalkB","GLOBAL",11)
   !Global("IS#TalkB","GLOBAL",13)
   !Global("IS#TalkB","GLOBAL",15)
+  !Global("IS#TalkC","GLOBAL",1)
+  !Global("IS#TalkC","GLOBAL",3)
+  !Global("IS#TalkC","GLOBAL",5)
+  !Global("IS#TalkC","GLOBAL",7)
+  !Global("IS#TalkC","GLOBAL",9)
+  !Global("IS#TalkC","GLOBAL",11)
+  !Global("IS#TalkC","GLOBAL",13)
+  !Global("IS#TalkC","GLOBAL",15)
+  !Global("IS#TalkC","GLOBAL",17)
 THEN
   RESPONSE #100
     IncrementGlobal("IS#FlirtTalk","GLOBAL",1)
@@ -521,6 +688,15 @@ IF
   !Global("IS#TalkB","GLOBAL",11)
   !Global("IS#TalkB","GLOBAL",13)
   !Global("IS#TalkB","GLOBAL",15)
+  !Global("IS#TalkC","GLOBAL",1)
+  !Global("IS#TalkC","GLOBAL",3)
+  !Global("IS#TalkC","GLOBAL",5)
+  !Global("IS#TalkC","GLOBAL",7)
+  !Global("IS#TalkC","GLOBAL",9)
+  !Global("IS#TalkC","GLOBAL",11)
+  !Global("IS#TalkC","GLOBAL",13)
+  !Global("IS#TalkC","GLOBAL",15)
+  !Global("IS#TalkC","GLOBAL",17)
 THEN
   RESPONSE #100
     IncrementGlobal("IS#FlirtTalk","GLOBAL",1)
@@ -552,6 +728,15 @@ IF
   !Global("IS#TalkB","GLOBAL",11)
   !Global("IS#TalkB","GLOBAL",13)
   !Global("IS#TalkB","GLOBAL",15)
+  !Global("IS#TalkC","GLOBAL",1)
+  !Global("IS#TalkC","GLOBAL",3)
+  !Global("IS#TalkC","GLOBAL",5)
+  !Global("IS#TalkC","GLOBAL",7)
+  !Global("IS#TalkC","GLOBAL",9)
+  !Global("IS#TalkC","GLOBAL",11)
+  !Global("IS#TalkC","GLOBAL",13)
+  !Global("IS#TalkC","GLOBAL",15)
+  !Global("IS#TalkC","GLOBAL",17)
 THEN
   RESPONSE #100
     IncrementGlobal("IS#FlirtTalk","GLOBAL",1)
@@ -655,6 +840,40 @@ IF
     Global("IS#TalkB","GLOBAL",11)
     Global("IS#TalkB","GLOBAL",13)
     Global("IS#TalkB","GLOBAL",15)
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  CombatCounter(0)
+  !See([ENEMY])
+THEN
+  RESPONSE #100
+    StartDialogueNoSet(Player1)
+END
+
+// A talk C (IS#TalkC) is ready: start it once it is safe to talk. Talk 9, the
+// old talks and the B talks go first (their start blocks above). It waits for
+// the same things as the B talks: other talk 9s while in the party, story scenes.
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  !Global("IS#Talk9","GLOBAL",1)
+  OR(2)
+    !Global("ED#ElaraTalk9","GLOBAL",1)
+    !InParty("ED#ELARA")
+  OR(2)
+    !Global("EM#Talk9","GLOBAL",1)
+    !InParty("EM#EVELY")
+  %is_story_wait%
+  OR(9)
+    Global("IS#TalkC","GLOBAL",1)
+    Global("IS#TalkC","GLOBAL",3)
+    Global("IS#TalkC","GLOBAL",5)
+    Global("IS#TalkC","GLOBAL",7)
+    Global("IS#TalkC","GLOBAL",9)
+    Global("IS#TalkC","GLOBAL",11)
+    Global("IS#TalkC","GLOBAL",13)
+    Global("IS#TalkC","GLOBAL",15)
+    Global("IS#TalkC","GLOBAL",17)
   IsValidForPartyDialogue(Myself)
   IsValidForPartyDialogue(Player1)
   CombatCounter(0)

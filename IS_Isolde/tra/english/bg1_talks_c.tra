@@ -1,0 +1,93 @@
+// Isolde's six BG1 talks C with the player (bg1/dlg/talks_c.d). Range @10800-@10979,
+// 20 numbers per talk: opening +0, replies +1..+3, answers +4..+6, closing +7.
+
+// --- Talk C1: how people laugh at funerals ---
+@10800 = ~I have a confession about funerals. Somewhere between the second hymn and the last shovel of earth, somebody always laughs. Usually a widow, usually at something the dead man once said about his brother-in-law. For years I took it for a failure of respect. Now I think it is the moment the mourners are most alive. Why do you suppose people do it?~
+@10801 = ~Because the alternative is to scream.~
+@10802 = ~Because death is funny, if you stand far enough back.~
+@10803 = ~I have never laughed at a funeral.~
+@10804 = ~Yes. A body can only hold so much at once. Laughter is the floor giving way a little, so the weight has somewhere to go. I have seen people weep for an hour and then laugh until they had to sit down on the grass. Nobody was any less sorry for it.~
+@10805 = ~A stricter priest would rebuke you. I would rather agree. Death is the one joke everybody is told and nobody gets to repeat. My father used to say the dead are the only audience that never heckles, and he dug for them for thirty years without a complaint.~
+@10806 = ~Then you have either been spared a great many funerals or been to very good ones. I hope that when the time comes someone makes you laugh anyway. It is a kindness to be teased at your own graveside.~
+@10807 = ~Thank you for not looking shocked. It is a rare courtesy. I will remember it at your funeral, many years from now, with something extremely rude.~
+
+// --- Talk C2: funeral bread ---
+@10820 = ~I should warn you that I can cook exactly one thing. Funeral bread. Flour, water, salt and caraway, and no yeast, because grief is not supposed to rise. In Athkatla you carry a loaf to the house the morning after a death and leave it on the step. You do not knock and you do not speak. The family finds it and knows the street has noticed. Have you ever eaten it?~
+@10821 = ~No. What does it taste like?~
+@10822 = ~Where I come from, people brought a pie and a great many opinions.~
+@10823 = ~Could you make some for us? In camp?~
+@10824 = ~Like a very honest cracker. Dense, a little bitter from the caraway, and it keeps for a week, which matters when nobody in the house will cook. It was never meant to be enjoyed. It was meant to be there. Someone left me one, once, in a bad winter.~
+@10825 = ~A pie and opinions is a perfectly sound custom. Mine is merely the one for people with nothing to say, and the bread says it for them. I have noticed the pie is gone by evening, and the bread is still on the shelf a week later, looking patient.~
+@10826 = ~I could, with a flat stone and a great deal of patience. I will try it on the next cold night. Be warned that it has never once been mistaken for a treat. It is a loaf you eat to remember who left it on your step.~
+@10827 = ~It is the only thing I make that nobody has ever sent back. The dead do not complain, and the living are in no state to.~
+
+// --- Talk C3: the dead who do not stay dead ---
+@10840 = ~May I ask about the dead who do not stay dead? People assume that Jergal, Lord of the End of Everything, is furious at every skeleton. He is not. He is a clerk, and a patient one. What troubles him is an account that was never closed. A zombie is an open entry that nobody will let him finish. I have been wondering what you think should be done with them.~
+@10841 = ~Destroy them. They are a danger to the living.~
+@10842 = ~And the necromancers who raise them?~
+@10843 = ~Couldn't some of them simply want to be left alone?~
+@10844 = ~Often, yes. Rest is a mercy, and a risen thing that attacks has refused it. But I ask that we do it gently when we can. Strike the knot that holds it, not the person it was. And say the name, if we have it.~
+@10845 = ~Jergal's priests are not meant to hate, and I do my poor best. The raised dead are a theft, and the necromancer is the thief. I would sooner see him made to hear his ledger read aloud. I will admit that I have one particular necromancer in mind, and I am not as patient as my god.~
+@10846 = ~Some do. I have met them at the edge of a road, standing in a field because they could not think of anywhere else to be. Those do not need a mace. They need someone to tell them it is allowed to lie down. It is the one part of my work I have never found tiring.~
+@10847 = ~Thank you for asking what I believe, and not what the rubrics say. They are usually more severe than the god.~
+
+// --- Talk C4: ghosts who do not know ---
+@10860 = ~I keep thinking about Ulcaster. A school once, they say, and a ruin now that the wind has to be careful in. The curious thing about ruins is that the dead in them often do not know the date. They keep the old hours. They greet visitors as pupils, or as the late shift. I have spoken with ghosts of that kind. Do you know how one tells a person that they are dead?~
+@10861 = ~Gently, I suppose.~
+@10862 = ~You do not. You let them find out.~
+@10863 = ~Why tell them at all?~
+@10864 = ~Gently, yes. Never "you are dead". It is a poor opening. I ask what they were doing when the day stopped and let them tell it. Most reach the end of the sentence by themselves, and the quiet afterwards is the blessing.~
+@10865 = ~There is something in that. Some stay a long while in the dream, and I have let them. But a ghost who never learns the date can never leave it. I only open the door. They decide whether to walk through.~
+@10866 = ~Because the dead who know can go. The ones who do not keep laying the table for a house that is gone. It is not cruelty to say it. It is the last courtesy I am equipped to give.~
+@10867 = ~The ones in places like Ulcaster are not angry, only lost. They never are, at first. The anger comes later, if nobody answers.~
+
+// --- Talk C5: a city that forgets its dead ---
+@10880 = ~I have been out to the burial ground by the walls of Baldur's Gate, or to what they told me was the burial ground. A gate hung crooked, a sexton who had not been paid since spring, and a field where the old plots have been sold on and dug over so many times that the stones no longer match the names. A rich city, and it forgets its dead faster than any I have seen.~
+@10881 = ~Maybe the living are just busy.~
+@10882 = ~Can anyone fix that?~
+@10883 = ~Does it matter, if they are dead?~
+@10884 = ~Busy, yes. In Athkatla the dead are a neighbourhood, and the living walk through it on the way to market. Here they are pushed out past the wall like a smell. A city that cannot bear to look at its dead will not look closely at its dying either.~
+@10885 = ~A little. A sexton who is paid. A ledger kept. One person who reads the names at the gate once a month. That is all remembering is, in the end: a habit with a wage attached. My father kept his tally for thirty years, and that was the whole of his holiness.~
+@10886 = ~To them, perhaps not. To the street it matters a good deal. A town that forgets its dead teaches its children that they will be forgotten too. I would not have anyone grow up believing that, if it can be helped.~
+@10887 = ~I have no authority in this city. I have a spade and a very low opinion of its drainage. Perhaps that is enough to begin.~
+
+// --- Talk C6: the first laugh ---
+@10900 = ~Do you remember when you first heard me laugh? I do not mean the dry little sound I make at your expense. I mean a proper one. I have been trying to recall the first time it happened after Aldren, and I think I have it. A month after, on the road. I had dug a grave for a drover, a stranger, and his mule would not stop eating the flowers I had laid on it. I laughed. Then I sat down in the dirt and was ashamed for an hour. Does that sound terrible to you?~
+@10901 = ~It sounds like the first honest thing you did that month.~
+@10902 = ~Shame seems a strange answer to laughing.~
+@10903 = ~What did Aldren think of laughter?~
+@10904 = ~That is kinder than I managed at the time. Grief is a strict employer, and it does not care to be interrupted by a mule. But the laugh took nothing from him. It only proved that I was still here to be sorry.~
+@10905 = ~It is the most natural one, when the person you are mourning cannot laugh with you. I felt I had walked over his grave. It took me a year to see that it was not a betrayal. He spent years teaching me to bear this work, and nobody bears it who cannot laugh.~
+@10906 = ~Constantly, and badly. He told the same four jokes for as long as I knew him, and he told them at graves. He said the dead had heard better, but never fresher. I would give a great deal to hear the fourth one again.~
+@10907 = ~Thank you. I do not tell it often. When I do, I find that what I remember is the mule, and not the grave. I think that is what he would have wanted.~
+
+// --- Talk C7: looking back on the road ---
+@10920 = ~I have been keeping a register of the road, the way a parish does. Not the living; I count those every night. The dead we have left behind us. Gorion, before I knew you. The miners at Nashkel, and whoever Mulahey's skeletons used to be. The men Davaeorn chained in the Cloakwood mine. The Iron Throne's hirelings, whom nobody will mourn and who got a line from me anyway. It is a long page, <CHARNAME>.~
+@10921 = ~Even the Iron Throne's hirelings?~
+@10922 = ~Does it weigh on you?~
+@10923 = ~I try not to look back.~
+@10924 = ~Especially them. A bandit is a man whose last good morning nobody wrote down. I say "rest" over him, and his name if I find one on a purse. It costs nothing, and it keeps my hand from getting used to the work.~
+@10925 = ~Less than it should, and then more than I can bear, which is how I know I am still doing it properly. A priest whose list has stopped weighing is one who has stopped reading it. Mine weighs about as much as a good spade.~
+@10926 = ~Then I will look for both of us. Someone ought to. It is the oldest division of labour in my trade: the living go forward, and a priest walks behind them, carrying the names.~
+@10927 = ~Thank you for letting me read it aloud. A register nobody hears is only paper.~
+@10928 = ~There is one page I do not have to carry. Corlen's ledger named the dead of the body trade, and they went back into the ground where they belonged. It is the only entry in the register I have been able to finish, and I find I read it more often than the others.~
+
+// --- Talk C8: what the road has taken and given ---
+@10940 = ~I kept a ledger of myself last night, which is a vain thing for a priest to do. Two columns: what this road has taken, and what it has given. Taken: a good pair of boots, my silence, and my certainty that I was the only one in any room who knew what to do. Given: I am still deciding. Would you like to hear the right-hand column?~
+@10941 = ~Yes. I would like to know what you have gained.~
+@10942 = ~What did it take that you miss most?~
+@10943 = ~Do I appear in either column?~
+@10944 = ~Opinions about prices. A habit of turning when someone says my name. A pleasing inability to eat alone: I tried it at the last inn and left a full plate. And the discovery that I can be shouted at by a friend without feeling that a grave has opened. These are small items. The ledger has always been honest about small items.~
+@10945 = ~The silence. I was raised in it, and I was good at it. I miss it as one misses a house one had to leave: not the walls, only the way the light fell. But I have noticed that I no longer reach for it when the noise begins. I think that is how one knows a thing is truly gone.~
+@10946 = ~Under both, which is an annoyance. You are the cause of most of the entries, and one cannot put a person into a column. I have started a third column. It has one name in it so far, and I will not say whose.~
+@10947 = ~Thank you. I shall add it up again at the next river. A ledger is only honest if it is checked more than once.~
+
+// --- Talk C9: the Bhaal blood, lived with ---
+@10960 = ~I told you once what my god makes of your father, and I spoke as a priest. This is something else, so let me say it badly rather than not at all. Jergal kept the Book while Bhaal ruled, and the Book is still here. When I look at you, I do not fear the god. I grieve for the dead he left behind, and that you are asked to inherit the sum.~
+@10961 = ~Sarevok had the same blood. He chose differently.~
+@10962 = ~Some days I feel it pulling, Isolde.~
+@10963 = ~Do the dead he left behind know whose child I am?~
+@10964 = ~He did, and I have not stopped thinking about it. He was handed the same knife and learned only that it cuts. You learned that it also cuts rope, and bandages. I will not call him a monster. Monsters are explanations, and he was a choice made daily for years. I have seen what a daily choice costs, and I have watched yours go the other way.~
+@10965 = ~Then tell me on those days, and not afterwards. I have sat with a great many people who hid the pull until it was too late, and every one of them wished they had said it aloud to someone who would not flinch. I will not flinch. I will probably say something dry, and it will be a comfort to us both.~
+@10966 = ~Not one has known, or cared. The dead do not read pedigrees. They know only who knelt and who walked on. I have seen you kneel in a field for a stranger. Whatever Bhaal left in the ground behind him, you are the first of his children I have met who goes back to see it laid to rest.~
+@10967 = ~I shall not say it again. I say it now only so that it is on the record. Whatever is in your blood, I know what you do with your hands, and that is the page I will keep.~

@@ -175,6 +175,7 @@ LANGUAGE ~English~ ~english~
   ~IS_Isolde/tra/english/rivals.tra~
   ~IS_Isolde/tra/english/bg1_flirt.tra~
   ~IS_Isolde/tra/english/bg1_group.tra~
+  ~IS_Isolde/tra/english/bg1_talks_c.tra~
 
 // -----------------------------------------------------------------------------
 BEGIN @1

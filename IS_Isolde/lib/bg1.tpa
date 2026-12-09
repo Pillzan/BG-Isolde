@@ -94,6 +94,7 @@ END
 COMPILE EVALUATE_BUFFER ~IS_Isolde/bg1/dlg/IS#ISOL.d~
                         ~IS_Isolde/bg1/dlg/talks.d~
                         ~IS_Isolde/bg1/dlg/talks_group.d~
+                        ~IS_Isolde/bg1/dlg/talks_c.d~
                         ~IS_Isolde/bg1/dlg/talk9.d~
                         ~IS_Isolde/bg1/dlg/flirt_group.d~
                         ~IS_Isolde/bg1/dlg/banters.d~
