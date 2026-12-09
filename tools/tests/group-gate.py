@@ -576,6 +576,7 @@ else:
 # Spec order: talk 9 > story > flirt > talk. A talk 9 that stays 1 because its owner left the
 # party must not block her (OR(2) !Talk9 1 / !InParty), and a ready story scene (IS#Story1-8,
 # EM#Story1-8 at 1) goes before her B and flirt talks.
+has_story = "IS#Story" in dlg
 for label, idx in (("B talks", begins), ("flirt talks", fbegin)):
     if len(idx) != 1:
         fail("pacing_waits: %d start blocks for %s (want 1)" % (len(idx), label))
@@ -586,10 +587,14 @@ for label, idx in (("B talks", begins), ("flirt talks", fbegin)):
             fail("pacing_waits: %s start block lacks OR(2) !Global(%s 1) !InParty(%s)" % (label, g, who))
         if re.search(r'^\s*!Global\("%s","GLOBAL",1\)' % g, b, re.M) and not re.search(r'OR\(2\)\s+!Global\("%s"' % g, b):
             fail("pacing_waits: %s start block has a bare !Global(%s 1)" % (label, g))
+    # (only when the scenes exist, that is with Elara's join file: a game without her has no story name)
     for pre in ("IS", "EM"):
         for k in range(1, 9):
-            if '!Global("%s#Story%d","GLOBAL",1)' % (pre, k) not in b:
+            here = '!Global("%s#Story%d","GLOBAL",1)' % (pre, k) in b
+            if has_story and not here:
                 fail("pacing_waits: %s start block does not wait for %s#Story%d" % (label, pre, k))
+            if not has_story and "%s#Story" % pre in b:
+                fail("pacing_waits: %s start block names %s#Story%d although no scene is installed" % (label, pre, k))
 
 if not failed:
     print("group-gate: all checks passed")

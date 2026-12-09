@@ -49,6 +49,18 @@ OUTER_SPRINT is_banter_next ~IncrementGlobal("IS#BElara","GLOBAL",1) RealSetGlob
 OUTER_SPRINT is_banter2_next ~IncrementGlobal("IS#BElara2","GLOBAL",1) RealSetGlobalTimer("IS#BElaraTimer","GLOBAL",%is_banter_delay%)~
 OUTER_SPRINT is_tease_next ~SetGlobal("IS#BTease","GLOBAL",1) RealSetGlobalTimer("IS#BElaraTimer","GLOBAL",%is_banter_delay%)~
 
+// Her B and flirt start blocks wait while a story scene is ready (talk 9 > story > flirt >
+// talk). The scenes exist only with Elara's join file (below), and a game without her must
+// hold no IS#Story or EM#Story name, so the wait is empty then.
+OUTER_SPRINT is_story_wait ~~
+ACTION_IF FILE_EXISTS_IN_GAME ~ED#ELARJ.DLG~ BEGIN
+  ACTION_FOR_EACH is_sw_pre IN IS EM BEGIN
+    OUTER_FOR (is_sw_n = 1; is_sw_n <= 8; ++is_sw_n) BEGIN
+      OUTER_SPRINT is_story_wait ~%is_story_wait%
+!Global("%is_sw_pre%#Story%is_sw_n%","GLOBAL",1)~
+    END
+  END
+END
 COMPILE EVALUATE_BUFFER ~IS_Isolde/bg1/baf/IS#ISOL.baf~
 COMPILE ~IS_Isolde/bg1/baf/IS#ISOLD.baf~
 
